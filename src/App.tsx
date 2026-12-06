@@ -196,6 +196,7 @@ export function App() {
   const [soundOn, setSoundOn] = useState(() => sfx.isEnabled());
   const [vibrateOn, setVibrateOn] = useState(() => sfx.isVibrateEnabled());
   const [prefs, setPrefs] = useState<AppPrefs>(() => loadPrefs());
+  const [quickWorkout, setQuickWorkout] = useState<{ gameIds: string[]; index: number } | null>(null);
 
   const [view, setView] = useState<ViewName>('loading');
   const [me, setMe] = useState<UserProfile | null>(null);
@@ -224,6 +225,14 @@ export function App() {
 
   // Slow-server wake banner subscription
   useEffect(() => subscribeWake(setWaking), []);
+
+  // Apply persisted accessibility preferences globally.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('mr-large-text', prefs.largeText);
+    root.classList.toggle('mr-high-contrast', prefs.highContrast);
+    root.classList.toggle('mr-reduced-motion', prefs.reducedMotion);
+  }, [prefs.largeText, prefs.highContrast, prefs.reducedMotion]);
 
   // Scroll to top on major view change
   useEffect(() => {
@@ -358,6 +367,15 @@ export function App() {
     });
   };
 
+  const toggleAccessibilityPref = (key: 'largeText' | 'highContrast' | 'reducedMotion') => {
+    sfx.tap();
+    setPrefs((prev) => {
+      const next = { ...prev, [key]: !prev[key] };
+      savePrefs(next);
+      return next;
+    });
+  };
+
   const toggleFavorite = (gameId: string) => {
     sfx.tap();
     setProgress((prev) => {
@@ -388,6 +406,7 @@ export function App() {
     setBest(loadGuest().best);
     setWk({});
     setProgress(loadProgress(null));
+    setQuickWorkout(null);
     setSearch('');
     setView('home');
   };
@@ -462,6 +481,26 @@ export function App() {
     setActiveLevel(lv);
     setPlayNonce((n) => n + 1);
     setView('game');
+  };
+
+  const startQuickWorkout = () => {
+    const gameIds = me ? ['calc', 'odd', 'green'] : ['calc', 'flash', 'read'];
+    setQuickWorkout({ gameIds, index: 0 });
+    startGame(gameIds[0], 0);
+  };
+
+  const continueQuickWorkout = () => {
+    if (!quickWorkout) return;
+    const nextIndex = quickWorkout.index + 1;
+    if (nextIndex >= quickWorkout.gameIds.length) {
+      setQuickWorkout(null);
+      setView('home');
+      sfx.record();
+      return;
+    }
+    const nextGameId = quickWorkout.gameIds[nextIndex];
+    setQuickWorkout({ ...quickWorkout, index: nextIndex });
+    startGame(nextGameId, 0);
   };
 
   const handleSpecialWin = useCallback(
@@ -838,6 +877,26 @@ export function App() {
               </section>
             )}
 
+            {/* Short, guided practice session */}
+            <section className="bg-[#eaf5ff] rounded-3xl p-4 mb-4 border-2 border-[#a8d8fc] shadow-[0_4px_0_#6aaee3] flex items-center gap-3">
+              <span className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shrink-0 shadow-sm">
+                🧩
+              </span>
+              <div className="min-w-0 flex-1">
+                <h2 className="text-base font-extrabold text-[#2b2250] m-0">Antrenament rapid</h2>
+                <p className="font-body text-xs text-[#493e6d] m-0 leading-snug">
+                  3 jocuri, câte un nivel. Obiectivul: termină toate rundele — nu ai nevoie de record!
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={startQuickWorkout}
+                className="toy-btn shrink-0 rounded-2xl bg-[#3478c9] text-white font-extrabold text-xs px-3.5 py-2.5 shadow-[0_3px_0_#245a9b]"
+              >
+                Începe
+              </button>
+            </section>
+
             {/* WhatsApp Access CTA for guests */}
             {!me && (
               <a
@@ -1197,7 +1256,14 @@ export function App() {
             game={activeGame}
             level={activeLevel}
             useCountdown={prefs.countdown}
-            onBack={() => setView('pick')}
+            onBack={() => {
+              if (quickWorkout) {
+                setQuickWorkout(null);
+                setView('home');
+              } else {
+                setView('pick');
+              }
+            }}
             onRestart={() => startGame(activeGame.id, activeLevel)}
             onEnd={handleGameEnd}
           />
@@ -1333,65 +1399,115 @@ export function App() {
               </div>
             )}
 
-            <div className="mt-4 space-y-2.5">
-              <button
-                type="button"
-                disabled={resLocked}
-                onClick={() => startGame(result.game.id, result.level)}
-                className={`toy-btn toy-pri w-full relative overflow-hidden ${
-                  resLocked ? 'opacity-65' : ''
-                }`}
-              >
-                {resLocked && (
-                  <span
-                    className="pointer-events-none absolute inset-0 bg-white/25 anim-unlock-fill"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="relative">🔄 Din nou</span>
-              </button>
-
-              {result.stars >= 2 && result.level < 3 && (
+            {quickWorkout ? (
+              <div className="mt-4 space-y-2.5">
+                <section className="rounded-2xl bg-[#eaf5ff] border-2 border-[#a8d8fc] p-3 text-center">
+                  <p className="text-sm font-extrabold text-[#2b2250] m-0">
+                    Antrenament · jocul {quickWorkout.index + 1} din {quickWorkout.gameIds.length}
+                  </p>
+                  <p className="font-body text-xs text-[#493e6d] m-0 mt-1">
+                    {quickWorkout.index + 1 < quickWorkout.gameIds.length
+                      ? `Urmează: ${GAME_MAP[quickWorkout.gameIds[quickWorkout.index + 1]].n}`
+                      : 'Ultimul joc! După acesta, antrenamentul este gata.'}
+                  </p>
+                  <div className="h-2 rounded-full bg-white mt-2 overflow-hidden">
+                    <div
+                      className="h-full bg-[#3478c9] transition-all"
+                      style={{ width: `${((quickWorkout.index + 1) / quickWorkout.gameIds.length) * 100}%` }}
+                    />
+                  </div>
+                </section>
                 <button
                   type="button"
                   disabled={resLocked}
-                  onClick={() => startGame(result.game.id, result.level + 1)}
-                  className={`toy-btn w-full min-h-[50px] rounded-[18px] font-extrabold text-base flex items-center justify-center gap-2 bg-[#83eba6] text-[#124a28] border-0 shadow-[0_4px_0_#46bc70] ${
-                    resLocked ? 'opacity-50' : ''
-                  }`}
+                  onClick={continueQuickWorkout}
+                  className={`toy-btn toy-pri w-full ${resLocked ? 'opacity-50' : ''}`}
                 >
-                  <span>
-                    Încearcă {LV[result.level + 1].e} {LV[result.level + 1].n}
-                  </span>
-                  <ArrowRight className="w-4 h-4" />
+                  {quickWorkout.index + 1 < quickWorkout.gameIds.length
+                    ? '➡️ Următorul joc'
+                    : '🎉 Încheie antrenamentul'}
                 </button>
-              )}
-
-              <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   disabled={resLocked}
-                  onClick={() => {
-                    sfx.tap();
-                    setView('pick');
-                  }}
+                  onClick={() => startGame(result.game.id, result.level)}
                   className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
                 >
-                  Alt nivel
+                  🔄 Repetă acest joc
                 </button>
                 <button
                   type="button"
                   disabled={resLocked}
                   onClick={() => {
-                    sfx.tap();
+                    setQuickWorkout(null);
                     setView('home');
                   }}
                   className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
                 >
-                  🏠 Acasă
+                  Oprește antrenamentul
                 </button>
               </div>
-            </div>
+            ) : (
+              <div className="mt-4 space-y-2.5">
+                <button
+                  type="button"
+                  disabled={resLocked}
+                  onClick={() => startGame(result.game.id, result.level)}
+                  className={`toy-btn toy-pri w-full relative overflow-hidden ${
+                    resLocked ? 'opacity-65' : ''
+                  }`}
+                >
+                  {resLocked && (
+                    <span
+                      className="pointer-events-none absolute inset-0 bg-white/25 anim-unlock-fill"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative">🔄 Din nou</span>
+                </button>
+
+                {result.stars >= 2 && result.level < 3 && (
+                  <button
+                    type="button"
+                    disabled={resLocked}
+                    onClick={() => startGame(result.game.id, result.level + 1)}
+                    className={`toy-btn w-full min-h-[50px] rounded-[18px] font-extrabold text-base flex items-center justify-center gap-2 bg-[#83eba6] text-[#124a28] border-0 shadow-[0_4px_0_#46bc70] ${
+                      resLocked ? 'opacity-50' : ''
+                    }`}
+                  >
+                    <span>
+                      Încearcă {LV[result.level + 1].e} {LV[result.level + 1].n}
+                    </span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    disabled={resLocked}
+                    onClick={() => {
+                      sfx.tap();
+                      setView('pick');
+                    }}
+                    className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
+                  >
+                    Alt nivel
+                  </button>
+                  <button
+                    type="button"
+                    disabled={resLocked}
+                    onClick={() => {
+                      sfx.tap();
+                      setView('home');
+                    }}
+                    className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
+                  >
+                    🏠 Acasă
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
 
@@ -1409,6 +1525,9 @@ export function App() {
             onToggleSound={toggleSound}
             onToggleVibrate={toggleVibrate}
             onToggleCountdown={toggleCountdown}
+            onToggleLargeText={() => toggleAccessibilityPref('largeText')}
+            onToggleHighContrast={() => toggleAccessibilityPref('highContrast')}
+            onToggleReducedMotion={() => toggleAccessibilityPref('reducedMotion')}
             onPlayGame={(gid, lv) => startGame(gid, lv)}
             onBack={() => setView('home')}
           />

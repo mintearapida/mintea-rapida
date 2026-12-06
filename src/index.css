@@ -427,3 +427,50 @@ body {
 .anim-star-3 {
   animation: starBounce 460ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
 }
+
+/* Keyboard focus and optional accessibility preferences */
+:focus-visible {
+  outline: 3px solid #3b2f60 !important;
+  outline-offset: 3px;
+}
+
+html.mr-large-text {
+  font-size: 112.5%;
+}
+
+html.mr-high-contrast {
+  --ink: #000000;
+  --ink-soft: #222222;
+}
+
+html.mr-high-contrast main :is(h1, h2, h3, p, span, small, b, strong, label, button, li) {
+  color: #111111 !important;
+}
+
+html.mr-high-contrast main :is(section, article, button, input, select) {
+  border-color: #222222 !important;
+}
+
+html.mr-high-contrast main :is(button, a) {
+  opacity: 1 !important;
+}
+
+html.mr-reduced-motion *,
+html.mr-reduced-motion *::before,
+html.mr-reduced-motion *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

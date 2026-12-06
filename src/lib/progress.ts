@@ -28,6 +28,7 @@ export interface ProgressData {
   totalPoints: number;
   recordsBroken: number;
   perfectRounds: number;
+  effortRounds: number;
   bestCombo: number;
   gamesPlayed: string[];
   boardWins: number;
@@ -42,6 +43,9 @@ export interface ProgressData {
 
 export interface AppPrefs {
   countdown: boolean;
+  largeText: boolean;
+  highContrast: boolean;
+  reducedMotion: boolean;
 }
 
 export interface BadgeDef {
@@ -79,6 +83,7 @@ function emptyProgress(): ProgressData {
     totalPoints: 0,
     recordsBroken: 0,
     perfectRounds: 0,
+    effortRounds: 0,
     bestCombo: 0,
     gamesPlayed: [],
     boardWins: 0,
@@ -96,6 +101,9 @@ export function loadPrefs(): AppPrefs {
   const saved = storage.get<Partial<AppPrefs>>('mr_prefs');
   return {
     countdown: saved?.countdown ?? false,
+    largeText: saved?.largeText ?? false,
+    highContrast: saved?.highContrast ?? false,
+    reducedMotion: saved?.reducedMotion ?? false,
   };
 }
 
@@ -123,6 +131,10 @@ export function loadProgress(userId: string | null): ProgressData {
     gamesPlayed: Array.isArray(raw.gamesPlayed) ? raw.gamesPlayed : [],
     activeDays,
     bestStreak: Math.max(savedBestStreak, getStreakInfo(activeDays).best),
+    effortRounds:
+      typeof raw.effortRounds === 'number' && Number.isFinite(raw.effortRounds)
+        ? Math.max(0, Math.floor(raw.effortRounds))
+        : 0,
     unlockedBadges: Array.isArray(raw.unlockedBadges) ? raw.unlockedBadges : [],
     recent: Array.isArray(raw.recent) ? raw.recent : [],
     favorites: Array.isArray(raw.favorites) ? raw.favorites : [],
@@ -370,6 +382,16 @@ export const BADGES: BadgeDef[] = [
     progress: (p) => `${Math.min(p.plays, 10)}/10`,
   },
   {
+    id: 'effort_3',
+    e: '💛',
+    n: 'Nu renunț!',
+    d: 'Termină 3 runde chiar dacă greșești pe parcurs',
+    color: '#fff0d6',
+    lip: '#f0b653',
+    check: (p) => p.effortRounds >= 3,
+    progress: (p) => `${Math.min(p.effortRounds, 3)}/3 runde`,
+  },
+  {
     id: 'marathon_30',
     e: '🏅',
     n: 'Super elev',
@@ -398,6 +420,16 @@ export const BADGES: BadgeDef[] = [
     lip: '#f09f51',
     check: (_p, _b, streak) => streak >= 3,
     progress: (_p, _b, streak) => `${Math.min(streak, 3)}/3 zile`,
+  },
+  {
+    id: 'practice_5',
+    e: '🌤️',
+    n: 'Obicei frumos',
+    d: 'Antrenează-te 5 zile la rând',
+    color: '#fff1c9',
+    lip: '#e6b84c',
+    check: (_p, _b, streak) => streak >= 5,
+    progress: (_p, _b, streak) => `${Math.min(streak, 5)}/5 zile`,
   },
   {
     id: 'combo_5',
@@ -548,6 +580,7 @@ export function applyRoundProgress(
     totalPoints: prev.totalPoints + Math.max(0, params.score),
     recordsBroken: prev.recordsBroken + (params.isRecord ? 1 : 0),
     perfectRounds: prev.perfectRounds + (isPerfect ? 1 : 0),
+    effortRounds: prev.effortRounds + (params.meta && params.meta.mistakes > 0 ? 1 : 0),
     bestCombo: Math.max(prev.bestCombo, params.meta?.maxCombo || 0),
     gamesPlayed: [...gamesPlayedSet],
     activeDays,
