@@ -34,9 +34,42 @@ interface ProgressViewProps {
   onToggleSound: () => void;
   onToggleVibrate: () => void;
   onToggleCountdown: () => void;
+  onToggleLargeText: () => void;
+  onToggleHighContrast: () => void;
+  onToggleReducedMotion: () => void;
   onPlayGame: (gameId: string, level: number) => void;
   onBack: () => void;
 }
+
+const AccessibilitySwitch: React.FC<{
+  icon: string;
+  label: string;
+  description: string;
+  enabled: boolean;
+  onToggle: () => void;
+}> = ({ icon, label, description, enabled, onToggle }) => (
+  <button
+    type="button"
+    aria-pressed={enabled}
+    onClick={onToggle}
+    className="w-full flex items-center justify-between gap-3 bg-[#fffaf2] rounded-2xl px-3.5 py-2.5 border border-[#ffe3be] cursor-pointer text-left"
+  >
+    <span className="flex items-center gap-2.5 font-bold text-[#2b2250] min-w-0">
+      <span className="text-xl shrink-0" aria-hidden="true">{icon}</span>
+      <span>
+        {label}
+        <small className="block text-[11px] font-normal text-[#6c618f]">{description}</small>
+      </span>
+    </span>
+    <span
+      className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0 ${
+        enabled ? 'bg-[#26cc6b] text-white' : 'bg-[#e5ded2] text-[#6c618f]'
+      }`}
+    >
+      {enabled ? 'Pornit' : 'Oprit'}
+    </span>
+  </button>
+);
 
 export const ProgressView: React.FC<ProgressViewProps> = ({
   playerName,
@@ -50,6 +83,9 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
   onToggleSound,
   onToggleVibrate,
   onToggleCountdown,
+  onToggleLargeText,
+  onToggleHighContrast,
+  onToggleReducedMotion,
   onPlayGame,
   onBack,
 }) => {
@@ -243,7 +279,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         </div>
       </section>
 
-      {/* 12 Badges Album */}
+      {/* Badge collection */}
       <section className="mb-4">
         <div className="flex items-center justify-between px-1 mb-2">
           <h2 className="text-lg font-extrabold text-[#2b2250] m-0">🏅 Album de insigne</h2>
@@ -409,6 +445,38 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
 
         <p className="font-body text-[11.5px] text-[#8c7fb0] mt-3 mb-0 text-center">
           Insignele, seria zilnică și setările se păstrează pe acest dispozitiv.
+        </p>
+      </section>
+
+      <section aria-labelledby="accessibility-settings" className="mt-4 bg-white/95 rounded-[26px] p-4 border-2 border-[#b9aaf0] shadow-[0_5px_0_#9282dc]">
+        <h2 id="accessibility-settings" className="text-base font-extrabold text-[#2b2250] mb-3 flex items-center gap-1.5">
+          <span aria-hidden="true">♿</span> Setări de accesibilitate
+        </h2>
+        <div className="space-y-2.5 font-body text-sm">
+          <AccessibilitySwitch
+            icon="🔎"
+            label="Text mai mare"
+            description="Mărește elementele de text ale interfeței"
+            enabled={prefs.largeText}
+            onToggle={onToggleLargeText}
+          />
+          <AccessibilitySwitch
+            icon="◐"
+            label="Contrast accentuat"
+            description="Întărește diferențele vizuale dintre elemente"
+            enabled={prefs.highContrast}
+            onToggle={onToggleHighContrast}
+          />
+          <AccessibilitySwitch
+            icon="〰️"
+            label="Redu animațiile"
+            description="Limitează mișcarea și tranzițiile decorative"
+            enabled={prefs.reducedMotion}
+            onToggle={onToggleReducedMotion}
+          />
+        </div>
+        <p className="font-body text-[11.5px] text-[#6c618f] mt-3 mb-0 text-center">
+          Setările se salvează pe acest dispozitiv. Preferința de mișcare redusă a sistemului este respectată automat.
         </p>
       </section>
     </div>

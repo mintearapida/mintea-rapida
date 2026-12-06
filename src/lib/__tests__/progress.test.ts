@@ -50,6 +50,39 @@ describe('progress streak history', () => {
     expect(loadProgress(null).bestStreak).toBe(14);
   });
 
+  it('unlocks perseverance for completed rounds with mistakes, without requiring a high score', () => {
+    const previous = loadProgress(null);
+    previous.effortRounds = 2;
+    const { next, newBadges } = applyRoundProgress(previous, {}, {
+      gameId: 'calc',
+      level: 0,
+      score: 0,
+      isRecord: false,
+      meta: { correct: 1, mistakes: 1, maxCombo: 0 },
+      hasAccount: false,
+    });
+
+    expect(next.effortRounds).toBe(3);
+    expect(newBadges.map((badge) => badge.id)).toContain('effort_3');
+  });
+
+  it('unlocks a consistency badge after five consecutive practice days', () => {
+    const previous = loadProgress(null);
+    previous.activeDays = Array.from({ length: 4 }, (_, index) => makeDay(index - 4));
+    previous.bestStreak = 4;
+    const { next, newBadges } = applyRoundProgress(previous, {}, {
+      gameId: 'calc',
+      level: 0,
+      score: 0,
+      isRecord: false,
+      meta: { correct: 0, mistakes: 0, maxCombo: 0 },
+      hasAccount: false,
+    });
+
+    expect(next.bestStreak).toBe(5);
+    expect(newBadges.map((badge) => badge.id)).toContain('practice_5');
+  });
+
   it('updates and preserves the best streak after a board-game win', () => {
     store.set('mr_prog_guest', JSON.stringify({ activeDays: [makeDay(-1)], bestStreak: 1 }));
     const previous = loadProgress(null);
