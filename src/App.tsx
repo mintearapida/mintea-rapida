@@ -1,0 +1,1601 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Flame,
+  Heart,
+  Lock,
+  LogOut,
+  MessageCircle,
+  Play,
+  Search,
+  Sparkles,
+  Star,
+  Trophy,
+  Unlock,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
+import {
+  FREE_IDS,
+  GAMES,
+  GAME_MAP,
+  GROUPS,
+  LOCKMSG,
+  LV,
+  MAIL_DOMAIN,
+  WA_ACCESS_URL,
+  isFreeGame,
+  rnd,
+  type GameDef,
+  type GroupDef,
+} from './lib/constants';
+import { loadGuest, saveGuest } from './lib/storage';
+import {
+  applyRoundProgress,
+  applySpecialWin,
+  countAllStars,
+  getDailyMissions,
+  getStarThresholds,
+  getStars,
+  getStreakInfo,
+  loadPrefs,
+  loadProgress,
+  savePrefs,
+  saveProgress,
+  type AppPrefs,
+  type BadgeDef,
+  type DailyMission,
+  type ProgressData,
+  type RoundMeta,
+} from './lib/progress';
+import { sfx } from './lib/sound';
+import { net, sb, subscribeWake } from './lib/supabase';
+import { BrainMascot, ConfettiBurst } from './components/Mascot';
+import { SinglePlayerGame } from './components/SinglePlayerGame';
+import { BoardGames } from './components/BoardGames';
+import { DuelGame } from './components/DuelGame';
+import { LeaderboardView, type UserProfile } from './components/LeaderboardView';
+import { ProgressView } from './components/ProgressView';
+import { FooterLinks, ReportPage, TermsPage } from './components/LegalPages';
+
+type ViewName =
+  | 'loading'
+  | 'home'
+  | 'grp'
+  | 'pick'
+  | 'game'
+  | 'res'
+  | 'lb'
+  | 'prog'
+  | 'login'
+  | 'terms'
+  | 'report'
+  | 'chess'
+  | 'dame'
+  | 'duel';
+
+interface ResultState {
+  game: GameDef;
+  level: number;
+  score: number;
+  oldBest: number;
+  newBest: number;
+  stars: 0 | 1 | 2 | 3;
+  isRecord: boolean;
+  message: string;
+  meta: RoundMeta;
+  newBadges: BadgeDef[];
+  completedMissions: DailyMission[];
+}
+
+interface ScoreRow {
+  game: string;
+  level: number;
+  score: number;
+  weekly?: boolean;
+}
+
+const GameCard: React.FC<{
+  game: GameDef;
+  best: Record<string, number>;
+  locked?: boolean;
+  isFav?: boolean;
+  onClick: () => void;
+}> = ({ game, best, locked = false, isFav = false, onClick }) => {
+  const isBoard = game.id === 'chess' || game.id === 'dame';
+  const isDuel = game.id === 'duel';
+  const doneLevels = [0, 1, 2, 3].filter((l) => (best[`${game.id}_${l}`] || 0) > 0);
+  const starSum =
+    isBoard || isDuel
+      ? 0
+      : [0, 1, 2, 3].reduce((sum, l) => sum + getStars(game.id, best[`${game.id}_${l}`] || 0, l), 0);
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`toy-btn game-card group ${locked ? 'game-card-locked' : ''}`}
+      style={{ '--card-bg': game.color, '--card-lip': game.lip } as React.CSSProperties}
+    >
+      <span
+        className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-white/30 transition-transform group-hover:scale-110"
+        aria-hidden="true"
+      />
+
+      <div className="flex items-start justify-between w-full mb-0.5 relative">
+        <span className="text-[34px] leading-none drop-shadow-[0_2px_0_rgba(0,0,0,0.08)]">
+          {game.e}
+        </span>
+        {locked ? (
+          <span className="w-7 h-7 rounded-full bg-white/80 flex items-center justify-center text-[#5c5080] shadow-sm">
+            <Lock className="w-3.5 h-3.5" />
+          </span>
+        ) : isFav ? (
+          <span className="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center shadow-sm">
+            <Heart className="w-3.5 h-3.5 fill-[#ff4d8a] text-[#ff4d8a]" />
+          </span>
+        ) : null}
+      </div>
+
+      <b className="text-[17.5px] font-extrabold leading-tight text-[#2b2250] relative">
+        {game.n}
+      </b>
+      <small className="font-body text-[12.5px] leading-snug text-[#2b2250]/80 relative mb-2">
+        {game.d}
+      </small>
+
+      <div className="mt-auto relative flex items-center justify-between gap-1 flex-wrap">
+        {locked ? (
+          <span className="inline-flex items-center gap-1 text-[11px] font-extrabold bg-white/65 text-[#493e6d] px-2.5 py-0.5 rounded-full">
+            🔒 Cu cont
+          </span>
+        ) : isBoard ? (
+          <span className="inline-block text-[11px] font-extrabold bg-white/70 text-[#2b2250] px-2.5 py-0.5 rounded-full">
+            Online · Robot · Tutorial
+          </span>
+        ) : isDuel ? (
+          <span className="inline-block text-[11px] font-extrabold bg-white/70 text-[#2b2250] px-2.5 py-0.5 rounded-full">
+            Online · Robot
+          </span>
+        ) : (
+          <>
+            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold bg-white/70 text-[#2b2250] px-2 py-0.5 rounded-full">
+              <span>{doneLevels.length}/4</span>
+              <span className="inline-flex gap-0.5" aria-hidden="true">
+                {[0, 1, 2, 3].map((l) => (
+                  <i
+                    key={l}
+                    className={`block w-1.5 h-1.5 rounded-full ${
+                      doneLevels.includes(l) ? 'bg-[#ff5c93]' : 'bg-[#2b2250]/20'
+                    }`}
+                  />
+                ))}
+              </span>
+            </span>
+            {starSum > 0 && (
+              <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold bg-white/75 text-[#7a5200] px-2 py-0.5 rounded-full">
+                <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
+                {starSum}
+              </span>
+            )}
+          </>
+        )}
+      </div>
+    </button>
+  );
+};
+
+export function App() {
+  const [waking, setWaking] = useState(false);
+  const [soundOn, setSoundOn] = useState(() => sfx.isEnabled());
+  const [vibrateOn, setVibrateOn] = useState(() => sfx.isVibrateEnabled());
+  const [prefs, setPrefs] = useState<AppPrefs>(() => loadPrefs());
+
+  const [view, setView] = useState<ViewName>('loading');
+  const [me, setMe] = useState<UserProfile | null>(null);
+  const [best, setBest] = useState<Record<string, number>>(() => loadGuest().best);
+  const [wk, setWk] = useState<Record<string, number>>({});
+  const [progress, setProgress] = useState<ProgressData>(() => loadProgress(null));
+  const [toastBadge, setToastBadge] = useState<BadgeDef | null>(null);
+
+  const [activeGroupId, setActiveGroupId] = useState<GroupDef['id']>('num');
+  const [activeGameId, setActiveGameId] = useState<string>('calc');
+  const [activeLevel, setActiveLevel] = useState<number>(0);
+  const [playNonce, setPlayNonce] = useState<number>(0);
+  const [result, setResult] = useState<ResultState | null>(null);
+  const [resLocked, setResLocked] = useState<boolean>(false);
+
+  const [lbGame, setLbGame] = useState<string>('');
+  const [lbLevel, setLbLevel] = useState<number>(0);
+
+  const [loginMsg, setLoginMsg] = useState<string>('');
+  const [username, setUsername] = useState<string>('');
+  const [password, setPassword] = useState<string>('');
+  const [showPw, setShowPw] = useState<boolean>(false);
+  const [loginBusy, setLoginBusy] = useState<boolean>(false);
+
+  const [search, setSearch] = useState<string>('');
+
+  // Slow-server wake banner subscription
+  useEffect(() => subscribeWake(setWaking), []);
+
+  // Scroll to top on major view change
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [view, activeGroupId, activeGameId]);
+
+  // Safety unlock timer on result screen (1.5s like original)
+  useEffect(() => {
+    if (view !== 'res') return;
+    setResLocked(true);
+    const t = window.setTimeout(() => setResLocked(false), 1500);
+    return () => window.clearTimeout(t);
+  }, [view, result]);
+
+  // Auto-hide floating badge toast
+  useEffect(() => {
+    if (!toastBadge) return;
+    const t = window.setTimeout(() => setToastBadge(null), 4000);
+    return () => window.clearTimeout(t);
+  }, [toastBadge]);
+
+  const loadUserProfile = useCallback(async (userId: string) => {
+    if (!sb) return;
+    let p: { name?: string; avatar?: string } | null = null;
+    try {
+      const res = await sb.from('profiles').select('name,avatar').eq('id', userId).single();
+      p = res.data as { name?: string; avatar?: string } | null;
+    } catch {
+      p = null;
+    }
+    const nextBest: Record<string, number> = {};
+    const nextWk: Record<string, number> = {};
+    try {
+      const { data } = await sb.rpc('my_scores');
+      ((data as ScoreRow[]) || []).forEach((r) => {
+        const key = `${r.game}_${r.level}`;
+        if (r.weekly) nextWk[key] = r.score;
+        else nextBest[key] = r.score;
+      });
+    } catch {
+      // ignore fetch error
+    }
+    setMe({ id: userId, name: p?.name || 'Elev', e: p?.avatar || '🦊' });
+    setBest(nextBest);
+    setWk(nextWk);
+    setProgress(loadProgress(userId));
+  }, []);
+
+  // Restore existing Supabase session on boot
+  useEffect(() => {
+    let active = true;
+    const init = async () => {
+      try {
+        if (sb) {
+          const { data } = await sb.auth.getSession();
+          if (data.session && active) {
+            await net(loadUserProfile(data.session.user.id));
+          }
+        }
+      } catch {
+        // continue as guest
+      } finally {
+        if (active) setView('home');
+      }
+    };
+    init();
+    return () => {
+      active = false;
+    };
+  }, [loadUserProfile]);
+
+  const weeklyPoints = useMemo(
+    () =>
+      Math.round(
+        Object.entries(wk).reduce(
+          (acc, [k, v]) => acc + v * (LV[+k.split('_')[1]] || LV[1]).m,
+          0
+        )
+      ),
+    [wk]
+  );
+
+  const freeLevelsDone = useMemo(
+    () =>
+      FREE_IDS.reduce(
+        (acc, id) => acc + [0, 1, 2, 3].filter((l) => (best[`${id}_${l}`] || 0) > 0).length,
+        0
+      ),
+    [best]
+  );
+
+  const earnedStars = useMemo(() => countAllStars(best, !me), [best, me]);
+  const maxStars = (me ? GAMES.filter((g) => g.grp !== 'online').length : FREE_IDS.length) * 12;
+
+  const streak = useMemo(
+    () => getStreakInfo(progress.activeDays, new Date(), progress.bestStreak),
+    [progress.activeDays, progress.bestStreak]
+  );
+  const dailyMissions = useMemo(
+    () => getDailyMissions(progress, Boolean(me)),
+    [progress, me]
+  );
+  const dailyMissionsDone = dailyMissions.filter((m) => m.done).length;
+  const featuredMission = dailyMissions[0];
+
+  const favoriteGames = useMemo(
+    () =>
+      progress.favorites
+        .map((id) => GAME_MAP[id])
+        .filter((g): g is GameDef => Boolean(g && (me || isFreeGame(g.id)))),
+    [progress.favorites, me]
+  );
+
+  const toggleSound = () => {
+    const next = !soundOn;
+    sfx.setEnabled(next);
+    setSoundOn(next);
+  };
+
+  const toggleVibrate = () => {
+    const next = !vibrateOn;
+    sfx.setVibrateEnabled(next);
+    setVibrateOn(next);
+  };
+
+  const toggleCountdown = () => {
+    sfx.tap();
+    setPrefs((prev) => {
+      const next = { ...prev, countdown: !prev.countdown };
+      savePrefs(next);
+      return next;
+    });
+  };
+
+  const toggleFavorite = (gameId: string) => {
+    sfx.tap();
+    setProgress((prev) => {
+      const exists = prev.favorites.includes(gameId);
+      const favorites = exists
+        ? prev.favorites.filter((id) => id !== gameId)
+        : [gameId, ...prev.favorites].slice(0, 6);
+      const next = { ...prev, favorites };
+      saveProgress(me?.id ?? null, next);
+      return next;
+    });
+  };
+
+  const openLogin = useCallback((msg = '') => {
+    setLoginMsg(msg);
+    setLoginBusy(false);
+    setView('login');
+  }, []);
+
+  const handleSignOut = async () => {
+    sfx.tap();
+    try {
+      if (sb) await sb.auth.signOut();
+    } catch {
+      // ignore
+    }
+    setMe(null);
+    setBest(loadGuest().best);
+    setWk({});
+    setProgress(loadProgress(null));
+    setSearch('');
+    setView('home');
+  };
+
+  const handleLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const u = username.trim();
+    const p = password;
+    if (!u || !p || loginBusy) return;
+    if (!sb) {
+      setLoginMsg('Platforma nu e conectată la baza de date.');
+      return;
+    }
+    sfx.tap();
+    setLoginBusy(true);
+    setLoginMsg('');
+    try {
+      const email = u.includes('@') ? u : u.toLowerCase() + MAIL_DOMAIN;
+      const { data, error } = await net(sb.auth.signInWithPassword({ email, password: p }));
+      if (error || !data.user) throw error || new Error('Invalid credentials');
+      await net(loadUserProfile(data.user.id));
+      setPassword('');
+      sfx.record();
+      setView('home');
+    } catch {
+      sfx.bad();
+      setLoginMsg('Nume sau parolă greșite.');
+      setLoginBusy(false);
+    }
+  };
+
+  const openLeaderboard = () => {
+    sfx.tap();
+    if (!me) return openLogin('Clasamentul e pentru conturi. Conectează-te.');
+    if (!sb) return openLogin('Platforma nu e conectată la baza de date.');
+    setView('lb');
+  };
+
+  const openGroup = (id: GroupDef['id']) => {
+    sfx.tap();
+    setActiveGroupId(id);
+    setView('grp');
+  };
+
+  const openPick = (id: string) => {
+    sfx.tap();
+    if (!me && !isFreeGame(id)) {
+      return openLogin(LOCKMSG);
+    }
+    if (id === 'chess') {
+      setView('chess');
+      return;
+    }
+    if (id === 'dame') {
+      setView('dame');
+      return;
+    }
+    if (id === 'duel') {
+      setView('duel');
+      return;
+    }
+    setActiveGameId(id);
+    setView('pick');
+  };
+
+  const startGame = (id: string, lv: number) => {
+    sfx.tap();
+    if (!me && !isFreeGame(id)) {
+      return openLogin(LOCKMSG);
+    }
+    setActiveGameId(id);
+    setActiveLevel(lv);
+    setPlayNonce((n) => n + 1);
+    setView('game');
+  };
+
+  const handleSpecialWin = useCallback(
+    (kind: 'board' | 'duel') => {
+      setProgress((prev) => {
+        const { next, newBadges } = applySpecialWin(prev, best, kind);
+        saveProgress(me?.id ?? null, next);
+        if (newBadges.length > 0) {
+          sfx.badge();
+          setToastBadge(newBadges[0]);
+        }
+        return next;
+      });
+    },
+    [best, me]
+  );
+
+  const handleGameEnd = useCallback(
+    (score: number, meta: RoundMeta) => {
+      const game = GAME_MAP[activeGameId];
+      if (!game) return;
+      const key = `${game.id}_${activeLevel}`;
+      const oldBest = best[key] || 0;
+      const isRec = score > oldBest && score > 0;
+      const newBest = Math.max(oldBest, score);
+
+      const updatedBest = score > oldBest ? { ...best, [key]: score } : best;
+      if (score > oldBest) {
+        setBest(updatedBest);
+        if (!me) saveGuest(updatedBest);
+      }
+
+      if (score > (wk[key] || 0)) {
+        setWk((prev) => ({ ...prev, [key]: score }));
+      }
+
+      if (me && sb) {
+        sb.rpc('submit_score', {
+          g: game.id,
+          lv: activeLevel,
+          sc: Math.min(score, 2000),
+        }).then(
+          (r) => {
+            if (r.error) console.error(r.error);
+          },
+          () => {}
+        );
+      }
+
+      const progRes = applyRoundProgress(progress, updatedBest, {
+        gameId: game.id,
+        level: activeLevel,
+        score,
+        isRecord: isRec,
+        meta,
+        hasAccount: Boolean(me),
+      });
+      setProgress(progRes.next);
+      saveProgress(me?.id ?? null, progRes.next);
+
+      const messages =
+        isRec && !oldBest
+          ? ['Un început grozav! Primul tău rezultat la acest nivel e salvat. 🌟']
+          : isRec
+          ? ['Bravo, campionule! Ai doborât recordul! 🎉', 'Uimitor! Devii tot mai rapid! 🚀']
+          : score === 0
+          ? ['Nicio problemă, prima încercare e de încălzire. Mai încearcă! 🌈']
+          : score >= oldBest * 0.8
+          ? ['Aproape! Încă puțin și bați recordul! 💪']
+          : ['Bine jucat! Cu exercițiu devii tot mai rapid! ⭐', 'Ești pe drumul cel bun, continuă! 😊'];
+
+      if (progRes.newBadges.length > 0) sfx.badge();
+      else if (isRec) sfx.record();
+      else sfx.finish();
+
+      setResult({
+        game,
+        level: activeLevel,
+        score,
+        oldBest,
+        newBest,
+        stars: progRes.stars,
+        isRecord: isRec,
+        message: messages[rnd(0, messages.length - 1)],
+        meta,
+        newBadges: progRes.newBadges,
+        completedMissions: progRes.completedMissionsNow,
+      });
+      setView('res');
+    },
+    [activeGameId, activeLevel, best, me, progress, wk]
+  );
+
+  const searchResults = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return [];
+    const norm = (s: string) =>
+      s
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    const nq = norm(q);
+    return GAMES.filter((g) => norm(g.n).includes(nq) || norm(g.d).includes(nq));
+  }, [search]);
+
+  const activeGame = GAME_MAP[activeGameId] || GAMES[0];
+  const activeGroup = GROUPS.find((g) => g.id === activeGroupId) || GROUPS[0];
+
+  const nextStarHint = useMemo(() => {
+    if (!result || result.stars >= 3) return null;
+    const [s1, s2, s3] = getStarThresholds(result.game.id, result.level);
+    const needed = result.stars === 0 ? s1 : result.stars === 1 ? s2 : s3;
+    const diff = needed - result.score;
+    if (diff <= 0) return null;
+    return { diff, nextCount: result.stars + 1 };
+  }, [result]);
+
+  return (
+    <div className="min-h-screen relative">
+      {/* Soft pastel decorative background blobs */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden -z-10" aria-hidden="true">
+        <div className="absolute -top-20 -left-16 w-72 h-72 rounded-full bg-[#ffe066]/25 blur-3xl" />
+        <div className="absolute top-1/3 -right-20 w-72 h-72 rounded-full bg-[#ff9ec4]/25 blur-3xl" />
+        <div className="absolute -bottom-24 left-1/4 w-80 h-80 rounded-full bg-[#8fc3ff]/25 blur-3xl" />
+      </div>
+
+      {/* Floating badge unlock toast (for Chess / Dame / Duel wins) */}
+      {toastBadge && (
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[380px] anim-fade-up">
+          <div
+            className="rounded-2xl p-3 border-2 shadow-xl flex items-center gap-3"
+            style={{
+              backgroundColor: toastBadge.color,
+              borderColor: toastBadge.lip,
+            }}
+          >
+            <span className="text-3xl leading-none">{toastBadge.e}</span>
+            <div className="flex-1 min-w-0">
+              <div className="text-[11px] font-extrabold uppercase tracking-wide text-[#7a5200]">
+                ✨ Insignă nouă deblocată!
+              </div>
+              <div className="text-base font-extrabold text-[#2b2250] truncate">
+                {toastBadge.n}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setToastBadge(null)}
+              className="text-[#2b2250]/60 hover:text-[#2b2250] p-1 cursor-pointer"
+              aria-label="Închide"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Slow server wake-up banner */}
+      {waking && (
+        <div className="sticky top-0 z-50 bg-[#fff3bf] text-[#5c4a00] border-b-2 border-[#f5c542] text-center py-2.5 px-4 text-sm font-extrabold shadow-sm">
+          ⏳ Se pornește serverul… poate dura până la 30 de secunde. Te rugăm să aștepți.
+        </div>
+      )}
+
+      <main className="max-w-[540px] mx-auto px-3.5 py-3.5 sm:py-5">
+        {/* ==================== LOADING ==================== */}
+        {view === 'loading' && (
+          <div className="flex flex-col items-center justify-center min-h-[65vh] text-center">
+            <BrainMascot size={78} className="anim-float mb-3" />
+            <p className="text-lg font-extrabold text-[#2b2250]">Mintea Rapidă</p>
+            <p className="font-body text-sm text-[#6c618f] mt-1">Se încarcă jocurile… 🧠</p>
+          </div>
+        )}
+
+        {/* ==================== HOME ==================== */}
+        {view === 'home' && (
+          <div className="anim-fade-up">
+            {/* Header Bar */}
+            <header className="flex items-center justify-between gap-2 mb-3.5">
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.tap();
+                  setView('prog');
+                }}
+                className="toy-btn flex items-center gap-2 bg-white/95 rounded-2xl px-3 py-1.5 border-2 border-[#ffd7a6] shadow-[0_3px_0_#f2be80] min-w-0"
+                title="Vezi progresul și insignele"
+              >
+                <span className="text-xl leading-none">{me ? me.e : '👤'}</span>
+                <span className="font-extrabold text-[#2b2250] truncate max-w-[115px] text-sm sm:text-base">
+                  {me ? me.name : 'Oaspete'}
+                </span>
+                {streak.current > 0 && (
+                  <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold bg-[#ffedd5] text-[#c2410c] px-1.5 py-0.5 rounded-full shrink-0">
+                    <Flame className="w-3 h-3 fill-[#f97316] text-[#ea580c]" />
+                    {streak.current}
+                  </span>
+                )}
+              </button>
+
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.tap();
+                    setView('prog');
+                  }}
+                  className="toy-btn toy-icon-btn relative"
+                  aria-label="Progres și insigne"
+                  title="Progres, insigne și setări"
+                >
+                  <Award className="w-5 h-5 text-[#ff5c93]" />
+                  {dailyMissionsDone < dailyMissions.length && (
+                    <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#26cc6b] ring-2 ring-white" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleSound}
+                  className="toy-btn toy-icon-btn"
+                  aria-label={soundOn ? 'Oprește sunetul' : 'Pornește sunetul'}
+                  title={soundOn ? 'Sunet pornit' : 'Sunet oprit'}
+                >
+                  {soundOn ? (
+                    <Volume2 className="w-5 h-5 text-[#2b2250]" />
+                  ) : (
+                    <VolumeX className="w-5 h-5 text-[#9b8fba]" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={openLeaderboard}
+                  className="toy-btn toy-icon-btn"
+                  aria-label="Clasament săptămânal"
+                  title="Clasament"
+                >
+                  <Trophy className="w-5 h-5 text-[#e69500]" />
+                </button>
+                {me ? (
+                  <button
+                    type="button"
+                    onClick={handleSignOut}
+                    className="toy-btn toy-icon-btn"
+                    aria-label="Deconectare"
+                    title="Ieși din cont"
+                  >
+                    <LogOut className="w-5 h-5 text-[#d94a7d]" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sfx.tap();
+                      openLogin('');
+                    }}
+                    className="toy-btn rounded-2xl bg-[#ff5c93] text-white font-extrabold px-3.5 h-11 shadow-[0_3px_0_#cc396c] text-sm"
+                  >
+                    Intră
+                  </button>
+                )}
+              </div>
+            </header>
+
+            {/* Cheerful Hero Banner */}
+            <section className="relative bg-white/95 rounded-[26px] p-4 border-2 border-[#ffd7a6] shadow-[0_6px_0_#f2be80] mb-3.5 overflow-hidden">
+              <div className="flex items-center gap-3.5">
+                <BrainMascot size={62} className="shrink-0 anim-float" />
+                <div className="min-w-0 flex-1">
+                  <h1 className="text-[26px] font-extrabold leading-tight text-[#ff5c93] m-0">
+                    Mintea Rapidă
+                  </h1>
+                  {me ? (
+                    <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                      <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[#fff4c2] text-[#7a5200] border border-[#f5cf5b] px-2.5 py-0.5 rounded-full">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        {weeklyPoints} pct săpt. asta
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[#fef9c3] text-[#854d0e] px-2.5 py-0.5 rounded-full">
+                        ⭐ {earnedStars}/{maxStars}
+                      </span>
+                    </div>
+                  ) : (
+                    <p className="font-body text-[13px] text-[#5c5080] leading-snug mt-0.5 mb-0">
+                      Primele <b>4 jocuri</b> sunt libere. Celelalte <b>{GAMES.length - 4}</b> se
+                      deschid cu un cont.
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {!me && (
+                <div className="mt-3 pt-3 border-t border-[#ffebd0] space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#6c618f]">
+                    <span>Progres jocuri libere</span>
+                    <span className="text-[#2b2250] font-extrabold inline-flex items-center gap-2">
+                      <span>{freeLevelsDone}/16 niveluri</span>
+                      <span className="text-[#a16207]">⭐ {earnedStars}/48</span>
+                    </span>
+                  </div>
+                  <div className="h-2.5 rounded-full bg-[#fff3dc] overflow-hidden border border-[#ffe1b5]">
+                    <div
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{
+                        width: `${Math.max(earnedStars > 0 ? 6 : 0, (earnedStars / 48) * 100)}%`,
+                        background: 'linear-gradient(90deg,#26cc6b,#ffd43b,#ff5c93)',
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
+            </section>
+
+            {/* Compact Daily Challenge Card */}
+            {featuredMission && (
+              <section
+                className={`rounded-3xl p-3.5 mb-4 border-2 flex items-center justify-between gap-3 ${
+                  dailyMissionsDone === dailyMissions.length
+                    ? 'bg-[#e6fced] border-[#65d191] shadow-[0_4px_0_#46bc70]'
+                    : 'bg-gradient-to-r from-[#fff3c4] via-[#ffe6f0] to-[#e4f3ff] border-[#ffd7a6] shadow-[0_4px_0_#f2be80]'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.tap();
+                    setView('prog');
+                  }}
+                  className="flex items-center gap-3 text-left min-w-0 flex-1 cursor-pointer bg-transparent border-0 p-0"
+                >
+                  <span className="w-11 h-11 rounded-2xl bg-white/85 flex items-center justify-center text-2xl shrink-0 shadow-sm">
+                    {dailyMissionsDone === dailyMissions.length ? '🎉' : featuredMission.e}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-[11px] font-extrabold uppercase tracking-wide text-[#ff5c93]">
+                        Provocarea zilei
+                      </span>
+                      <span className="text-[10.5px] font-extrabold bg-white/80 text-[#2b2250] px-2 py-0.5 rounded-full">
+                        {dailyMissionsDone}/{dailyMissions.length} misiuni
+                      </span>
+                    </div>
+                    <p className="text-sm font-extrabold text-[#2b2250] truncate m-0 mt-0.5">
+                      {dailyMissionsDone === dailyMissions.length
+                        ? 'Toate misiunile de azi sunt gata!'
+                        : featuredMission.done
+                        ? 'Vezi celelalte misiuni ale zilei →'
+                        : featuredMission.title}
+                    </p>
+                  </div>
+                </button>
+
+                {!featuredMission.done && featuredMission.gameId ? (
+                  <button
+                    type="button"
+                    onClick={() => startGame(featuredMission.gameId!, featuredMission.level ?? 0)}
+                    className="toy-btn shrink-0 inline-flex items-center gap-1 bg-[#ff5c93] text-white font-extrabold text-xs px-3.5 py-2.5 rounded-2xl shadow-[0_3px_0_#cc396c]"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    Joacă
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sfx.tap();
+                      setView('prog');
+                    }}
+                    className="toy-btn shrink-0 inline-flex items-center gap-1 bg-white text-[#2b2250] font-extrabold text-xs px-3 py-2 rounded-2xl border-2 border-[#ffd7a6] shadow-[0_2px_0_#f2be80]"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#19a352]" />
+                    Trofee
+                  </button>
+                )}
+              </section>
+            )}
+
+            {/* WhatsApp Access CTA for guests */}
+            {!me && (
+              <a
+                href={WA_ACCESS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="toy-wa flex items-center justify-center gap-2 py-3.5 px-4 text-[15px] mb-5"
+              >
+                <MessageCircle className="w-5 h-5 shrink-0" />
+                <span>Vrei acces la toate jocurile? Scrie-mi pe WhatsApp</span>
+              </a>
+            )}
+
+            {/* Quick Search for logged-in accounts (43 games!) */}
+            {me && (
+              <div className="relative mb-4">
+                <Search className="w-4 h-4 text-[#8c7fb0] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Caută un joc (ex: șah, ceas, zaruri)…"
+                  className="w-full rounded-2xl border-2 border-[#ffd7a6] bg-white/95 pl-10 pr-10 py-2.5 text-sm font-bold text-[#2b2250] placeholder:text-[#9a8eb8] focus:outline-none focus:border-[#ff5c93] shadow-[0_3px_0_#f2be80]"
+                />
+                {search && (
+                  <button
+                    type="button"
+                    onClick={() => setSearch('')}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8c7fb0] hover:text-[#2b2250] cursor-pointer"
+                    aria-label="Șterge căutarea"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            )}
+
+            {/* Search results mode */}
+            {me && search.trim() ? (
+              <div>
+                <p className="font-body text-xs font-bold text-[#6c618f] mb-2.5 px-1">
+                  {searchResults.length}{' '}
+                  {searchResults.length === 1 ? 'joc găsit' : 'jocuri găsite'}
+                </p>
+                {searchResults.length ? (
+                  <div className="grid grid-cols-2 gap-3">
+                    {searchResults.map((g) => (
+                      <GameCard
+                        key={g.id}
+                        game={g}
+                        best={best}
+                        isFav={progress.favorites.includes(g.id)}
+                        onClick={() => openPick(g.id)}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="bg-white/90 rounded-3xl p-6 text-center border-2 border-[#ffd7a6] text-[#6c618f]">
+                    <div className="text-3xl mb-1">🔍</div>
+                    <p className="font-bold">Nu am găsit niciun joc cu „{search}”.</p>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <>
+                {/* Favorite pinned games (when user has pinned any) */}
+                {favoriteGames.length > 0 && (
+                  <div className="mb-5">
+                    <div className="flex items-center justify-between px-1 mb-2">
+                      <h2 className="text-base font-extrabold text-[#2b2250] m-0 flex items-center gap-1.5">
+                        <Heart className="w-4 h-4 fill-[#ff4d8a] text-[#ff4d8a]" />
+                        Preferatele mele
+                      </h2>
+                    </div>
+                    <div className="flex gap-2 overflow-x-auto pb-1.5 -mx-1 px-1">
+                      {favoriteGames.map((g) => (
+                        <button
+                          key={g.id}
+                          type="button"
+                          onClick={() => openPick(g.id)}
+                          className="toy-btn shrink-0 flex items-center gap-2 rounded-2xl px-3.5 py-2 border-0 font-extrabold text-sm text-[#2b2250]"
+                          style={{
+                            backgroundColor: g.color,
+                            boxShadow: `0 4px 0 ${g.lip}`,
+                          }}
+                        >
+                          <span className="text-xl leading-none">{g.e}</span>
+                          <span>{g.n}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* 4 Free Games */}
+                <div className="flex items-center justify-between px-1 mb-2">
+                  <h2 className="text-lg font-extrabold text-[#2b2250] m-0 flex items-center gap-1.5">
+                    <span>🌟</span> Jocuri libere
+                  </h2>
+                  <span className="text-xs font-extrabold bg-white/80 text-[#19a352] border border-[#b4f0ca] px-2.5 py-0.5 rounded-full">
+                    4 gratuite
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-3 mb-6">
+                  {GAMES.filter((g) => isFreeGame(g.id)).map((g) => (
+                    <GameCard
+                      key={g.id}
+                      game={g}
+                      best={best}
+                      isFav={progress.favorites.includes(g.id)}
+                      onClick={() => openPick(g.id)}
+                    />
+                  ))}
+                </div>
+
+                {/* 6 Account Game Categories */}
+                <div className="flex items-center justify-between px-1 mb-2">
+                  <h2 className="text-lg font-extrabold text-[#2b2250] m-0 flex items-center gap-1.5">
+                    {me ? (
+                      <Unlock className="w-4 h-4 text-[#19a352]" />
+                    ) : (
+                      <Lock className="w-4 h-4 text-[#8c7fb0]" />
+                    )}
+                    Jocuri cu cont
+                  </h2>
+                  <span className="text-xs font-bold text-[#6c618f]">
+                    {GAMES.length - FREE_IDS.length} jocuri · 6 categorii
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  {GROUPS.map((grp) => {
+                    const count = GAMES.filter((g) => g.grp === grp.id).length;
+                    return (
+                      <button
+                        key={grp.id}
+                        type="button"
+                        onClick={() => openGroup(grp.id)}
+                        className={`toy-btn game-card group min-h-[138px] ${
+                          me ? '' : 'game-card-locked'
+                        }`}
+                        style={
+                          { '--card-bg': grp.color, '--card-lip': grp.lip } as React.CSSProperties
+                        }
+                      >
+                        <span
+                          className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-white/30 transition-transform group-hover:scale-110"
+                          aria-hidden="true"
+                        />
+                        <div className="flex items-start justify-between w-full mb-1 relative">
+                          <span className="text-[32px] leading-none">{grp.e}</span>
+                          {!me && (
+                            <span className="w-7 h-7 rounded-full bg-white/80 flex items-center justify-center text-[#5c5080] shadow-sm">
+                              <Lock className="w-3.5 h-3.5" />
+                            </span>
+                          )}
+                        </div>
+                        <b className="text-[17px] font-extrabold leading-tight text-[#2b2250] relative">
+                          {grp.n}
+                        </b>
+                        <small className="font-body text-[12px] text-[#2b2250]/80 relative mb-2">
+                          {grp.desc}
+                        </small>
+                        <span className="mt-auto inline-block self-start text-[11.5px] font-extrabold bg-white/70 text-[#2b2250] px-2.5 py-0.5 rounded-full relative">
+                          {count} jocuri {!me ? '· vezi lista' : ''}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+
+            <FooterLinks onTerms={() => setView('terms')} onReport={() => setView('report')} />
+          </div>
+        )}
+
+        {/* ==================== GROUP VIEW ==================== */}
+        {view === 'grp' && (
+          <div className="anim-fade-up">
+            <header className="flex items-center justify-between gap-2 mb-3">
+              <button
+                type="button"
+                className="toy-btn toy-icon-btn"
+                onClick={() => {
+                  sfx.tap();
+                  setView('home');
+                }}
+                aria-label="Înapoi"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </button>
+              <h1 className="text-xl font-extrabold text-[#2b2250] m-0">
+                {activeGroup.e} {activeGroup.n}
+              </h1>
+              <span className="text-xs font-extrabold bg-white px-2.5 py-1.5 rounded-xl border-2 border-[#ffd7a6] text-[#6c618f]">
+                {GAMES.filter((g) => g.grp === activeGroup.id).length}
+              </span>
+            </header>
+
+            {!me && (
+              <div className="bg-white/95 rounded-2xl p-3.5 border-2 border-[#ffd7a6] shadow-[0_4px_0_#f2be80] mb-4 flex flex-col gap-2.5">
+                <p className="font-body text-xs sm:text-sm text-[#493e6d] m-0 text-center">
+                  🔒 Aceste jocuri sunt disponibile doar cu cont. Conectează-te sau cere acces pe
+                  WhatsApp!
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sfx.tap();
+                      openLogin('');
+                    }}
+                    className="toy-btn toy-pri min-h-[42px] text-sm rounded-xl"
+                  >
+                    Intră în cont
+                  </button>
+                  <a
+                    href={WA_ACCESS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="toy-wa flex items-center justify-center gap-1.5 text-sm rounded-xl min-h-[42px] px-2"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 gap-3 pb-4">
+              {GAMES.filter((g) => g.grp === activeGroup.id).map((g) => (
+                <GameCard
+                  key={g.id}
+                  game={g}
+                  best={best}
+                  locked={!me}
+                  isFav={progress.favorites.includes(g.id)}
+                  onClick={() => openPick(g.id)}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ==================== LEVEL PICKER ==================== */}
+        {view === 'pick' && (
+          <div className="anim-fade-up">
+            <header className="flex items-center justify-between gap-2 mb-4">
+              <button
+                type="button"
+                className="toy-btn toy-icon-btn"
+                onClick={() => {
+                  sfx.tap();
+                  if (activeGame.grp === 'free') {
+                    setView('home');
+                  } else {
+                    setActiveGroupId(activeGame.grp);
+                    setView('grp');
+                  }
+                }}
+                aria-label="Înapoi"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </button>
+              <h1 className="text-xl font-extrabold text-[#2b2250] m-0 truncate">
+                {activeGame.e} {activeGame.n}
+              </h1>
+              <button
+                type="button"
+                className="toy-btn toy-icon-btn"
+                onClick={() => toggleFavorite(activeGame.id)}
+                aria-label="Adaugă la favorite"
+                title={
+                  progress.favorites.includes(activeGame.id)
+                    ? 'Scoate din favorite'
+                    : 'Adaugă la favorite'
+                }
+              >
+                <Heart
+                  className={`w-5 h-5 ${
+                    progress.favorites.includes(activeGame.id)
+                      ? 'fill-[#ff4d8a] text-[#ff4d8a]'
+                      : 'text-[#8c7fb0]'
+                  }`}
+                />
+              </button>
+            </header>
+
+            <div
+              className="rounded-3xl p-4 mb-4 flex items-center gap-3.5 shadow-[0_5px_0_rgba(43,34,80,0.14)]"
+              style={{ backgroundColor: activeGame.color }}
+            >
+              <span className="w-14 h-14 rounded-2xl bg-white/75 flex items-center justify-center text-4xl shrink-0">
+                {activeGame.e}
+              </span>
+              <div>
+                <p className="font-extrabold text-base text-[#2b2250] m-0">{activeGame.d}</p>
+                <p className="font-body text-xs text-[#2b2250]/80 mt-0.5 m-0">
+                  Alege nivelul potrivit pentru tine:
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              {LV.map((lv, i) => {
+                const rec = best[`${activeGame.id}_${i}`] || 0;
+                const st = getStars(activeGame.id, rec, i);
+                return (
+                  <button
+                    key={lv.n}
+                    type="button"
+                    onClick={() => startGame(activeGame.id, i)}
+                    className="toy-btn level-btn"
+                    style={{ '--lv-bg': lv.color, '--lv-lip': lv.lip } as React.CSSProperties}
+                  >
+                    <span className="flex items-center gap-3 text-left">
+                      <span className="text-2xl leading-none">{lv.e}</span>
+                      <span>
+                        <b className="block text-xl leading-tight">{lv.n}</b>
+                        <small className="font-body text-xs opacity-80">{lv.sub}</small>
+                      </span>
+                    </span>
+
+                    <span className="flex flex-col items-end gap-1">
+                      <span className="inline-flex items-center gap-0.5" aria-label={`${st} din 3 stele`}>
+                        {[1, 2, 3].map((n) => (
+                          <Star
+                            key={n}
+                            className={`w-4 h-4 ${
+                              n <= st
+                                ? 'fill-amber-400 text-amber-600 drop-shadow-[0_1px_0_rgba(255,255,255,0.8)]'
+                                : 'fill-white/45 text-[#2b2250]/20'
+                            }`}
+                          />
+                        ))}
+                      </span>
+                      <span className="text-xs font-extrabold bg-white/75 text-[#2b2250] px-2.5 py-0.5 rounded-full">
+                        Record: {rec}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className="hidden sm:block text-center font-body text-xs text-[#7a6f9b] mt-4">
+              💡 Sfat pe calculator: poți folosi tastele <b>1–6</b> pentru răspunsuri, <b>Space</b>{' '}
+              la reflexe și <b>Esc</b> pentru pauză.
+            </p>
+          </div>
+        )}
+
+        {/* ==================== SINGLE-PLAYER GAME ==================== */}
+        {view === 'game' && (
+          <SinglePlayerGame
+            key={`${activeGame.id}-${activeLevel}-${playNonce}`}
+            game={activeGame}
+            level={activeLevel}
+            useCountdown={prefs.countdown}
+            onBack={() => setView('pick')}
+            onRestart={() => startGame(activeGame.id, activeLevel)}
+            onEnd={handleGameEnd}
+          />
+        )}
+
+        {/* ==================== RESULT SCREEN ==================== */}
+        {view === 'res' && result && (
+          <div className="anim-fade-up relative pt-3 pb-6">
+            {(result.isRecord || result.stars === 3 || result.newBadges.length > 0) && (
+              <ConfettiBurst />
+            )}
+
+            <div className="bg-white/95 rounded-[28px] p-6 sm:p-7 text-center border-2 border-[#ffd7a6] shadow-[0_7px_0_#f2be80] relative overflow-hidden">
+              <div className="text-[74px] leading-none anim-big-pop inline-block mb-1.5">
+                {result.isRecord ? '🏆' : result.stars === 3 ? '🌟' : '👏'}
+              </div>
+
+              {/* Staggered 1-3 Stars Row */}
+              <div className="flex items-center justify-center gap-2 my-2">
+                {[1, 2, 3].map((s) => {
+                  const lit = s <= result.stars;
+                  return (
+                    <Star
+                      key={s}
+                      className={`w-10 h-10 ${
+                        lit
+                          ? `fill-amber-400 text-amber-500 drop-shadow-sm anim-star-${s}`
+                          : 'fill-[#f3ece0] text-[#ddd1be]'
+                      } ${s === 2 ? '-mt-2 w-12 h-12' : ''}`}
+                    />
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center justify-center gap-1.5 text-xs font-extrabold text-[#6c618f] uppercase tracking-wide mt-1">
+                <span>
+                  {result.game.e} {result.game.n}
+                </span>
+                <span>·</span>
+                <span>
+                  {LV[result.level].e} {LV[result.level].n}
+                </span>
+              </div>
+
+              <h2 className="text-6xl font-extrabold text-[#ff5c93] my-1 leading-none">
+                {result.score}
+              </h2>
+
+              <div className="flex items-center justify-center flex-wrap gap-1.5 mt-1.5 mb-2">
+                {result.isRecord && (
+                  <span className="inline-flex items-center gap-1 bg-[#ffe470] text-[#704700] text-xs font-extrabold px-3 py-1 rounded-full">
+                    ✨ Record nou!
+                    {result.oldBest > 0 ? ` (+${result.score - result.oldBest})` : ''}
+                  </span>
+                )}
+                {result.meta.correct > 0 && result.meta.mistakes === 0 && (
+                  <span className="inline-flex items-center gap-1 bg-[#dcfce7] text-[#145e32] text-xs font-extrabold px-3 py-1 rounded-full">
+                    🎯 Fără greșeală!
+                  </span>
+                )}
+                {result.meta.maxCombo >= 3 && (
+                  <span className="inline-flex items-center gap-1 bg-[#ffedd5] text-[#9a3412] text-xs font-extrabold px-2.5 py-1 rounded-full">
+                    🔥 Serie max: {result.meta.maxCombo}
+                  </span>
+                )}
+              </div>
+
+              <p className="text-lg font-extrabold text-[#2b2250] mt-2 mb-3 leading-snug">
+                {result.message}
+              </p>
+
+              <div className="bg-[#fff8ea] rounded-2xl py-2.5 px-4 border border-[#ffe1b8] inline-flex flex-col items-center gap-0.5 text-sm font-bold text-[#5c5080]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
+                  Recordul tău la acest nivel: <b className="text-[#2b2250]">{result.newBest}</b>
+                </span>
+                {nextStarHint && (
+                  <span className="font-body text-xs text-[#8c7fb0]">
+                    Încă <b>{nextStarHint.diff} pct</b> până la{' '}
+                    {'⭐'.repeat(nextStarHint.nextCount)}!
+                  </span>
+                )}
+              </div>
+
+              {!me && (
+                <p className="font-body text-xs text-[#8c7fb0] mt-3 mb-0">
+                  Ca oaspete: scorul rămâne doar pe acest telefon.
+                </p>
+              )}
+            </div>
+
+            {/* Newly unlocked badges celebration */}
+            {result.newBadges.length > 0 && (
+              <div className="mt-3 space-y-2">
+                {result.newBadges.map((b) => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => {
+                      sfx.tap();
+                      setView('prog');
+                    }}
+                    className="toy-btn w-full rounded-2xl p-3 border-2 flex items-center gap-3 text-left"
+                    style={{
+                      backgroundColor: b.color,
+                      borderColor: b.lip,
+                      boxShadow: `0 4px 0 ${b.lip}`,
+                    }}
+                  >
+                    <span className="text-3xl leading-none">{b.e}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[10.5px] font-extrabold uppercase tracking-wide text-[#7a5200]">
+                        🏅 Insignă nouă deblocată!
+                      </div>
+                      <div className="text-base font-extrabold text-[#2b2250] leading-tight">
+                        {b.n}
+                      </div>
+                      <div className="font-body text-xs text-[#3b2f60]/85">{b.d}</div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Newly completed daily missions */}
+            {result.completedMissions.length > 0 && (
+              <div className="mt-3 bg-[#e6fced] border-2 border-[#65d191] rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 text-sm font-extrabold text-[#145e32]">
+                <CheckCircle2 className="w-5 h-5 text-[#19a352] shrink-0" />
+                <span>
+                  Misiune zilnică îndeplinită:{' '}
+                  {result.completedMissions.map((m) => m.title).join(' · ')}
+                </span>
+              </div>
+            )}
+
+            <div className="mt-4 space-y-2.5">
+              <button
+                type="button"
+                disabled={resLocked}
+                onClick={() => startGame(result.game.id, result.level)}
+                className={`toy-btn toy-pri w-full relative overflow-hidden ${
+                  resLocked ? 'opacity-65' : ''
+                }`}
+              >
+                {resLocked && (
+                  <span
+                    className="pointer-events-none absolute inset-0 bg-white/25 anim-unlock-fill"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative">🔄 Din nou</span>
+              </button>
+
+              {result.stars >= 2 && result.level < 3 && (
+                <button
+                  type="button"
+                  disabled={resLocked}
+                  onClick={() => startGame(result.game.id, result.level + 1)}
+                  className={`toy-btn w-full min-h-[50px] rounded-[18px] font-extrabold text-base flex items-center justify-center gap-2 bg-[#83eba6] text-[#124a28] border-0 shadow-[0_4px_0_#46bc70] ${
+                    resLocked ? 'opacity-50' : ''
+                  }`}
+                >
+                  <span>
+                    Încearcă {LV[result.level + 1].e} {LV[result.level + 1].n}
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              )}
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  disabled={resLocked}
+                  onClick={() => {
+                    sfx.tap();
+                    setView('pick');
+                  }}
+                  className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
+                >
+                  Alt nivel
+                </button>
+                <button
+                  type="button"
+                  disabled={resLocked}
+                  onClick={() => {
+                    sfx.tap();
+                    setView('home');
+                  }}
+                  className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
+                >
+                  🏠 Acasă
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ==================== PROGRESS & BADGES ==================== */}
+        {view === 'prog' && (
+          <ProgressView
+            playerName={me ? me.name : 'campionule'}
+            playerEmoji={me ? me.e : '🌟'}
+            hasAccount={Boolean(me)}
+            best={best}
+            progress={progress}
+            soundOn={soundOn}
+            vibrateOn={vibrateOn}
+            prefs={prefs}
+            onToggleSound={toggleSound}
+            onToggleVibrate={toggleVibrate}
+            onToggleCountdown={toggleCountdown}
+            onPlayGame={(gid, lv) => startGame(gid, lv)}
+            onBack={() => setView('home')}
+          />
+        )}
+
+        {/* ==================== LOGIN ==================== */}
+        {view === 'login' && (
+          <div className="anim-fade-up">
+            <header className="flex items-center justify-between gap-2 mb-3">
+              <button
+                type="button"
+                className="toy-btn toy-icon-btn"
+                onClick={() => {
+                  sfx.tap();
+                  setView('home');
+                }}
+                aria-label="Înapoi"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </button>
+              <span className="font-extrabold text-[#2b2250]">Conectare</span>
+              <span className="w-11" />
+            </header>
+
+            <div className="bg-white/95 rounded-[28px] p-6 border-2 border-[#ffd7a6] shadow-[0_6px_0_#f2be80]">
+              <div className="flex flex-col items-center text-center mb-4">
+                <BrainMascot size={66} className="mb-1" />
+                <h1 className="text-2xl font-extrabold text-[#ff5c93] m-0">Mintea Rapidă</h1>
+                <p className="font-body text-sm text-[#6c618f] mt-1 mb-0">
+                  Conectează-te cu numele și parola primite.
+                </p>
+              </div>
+
+              {loginMsg && (
+                <div className="bg-[#ffe4e7] border-2 border-[#ff9aa4] text-[#a61e2b] font-bold text-sm rounded-2xl px-3.5 py-2.5 mb-4 text-center">
+                  {loginMsg}
+                </div>
+              )}
+
+              <form onSubmit={handleLoginSubmit} className="space-y-3">
+                <div>
+                  <label
+                    htmlFor="mr-user"
+                    className="block font-body text-xs font-bold text-[#6c618f] mb-1 pl-1"
+                  >
+                    Nume utilizator
+                  </label>
+                  <input
+                    id="mr-user"
+                    type="text"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="ex: andrei"
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    className="w-full rounded-2xl border-2 border-[#ffd7a6] bg-[#fffaf2] px-4 py-3 text-base font-bold text-[#2b2250] focus:outline-none focus:border-[#ff5c93]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="mr-pw"
+                    className="block font-body text-xs font-bold text-[#6c618f] mb-1 pl-1"
+                  >
+                    Parola
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="mr-pw"
+                      type={showPw ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••"
+                      autoComplete="current-password"
+                      className="w-full rounded-2xl border-2 border-[#ffd7a6] bg-[#fffaf2] pl-4 pr-11 py-3 text-base font-bold text-[#2b2250] focus:outline-none focus:border-[#ff5c93]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPw((s) => !s)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8c7fb0] hover:text-[#2b2250] cursor-pointer p-1"
+                      aria-label={showPw ? 'Ascunde parola' : 'Arată parola'}
+                    >
+                      {showPw ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loginBusy || !username.trim() || !password}
+                  className={`toy-btn toy-pri w-full mt-2 ${
+                    loginBusy || !username.trim() || !password ? 'opacity-50' : ''
+                  }`}
+                >
+                  {loginBusy ? 'Se conectează…' : 'Intră 🚀'}
+                </button>
+              </form>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.tap();
+                  setView('home');
+                }}
+                className="toy-btn toy-sec w-full mt-2.5"
+              >
+                Înapoi
+              </button>
+
+              <p className="font-body text-xs text-center text-[#7a6f9b] mt-4 mb-0">
+                Prin conectare accepți{' '}
+                <button
+                  type="button"
+                  onClick={() => setView('terms')}
+                  className="text-[#ff5c93] underline font-bold cursor-pointer"
+                >
+                  Termenii și condițiile
+                </button>
+                .
+              </p>
+            </div>
+
+            <a
+              href={WA_ACCESS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="toy-wa flex items-center justify-center gap-2 py-3.5 px-4 mt-4 text-[15px]"
+            >
+              <MessageCircle className="w-5 h-5 shrink-0" />
+              <span>Nu ai cont? Contactează-mă pe WhatsApp</span>
+            </a>
+
+            <FooterLinks onTerms={() => setView('terms')} onReport={() => setView('report')} />
+          </div>
+        )}
+
+        {/* ==================== LEADERBOARD ==================== */}
+        {view === 'lb' && me && (
+          <LeaderboardView
+            me={me}
+            gameId={lbGame}
+            level={lbLevel}
+            onChangeGame={setLbGame}
+            onChangeLevel={setLbLevel}
+            onBack={() => setView('home')}
+          />
+        )}
+
+        {/* ==================== CHESS & CHECKERS ==================== */}
+        {(view === 'chess' || view === 'dame') && (
+          <BoardGames
+            kind={view === 'chess' ? 'chess' : 'checkers'}
+            onExitToOnline={() => {
+              setActiveGroupId('online');
+              setView('grp');
+            }}
+            onRequireLogin={openLogin}
+            onWin={() => handleSpecialWin('board')}
+          />
+        )}
+
+        {/* ==================== DUELUL MINTII ==================== */}
+        {view === 'duel' && (
+          <DuelGame
+            myName={me?.name || 'Tu'}
+            onExitToOnline={() => {
+              setActiveGroupId('online');
+              setView('grp');
+            }}
+            onRequireLogin={openLogin}
+            onWin={() => handleSpecialWin('duel')}
+          />
+        )}
+
+        {/* ==================== TERMS & REPORT ==================== */}
+        {view === 'terms' && <TermsPage onBack={() => setView('home')} />}
+        {view === 'report' && (
+          <ReportPage
+            onBack={() => setView('home')}
+            onTerms={() => setView('terms')}
+            onReport={() => setView('report')}
+          />
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default App;

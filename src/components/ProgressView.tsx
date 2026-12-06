@@ -1,0 +1,416 @@
+import React from 'react';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Flame,
+  Play,
+  SlidersHorizontal,
+  Smartphone,
+  Star,
+  Timer,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import { GAMES, GAME_MAP, LV } from '../lib/constants';
+import {
+  BADGES,
+  countAllStars,
+  getDailyMissions,
+  getStreakInfo,
+  type AppPrefs,
+  type ProgressData,
+} from '../lib/progress';
+import { sfx } from '../lib/sound';
+
+interface ProgressViewProps {
+  playerName: string;
+  playerEmoji: string;
+  hasAccount: boolean;
+  best: Record<string, number>;
+  progress: ProgressData;
+  soundOn: boolean;
+  vibrateOn: boolean;
+  prefs: AppPrefs;
+  onToggleSound: () => void;
+  onToggleVibrate: () => void;
+  onToggleCountdown: () => void;
+  onPlayGame: (gameId: string, level: number) => void;
+  onBack: () => void;
+}
+
+export const ProgressView: React.FC<ProgressViewProps> = ({
+  playerName,
+  playerEmoji,
+  hasAccount,
+  best,
+  progress,
+  soundOn,
+  vibrateOn,
+  prefs,
+  onToggleSound,
+  onToggleVibrate,
+  onToggleCountdown,
+  onPlayGame,
+  onBack,
+}) => {
+  const streak = getStreakInfo(progress.activeDays, new Date(), progress.bestStreak);
+  const missions = getDailyMissions(progress, hasAccount);
+  const missionsDone = missions.filter((m) => m.done).length;
+  const totalStars = countAllStars(best, !hasAccount);
+  const maxStars = (hasAccount ? GAMES.filter((g) => g.grp !== 'online').length : 4) * 12;
+  const unlockedSet = new Set(progress.unlockedBadges);
+  const maxStreakForBadges = Math.max(streak.current, streak.best);
+
+  const unlockedCount = BADGES.filter(
+    (b) => unlockedSet.has(b.id) || b.check(progress, best, maxStreakForBadges)
+  ).length;
+
+  return (
+    <div className="anim-fade-up pb-6">
+      <header className="flex items-center justify-between gap-2 mb-4">
+        <button
+          type="button"
+          className="toy-btn toy-icon-btn"
+          onClick={() => {
+            sfx.tap();
+            onBack();
+          }}
+          aria-label="Înapoi"
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </button>
+        <h1 className="text-xl font-extrabold text-[#2b2250] m-0">
+          {playerEmoji} Progres & Insigne
+        </h1>
+        <span className="w-11" />
+      </header>
+
+      {/* Streak + 7-day strip */}
+      <section className="bg-white/95 rounded-[26px] p-4 border-2 border-[#ffd7a6] shadow-[0_5px_0_#f2be80] mb-4">
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-2.5">
+            <span className="w-12 h-12 rounded-2xl bg-[#ffe4b5] border-2 border-[#f5a623] flex items-center justify-center shadow-[0_3px_0_#d98b16]">
+              <Flame
+                className={`w-7 h-7 ${
+                  streak.current > 0
+                    ? 'fill-[#ff6b2b] text-[#e04800]'
+                    : 'text-[#b59c7a]'
+                }`}
+              />
+            </span>
+            <div>
+              <div className="text-xl font-extrabold text-[#2b2250] leading-tight">
+                {streak.current} {streak.current === 1 ? 'zi' : 'zile'} la rând
+              </div>
+              <p className="font-body text-xs text-[#6c618f] m-0">
+                {streak.playedToday
+                  ? `Bravo, ${playerName}! Te-ai antrenat azi!`
+                  : 'Joacă o rundă azi ca să continui seria!'}
+              </p>
+            </div>
+          </div>
+          {streak.best > 0 && (
+            <span className="text-[11px] font-extrabold bg-[#fff4d6] text-[#7a5200] px-2.5 py-1 rounded-full border border-[#ffe099]">
+              Max: {streak.best}
+            </span>
+          )}
+        </div>
+
+        <div className="grid grid-cols-7 gap-1.5">
+          {streak.week.map((day) => (
+            <div key={day.key} className="flex flex-col items-center gap-1">
+              <span
+                className={`text-[10px] font-extrabold ${
+                  day.isToday ? 'text-[#ff5c93]' : 'text-[#8c7fb0]'
+                }`}
+              >
+                {day.label}
+              </span>
+              <span
+                className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-extrabold border-2 ${
+                  day.active
+                    ? 'bg-[#26cc6b] border-[#19a352] text-white shadow-[0_2px_0_#19a352]'
+                    : day.isToday
+                    ? 'bg-[#fff0f6] border-dashed border-[#ff5c93] text-[#ff5c93]'
+                    : 'bg-[#faf6ef] border-[#ece3d5] text-[#cbbca8]'
+                }`}
+              >
+                {day.active ? '✓' : day.isToday ? '•' : ''}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Quick stats grid */}
+      <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+        <div className="bg-[#fff4c2] rounded-2xl p-3 text-center border-2 border-[#f5d056] shadow-[0_4px_0_#dfb930]">
+          <div className="text-2xl font-extrabold text-[#2b2250] leading-tight">
+            ⭐ {totalStars}
+          </div>
+          <div className="font-body text-[11px] font-bold text-[#6e5200]">
+            din {maxStars} stele
+          </div>
+        </div>
+        <div className="bg-[#e3f4ff] rounded-2xl p-3 text-center border-2 border-[#a8d8fc] shadow-[0_4px_0_#6aaee3]">
+          <div className="text-2xl font-extrabold text-[#2b2250] leading-tight">
+            🎮 {progress.plays}
+          </div>
+          <div className="font-body text-[11px] font-bold text-[#2b547e]">runde jucate</div>
+        </div>
+        <div className="bg-[#ffe4f0] rounded-2xl p-3 text-center border-2 border-[#ffb8d7] shadow-[0_4px_0_#e173a1]">
+          <div className="text-2xl font-extrabold text-[#2b2250] leading-tight">
+            🏆 {progress.recordsBroken}
+          </div>
+          <div className="font-body text-[11px] font-bold text-[#7c274c]">recorduri noi</div>
+        </div>
+        <div className="bg-[#dcfce7] rounded-2xl p-3 text-center border-2 border-[#90e8b0] shadow-[0_4px_0_#46bc70]">
+          <div className="text-2xl font-extrabold text-[#2b2250] leading-tight">
+            ⚡ {progress.bestCombo}
+          </div>
+          <div className="font-body text-[11px] font-bold text-[#155930]">serie maximă</div>
+        </div>
+      </section>
+
+      {/* Daily Missions */}
+      <section className="bg-white/95 rounded-[26px] p-4 border-2 border-[#ffd7a6] shadow-[0_5px_0_#f2be80] mb-4">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-lg font-extrabold text-[#2b2250] m-0">🎯 Misiunile zilei</h2>
+          <span
+            className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+              missionsDone === missions.length
+                ? 'bg-[#dcfce7] text-[#145e32] border border-[#86efac]'
+                : 'bg-[#fff4d6] text-[#7a5200]'
+            }`}
+          >
+            {missionsDone}/{missions.length} gata
+          </span>
+        </div>
+
+        <div className="space-y-2.5">
+          {missions.map((m) => {
+            const pct = Math.min(100, Math.round((m.cur / Math.max(1, m.target)) * 100));
+            return (
+              <div
+                key={m.id}
+                className={`rounded-2xl p-3 border-2 ${
+                  m.done
+                    ? 'bg-[#ebfdf2] border-[#7ce0a2]'
+                    : 'bg-[#fffaf2] border-[#ffe3be]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-xl leading-none shrink-0">{m.e}</span>
+                    <span className="text-sm font-extrabold text-[#2b2250] truncate">
+                      {m.title}
+                    </span>
+                  </div>
+                  {m.done ? (
+                    <CheckCircle2 className="w-5 h-5 text-[#19a352] shrink-0" />
+                  ) : m.gameId !== undefined ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sfx.tap();
+                        onPlayGame(m.gameId!, m.level ?? 0);
+                      }}
+                      className="toy-btn inline-flex items-center gap-1 bg-[#ff5c93] text-white text-xs font-extrabold px-3 py-1 rounded-xl shadow-[0_2px_0_#c9386b] shrink-0"
+                    >
+                      <Play className="w-3 h-3 fill-current" />
+                      Joacă
+                    </button>
+                  ) : (
+                    <span className="text-xs font-extrabold text-[#6c618f] shrink-0">
+                      {m.cur}/{m.target}
+                    </span>
+                  )}
+                </div>
+                <div className="h-2 rounded-full bg-white overflow-hidden border border-[#f0dfc6]">
+                  <div
+                    className="h-full rounded-full transition-all duration-300"
+                    style={{
+                      width: `${pct}%`,
+                      background: m.done
+                        ? '#26cc6b'
+                        : 'linear-gradient(90deg,#ffd43b,#ff5c93)',
+                    }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 12 Badges Album */}
+      <section className="mb-4">
+        <div className="flex items-center justify-between px-1 mb-2">
+          <h2 className="text-lg font-extrabold text-[#2b2250] m-0">🏅 Album de insigne</h2>
+          <span className="text-xs font-extrabold text-[#6c618f]">
+            {unlockedCount} / {BADGES.length}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2.5">
+          {BADGES.map((b) => {
+            const unlocked = unlockedSet.has(b.id) || b.check(progress, best, maxStreakForBadges);
+            const prog = !unlocked && b.progress ? b.progress(progress, best, maxStreakForBadges) : '';
+            return (
+              <div
+                key={b.id}
+                className={`rounded-2xl p-2.5 text-center border-2 flex flex-col items-center justify-between min-h-[118px] transition-transform ${
+                  unlocked ? '' : 'bg-white/65 border-[#e8decf] opacity-70 grayscale'
+                }`}
+                style={
+                  unlocked
+                    ? {
+                        backgroundColor: b.color,
+                        borderColor: b.lip,
+                        boxShadow: `0 4px 0 ${b.lip}`,
+                      }
+                    : undefined
+                }
+              >
+                <span className="text-3xl leading-none mt-0.5">{b.e}</span>
+                <b className="text-xs font-extrabold text-[#2b2250] leading-tight mt-1">{b.n}</b>
+                <small className="font-body text-[10px] leading-tight text-[#3d3161]/85 mt-0.5">
+                  {b.d}
+                </small>
+                <span className="mt-1.5 text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-white/75 text-[#2b2250]">
+                  {unlocked ? '✨ Deblocat' : prog || 'Blocat'}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Recent plays */}
+      {progress.recent.length > 0 && (
+        <section className="bg-white/95 rounded-[26px] p-4 border-2 border-[#ffd7a6] shadow-[0_5px_0_#f2be80] mb-4">
+          <h2 className="text-base font-extrabold text-[#2b2250] mb-2.5">🕒 Ultimele runde</h2>
+          <div className="space-y-2">
+            {progress.recent.slice(0, 6).map((item, idx) => {
+              const g = GAME_MAP[item.gameId];
+              if (!g) return null;
+              return (
+                <div
+                  key={`${item.at}-${idx}`}
+                  className="flex items-center justify-between gap-2 bg-[#fffaf2] rounded-xl px-3 py-2 border border-[#ffe3be]"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-xl leading-none">{g.e}</span>
+                    <div className="min-w-0">
+                      <div className="text-sm font-extrabold text-[#2b2250] truncate leading-tight">
+                        {g.n}{' '}
+                        <span className="text-xs font-bold">{LV[item.level]?.e}</span>
+                      </div>
+                      <div className="flex items-center gap-0.5 mt-0.5">
+                        {[1, 2, 3].map((s) => (
+                          <Star
+                            key={s}
+                            className={`w-3 h-3 ${
+                              s <= item.stars
+                                ? 'fill-amber-400 text-amber-500'
+                                : 'text-[#ddd2c0]'
+                            }`}
+                          />
+                        ))}
+                        {item.isRecord && (
+                          <span className="ml-1 text-[10px] font-extrabold text-[#ff5c93]">
+                            Record!
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="font-extrabold text-base text-[#2b2250] bg-white px-2.5 py-0.5 rounded-lg border border-[#ffd7a6]">
+                    {item.score}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Quick preferences */}
+      <section className="bg-white/95 rounded-[26px] p-4 border-2 border-[#ffd7a6] shadow-[0_5px_0_#f2be80]">
+        <h2 className="text-base font-extrabold text-[#2b2250] mb-3 flex items-center gap-1.5">
+          <SlidersHorizontal className="w-4 h-4 text-[#ff5c93]" />
+          Setări rapide
+        </h2>
+
+        <div className="space-y-2.5 font-body text-sm">
+          <button
+            type="button"
+            onClick={onToggleSound}
+            className="w-full flex items-center justify-between bg-[#fffaf2] rounded-2xl px-3.5 py-2.5 border border-[#ffe3be] cursor-pointer text-left"
+          >
+            <span className="flex items-center gap-2.5 font-bold text-[#2b2250]">
+              {soundOn ? (
+                <Volume2 className="w-4 h-4 text-[#19a352]" />
+              ) : (
+                <VolumeX className="w-4 h-4 text-[#9b8fba]" />
+              )}
+              Efecte sonore
+            </span>
+            <span
+              className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+                soundOn ? 'bg-[#26cc6b] text-white' : 'bg-[#e5ded2] text-[#6c618f]'
+              }`}
+            >
+              {soundOn ? 'Pornit' : 'Oprit'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleVibrate}
+            className="w-full flex items-center justify-between bg-[#fffaf2] rounded-2xl px-3.5 py-2.5 border border-[#ffe3be] cursor-pointer text-left"
+          >
+            <span className="flex items-center gap-2.5 font-bold text-[#2b2250]">
+              <Smartphone className="w-4 h-4 text-[#ff9442]" />
+              Vibrații discrete pe telefon
+            </span>
+            <span
+              className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+                vibrateOn ? 'bg-[#26cc6b] text-white' : 'bg-[#e5ded2] text-[#6c618f]'
+              }`}
+            >
+              {vibrateOn ? 'Pornit' : 'Oprit'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleCountdown}
+            className="w-full flex items-center justify-between bg-[#fffaf2] rounded-2xl px-3.5 py-2.5 border border-[#ffe3be] cursor-pointer text-left"
+          >
+            <span className="flex items-center gap-2.5 font-bold text-[#2b2250]">
+              <Timer className="w-4 h-4 text-[#3b82f6]" />
+              <span>
+                Numărătoare <b>3-2-1</b> la start
+                <small className="block text-[11px] font-normal text-[#6c618f]">
+                  Pentru jocurile pe timp de 30 s
+                </small>
+              </span>
+            </span>
+            <span
+              className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0 ${
+                prefs.countdown ? 'bg-[#26cc6b] text-white' : 'bg-[#e5ded2] text-[#6c618f]'
+              }`}
+            >
+              {prefs.countdown ? 'Pornit' : 'Oprit'}
+            </span>
+          </button>
+        </div>
+
+        <p className="font-body text-[11.5px] text-[#8c7fb0] mt-3 mb-0 text-center">
+          Insignele, seria zilnică și setările se păstrează pe acest dispozitiv.
+        </p>
+      </section>
+    </div>
+  );
+};
