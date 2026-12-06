@@ -1,0 +1,250 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowLeft, RefreshCw } from 'lucide-react';
+import { GAMES, GROUPS, LV } from '../lib/constants';
+import { net, sb } from '../lib/supabase';
+import { sfx } from '../lib/sound';
+
+export interface UserProfile {
+  id: string;
+  name: string;
+  e: string;
+}
+
+interface LeaderboardRow {
+  name: string;
+  avatar: string;
+  score?: number;
+  points?: number;
+}
+
+interface LeaderboardViewProps {
+  me: UserProfile;
+  gameId: string;
+  level: number;
+  onChangeGame: (id: string) => void;
+  onChangeLevel: (lv: number) => void;
+  onBack: () => void;
+}
+
+export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
+  me,
+  gameId,
+  level,
+  onChangeGame,
+  onChangeLevel,
+  onBack,
+}) => {
+  const [rows, setRows] = useState<LeaderboardRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const reqId = useRef(0);
+
+  const load = useCallback(async () => {
+    if (!sb) {
+      setError(true);
+      setLoading(false);
+      return;
+    }
+    const id = ++reqId.current;
+    setLoading(true);
+    setError(false);
+    try {
+      const res = await net(
+        gameId
+          ? sb.rpc('leaderboard', { g: gameId, lv: level })
+          : sb.rpc('leaderboard_total')
+      );
+      if (id !== reqId.current) return;
+      if (res.error) {
+        setError(true);
+        setRows([]);
+      } else {
+        setRows((res.data as LeaderboardRow[]) || []);
+      }
+    } catch {
+      if (id === reqId.current) {
+        setError(true);
+        setRows([]);
+      }
+    } finally {
+      if (id === reqId.current) setLoading(false);
+    }
+  }, [gameId, level]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const optGroups = [
+    { id: 'free', n: 'Jocuri libere' },
+    ...GROUPS.filter((x) => x.id !== 'online').map((x) => ({ id: x.id, n: x.n })),
+  ];
+
+  const valOf = (r: LeaderboardRow) => r.score ?? r.points ?? 0;
+
+  return (
+    <div className="anim-fade-up">
+      <header className="flex items-center justify-between gap-2 mb-3">
+        <button
+          type="button"
+          className="toy-btn toy-icon-btn"
+          onClick={() => {
+            sfx.tap();
+            onBack();
+          }}
+          aria-label="Înapoi"
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </button>
+        <h1 className="text-xl font-extrabold text-[#2b2250] m-0">🏆 Clasament săptămânal</h1>
+        <button
+          type="button"
+          className="toy-btn toy-icon-btn"
+          onClick={() => {
+            sfx.tap();
+            load();
+          }}
+          aria-label="Reîmprospătează"
+        >
+          <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+        </button>
+      </header>
+
+      <div className="bg-white/90 rounded-2xl p-3 border-2 border-[#ffd7a6] shadow-[0_4px_0_#f2be80] mb-4">
+        <select
+          value={gameId}
+          onChange={(e) => {
+            sfx.tap();
+            onChangeGame(e.target.value);
+          }}
+          className="w-full rounded-xl border-2 border-[#ffd7a6] bg-[#fffaf0] px-3.5 py-2.5 text-[#2b2250] font-bold text-base focus:outline-none focus:border-[#ff5c93]"
+        >
+          <option value="">✨ Total – toate jocurile</option>
+          {optGroups.map((og) => (
+            <optgroup key={og.id} label={og.n}>
+              {GAMES.filter((g) => g.grp === og.id && g.id !== 'chess').map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.e} {g.n}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+
+        {gameId && (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5">
+            {LV.map((lv, i) => (
+              <button
+                key={lv.n}
+                type="button"
+                onClick={() => {
+                  sfx.tap();
+                  onChangeLevel(i);
+                }}
+                className={`toy-btn rounded-xl py-2 px-2.5 text-sm font-extrabold border-2 ${
+                  i === level
+                    ? 'bg-[#ff5c93] text-white border-[#ff5c93] shadow-[0_3px_0_#c9386b]'
+                    : 'bg-white text-[#2b2250] border-[#ffd7a6] shadow-[0_3px_0_#f2be80]'
+                }`}
+              >
+                {lv.e} {lv.n}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {loading ? (
+        <div className="bg-white/80 rounded-3xl p-8 text-center border-2 border-[#ffd7a6] text-[#6c618f]">
+          <div className="text-3xl mb-2 animate-bounce">🏆</div>
+          <p className="font-bold">Se încarcă clasamentul…</p>
+        </div>
+      ) : error ? (
+        <div className="bg-white/90 rounded-3xl p-6 text-center border-2 border-[#ffc9cf] text-[#6c618f]">
+          <p className="font-bold text-[#d93c4b] mb-3">Nu s-a putut încărca clasamentul.</p>
+          <button type="button" className="toy-btn toy-sec px-5 py-2" onClick={load}>
+            Încearcă din nou
+          </button>
+        </div>
+      ) : rows.length === 0 ? (
+        <div className="bg-white/90 rounded-3xl p-8 text-center border-2 border-[#ffd7a6] text-[#6c618f]">
+          <div className="text-4xl mb-2">🌟</div>
+          <p className="font-bold text-[#2b2250]">Încă nimeni nu a jucat.</p>
+          <p className="text-sm font-body mt-1">Fii primul pe locul întâi în această săptămână!</p>
+        </div>
+      ) : (
+        <>
+          {/* Mini Podium for top 3 when at least 3 players */}
+          {rows.length >= 3 && (
+            <div className="grid grid-cols-3 gap-2 items-end mb-4 pt-2">
+              {[1, 0, 2].map((idx) => {
+                const r = rows[idx];
+                const isFirst = idx === 0;
+                const isMe = r.name === me.name;
+                return (
+                  <div
+                    key={`${r.name}-${idx}`}
+                    className={`rounded-2xl p-2.5 text-center border-2 flex flex-col items-center ${
+                      isFirst
+                        ? 'bg-[#fff4c2] border-[#f5c542] shadow-[0_5px_0_#d9a51e] -mt-3 pb-4'
+                        : idx === 1
+                        ? 'bg-[#f1f5f9] border-[#cbd5e1] shadow-[0_4px_0_#94a3b8]'
+                        : 'bg-[#ffedd5] border-[#fdba74] shadow-[0_4px_0_#e09142]'
+                    } ${isMe ? 'ring-2 ring-[#ff5c93] ring-offset-1' : ''}`}
+                  >
+                    <span className="text-xl leading-none mb-1">{['🥇', '🥈', '🥉'][idx]}</span>
+                    <span className="text-2xl leading-none mb-1">{r.avatar}</span>
+                    <span className="text-xs font-extrabold text-[#2b2250] truncate w-full">
+                      {r.name}
+                    </span>
+                    <span className="mt-1 inline-block bg-white/80 rounded-full px-2 py-0.5 text-xs font-extrabold text-[#ff5c93]">
+                      {valOf(r)}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          <ol className="space-y-2 list-none p-0 m-0">
+            {rows.map((r, i) => {
+              const isMe = r.name === me.name;
+              return (
+                <li
+                  key={`${r.name}-${i}`}
+                  className={`flex items-center gap-3 rounded-2xl px-3.5 py-2.5 bg-white border-2 transition-transform ${
+                    isMe
+                      ? 'border-[#ff5c93] shadow-[0_4px_0_#f29ab8] bg-[#fff5f9]'
+                      : 'border-[#ffd7a6] shadow-[0_3px_0_#f2be80]'
+                  }`}
+                >
+                  <span className="w-8 text-center font-extrabold text-lg">
+                    {['🥇', '🥈', '🥉'][i] || <span className="text-sm text-[#6c618f]">{i + 1}</span>}
+                  </span>
+                  <span className="text-2xl leading-none">{r.avatar}</span>
+                  <span className="flex-1 font-extrabold text-[#2b2250] truncate">
+                    {r.name}
+                    {isMe && (
+                      <span className="ml-1.5 text-[11px] bg-[#ff5c93] text-white px-2 py-0.5 rounded-full font-bold align-middle">
+                        tu
+                      </span>
+                    )}
+                  </span>
+                  <span className="font-extrabold text-lg text-[#2b2250] bg-[#fff4d6] px-3 py-0.5 rounded-xl">
+                    {valOf(r)}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </>
+      )}
+
+      <p className="font-body text-xs text-[#6c618f] leading-relaxed bg-white/60 rounded-2xl p-3.5 mt-4 border border-[#ffe1b8]">
+        <b>Cum se calculează:</b> Totalul adună recordurile tale din săptămâna asta, înmulțite cu 1
+        (Ușor), 1,5 (Mediu), 2 (Greu) sau 3 (Avansat). Pe joc: cel mai bun scor la nivelul ales. Se
+        resetează în fiecare luni.
+      </p>
+    </div>
+  );
+};
