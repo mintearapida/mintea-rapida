@@ -1,1 +1,0 @@
-# mintea-rapida
