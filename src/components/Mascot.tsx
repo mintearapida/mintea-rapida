@@ -13,21 +13,18 @@ export const BrainMascot: React.FC<{ size?: number; className?: string }> = ({
     className={className}
     aria-hidden="true"
   >
-    {/* Sparkle lightning */}
-    <path
-      d="M42 4L35 16H41L38 25L49 12H42.5L46 4H42Z"
-      fill="#FFD43B"
-      stroke="#D98200"
-      strokeWidth="2"
-      strokeLinejoin="round"
-    />
-    <circle cx="20" cy="18" r="3" fill="#FFD43B" />
-    <circle cx="62" cy="20" r="2.5" fill="#7EE3D4" />
+    {/* Winter snowflake sparkle */}
+    <g stroke="#7BB9FF" strokeWidth="2" strokeLinecap="round">
+      <path d="M14 3.5V12.5" />
+      <path d="M10 5.75L18 10.25" />
+      <path d="M10 10.25L18 5.75" />
+    </g>
+    <circle cx="21" cy="19" r="3" fill="#FFD43B" />
     {/* Brain body */}
     <path
       d="M40 24C34 21 25 22 21 28C15 29 11 35 13 42C10 48 14 56 21 57C24 63 33 65 40 61C47 65 56 63 59 57C66 56 70 48 67 42C69 35 65 29 59 28C55 22 46 21 40 24Z"
       fill="#FF78A9"
-      stroke="#2B2250"
+      stroke="#253358"
       strokeWidth="3.2"
       strokeLinejoin="round"
     />
@@ -51,27 +48,55 @@ export const BrainMascot: React.FC<{ size?: number; className?: string }> = ({
       strokeWidth="2.5"
       strokeLinecap="round"
     />
+    {/* Santa hat, perched jauntily on the right */}
+    <g transform="rotate(14 56 22)">
+      <path
+        d="M44 25 C45 14 49 8 55.5 7 C62 6 66.5 13 68 25 Z"
+        fill="#e23b48"
+        stroke="#253358"
+        strokeWidth="2.8"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M50.5 14 C52.5 11.5 55 10.5 57.5 10.8"
+        stroke="#ffffff"
+        strokeWidth="2.2"
+        opacity="0.65"
+        strokeLinecap="round"
+      />
+      <rect
+        x="41.5"
+        y="21"
+        width="29"
+        height="8.5"
+        rx="4.25"
+        fill="#FFFFFF"
+        stroke="#253358"
+        strokeWidth="2.8"
+      />
+      <circle cx="56" cy="6.5" r="4.3" fill="#FFFFFF" stroke="#253358" strokeWidth="2.4" />
+    </g>
     {/* Rosy cheeks */}
-    <ellipse cx="24" cy="48" rx="4.5" ry="2.8" fill="#FF4D8A" opacity="0.5" />
-    <ellipse cx="56" cy="48" rx="4.5" ry="2.8" fill="#FF4D8A" opacity="0.5" />
+    <ellipse cx="24" cy="48" rx="4.5" ry="2.8" fill="#e2485c" opacity="0.5" />
+    <ellipse cx="56" cy="48" rx="4.5" ry="2.8" fill="#e2485c" opacity="0.5" />
     {/* Eyes */}
-    <circle cx="31" cy="43" r="4" fill="#2B2250" />
-    <circle cx="49" cy="43" r="4" fill="#2B2250" />
+    <circle cx="31" cy="43" r="4" fill="#253358" />
+    <circle cx="49" cy="43" r="4" fill="#253358" />
     <circle cx="32.4" cy="41.5" r="1.4" fill="#FFFFFF" />
     <circle cx="50.4" cy="41.5" r="1.4" fill="#FFFFFF" />
     {/* Happy smile */}
     <path
       d="M34 50.5C36.2 53.8 43.8 53.8 46 50.5"
-      stroke="#2B2250"
+      stroke="#253358"
       strokeWidth="3"
       strokeLinecap="round"
     />
     {/* Bottom shadow pill */}
-    <ellipse cx="40" cy="72" rx="18" ry="3.5" fill="#2B2250" opacity="0.1" />
+    <ellipse cx="40" cy="72" rx="18" ry="3.5" fill="#253358" opacity="0.1" />
   </svg>
 );
 
-const CONFETTI_COLORS = ['#ff5c93', '#ffd43b', '#26cc6b', '#54a0ff', '#ff9442', '#a78bfa'];
+const CONFETTI_COLORS = ['#e23b48', '#ffd43b', '#26cc6b', '#54a0ff', '#f0a12c', '#a78bfa'];
 
 export const ConfettiBurst: React.FC = () => {
   const pieces = React.useMemo(
@@ -112,6 +137,31 @@ export const ConfettiBurst: React.FC = () => {
   );
 };
 
+/** Scalloped garland with twinkling Christmas lights (decorative). */
+export const FestiveLights: React.FC<{ className?: string }> = ({ className = '' }) => {
+  const BULBS = ['#e23b48', '#f0b429', '#2fae5e', '#58a6e8'];
+  const segs = Array.from({ length: 10 }, (_, i) => i);
+  return (
+    <div className={`flex items-start pointer-events-none select-none ${className}`} aria-hidden="true">
+      {segs.map((i) => (
+        <div
+          key={i}
+          className="relative flex-1 h-5 border-[2.5px] border-t-0 border-[#2e7d4f] rounded-b-full"
+        >
+          <span
+            className="anim-twinkle absolute left-1/2 -translate-x-1/2 bottom-[-7px] w-[9px] h-[11px] rounded-full"
+            style={{
+              background: BULBS[i % BULBS.length],
+              boxShadow: `0 0 7px ${BULBS[i % BULBS.length]}99`,
+              animationDelay: `${(i % 5) * 0.32}s`,
+            }}
+          />
+        </div>
+      ))}
+    </div>
+  );
+};
+
 const DIE_PIPS: number[][] = [
   [4],
   [0, 8],
@@ -133,7 +183,7 @@ export const DieFace: React.FC<{ value: number }> = ({ value }) => {
         <i
           key={i}
           className={`block rounded-full transition-transform ${
-            pips.includes(i) ? 'bg-[#2b2250] scale-95' : 'bg-transparent'
+            pips.includes(i) ? 'bg-[#253358] scale-95' : 'bg-transparent'
           }`}
         />
       ))}
@@ -167,7 +217,7 @@ export const AnalogClock: React.FC<{ hour: number; minute: number }> = ({ hour, 
             y1={y1}
             x2={x2}
             y2={y2}
-            stroke={major ? '#ff9f43' : '#e5d8c8'}
+            stroke={major ? '#ff9f43' : '#c9d8e6'}
             strokeWidth={major ? 3 : 1.4}
             strokeLinecap="round"
           />
@@ -184,7 +234,7 @@ export const AnalogClock: React.FC<{ hour: number; minute: number }> = ({ hour, 
             textAnchor="middle"
             fontSize="17"
             fontWeight="800"
-            fill="#2b2250"
+            fill="#253358"
             fontFamily="Baloo 2, sans-serif"
           >
             {i === 0 ? 12 : i}
@@ -197,7 +247,7 @@ export const AnalogClock: React.FC<{ hour: number; minute: number }> = ({ hour, 
         y1="100"
         x2={hx}
         y2={hy}
-        stroke="#2b2250"
+        stroke="#253358"
         strokeWidth="8.5"
         strokeLinecap="round"
       />
@@ -207,12 +257,12 @@ export const AnalogClock: React.FC<{ hour: number; minute: number }> = ({ hour, 
         y1="100"
         x2={mx}
         y2={my}
-        stroke="#ff5c93"
+        stroke="#e23b48"
         strokeWidth="5.5"
         strokeLinecap="round"
       />
       {/* Center pin */}
-      <circle cx="100" cy="100" r="7" fill="#ffd43b" stroke="#2b2250" strokeWidth="2.5" />
+      <circle cx="100" cy="100" r="7" fill="#ffd43b" stroke="#253358" strokeWidth="2.5" />
     </svg>
   );
 };
@@ -224,8 +274,8 @@ export const ChessPieceSvg: React.FC<{ piece: string; className?: string }> = ({
   const isWhite = piece === piece.toUpperCase();
   const type = piece.toLowerCase();
   const fill = isWhite ? '#fffdf8' : '#2c2235';
-  const stroke = isWhite ? '#2b2250' : '#140e1a';
-  const detail = isWhite ? '#2b2250' : '#f3e5cc';
+  const stroke = isWhite ? '#253358' : '#140e1a';
+  const detail = isWhite ? '#253358' : '#f3e5cc';
   const hi = isWhite ? '#f1e4cb' : '#4f3f5e';
 
   return (

@@ -845,13 +845,13 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="text-2xl font-extrabold text-[#2b2250] m-0">
+          <h1 className="text-2xl font-extrabold text-[#253358] m-0">
             {emoji} {title}
           </h1>
           <span className="w-11" />
         </header>
 
-        <div className="bg-white/85 rounded-3xl p-4 mb-4 border-2 border-[#ffd7a6] shadow-[0_4px_0_#f2be80] flex items-center gap-3.5">
+        <div className="bg-white/85 rounded-3xl p-4 mb-4 border-2 border-[#bfe2f5] shadow-[0_4px_0_#8ec5e8] flex items-center gap-3.5">
           <div className="w-14 h-14 rounded-2xl bg-[#f6e3bf] border-2 border-[#c7935e] flex items-center justify-center shrink-0">
             {isChess ? (
               <ChessPieceSvg piece="N" className="w-11 h-11" />
@@ -859,7 +859,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
               <CheckerDisc isWhite={false} isKing />
             )}
           </div>
-          <p className="font-body text-sm text-[#493e6d] m-0">
+          <p className="font-body text-sm text-[#3c4c73] m-0">
             {isChess
               ? 'Învață mutările pieselor, antrenează-te contra calculatorului sau provoacă un prieten online!'
               : 'Capturi obligatorii, capturi în lanț și dame zburătoare! Alege cum vrei să joci.'}
@@ -878,7 +878,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           >
             <span className="flex items-center gap-3 text-left">
               <span className="w-11 h-11 rounded-2xl bg-white/70 flex items-center justify-center">
-                <BookOpen className="w-6 h-6 text-[#2b2250]" />
+                <BookOpen className="w-6 h-6 text-[#253358]" />
               </span>
               <span>
                 <b className="block text-xl leading-tight">Tutorial</b>
@@ -903,7 +903,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           >
             <span className="flex items-center gap-3 text-left">
               <span className="w-11 h-11 rounded-2xl bg-white/70 flex items-center justify-center">
-                <Bot className="w-6 h-6 text-[#2b2250]" />
+                <Bot className="w-6 h-6 text-[#253358]" />
               </span>
               <span>
                 <b className="block text-xl leading-tight">Contra calculatorului</b>
@@ -923,7 +923,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           >
             <span className="flex items-center gap-3 text-left">
               <span className="w-11 h-11 rounded-2xl bg-white/70 flex items-center justify-center">
-                <Globe className="w-6 h-6 text-[#2b2250]" />
+                <Globe className="w-6 h-6 text-[#253358]" />
               </span>
               <span>
                 <b className="block text-xl leading-tight">Joc online</b>
@@ -945,7 +945,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
   if (screen === 'tut') {
     return (
       <div className="anim-fade-up pb-6">
-        <header className="flex items-center justify-between gap-2 mb-4 sticky top-2 z-10 bg-[#fff6df]/90 backdrop-blur rounded-2xl p-1.5 border border-[#ffd7a6]">
+        <header className="flex items-center justify-between gap-2 mb-4 sticky top-2 z-10 bg-[#fff6df]/90 backdrop-blur rounded-2xl p-1.5 border border-[#bfe2f5]">
           <button
             type="button"
             className="toy-btn toy-icon-btn"
@@ -957,7 +957,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="text-lg font-extrabold text-[#2b2250] m-0">📖 Tutorial {title}</h1>
+          <h1 className="text-lg font-extrabold text-[#253358] m-0">📖 Tutorial {title}</h1>
           <span className="w-11" />
         </header>
 
@@ -978,9 +978,9 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                 return (
                   <article
                     key={idx}
-                    className="bg-white/95 rounded-3xl p-4 border-2 border-[#ffd7a6] shadow-[0_4px_0_#f2be80]"
+                    className="bg-white/95 rounded-3xl p-4 border-2 border-[#bfe2f5] shadow-[0_4px_0_#8ec5e8]"
                   >
-                    <h2 className="text-lg font-extrabold text-[#2b2250] mb-1.5">{item.h}</h2>
+                    <h2 className="text-lg font-extrabold text-[#253358] mb-1.5">{item.h}</h2>
                     <p
                       className="font-body text-[14.5px] leading-relaxed text-[#433769] m-0"
                       dangerouslySetInnerHTML={{ __html: item.t }}
@@ -1007,9 +1007,9 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                 return (
                   <article
                     key={idx}
-                    className="bg-white/95 rounded-3xl p-4 border-2 border-[#ffd7a6] shadow-[0_4px_0_#f2be80]"
+                    className="bg-white/95 rounded-3xl p-4 border-2 border-[#bfe2f5] shadow-[0_4px_0_#8ec5e8]"
                   >
-                    <h2 className="text-lg font-extrabold text-[#2b2250] mb-1.5">{item.h}</h2>
+                    <h2 className="text-lg font-extrabold text-[#253358] mb-1.5">{item.h}</h2>
                     <p
                       className="font-body text-[14.5px] leading-relaxed text-[#433769] m-0"
                       dangerouslySetInnerHTML={{ __html: item.t }}
@@ -1061,12 +1061,12 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="text-xl font-extrabold text-[#2b2250] m-0">🤖 Contra calculatorului</h1>
+          <h1 className="text-xl font-extrabold text-[#253358] m-0">🤖 Contra calculatorului</h1>
           <span className="w-11" />
         </header>
 
-        <div className="bg-white/95 rounded-3xl p-3.5 border-2 border-[#ffd7a6] shadow-[0_4px_0_#f2be80] mb-4">
-          <p className="font-body text-xs font-bold uppercase tracking-wide text-[#8c7fb0] text-center mb-2">
+        <div className="bg-white/95 rounded-3xl p-3.5 border-2 border-[#bfe2f5] shadow-[0_4px_0_#8ec5e8] mb-4">
+          <p className="font-body text-xs font-bold uppercase tracking-wide text-[#8397bb] text-center mb-2">
             1. Alege puterea robotului
           </p>
           <div className="grid grid-cols-3 gap-2">
@@ -1082,8 +1082,8 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                   }}
                   className={`toy-btn rounded-2xl py-2.5 px-2 text-center border-2 ${
                     active
-                      ? 'bg-[#ff5c93] text-white border-[#ff5c93] shadow-[0_3px_0_#c9386b]'
-                      : 'bg-[#fffaf0] text-[#2b2250] border-[#ffd7a6] shadow-[0_3px_0_#f2be80]'
+                      ? 'bg-[#e23b48] text-white border-[#e23b48] shadow-[0_3px_0_#c9386b]'
+                      : 'bg-[#f6fbff] text-[#253358] border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8]'
                   }`}
                 >
                   <span className="text-2xl leading-none block mb-1">{d.e}</span>
@@ -1092,19 +1092,19 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
               );
             })}
           </div>
-          <p className="font-body text-xs text-center text-[#6c618f] mt-2 mb-0">
+          <p className="font-body text-xs text-center text-[#5b6a91] mt-2 mb-0">
             {(BOT_DIFFS.find((d) => d.id === botDiff) || BOT_DIFFS[1]).desc}
           </p>
         </div>
 
-        <p className="font-body text-xs font-bold uppercase tracking-wide text-[#8c7fb0] mb-2.5 text-center">
+        <p className="font-body text-xs font-bold uppercase tracking-wide text-[#8397bb] mb-2.5 text-center">
           2. Alege culoarea pieselor tale
         </p>
 
         <div className="space-y-3">
           <button
             type="button"
-            className="toy-btn level-btn border-2 border-[#e5d8c0]"
+            className="toy-btn level-btn border-2 border-[#c9d8e6]"
             style={{ '--lv-bg': '#ffffff', '--lv-lip': '#d9cbb3' } as React.CSSProperties}
             onClick={() => startBotGame('w')}
           >
@@ -1168,20 +1168,20 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="text-xl font-extrabold text-[#2b2250] m-0">
+          <h1 className="text-xl font-extrabold text-[#253358] m-0">
             🌐 {title} online
           </h1>
           <span className="w-11" />
         </header>
 
-        <div className="bg-white/95 rounded-3xl p-7 text-center border-2 border-[#ffd7a6] shadow-[0_6px_0_#f2be80] mt-4">
+        <div className="bg-white/95 rounded-3xl p-7 text-center border-2 border-[#bfe2f5] shadow-[0_6px_0_#8ec5e8] mt-4">
           <div className="text-6xl mb-3 anim-float inline-block">🔎</div>
-          <h2 className="text-2xl font-extrabold text-[#ff5c93] mb-2">Se caută un adversar…</h2>
-          <p className="font-body text-sm text-[#5c5080] leading-relaxed mb-3">
+          <h2 className="text-2xl font-extrabold text-[#e23b48] mb-2">Se caută un adversar…</h2>
+          <p className="font-body text-sm text-[#4a5a82] leading-relaxed mb-3">
             Aștepți până se conectează alt jucător. Dacă este deja cineva în așteptare, partida
             începe automat. Culoarea (alb sau negru) se alege la întâmplare.
           </p>
-          <p className="font-body text-xs text-[#7a6f9b] bg-[#fff8ea] rounded-xl py-2 px-3 inline-block border border-[#ffe1b8] mb-5">
+          <p className="font-body text-xs text-[#71819f] bg-[#f2f9ff] rounded-xl py-2 px-3 inline-block border border-[#cfe8f8] mb-5">
             ⏱️ Ai 5 minute pentru fiecare mutare. Dacă nu muți la timp, pierzi.
           </p>
           <button type="button" className="toy-btn toy-sec w-full" onClick={cancelOnline}>
@@ -1214,7 +1214,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
 
   // Status banner text
   let statusText = '';
-  let statusTone = 'bg-white text-[#2b2250] border-[#ffd7a6]';
+  let statusTone = 'bg-white text-[#253358] border-[#bfe2f5]';
   if (gameOver) {
     statusText =
       gameOver.result === 'draw'
@@ -1283,7 +1283,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <b className="text-base sm:text-lg text-[#2b2250] truncate">
+        <b className="text-base sm:text-lg text-[#253358] truncate">
           {mode === 'bot' ? `🤖 ${title} vs Robot` : `${emoji} vs ${oppName || '?'}`}
         </b>
         {mode === 'on' && !gameOver ? (
@@ -1293,7 +1293,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                 ? clockSec <= 30
                   ? 'bg-[#ffe4e7] text-[#c92a38] border-[#ff5d6c]'
                   : 'bg-[#fff3bf] text-[#5c4700] border-[#f5c542]'
-                : 'bg-white text-[#6c618f] border-[#ffd7a6]'
+                : 'bg-white text-[#5b6a91] border-[#bfe2f5]'
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
@@ -1318,12 +1318,12 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
       </div>
 
       {/* Top (Opponent) strip */}
-      <div className="flex items-center justify-between px-1 mb-1.5 text-xs font-bold text-[#5c5080] max-w-[460px] mx-auto">
+      <div className="flex items-center justify-between px-1 mb-1.5 text-xs font-bold text-[#4a5a82] max-w-[460px] mx-auto">
         <span className="flex items-center gap-1.5">
           <span>{oppColor === 'w' ? '⚪' : '⚫'}</span>
           <span className="truncate max-w-[140px]">{oppName || 'Adversar'}</span>
           {!isChess && counts && (
-            <span className="bg-white/80 px-2 py-0.5 rounded-full border border-[#ffd7a6]">
+            <span className="bg-white/80 px-2 py-0.5 rounded-full border border-[#bfe2f5]">
               {oppColor === 'w' ? counts.white : counts.black} piese
             </span>
           )}
@@ -1333,7 +1333,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
             {oppCaptured.slice(0, 10).map((pc, idx) => (
               <ChessPieceSvg key={idx} piece={pc} className="w-4 h-4" />
             ))}
-            {myAdv < 0 && <span className="ml-1 text-[#2b2250]">+{Math.abs(myAdv)}</span>}
+            {myAdv < 0 && <span className="ml-1 text-[#253358]">+{Math.abs(myAdv)}</span>}
           </span>
         )}
       </div>
@@ -1353,12 +1353,12 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
       />
 
       {/* Bottom (You) strip */}
-      <div className="flex items-center justify-between px-1 mt-2 text-xs font-bold text-[#2b2250] max-w-[460px] mx-auto">
+      <div className="flex items-center justify-between px-1 mt-2 text-xs font-bold text-[#253358] max-w-[460px] mx-auto">
         <span className="flex items-center gap-1.5">
           <span>{myColor === 'w' ? '⚪' : '⚫'}</span>
           <span>Tu ({myColor === 'w' ? 'albele' : 'negrele'})</span>
           {!isChess && counts && (
-            <span className="bg-white/90 px-2 py-0.5 rounded-full border border-[#ffd7a6]">
+            <span className="bg-white/90 px-2 py-0.5 rounded-full border border-[#bfe2f5]">
               {myColor === 'w' ? counts.white : counts.black} piese
             </span>
           )}
@@ -1401,8 +1401,8 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
             </button>
           </div>
           {moveLog.length > 0 && (
-            <div className="bg-white/80 rounded-2xl px-3 py-1.5 border border-[#ffe1b8] flex items-center gap-1.5 overflow-x-auto text-xs font-body text-[#5c5080]">
-              <span className="font-extrabold text-[#8c7fb0] shrink-0">Mutări:</span>
+            <div className="bg-white/80 rounded-2xl px-3 py-1.5 border border-[#cfe8f8] flex items-center gap-1.5 overflow-x-auto text-xs font-body text-[#4a5a82]">
+              <span className="font-extrabold text-[#8397bb] shrink-0">Mutări:</span>
               {moveLog.slice(-6).map((mv, i, arr) => {
                 const moveNo = moveLog.length - arr.length + i + 1;
                 return (
@@ -1410,8 +1410,8 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                     key={moveNo}
                     className={`px-2 py-0.5 rounded-lg shrink-0 font-bold ${
                       i === arr.length - 1
-                        ? 'bg-[#ffe470] text-[#2b2250]'
-                        : 'bg-[#fff6e3] text-[#5c5080]'
+                        ? 'bg-[#ffe470] text-[#253358]'
+                        : 'bg-[#fff6e3] text-[#4a5a82]'
                     }`}
                   >
                     {moveNo}. {mv}
@@ -1442,10 +1442,10 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
       {/* Modal Dialogs */}
       {dlg && (
         <div className="fixed inset-0 bg-[#1a1033]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50">
-          <div className="bg-white rounded-3xl p-5 w-full max-w-[350px] text-center border-2 border-[#ffd7a6] shadow-2xl anim-fade-up">
+          <div className="bg-white rounded-3xl p-5 w-full max-w-[350px] text-center border-2 border-[#bfe2f5] shadow-2xl anim-fade-up">
             {dlg === 'promo' && (
               <>
-                <h3 className="text-xl font-extrabold text-[#2b2250] mb-3">Alege piesa 👑</h3>
+                <h3 className="text-xl font-extrabold text-[#253358] mb-3">Alege piesa 👑</h3>
                 <div className="grid grid-cols-4 gap-2">
                   {['q', 'r', 'b', 'n'].map((q) => (
                     <button
@@ -1463,8 +1463,8 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
 
             {dlg === 'leavebot' && (
               <>
-                <h3 className="text-xl font-extrabold text-[#2b2250] mb-1">Ieși din joc?</h3>
-                <p className="font-body text-sm text-[#6c618f] mb-4">Partida se va pierde.</p>
+                <h3 className="text-xl font-extrabold text-[#253358] mb-1">Ieși din joc?</h3>
+                <p className="font-body text-sm text-[#5b6a91] mb-4">Partida se va pierde.</p>
                 <div className="space-y-2.5">
                   <button
                     type="button"
@@ -1486,7 +1486,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
 
             {dlg === 'leave' && (
               <>
-                <h3 className="text-xl font-extrabold text-[#2b2250] mb-3">Ce vrei să faci?</h3>
+                <h3 className="text-xl font-extrabold text-[#253358] mb-3">Ce vrei să faci?</h3>
                 <div className="space-y-2.5">
                   <button
                     type="button"
@@ -1517,8 +1517,8 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
 
             {dlg === 'wait' && (
               <>
-                <h3 className="text-xl font-extrabold text-[#2b2250] mb-1">Ai propus remiză</h3>
-                <p className="font-body text-sm text-[#6c618f] mb-4">
+                <h3 className="text-xl font-extrabold text-[#253358] mb-1">Ai propus remiză</h3>
+                <p className="font-body text-sm text-[#5b6a91] mb-4">
                   Aștepți răspunsul adversarului…
                 </p>
                 <button
@@ -1533,10 +1533,10 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
 
             {dlg === 'declined' && (
               <>
-                <h3 className="text-xl font-extrabold text-[#2b2250] mb-1">
+                <h3 className="text-xl font-extrabold text-[#253358] mb-1">
                   Remiza a fost refuzată
                 </h3>
-                <p className="font-body text-sm text-[#6c618f] mb-4">
+                <p className="font-body text-sm text-[#5b6a91] mb-4">
                   Poți ieși din joc (și pierzi) sau poți continua.
                 </p>
                 <div className="space-y-2.5">
@@ -1560,10 +1560,10 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
 
             {dlg === 'offer' && (
               <>
-                <h3 className="text-xl font-extrabold text-[#2b2250] mb-1">
+                <h3 className="text-xl font-extrabold text-[#253358] mb-1">
                   {oppName || 'Adversarul'} propune remiză
                 </h3>
-                <p className="font-body text-sm text-[#6c618f] mb-4">Accepți?</p>
+                <p className="font-body text-sm text-[#5b6a91] mb-4">Accepți?</p>
                 <div className="space-y-2.5">
                   <button
                     type="button"

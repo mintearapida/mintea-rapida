@@ -29,20 +29,20 @@ export interface LevelDef {
 }
 
 export const CARD_PALETTE: Array<[string, string]> = [
-  ['#ffa8cc', '#e173a1'],
-  ['#ffc882', '#e09a45'],
-  ['#ffe470', '#dfb930'],
-  ['#83eba6', '#46bc70'],
-  ['#7ee3d4', '#40b3a2'],
-  ['#94c8ff', '#5796de'],
-  ['#c9beff', '#9282dc'],
-  ['#ffa4a4', '#dc6c6c'],
-  ['#d8ee7f', '#a2bd3f'],
-  ['#82e0fa', '#46afd1'],
-  ['#fcb0d8', '#d778ac'],
-  ['#fdbe7d', '#da8f44'],
-  ['#9cf2c6', '#56c28c'],
-  ['#b2e2fd', '#6eb0dc'],
+  ['#f6a8bb', '#d9708a'],
+  ['#ffd08a', '#dd9a3f'],
+  ['#ffe596', '#d4af37'],
+  ['#97e2ac', '#43ac67'],
+  ['#9fe4d7', '#3fb0a0'],
+  ['#a3d2f7', '#4f96da'],
+  ['#c7bdf3', '#8577d0'],
+  ['#f7a3a3', '#d96a6a'],
+  ['#d3ea8f', '#9dbb3c'],
+  ['#8fe0f5', '#3fa9cd'],
+  ['#f7b3d2', '#d2649c'],
+  ['#ffc287', '#d98f42'],
+  ['#a9eec6', '#54bf8c'],
+  ['#b7e0fb', '#5f9fd6'],
 ];
 
 const RAW_GAMES: Array<{ id: string; e: string; n: string; d: string; grp: GroupId }> = [
@@ -100,12 +100,12 @@ export const GAMES: GameDef[] = RAW_GAMES.map((g, i) => ({
 export const GAME_MAP: Record<string, GameDef> = Object.fromEntries(GAMES.map((g) => [g.id, g]));
 
 export const GROUPS: GroupDef[] = [
-  { id: 'online', e: '🌐', n: 'Jocuri online', desc: 'Șah, Dame & Duel live', color: '#94c8ff', lip: '#5796de' },
-  { id: 'num', e: '🔢', n: 'Jocuri cu cifre', desc: 'Matematică și logică', color: '#ffe470', lip: '#dfb930' },
-  { id: 'let', e: '🔤', n: 'Jocuri cu litere', desc: 'Cuvinte, silabe, vocale', color: '#83eba6', lip: '#46bc70' },
-  { id: 'mem', e: '🧠', n: 'Jocuri de memorie', desc: 'Modele, culori, liste', color: '#c9beff', lip: '#9282dc' },
-  { id: 'att', e: '🎯', n: 'Atenție și reflexe', desc: 'Viteză și concentrare', color: '#ffa8cc', lip: '#e173a1' },
-  { id: 'spec', e: '✨', n: 'Jocuri deosebite', desc: 'Ceas, zaruri, intrus', color: '#82e0fa', lip: '#46afd1' },
+  { id: 'online', e: '🌐', n: 'Jocuri online', desc: 'Șah, Dame & Duel live', color: '#a3d2f7', lip: '#4f96da' },
+  { id: 'num', e: '🔢', n: 'Jocuri cu cifre', desc: 'Matematică și logică', color: '#ffe596', lip: '#d4af37' },
+  { id: 'let', e: '🔤', n: 'Jocuri cu litere', desc: 'Cuvinte, silabe, vocale', color: '#97e2ac', lip: '#43ac67' },
+  { id: 'mem', e: '🧠', n: 'Jocuri de memorie', desc: 'Modele, culori, liste', color: '#c7bdf3', lip: '#8577d0' },
+  { id: 'att', e: '🎯', n: 'Atenție și reflexe', desc: 'Viteză și concentrare', color: '#f7a3a3', lip: '#d96a6a' },
+  { id: 'spec', e: '✨', n: 'Jocuri deosebite', desc: 'Ceas, zaruri, intrus', color: '#8fe0f5', lip: '#3fa9cd' },
 ];
 
 export const FREE_IDS = ['calc', 'flash', 'read', 'pairs'] as const;
@@ -131,6 +131,7 @@ export const PIC: Array<[string, string]> = [
   ['🐟', 'pește'], ['🌸', 'floare'], ['✈️', 'avion'], ['🚲', 'bicicletă'], ['🐴', 'cal'],
   ['🐄', 'vacă'], ['🍌', 'banană'], ['🍞', 'pâine'], ['⭐', 'stea'], ['🔑', 'cheie'],
   ['🎈', 'balon'], ['🦋', 'fluture'],
+  ['🎄', 'brad'], ['🎁', 'cadou'], ['❄️', 'fulg'], ['🔔', 'clopot'],
 ];
 
 export const SYL: string[][][] = [

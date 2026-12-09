@@ -96,7 +96,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="text-xl font-extrabold text-[#2b2250] m-0">🏆 Clasament săptămânal</h1>
+        <h1 className="text-xl font-extrabold text-[#253358] m-0">🏆 Clasament săptămânal</h1>
         <button
           type="button"
           className="toy-btn toy-icon-btn"
@@ -110,14 +110,14 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
         </button>
       </header>
 
-      <div className="bg-white/90 rounded-2xl p-3 border-2 border-[#ffd7a6] shadow-[0_4px_0_#f2be80] mb-4">
+      <div className="bg-white/90 rounded-2xl p-3 border-2 border-[#bfe2f5] shadow-[0_4px_0_#8ec5e8] mb-4">
         <select
           value={gameId}
           onChange={(e) => {
             sfx.tap();
             onChangeGame(e.target.value);
           }}
-          className="w-full rounded-xl border-2 border-[#ffd7a6] bg-[#fffaf0] px-3.5 py-2.5 text-[#2b2250] font-bold text-base focus:outline-none focus:border-[#ff5c93]"
+          className="w-full rounded-xl border-2 border-[#bfe2f5] bg-[#f6fbff] px-3.5 py-2.5 text-[#253358] font-bold text-base focus:outline-none focus:border-[#e23b48]"
         >
           <option value="">✨ Total – toate jocurile</option>
           {optGroups.map((og) => (
@@ -143,8 +143,8 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                 }}
                 className={`toy-btn rounded-xl py-2 px-2.5 text-sm font-extrabold border-2 ${
                   i === level
-                    ? 'bg-[#ff5c93] text-white border-[#ff5c93] shadow-[0_3px_0_#c9386b]'
-                    : 'bg-white text-[#2b2250] border-[#ffd7a6] shadow-[0_3px_0_#f2be80]'
+                    ? 'bg-[#e23b48] text-white border-[#e23b48] shadow-[0_3px_0_#c9386b]'
+                    : 'bg-white text-[#253358] border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8]'
                 }`}
               >
                 {lv.e} {lv.n}
@@ -155,21 +155,21 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
       </div>
 
       {loading ? (
-        <div className="bg-white/80 rounded-3xl p-8 text-center border-2 border-[#ffd7a6] text-[#6c618f]">
+        <div className="bg-white/80 rounded-3xl p-8 text-center border-2 border-[#bfe2f5] text-[#5b6a91]">
           <div className="text-3xl mb-2 animate-bounce">🏆</div>
           <p className="font-bold">Se încarcă clasamentul…</p>
         </div>
       ) : error ? (
-        <div className="bg-white/90 rounded-3xl p-6 text-center border-2 border-[#ffc9cf] text-[#6c618f]">
+        <div className="bg-white/90 rounded-3xl p-6 text-center border-2 border-[#ffc9cf] text-[#5b6a91]">
           <p className="font-bold text-[#d93c4b] mb-3">Nu s-a putut încărca clasamentul.</p>
           <button type="button" className="toy-btn toy-sec px-5 py-2" onClick={load}>
             Încearcă din nou
           </button>
         </div>
       ) : rows.length === 0 ? (
-        <div className="bg-white/90 rounded-3xl p-8 text-center border-2 border-[#ffd7a6] text-[#6c618f]">
+        <div className="bg-white/90 rounded-3xl p-8 text-center border-2 border-[#bfe2f5] text-[#5b6a91]">
           <div className="text-4xl mb-2">🌟</div>
-          <p className="font-bold text-[#2b2250]">Încă nimeni nu a jucat.</p>
+          <p className="font-bold text-[#253358]">Încă nimeni nu a jucat.</p>
           <p className="text-sm font-body mt-1">Fii primul pe locul întâi în această săptămână!</p>
         </div>
       ) : (
@@ -190,14 +190,14 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                         : idx === 1
                         ? 'bg-[#f1f5f9] border-[#cbd5e1] shadow-[0_4px_0_#94a3b8]'
                         : 'bg-[#ffedd5] border-[#fdba74] shadow-[0_4px_0_#e09142]'
-                    } ${isMe ? 'ring-2 ring-[#ff5c93] ring-offset-1' : ''}`}
+                    } ${isMe ? 'ring-2 ring-[#e23b48] ring-offset-1' : ''}`}
                   >
                     <span className="text-xl leading-none mb-1">{['🥇', '🥈', '🥉'][idx]}</span>
                     <span className="text-2xl leading-none mb-1">{r.avatar}</span>
-                    <span className="text-xs font-extrabold text-[#2b2250] truncate w-full">
+                    <span className="text-xs font-extrabold text-[#253358] truncate w-full">
                       {r.name}
                     </span>
-                    <span className="mt-1 inline-block bg-white/80 rounded-full px-2 py-0.5 text-xs font-extrabold text-[#ff5c93]">
+                    <span className="mt-1 inline-block bg-white/80 rounded-full px-2 py-0.5 text-xs font-extrabold text-[#e23b48]">
                       {valOf(r)}
                     </span>
                   </div>
@@ -214,23 +214,23 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                   key={`${r.name}-${i}`}
                   className={`flex items-center gap-3 rounded-2xl px-3.5 py-2.5 bg-white border-2 transition-transform ${
                     isMe
-                      ? 'border-[#ff5c93] shadow-[0_4px_0_#f29ab8] bg-[#fff5f9]'
-                      : 'border-[#ffd7a6] shadow-[0_3px_0_#f2be80]'
+                      ? 'border-[#e23b48] shadow-[0_4px_0_#f29ab8] bg-[#fff5f9]'
+                      : 'border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8]'
                   }`}
                 >
                   <span className="w-8 text-center font-extrabold text-lg">
-                    {['🥇', '🥈', '🥉'][i] || <span className="text-sm text-[#6c618f]">{i + 1}</span>}
+                    {['🥇', '🥈', '🥉'][i] || <span className="text-sm text-[#5b6a91]">{i + 1}</span>}
                   </span>
                   <span className="text-2xl leading-none">{r.avatar}</span>
-                  <span className="flex-1 font-extrabold text-[#2b2250] truncate">
+                  <span className="flex-1 font-extrabold text-[#253358] truncate">
                     {r.name}
                     {isMe && (
-                      <span className="ml-1.5 text-[11px] bg-[#ff5c93] text-white px-2 py-0.5 rounded-full font-bold align-middle">
+                      <span className="ml-1.5 text-[11px] bg-[#e23b48] text-white px-2 py-0.5 rounded-full font-bold align-middle">
                         tu
                       </span>
                     )}
                   </span>
-                  <span className="font-extrabold text-lg text-[#2b2250] bg-[#fff4d6] px-3 py-0.5 rounded-xl">
+                  <span className="font-extrabold text-lg text-[#253358] bg-[#fff4d6] px-3 py-0.5 rounded-xl">
                     {valOf(r)}
                   </span>
                 </li>
@@ -240,7 +240,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
         </>
       )}
 
-      <p className="font-body text-xs text-[#6c618f] leading-relaxed bg-white/60 rounded-2xl p-3.5 mt-4 border border-[#ffe1b8]">
+      <p className="font-body text-xs text-[#5b6a91] leading-relaxed bg-white/60 rounded-2xl p-3.5 mt-4 border border-[#cfe8f8]">
         <b>Cum se calculează:</b> Totalul adună recordurile tale din săptămâna asta, înmulțite cu 1
         (Ușor), 1,5 (Mediu), 2 (Greu) sau 3 (Avansat). Pe joc: cel mai bun scor la nivelul ales. Se
         resetează în fiecare luni.
