@@ -148,7 +148,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         prompt: (
           <span className="text-3xl sm:text-5xl font-extrabold inline-flex items-center flex-wrap justify-center gap-1.5">
             <span>{left}</span>
-            <span className="inline-flex items-center justify-center px-3 py-0.5 rounded-2xl bg-[#ffe470] border-2 border-[#dfb930] text-[#2b2250]">
+            <span className="inline-flex items-center justify-center px-3 py-0.5 rounded-2xl bg-[#ffe470] border-2 border-[#dfb930] text-[#253358]">
               ?
             </span>
             <span>{right}</span>
@@ -173,7 +173,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#6c618f] mb-1">
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">
               Care e <u>culoarea literelor</u>?
             </small>
             <span
@@ -218,7 +218,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#6c618f] mb-1">
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">
               Cam cât e (rotunjit la {u === 10 ? 'zeci' : 'sute'})?
             </small>
             <span className="text-4xl sm:text-5xl font-extrabold">
@@ -244,7 +244,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#6c618f] mb-1">
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">
               Ce este în imagine?
             </small>
             <span className="text-7xl leading-none block py-1">{p[0]}</span>
@@ -275,7 +275,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#6c618f] mb-1.5">{sub}</small>
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1.5">{sub}</small>
             <span className="text-3xl sm:text-4xl font-extrabold tracking-widest uppercase">
               {w}
             </span>
@@ -298,10 +298,10 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#6c618f] mb-1.5">
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1.5">
               Citește de la coadă la cap:
             </small>
-            <span className="text-3xl sm:text-4xl font-extrabold tracking-widest uppercase text-[#ff5c93]">
+            <span className="text-3xl sm:text-4xl font-extrabold tracking-widest uppercase text-[#e23b48]">
               {[...w].reverse().join('')}
             </span>
           </div>
@@ -343,20 +343,20 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
             <div className="flex items-center justify-center gap-3">
               <AnalogClock hour={h} minute={mm} />
               {lv > 1 && (
-                <div className="flex flex-col items-center bg-[#fff8ea] rounded-2xl px-3 py-2 border-2 border-[#ffe1b8]">
+                <div className="flex flex-col items-center bg-[#f2f9ff] rounded-2xl px-3 py-2 border-2 border-[#cfe8f8]">
                   <span className="text-4xl leading-none">{isNight ? '🌙' : '☀️'}</span>
-                  <span className="text-xs font-extrabold text-[#6c618f] mt-1">
+                  <span className="text-xs font-extrabold text-[#5b6a91] mt-1">
                     {isNight ? 'seara/noaptea' : 'ziua'}
                   </span>
                 </div>
               )}
             </div>
             {lv > 1 && (
-              <small className="block text-[11px] font-body text-[#6c618f] mt-1.5">
+              <small className="block text-[11px] font-body text-[#5b6a91] mt-1.5">
                 ☀️ = până la 12 · 🌙 = de la 12 la 00
               </small>
             )}
-            <small className="block text-sm font-body font-bold text-[#2b2250] mt-1">
+            <small className="block text-sm font-body font-bold text-[#253358] mt-1">
               Cât arată ceasul?
             </small>
           </div>
@@ -384,19 +384,19 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#6c618f] mb-2">
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">
               Care număr urmează?
             </small>
             <div className="flex items-center justify-center flex-wrap gap-2">
               {seq.map((n, idx) => (
                 <span
                   key={idx}
-                  className="px-3 py-1 rounded-2xl bg-[#fff4d6] border-2 border-[#ffd5a0] text-2xl sm:text-3xl font-extrabold"
+                  className="px-3 py-1 rounded-2xl bg-[#fff4d6] border-2 border-[#bfe2f5] text-2xl sm:text-3xl font-extrabold"
                 >
                   {n}
                 </span>
               ))}
-              <span className="px-3.5 py-1 rounded-2xl bg-[#ff5c93] text-white text-2xl sm:text-3xl font-extrabold">
+              <span className="px-3.5 py-1 rounded-2xl bg-[#e23b48] text-white text-2xl sm:text-3xl font-extrabold">
                 ?
               </span>
             </div>
@@ -415,7 +415,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         prompt: (
           <div>
             <span className="text-5xl sm:text-6xl font-extrabold block mb-1">{n}</span>
-            <small className="block text-base font-body font-bold text-[#6c618f]">
+            <small className="block text-base font-body font-bold text-[#5b6a91]">
               {k === 2 ? 'Par sau impar?' : `Se împarte exact la ${k}?`}
             </small>
           </div>
@@ -454,7 +454,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#6c618f] mb-1">
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">
               Este calculul corect?
             </small>
             <span className="text-4xl sm:text-5xl font-extrabold">
@@ -507,12 +507,12 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#6c618f] mb-1.5">
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1.5">
               Completează litera lipsă:
             </small>
             <span className="text-4xl font-extrabold tracking-widest uppercase inline-flex items-center justify-center flex-wrap">
               <span>{chars.slice(0, idx).join('')}</span>
-              <span className="mx-1 px-2.5 rounded-xl bg-[#ffe470] border-2 border-[#dfb930] text-[#ff5c93]">
+              <span className="mx-1 px-2.5 rounded-xl bg-[#ffe470] border-2 border-[#dfb930] text-[#e23b48]">
                 _
               </span>
               <span>{chars.slice(idx + 1).join('')}</span>
@@ -565,14 +565,14 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         return {
           prompt: (
             <div>
-              <small className="block text-sm font-body font-bold text-[#6c618f] mb-2">
+              <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">
                 Câte vocale sunt?
               </small>
               <div className="flex items-center justify-center gap-1.5 flex-wrap">
                 {letters.map((ch, idx) => (
                   <span
                     key={idx}
-                    className="w-10 h-11 rounded-xl bg-[#fff4d6] border-2 border-[#ffd5a0] inline-flex items-center justify-center text-2xl font-extrabold uppercase"
+                    className="w-10 h-11 rounded-xl bg-[#fff4d6] border-2 border-[#bfe2f5] inline-flex items-center justify-center text-2xl font-extrabold uppercase"
                   >
                     {ch}
                   </span>
@@ -590,10 +590,10 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#6c618f] mb-1">
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">
               Vocală sau consoană?
             </small>
-            <span className="text-6xl font-extrabold uppercase text-[#2b2250]">{ch}</span>
+            <span className="text-6xl font-extrabold uppercase text-[#253358]">{ch}</span>
           </div>
         ),
         options: ['Vocală', 'Consoană'],
@@ -614,7 +614,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
                 <DieFace key={i} value={v} />
               ))}
             </div>
-            <small className="block text-sm font-body font-bold text-[#6c618f]">
+            <small className="block text-sm font-body font-bold text-[#5b6a91]">
               Câte puncte sunt în total?
             </small>
           </div>
@@ -633,6 +633,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         s: ['🐟', '🐙', '🦀', '🐬', '🐳', '🦈'],
         g: ['🥕', '🌽', '🥦', '🥒', '🧅', '🥔'],
         b: ['⚽', '🏀', '🎾', '🏐', '🏈', '🎱'],
+        w: ['⛄', '🎄', '🎁', '🎅', '🔔', '❄️'],
       };
       const pair = [
         ['a', 'v'],

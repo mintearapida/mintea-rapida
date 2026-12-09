@@ -52,18 +52,18 @@ const AccessibilitySwitch: React.FC<{
     type="button"
     aria-pressed={enabled}
     onClick={onToggle}
-    className="w-full flex items-center justify-between gap-3 bg-[#fffaf2] rounded-2xl px-3.5 py-2.5 border border-[#ffe3be] cursor-pointer text-left"
+    className="w-full flex items-center justify-between gap-3 bg-[#f6fbff] rounded-2xl px-3.5 py-2.5 border border-[#d3eaf8] cursor-pointer text-left"
   >
-    <span className="flex items-center gap-2.5 font-bold text-[#2b2250] min-w-0">
+    <span className="flex items-center gap-2.5 font-bold text-[#253358] min-w-0">
       <span className="text-xl shrink-0" aria-hidden="true">{icon}</span>
       <span>
         {label}
-        <small className="block text-[11px] font-normal text-[#6c618f]">{description}</small>
+        <small className="block text-[11px] font-normal text-[#5b6a91]">{description}</small>
       </span>
     </span>
     <span
       className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0 ${
-        enabled ? 'bg-[#26cc6b] text-white' : 'bg-[#e5ded2] text-[#6c618f]'
+        enabled ? 'bg-[#26cc6b] text-white' : 'bg-[#d8e3f0] text-[#5b6a91]'
       }`}
     >
       {enabled ? 'Pornit' : 'Oprit'}
@@ -115,14 +115,14 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="text-xl font-extrabold text-[#2b2250] m-0">
+        <h1 className="text-xl font-extrabold text-[#253358] m-0">
           {playerEmoji} Progres & Insigne
         </h1>
         <span className="w-11" />
       </header>
 
       {/* Streak + 7-day strip */}
-      <section className="bg-white/95 rounded-[26px] p-4 border-2 border-[#ffd7a6] shadow-[0_5px_0_#f2be80] mb-4">
+      <section className="bg-white/95 rounded-[26px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-4">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2.5">
             <span className="w-12 h-12 rounded-2xl bg-[#ffe4b5] border-2 border-[#f5a623] flex items-center justify-center shadow-[0_3px_0_#d98b16]">
@@ -135,10 +135,10 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
               />
             </span>
             <div>
-              <div className="text-xl font-extrabold text-[#2b2250] leading-tight">
+              <div className="text-xl font-extrabold text-[#253358] leading-tight">
                 {streak.current} {streak.current === 1 ? 'zi' : 'zile'} la rând
               </div>
-              <p className="font-body text-xs text-[#6c618f] m-0">
+              <p className="font-body text-xs text-[#5b6a91] m-0">
                 {streak.playedToday
                   ? `Bravo, ${playerName}! Te-ai antrenat azi!`
                   : 'Joacă o rundă azi ca să continui seria!'}
@@ -157,7 +157,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             <div key={day.key} className="flex flex-col items-center gap-1">
               <span
                 className={`text-[10px] font-extrabold ${
-                  day.isToday ? 'text-[#ff5c93]' : 'text-[#8c7fb0]'
+                  day.isToday ? 'text-[#e23b48]' : 'text-[#8397bb]'
                 }`}
               >
                 {day.label}
@@ -167,8 +167,8 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   day.active
                     ? 'bg-[#26cc6b] border-[#19a352] text-white shadow-[0_2px_0_#19a352]'
                     : day.isToday
-                    ? 'bg-[#fff0f6] border-dashed border-[#ff5c93] text-[#ff5c93]'
-                    : 'bg-[#faf6ef] border-[#ece3d5] text-[#cbbca8]'
+                    ? 'bg-[#fff0f6] border-dashed border-[#e23b48] text-[#e23b48]'
+                    : 'bg-[#f2f7fc] border-[#d6e2ee] text-[#b8c2d2]'
                 }`}
               >
                 {day.active ? '✓' : day.isToday ? '•' : ''}
@@ -181,7 +181,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
       {/* Quick stats grid */}
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
         <div className="bg-[#fff4c2] rounded-2xl p-3 text-center border-2 border-[#f5d056] shadow-[0_4px_0_#dfb930]">
-          <div className="text-2xl font-extrabold text-[#2b2250] leading-tight">
+          <div className="text-2xl font-extrabold text-[#253358] leading-tight">
             ⭐ {totalStars}
           </div>
           <div className="font-body text-[11px] font-bold text-[#6e5200]">
@@ -189,19 +189,19 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           </div>
         </div>
         <div className="bg-[#e3f4ff] rounded-2xl p-3 text-center border-2 border-[#a8d8fc] shadow-[0_4px_0_#6aaee3]">
-          <div className="text-2xl font-extrabold text-[#2b2250] leading-tight">
+          <div className="text-2xl font-extrabold text-[#253358] leading-tight">
             🎮 {progress.plays}
           </div>
           <div className="font-body text-[11px] font-bold text-[#2b547e]">runde jucate</div>
         </div>
         <div className="bg-[#ffe4f0] rounded-2xl p-3 text-center border-2 border-[#ffb8d7] shadow-[0_4px_0_#e173a1]">
-          <div className="text-2xl font-extrabold text-[#2b2250] leading-tight">
+          <div className="text-2xl font-extrabold text-[#253358] leading-tight">
             🏆 {progress.recordsBroken}
           </div>
           <div className="font-body text-[11px] font-bold text-[#7c274c]">recorduri noi</div>
         </div>
         <div className="bg-[#dcfce7] rounded-2xl p-3 text-center border-2 border-[#90e8b0] shadow-[0_4px_0_#46bc70]">
-          <div className="text-2xl font-extrabold text-[#2b2250] leading-tight">
+          <div className="text-2xl font-extrabold text-[#253358] leading-tight">
             ⚡ {progress.bestCombo}
           </div>
           <div className="font-body text-[11px] font-bold text-[#155930]">serie maximă</div>
@@ -209,9 +209,9 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
       </section>
 
       {/* Daily Missions */}
-      <section className="bg-white/95 rounded-[26px] p-4 border-2 border-[#ffd7a6] shadow-[0_5px_0_#f2be80] mb-4">
+      <section className="bg-white/95 rounded-[26px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-4">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-extrabold text-[#2b2250] m-0">🎯 Misiunile zilei</h2>
+          <h2 className="text-lg font-extrabold text-[#253358] m-0">🎯 Misiunile zilei</h2>
           <span
             className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
               missionsDone === missions.length
@@ -232,13 +232,13 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 className={`rounded-2xl p-3 border-2 ${
                   m.done
                     ? 'bg-[#ebfdf2] border-[#7ce0a2]'
-                    : 'bg-[#fffaf2] border-[#ffe3be]'
+                    : 'bg-[#f6fbff] border-[#d3eaf8]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="text-xl leading-none shrink-0">{m.e}</span>
-                    <span className="text-sm font-extrabold text-[#2b2250] truncate">
+                    <span className="text-sm font-extrabold text-[#253358] truncate">
                       {m.title}
                     </span>
                   </div>
@@ -251,13 +251,13 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                         sfx.tap();
                         onPlayGame(m.gameId!, m.level ?? 0);
                       }}
-                      className="toy-btn inline-flex items-center gap-1 bg-[#ff5c93] text-white text-xs font-extrabold px-3 py-1 rounded-xl shadow-[0_2px_0_#c9386b] shrink-0"
+                      className="toy-btn inline-flex items-center gap-1 bg-[#e23b48] text-white text-xs font-extrabold px-3 py-1 rounded-xl shadow-[0_2px_0_#c9386b] shrink-0"
                     >
                       <Play className="w-3 h-3 fill-current" />
                       Joacă
                     </button>
                   ) : (
-                    <span className="text-xs font-extrabold text-[#6c618f] shrink-0">
+                    <span className="text-xs font-extrabold text-[#5b6a91] shrink-0">
                       {m.cur}/{m.target}
                     </span>
                   )}
@@ -269,7 +269,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                       width: `${pct}%`,
                       background: m.done
                         ? '#26cc6b'
-                        : 'linear-gradient(90deg,#ffd43b,#ff5c93)',
+                        : 'linear-gradient(90deg,#ffd43b,#e23b48)',
                     }}
                   />
                 </div>
@@ -282,8 +282,8 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
       {/* Badge collection */}
       <section className="mb-4">
         <div className="flex items-center justify-between px-1 mb-2">
-          <h2 className="text-lg font-extrabold text-[#2b2250] m-0">🏅 Album de insigne</h2>
-          <span className="text-xs font-extrabold text-[#6c618f]">
+          <h2 className="text-lg font-extrabold text-[#253358] m-0">🏅 Album de insigne</h2>
+          <span className="text-xs font-extrabold text-[#5b6a91]">
             {unlockedCount} / {BADGES.length}
           </span>
         </div>
@@ -296,7 +296,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
               <div
                 key={b.id}
                 className={`rounded-2xl p-2.5 text-center border-2 flex flex-col items-center justify-between min-h-[118px] transition-transform ${
-                  unlocked ? '' : 'bg-white/65 border-[#e8decf] opacity-70 grayscale'
+                  unlocked ? '' : 'bg-white/65 border-[#cfdce9] opacity-70 grayscale'
                 }`}
                 style={
                   unlocked
@@ -309,11 +309,11 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 }
               >
                 <span className="text-3xl leading-none mt-0.5">{b.e}</span>
-                <b className="text-xs font-extrabold text-[#2b2250] leading-tight mt-1">{b.n}</b>
+                <b className="text-xs font-extrabold text-[#253358] leading-tight mt-1">{b.n}</b>
                 <small className="font-body text-[10px] leading-tight text-[#3d3161]/85 mt-0.5">
                   {b.d}
                 </small>
-                <span className="mt-1.5 text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-white/75 text-[#2b2250]">
+                <span className="mt-1.5 text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-white/75 text-[#253358]">
                   {unlocked ? '✨ Deblocat' : prog || 'Blocat'}
                 </span>
               </div>
@@ -324,8 +324,8 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
 
       {/* Recent plays */}
       {progress.recent.length > 0 && (
-        <section className="bg-white/95 rounded-[26px] p-4 border-2 border-[#ffd7a6] shadow-[0_5px_0_#f2be80] mb-4">
-          <h2 className="text-base font-extrabold text-[#2b2250] mb-2.5">🕒 Ultimele runde</h2>
+        <section className="bg-white/95 rounded-[26px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-4">
+          <h2 className="text-base font-extrabold text-[#253358] mb-2.5">🕒 Ultimele runde</h2>
           <div className="space-y-2">
             {progress.recent.slice(0, 6).map((item, idx) => {
               const g = GAME_MAP[item.gameId];
@@ -333,12 +333,12 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
               return (
                 <div
                   key={`${item.at}-${idx}`}
-                  className="flex items-center justify-between gap-2 bg-[#fffaf2] rounded-xl px-3 py-2 border border-[#ffe3be]"
+                  className="flex items-center justify-between gap-2 bg-[#f6fbff] rounded-xl px-3 py-2 border border-[#d3eaf8]"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="text-xl leading-none">{g.e}</span>
                     <div className="min-w-0">
-                      <div className="text-sm font-extrabold text-[#2b2250] truncate leading-tight">
+                      <div className="text-sm font-extrabold text-[#253358] truncate leading-tight">
                         {g.n}{' '}
                         <span className="text-xs font-bold">{LV[item.level]?.e}</span>
                       </div>
@@ -354,14 +354,14 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                           />
                         ))}
                         {item.isRecord && (
-                          <span className="ml-1 text-[10px] font-extrabold text-[#ff5c93]">
+                          <span className="ml-1 text-[10px] font-extrabold text-[#e23b48]">
                             Record!
                           </span>
                         )}
                       </div>
                     </div>
                   </div>
-                  <span className="font-extrabold text-base text-[#2b2250] bg-white px-2.5 py-0.5 rounded-lg border border-[#ffd7a6]">
+                  <span className="font-extrabold text-base text-[#253358] bg-white px-2.5 py-0.5 rounded-lg border border-[#bfe2f5]">
                     {item.score}
                   </span>
                 </div>
@@ -372,9 +372,9 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
       )}
 
       {/* Quick preferences */}
-      <section className="bg-white/95 rounded-[26px] p-4 border-2 border-[#ffd7a6] shadow-[0_5px_0_#f2be80]">
-        <h2 className="text-base font-extrabold text-[#2b2250] mb-3 flex items-center gap-1.5">
-          <SlidersHorizontal className="w-4 h-4 text-[#ff5c93]" />
+      <section className="bg-white/95 rounded-[26px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8]">
+        <h2 className="text-base font-extrabold text-[#253358] mb-3 flex items-center gap-1.5">
+          <SlidersHorizontal className="w-4 h-4 text-[#e23b48]" />
           Setări rapide
         </h2>
 
@@ -382,19 +382,19 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           <button
             type="button"
             onClick={onToggleSound}
-            className="w-full flex items-center justify-between bg-[#fffaf2] rounded-2xl px-3.5 py-2.5 border border-[#ffe3be] cursor-pointer text-left"
+            className="w-full flex items-center justify-between bg-[#f6fbff] rounded-2xl px-3.5 py-2.5 border border-[#d3eaf8] cursor-pointer text-left"
           >
-            <span className="flex items-center gap-2.5 font-bold text-[#2b2250]">
+            <span className="flex items-center gap-2.5 font-bold text-[#253358]">
               {soundOn ? (
                 <Volume2 className="w-4 h-4 text-[#19a352]" />
               ) : (
-                <VolumeX className="w-4 h-4 text-[#9b8fba]" />
+                <VolumeX className="w-4 h-4 text-[#93a3c4]" />
               )}
               Efecte sonore
             </span>
             <span
               className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
-                soundOn ? 'bg-[#26cc6b] text-white' : 'bg-[#e5ded2] text-[#6c618f]'
+                soundOn ? 'bg-[#26cc6b] text-white' : 'bg-[#d8e3f0] text-[#5b6a91]'
               }`}
             >
               {soundOn ? 'Pornit' : 'Oprit'}
@@ -404,15 +404,15 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           <button
             type="button"
             onClick={onToggleVibrate}
-            className="w-full flex items-center justify-between bg-[#fffaf2] rounded-2xl px-3.5 py-2.5 border border-[#ffe3be] cursor-pointer text-left"
+            className="w-full flex items-center justify-between bg-[#f6fbff] rounded-2xl px-3.5 py-2.5 border border-[#d3eaf8] cursor-pointer text-left"
           >
-            <span className="flex items-center gap-2.5 font-bold text-[#2b2250]">
-              <Smartphone className="w-4 h-4 text-[#ff9442]" />
+            <span className="flex items-center gap-2.5 font-bold text-[#253358]">
+              <Smartphone className="w-4 h-4 text-[#f0a12c]" />
               Vibrații discrete pe telefon
             </span>
             <span
               className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
-                vibrateOn ? 'bg-[#26cc6b] text-white' : 'bg-[#e5ded2] text-[#6c618f]'
+                vibrateOn ? 'bg-[#26cc6b] text-white' : 'bg-[#d8e3f0] text-[#5b6a91]'
               }`}
             >
               {vibrateOn ? 'Pornit' : 'Oprit'}
@@ -422,20 +422,20 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           <button
             type="button"
             onClick={onToggleCountdown}
-            className="w-full flex items-center justify-between bg-[#fffaf2] rounded-2xl px-3.5 py-2.5 border border-[#ffe3be] cursor-pointer text-left"
+            className="w-full flex items-center justify-between bg-[#f6fbff] rounded-2xl px-3.5 py-2.5 border border-[#d3eaf8] cursor-pointer text-left"
           >
-            <span className="flex items-center gap-2.5 font-bold text-[#2b2250]">
+            <span className="flex items-center gap-2.5 font-bold text-[#253358]">
               <Timer className="w-4 h-4 text-[#3b82f6]" />
               <span>
                 Numărătoare <b>3-2-1</b> la start
-                <small className="block text-[11px] font-normal text-[#6c618f]">
+                <small className="block text-[11px] font-normal text-[#5b6a91]">
                   Pentru jocurile pe timp de 30 s
                 </small>
               </span>
             </span>
             <span
               className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0 ${
-                prefs.countdown ? 'bg-[#26cc6b] text-white' : 'bg-[#e5ded2] text-[#6c618f]'
+                prefs.countdown ? 'bg-[#26cc6b] text-white' : 'bg-[#d8e3f0] text-[#5b6a91]'
               }`}
             >
               {prefs.countdown ? 'Pornit' : 'Oprit'}
@@ -443,13 +443,13 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           </button>
         </div>
 
-        <p className="font-body text-[11.5px] text-[#8c7fb0] mt-3 mb-0 text-center">
+        <p className="font-body text-[11.5px] text-[#8397bb] mt-3 mb-0 text-center">
           Insignele, seria zilnică și setările se păstrează pe acest dispozitiv.
         </p>
       </section>
 
       <section aria-labelledby="accessibility-settings" className="mt-4 bg-white/95 rounded-[26px] p-4 border-2 border-[#b9aaf0] shadow-[0_5px_0_#9282dc]">
-        <h2 id="accessibility-settings" className="text-base font-extrabold text-[#2b2250] mb-3 flex items-center gap-1.5">
+        <h2 id="accessibility-settings" className="text-base font-extrabold text-[#253358] mb-3 flex items-center gap-1.5">
           <span aria-hidden="true">♿</span> Setări de accesibilitate
         </h2>
         <div className="space-y-2.5 font-body text-sm">
@@ -475,7 +475,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             onToggle={onToggleReducedMotion}
           />
         </div>
-        <p className="font-body text-[11.5px] text-[#6c618f] mt-3 mb-0 text-center">
+        <p className="font-body text-[11.5px] text-[#5b6a91] mt-3 mb-0 text-center">
           Setările se salvează pe acest dispozitiv. Preferința de mișcare redusă a sistemului este respectată automat.
         </p>
       </section>
