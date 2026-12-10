@@ -299,7 +299,10 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       let guard = 0;
       while (s.size < 4 && guard++ < 120) {
         const cand = others[rnd(0, others.length - 1)][1];
-        if (lv === 0 || Math.abs(cand.length - p[1].length) <= 2) s.add(cand);
+        // La niveluri grele: distractori care încep cu ACEEAȘI literă (vocabular real)
+        const ok =
+          lv >= 2 ? cand[0] === p[1][0] : lv === 1 ? Math.abs(cand.length - p[1].length) <= 2 : true;
+        if (ok) s.add(cand);
       }
       let fi = 0;
       while (s.size < 4 && fi < others.length) s.add(others[fi++][1]);
@@ -383,7 +386,9 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         [0, 15, 30, 45],
         Array.from({ length: 12 }, (_, x) => x * 5),
       ][lv];
-      const mm = minsPool[rnd(0, minsPool.length - 1)];
+      // La avansat: ORICE minut (7:13), nu doar pași de 5 minute
+      const mm = lv === 3 ? rnd(0, 59) : minsPool[rnd(0, minsPool.length - 1)];
+      const dstr = (x: number) => (x + 60) % 60;
       const fmt = (a: number, b: number, night: boolean) =>
         night
           ? `${String(a === 12 ? 0 : a + 12).padStart(2, '0')}:${String(b).padStart(2, '0')}`
@@ -394,7 +399,12 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       while (s.size < 4 && guard++ < 80) {
         const d = rnd(0, 3);
         if (d === 0) s.add(fmt((h % 12) + 1, mm, isNight));
-        else if (d === 1) s.add(fmt(h, minsPool[rnd(0, minsPool.length - 1)], isNight));
+        else if (d === 1)
+          s.add(
+            lv === 3
+              ? fmt(h, dstr(mm + [3, 7, 11, 17, 23][rnd(0, 4)]), isNight)
+              : fmt(h, minsPool[rnd(0, minsPool.length - 1)], isNight)
+          );
         else if (d === 2 || lv < 2) s.add(fmt(rnd(1, 12), mm, isNight));
         else s.add(fmt(h, mm, !isNight));
       }
@@ -434,7 +444,20 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       const d = rnd(2, [3, 5, 9, 12][lv]);
       let seq: number[];
       let c: number;
-      if (lv > 1 && rnd(0, 2) === 0) {
+      if (lv > 2 && rnd(0, 2) === 0) {
+        // Pași care cresc (diferență de ordinul 2) — ex: 3, 5, 8, 12, ?
+        const a2 = rnd(1, 20);
+        let cur = a2;
+        let step = rnd(2, 6);
+        const e = rnd(1, 4);
+        seq = [cur];
+        for (let i = 0; i < 3; i++) {
+          cur += step;
+          seq.push(cur);
+          step += e;
+        }
+        c = cur + step;
+      } else if (lv > 1 && rnd(0, 2) === 0) {
         const r = rnd(2, lv > 2 ? 4 : 3);
         const b = rnd(1, 5);
         seq = [b, b * r, b * r * r, b * r ** 3];
@@ -471,7 +494,8 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'even': {
-      const k = lv > 1 ? [2, 3, 5][rnd(0, 2)] : 2;
+      // La avansat: divizori mai greu de verificat (7, 9, 11), nu doar 2/3/5
+      const k = lv > 2 ? [3, 5, 7, 9, 11][rnd(0, 4)] : lv > 1 ? [2, 3, 5][rnd(0, 2)] : 2;
       let n = rnd(2, [20, 99, 300, 999][lv]);
       if (k > 2 && rnd(0, 1)) n = Math.max(k, n - (n % k));
       return {
@@ -489,9 +513,10 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'tbl': {
+      // La avansat: înmulțiri/împărțiri cu număr de 2 cifre (nu doar tabla până la 12)
       const m = [5, 9, 12, 12][lv];
-      const a = rnd(2, m);
-      const b = rnd(2, m);
+      const a = lv > 2 ? rnd(11, 20) : rnd(2, m);
+      const b = lv > 2 ? rnd(3, 9) : rnd(2, m);
       const isDiv = lv === 3 && rnd(0, 1) === 1;
       const [opts, ci] = nums(isDiv ? b : a * b);
       return {
@@ -562,11 +587,23 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'mx': {
-      const n = [4, 4, 6, 6][lv];
-      const mm = [20, 99, 999, 999][lv];
-      const s = new Set<number>();
-      while (s.size < n) s.add(rnd(1, mm));
-      const arr = [...s];
+      // La niveluri grele: numere „înghesuite" (aceeași lungime, valori apropiate)
+      // — comparația cere citirea atentă a cifrelor, nu doar lungimea
+      let arr: number[];
+      if (lv >= 2) {
+        const n = lv > 2 ? 8 : 6;
+        const base = lv > 2 ? rnd(1000, 8999) : rnd(100, 899);
+        const spread = lv > 2 ? 60 : 40;
+        const s = new Set<number>();
+        while (s.size < n) s.add(base + rnd(0, spread));
+        arr = [...s];
+      } else {
+        const n = 4;
+        const mm = [20, 99, 999, 999][lv];
+        const s = new Set<number>();
+        while (s.size < n) s.add(rnd(1, mm));
+        arr = [...s];
+      }
       const findMin = lv === 3 && rnd(0, 1) === 1;
       const target = findMin ? Math.min(...arr) : Math.max(...arr);
       return {
@@ -580,7 +617,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         ),
         options: arr,
         correctIdx: arr.indexOf(target),
-        cols: n === 6 ? 3 : 2,
+        cols: arr.length >= 6 ? 3 : 2,
       };
     }
 
@@ -650,7 +687,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       if (lv === 3) {
         const vArr = [...V];
         const cArr = [...C];
-        const letters = Array.from({ length: 6 }, () =>
+        const letters = Array.from({ length: 8 }, () =>
           rnd(0, 1) ? vArr[rnd(0, vArr.length - 1)] : cArr[rnd(0, cArr.length - 1)]
         );
         const count = letters.filter((x) => V.includes(x)).length;
@@ -695,9 +732,13 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'dice': {
-      const n = [2, 3, 4, 5][lv];
+      const n = [2, 3, 4, 6][lv];
       const vals = Array.from({ length: n }, () => rnd(1, 6));
-      const total = vals.reduce((a, b) => a + b, 0);
+      // La avansat: jumătate dintre întrebări cer diferența max−min, nu suma
+      const diffQ = lv === 3 && rnd(0, 1) === 1;
+      const total = diffQ
+        ? Math.max(...vals) - Math.min(...vals)
+        : vals.reduce((a, b) => a + b, 0);
       const [opts, ci] = nums(total);
       return {
         prompt: (
@@ -708,7 +749,9 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
               ))}
             </div>
             <small className="block text-sm font-body font-bold text-[#5b6a91]">
-              Câte puncte sunt în total?
+              {diffQ
+                ? 'Care e diferența dintre cel mai mare și cel mai mic zar?'
+                : 'Câte puncte sunt în total?'}
             </small>
           </div>
         ),
@@ -718,9 +761,11 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'sent': {
-      const pool = SENT.filter((s) => s[3] <= lv);
-      const list = pool.length ? pool : SENT;
-      const [template, answer, wrongs] = list[rnd(0, list.length - 1)];
+      // Fereastră de dificultate: nivelurile grele NU mai trag întrebări ușoare
+      const [lo, hi] = ([[0, 0], [0, 1], [1, 2], [2, 3]] as Array<[number, number]>)[lv] ?? [2, 3];
+      let pool = SENT.filter((s) => s[3] >= lo && s[3] <= hi);
+      if (!pool.length) pool = SENT.filter((s) => s[3] <= hi);
+      const [template, answer, wrongs] = pool[rnd(0, pool.length - 1)];
       const opts = shuf([answer, ...shuf(wrongs).slice(0, 3)]);
       const [left, right] = template.split('___');
       return {
@@ -744,9 +789,11 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'syn': {
-      const pool = SYN.filter((s) => s[3] <= lv);
-      const list = pool.length ? pool : SYN;
-      const [w1, w2, wrongs] = list[rnd(0, list.length - 1)];
+      // Fereastră de dificultate: la nivel greu doar sinonime mai puțin evidente
+      const [lo, hi] = ([[0, 0], [0, 1], [1, 2], [2, 3]] as Array<[number, number]>)[lv] ?? [2, 3];
+      let pool = SYN.filter((s) => s[3] >= lo && s[3] <= hi);
+      if (!pool.length) pool = SYN.filter((s) => s[3] <= hi);
+      const [w1, w2, wrongs] = pool[rnd(0, pool.length - 1)];
       const askFirst = rnd(0, 1) === 1;
       const asked = askFirst ? w1 : w2;
       const answer = askFirst ? w2 : w1;
@@ -770,10 +817,14 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       const k = [2, 2, 3, 3][lv];
       const syms = shuf(pool).slice(0, k);
       const unit = shuf(syms.slice());
-      if (lv > 0 && rnd(0, 1)) unit.splice(rnd(0, unit.length), 0, syms[rnd(0, k - 1)]);
+      // Repetiție în unitate (AAB…): aproape sigur la nivel greu, mereu la avansat
+      const dupChance = lv === 3 ? 1 : lv > 0 ? 0.75 : 0;
+      if (rnd(0, 99) < dupChance * 100) unit.splice(rnd(0, unit.length), 0, syms[rnd(0, k - 1)]);
       const repeats = unit.length <= 2 ? 3 : 2;
       const seq: string[] = [];
       for (let r = 0; r < repeats; r++) seq.push(...unit);
+      // La avansat șirul e incomplet (al doilea ciclu nu se vede întreg) → extrapolare reală
+      if (lv === 3 && unit.length > 2 && seq.length > 4) seq.pop();
       const next = unit[seq.length % unit.length];
       const wrongs = shuf(pool.filter((s) => s !== next));
       const opts = shuf([next, ...wrongs.slice(0, 3)]);
@@ -824,7 +875,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       );
       const kind = lv === 0 ? 0 : lv === 1 ? rnd(0, 1) : rnd(0, 2);
       if (kind === 0) {
-        const picks = shuf(SHOP).slice(0, lv === 0 ? 2 : rnd(2, 3));
+        const picks = shuf(SHOP).slice(0, lv === 0 ? 2 : lv === 1 ? rnd(2, 3) : rnd(3, 4));
         const total = picks.reduce((s, p) => s + p[1], 0);
         const [opts, ci] = nums(total);
         return {
@@ -843,7 +894,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       }
       if (kind === 1) {
         const [em, price] = SHOP[rnd(0, SHOP.length - 1)];
-        const n = rnd(2, 4);
+        const n = lv >= 3 ? rnd(4, 6) : lv === 2 ? rnd(3, 4) : rnd(2, 3);
         const [opts, ci] = nums(price * n);
         return {
           compactCard: true,
@@ -859,10 +910,11 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
           correctIdx: ci,
         };
       }
-      const picks = shuf(SHOP).slice(0, rnd(1, 3));
+      const picks = shuf(SHOP).slice(0, lv >= 3 ? rnd(2, 3) : rnd(1, 3));
       const total = picks.reduce((s, p) => s + p[1], 0);
       const note = [10, 20, 50, 100].find((x) => x > total) ?? total + 5;
-      const paid = lv === 3 && rnd(0, 1) ? note + rnd(1, 9) : note;
+      // La nivel greu: 50% rest „nerotunjit"; la avansat: mereu
+      const paid = lv >= 2 && (lv === 3 || rnd(0, 1)) ? note + rnd(1, 9) : note;
       const [opts, ci] = nums(paid - total);
       return {
         compactCard: true,
@@ -1035,8 +1087,11 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
           },
         },
       ];
-      const avail = gens.filter((g) => g.tag <= lv);
-      return (avail.length ? avail : gens)[rnd(0, (avail.length ? avail : gens).length - 1)].make();
+      // Fereastră de dificultate: la nivel greu NU apar întrebările de bază
+      const [lo, hi] = ([[0, 0], [0, 1], [1, 2], [2, 3]] as Array<[number, number]>)[lv] ?? [2, 3];
+      let avail = gens.filter((g) => g.tag >= lo && g.tag <= hi);
+      if (!avail.length) avail = gens.filter((g) => g.tag <= hi);
+      return avail[rnd(0, avail.length - 1)].make();
     }
 
     case 'logic':

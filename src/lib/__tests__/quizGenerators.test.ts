@@ -148,3 +148,100 @@ describe('misspell — greșeli plauzibile', () => {
     }
   });
 });
+
+describe('generateQuizQuestion — invariante de dificultate (nivel greu/avansat)', () => {
+  it('sent: nivelul 3 nu aduce propoziții ușoare (bandă de tag 2–3)', () => {
+    for (let i = 0; i < 25; i++) {
+      const q = generateQuizQuestion('sent', 3, 0);
+      const t = textOf(q.prompt);
+      expect(t).not.toContain('Am cumpărat'); // tag 0
+      expect(t).not.toContain('Soarele răsare'); // tag 0
+      expect(t).not.toContain('Pisica are'); // tag 1
+      expect(t).not.toContain('Cartea are multe'); // tag 1 după reclasificare
+    }
+  });
+
+  it('syn: nivelul 3 nu mai cere sinonime banale (bandă de tag 2–3)', () => {
+    for (let i = 0; i < 25; i++) {
+      const q = generateQuizQuestion('syn', 3, 0);
+      const t = textOf(q.prompt);
+      expect(t).not.toContain('iute');
+      expect(t).not.toContain('frig');
+      expect(t).not.toContain('bucuros');
+      expect(t).not.toContain('copil');
+    }
+  });
+
+  it('cal: nivelul 3 nu mai aduce întrebări de nivel începător', () => {
+    for (let i = 0; i < 25; i++) {
+      const q = generateQuizQuestion('cal', 3, 0);
+      const t = textOf(q.prompt);
+      expect(t).not.toContain('Câte zile are');
+      expect(t).not.toContain('Câte luni are');
+    }
+  });
+
+  it('dice: la avansat apare întrebarea cu diferența max−min', () => {
+    let sawDiff = false;
+    for (let i = 0; i < 60 && !sawDiff; i++) {
+      const q = generateQuizQuestion('dice', 3, 0);
+      if (textOf(q.prompt).includes('diferența')) sawDiff = true;
+    }
+    expect(sawDiff).toBe(true);
+  });
+
+  it('mx: la niveluri grele numerele au aceeași lungime (comparație reală)', () => {
+    for (const lv of [2, 3]) {
+      for (let i = 0; i < 25; i++) {
+        const q = generateQuizQuestion('mx', lv, 0);
+        const opts = q.options as number[];
+        expect(opts).toHaveLength(lv === 3 ? 8 : 6);
+        expect(new Set(opts.map((x) => String(x).length)).size).toBe(1);
+      }
+    }
+  });
+
+  it('clock: la avansat apar minute nenule, nu doar multipli de 5', () => {
+    let sawOdd = false;
+    for (let i = 0; i < 60 && !sawOdd; i++) {
+      const q = generateQuizQuestion('clock', 3, 0);
+      const correct = (q.options as string[])[q.correctIdx];
+      const m = correct.match(/:(\d\d)$/);
+      if (m && Number(m[1]) % 5 !== 0) sawOdd = true;
+    }
+    expect(sawOdd).toBe(true);
+  });
+
+  it('seq: la avansat apar șiruri cu pași crescători (diferență de ordinul 2)', () => {
+    // frunzele JSX sunt span-uri separate — numerele trebuie citite bucată cu bucată
+    const leaves: string[] = [];
+    const walk = (n: unknown): void => {
+      if (n === null || n === undefined || typeof n === 'boolean') return;
+      if (typeof n === 'string' || typeof n === 'number') {
+        leaves.push(String(n));
+        return;
+      }
+      if (Array.isArray(n)) {
+        n.forEach(walk);
+        return;
+      }
+      walk((n as { props?: { children?: unknown } }).props?.children);
+    };
+    let sawSecondOrder = false;
+    for (let i = 0; i < 80 && !sawSecondOrder; i++) {
+      walk(generateQuizQuestion('seq', 3, 0).prompt);
+      const nums = leaves
+        .splice(0, leaves.length)
+        .map((t) => Number(t))
+        .filter((x) => Number.isFinite(x) && String(x).trim() !== '');
+      if (nums.length < 4) continue;
+      const [a, b, c, d] = nums.slice(0, 4);
+      const d1 = b - a;
+      const d2 = c - b;
+      const d3 = d - c;
+      // diferențe de ordinul 2 egale și nenule ⇒ pașii cresc constant (nu aritmetic, nu geometric)
+      if (d2 - d1 === d3 - d2 && d2 - d1 > 0) sawSecondOrder = true;
+    }
+    expect(sawSecondOrder).toBe(true);
+  });
+});
