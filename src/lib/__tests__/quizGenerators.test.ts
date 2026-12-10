@@ -85,6 +85,7 @@ describe('generateQuizQuestion — invariant oferte', () => {
     const ids = [
       'calc', 'cmp', 'blank', 'color', 'est', 'pic', 'lcount', 'back', 'clock',
       'seq', 'even', 'tbl', 'tf', 'mx', 'miss', 'typo', 'vow', 'dice', 'logic',
+      'sent', 'syn', 'pattern', 'money', 'cal',
     ];
     for (const id of ids) {
       for (const lv of LEVELS) {
@@ -92,6 +93,44 @@ describe('generateQuizQuestion — invariant oferte', () => {
         expect(q.options.length).toBeGreaterThanOrEqual(2);
         expect(q.correctIdx).toBeGreaterThanOrEqual(0);
         expect(q.correctIdx).toBeLessThan(q.options.length);
+      }
+    }
+  });
+
+  it('sent & syn: 4 opțiuni distincte, răspunsul prezent', () => {
+    for (const id of ['sent', 'syn']) {
+      for (const lv of LEVELS) {
+        for (let i = 0; i < 15; i++) {
+          const q = generateQuizQuestion(id, lv, 0);
+          const opts = q.options as string[];
+          expect(opts).toHaveLength(4);
+          expect(new Set(opts).size).toBe(4);
+          expect(opts[q.correctIdx]).toBeTruthy();
+        }
+      }
+    }
+  });
+
+  it('pattern: 4 forme distincte pentru „Ce urmează?”', () => {
+    for (const lv of LEVELS) {
+      for (let i = 0; i < 15; i++) {
+        const q = generateQuizQuestion('pattern', lv, 0);
+        const texts = q.options.map((o) => textOf(o));
+        expect(texts).toHaveLength(4);
+        expect(new Set(texts).size).toBe(4);
+      }
+    }
+  });
+
+  it('money & cal: opțiuni numerice/șiruri distincte', () => {
+    for (const id of ['money', 'cal']) {
+      for (const lv of LEVELS) {
+        for (let i = 0; i < 15; i++) {
+          const q = generateQuizQuestion(id, lv, 0);
+          const texts = q.options.map((o) => String(textOf(o)));
+          expect(texts).toHaveLength(4);
+          expect(new Set(texts).size).toBe(4);
+        }
       }
     }
   });
