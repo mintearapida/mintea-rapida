@@ -4,16 +4,106 @@
     "title": "Călătorie prin sistemul solar",
     "text": "Dacă am putea pleca într-o călătorie cu o navă spațială rapidă, prima oprire ar fi Soarele, inima sistemului nostru solar. Soarele este o minge uriașă de gaze fierbinți, atât de mare încât în el ar încăpea peste un milion de planete de mărimea Pământului. Lumina și căldura lui fac posibilă viața pe planeta noastră, iar energia lui se produce prin reacții nucleare, la temperaturi de milioane de grade. După o privire de departe, pentru că apropierea ar fi fatală, am porni spre prima planetă: Mercur. Mercur este mică, stâncoasă și plină de cratere, la fel ca Luna, și este atât de aproape de Soare, încât ziua acolo este topită de căldură, iar noaptea, un ger cumplit. Următoarea oprire, Venus, este acoperită de nori groși de acid și are cea mai înăbușitoare atmosferă din tot sistemul solar: presiunea acolo te-ar strivi într-o clipă, iar temperatura ajunge la patru sute de grade. Venus este, paradoxal, cea mai strălucitoare planetă de pe cerul nostru, văzută cu ochiul liber seara sau dimineața. A treia planetă este casa noastră, Pământul, singura cu apă lichidă, aer respirabil și viață din belșug. Mai departe, Marte, planeta roșie, ne așteaptă cu deșerturi de oxid de fier și cu doi pitici munți giganți. Oamenii de știință deja pregătesc misiuni cu echipaje umane acolo, iar copiii de astăzi ar putea fi primii exploratori ai planetei roșii. Dincolo de Marte, începe regatul giganților: Jupiter, cea mai mare planetă, are un vârtej roșu uriaș, o furtună care durează de secole întregi, și cel puțin nouăzeci de luni. Saturn ne întâmpină cu inelele sale minunate, făcute din miliarde de bucăți de gheață și piatră, care strălucesc în lumina Soarelui. Uranus zboară culcată pe o parte, ca o bilă care se rostogolește pe orbita ei, iar Neptun, ultima planetă mare, are cele mai puternice vânturi din sistemul solar, mai rapide decât orice uragan de pe Pământ. Departe, la marginea sistemului, Pluto stă pitită în întuneric, o lume mică de gheață, reînscăunată în rândul planetelor pitice. Călătoria aceasta imaginară ne arată ce norocoși suntem să trăim pe Pământ și cât de multe mai avem de descoperit deasupra capetelor noastre. Dincolo de planete, sistemul solar mai ascunde și alte comori: asteroizii, pietre uriașe care plutesc între Marte și Jupiter, și cometele, bile de gheață și praf cu cozi strălucitoare, care vizitează Soarele o dată la câteva zeci sau sute de ani. Când o cometă se apropie, Soarele îi încălzește coada și o face vizibilă pe cerul nopții, spre bucuria astronomilor amatori. Din când în când, mici bucăți de stâncă și fier, numite meteoriți, cad pe Pământ, lăsând cratere sau, mai des, oferind o stea căzătoare celor care privesc cerul la momentul potrivit. Oamenii au trimis deja mesageri în spațiu: sondele Voyager 1 și 2, lansate în 1977, au părăsit chiar și sistemul solar și trimit semnale către Pământ de peste patruzeci de ani. Pe Marte, roboți precum Perseverance caută urme de viață microbiană și adună mostre de rocă pentru viitoarele misiuni umane. Pentru a deveni astronaut, un copil de astăzi are nevoie de multe lucruri: sănătate de fier, cunoștințe solide de matematică și fizică, curaj și ani întregi de antrenament, inclusiv învățarea de a trăi în condiții de imponderabilitate. Privind cerul înstelat într-o seară senină, îți poți imagina că fiecare punct de lumină este un soare al altui sistem, poate cu planetele lui, poate cu povești pe care nu le-am auzit încă. Universul este mare, răbdător și plin de mistere care așteaptă generația ta.",
     "questions": [
-      {"q": "Ce este Soarele?", "options": ["O minge uriașă de gaze fierbinți", "O planetă de piatră", "Un nor mare", "O cometă"], "answer": 0},
-      {"q": "Cum este Mercur?", "options": ["Mică, stâncoasă și plină de cratere", "Mare și cu inele", "Acoperită de oceane", "Verde de vegetație"], "answer": 0},
-      {"q": "De ce este Venus neprimitoare?", "options": ["Norii de acid, presiunea și căldura de 400 de grade", "Are prea multă apă", "E prea departe de Soare", "Ninge continuu"], "answer": 0},
-      {"q": "De ce se vede Venus strălucitor pe cer?", "options": ["Este cea mai strălucitoare planetă văzută cu ochiul liber", "E cea mai mare", "E cea mai apropiată de Lună", "Arde ca un foc"], "answer": 0},
-      {"q": "Ce are Marte special?", "options": ["Deșerturi de oxid de fier și doi munți giganți", "Oceane adânci", "Inele de aur", "Păduri tropicale"], "answer": 0},
-      {"q": "Cât durează furtuna de pe Jupiter?", "options": ["De secole întregi", "O oră", "O zi", "Un minut"], "answer": 0},
-      {"q": "Din ce sunt făcute inelele lui Saturn?", "options": ["Din gheață și piatră", "Din aur", "Din nori", "Din fier topit"], "answer": 0},
-      {"q": "Cum zboară Uranus?", "options": ["Culcată pe o parte", "Dreaptă, ca Pământul", "Cu susul în jos", "În spirală"], "answer": 0},
-      {"q": "Ce vânturi are Neptun?", "options": ["Cele mai puternice din sistemul solar", "Deloc", "Doar brize ușoare", "Vânturi de primăvară"], "answer": 0},
-      {"q": "Cum este clasificată astăzi Pluto?", "options": ["Planetă pitică", "Stea", "Asteroid mare", "Satelit al Pământului"], "answer": 0}
+      {
+        "q": "Ce este Soarele?",
+        "options": [
+          "Un nor mare",
+          "O cometă",
+          "O planetă de piatră",
+          "O minge uriașă de gaze fierbinți"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cum este Mercur?",
+        "options": [
+          "Mică, stâncoasă și plină de cratere",
+          "Acoperită de oceane",
+          "Verde de vegetație",
+          "Mare și cu inele"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "De ce este Venus neprimitoare?",
+        "options": [
+          "Ninge continuu",
+          "E prea departe de Soare",
+          "Are prea multă apă",
+          "Norii de acid, presiunea și căldura de 400 de grade"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "De ce se vede Venus strălucitor pe cer?",
+        "options": [
+          "Arde ca un foc",
+          "E cea mai mare",
+          "Este cea mai strălucitoare planetă văzută cu ochiul liber",
+          "E cea mai apropiată de Lună"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce are Marte special?",
+        "options": [
+          "Păduri tropicale",
+          "Inele de aur",
+          "Deșerturi de oxid de fier și doi munți giganți",
+          "Oceane adânci"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cât durează furtuna de pe Jupiter?",
+        "options": [
+          "De secole întregi",
+          "O zi",
+          "Un minut",
+          "O oră"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Din ce sunt făcute inelele lui Saturn?",
+        "options": [
+          "Din fier topit",
+          "Din nori",
+          "Din gheață și piatră",
+          "Din aur"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum zboară Uranus?",
+        "options": [
+          "Cu susul în jos",
+          "Culcată pe o parte",
+          "În spirală",
+          "Dreaptă, ca Pământul"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce vânturi are Neptun?",
+        "options": [
+          "Vânturi de primăvară",
+          "Cele mai puternice din sistemul solar",
+          "Doar brize ușoare",
+          "Deloc"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum este clasificată astăzi Pluto?",
+        "options": [
+          "Asteroid mare",
+          "Stea",
+          "Satelit al Pământului",
+          "Planetă pitică"
+        ],
+        "answer": 3
+      }
     ]
   },
   {
@@ -21,16 +111,106 @@
     "title": "Misterul Marii Piramide de la Giza",
     "text": "De mai bine de patru mii cinci sute de ani, pe malul Nilului, se înalță o construcție care lasă cu gura căscată oamenii de știință: Marea Piramidă a lui Keops. Ea are aproape o sută patruzeci și șapte de metri înălțime, cât un bloc cu patruzeci de etaje, și a fost cel mai înalt edificiu din lume timp de peste trei milenii. A fost construită din aproximativ două milioane trei sute de mii de blocuri de piatră, fiecare cântărind câteva tone, iar unele blocuri de granit, aduse de la sute de kilometri depărtare, cântăresc chiar și optzeci de tone. Cum au reușit egiptenii antici, fără camioane, fără macarale și fără electricitate, rămâne o întrebare care a născut sute de teorii. Cea mai acceptată explicație este că au folosit rampe lungi de lut și nisip, pe care trăgeau blocurile cu sănii, udate în față pentru a reduce frecarea, și o armată de muncitori bine organizați. Săpăturile au arătat că muncitorii nu erau sclavi, ci oameni liberi, plătiți și hrăniți, organizați în echipe care concurau între ele, cu nume precum „Prietenii lui Keops”. Piramida are trei camere interioare, legate prin tuneluri înguste, iar înăuntru nu a fost găsit niciun tezaur, pentru că mormintele au fost jefuite încă din antichitate. Uimitor este și faptul că laturile piramidei sunt aliniate aproape perfect cu direcțiile nord-sud-est-vest, iar dimensiunile sale repetă, în unități de măsură vechi, distanțe astronomice. Unii cercetători cred că piramida a servit și ca observator astronomic, prin tunelurile care privesc anumite stele. Astăzi, piramida face parte din cele șapte minuni ale lumii antice și este singura care mai stă în picioare. Turiștii care o privesc la răsărit, când soarele îi luminează vârful, înțeleg de ce egiptenii o numeau „meridianul luminii”. Misterul ei nu s-a epuizat: fiecare generație de cercetători descoperă detalii noi, care sporesc admirația față de îndemânarea și viziunea oamenilor de demult. Poate că tocmai în aceasta stă farmecul Marii Piramide: ea ne dovedește că răbdarea și munca organizată pot învinge timpul. Marea Piramidă nu este singură: lângă ea stă Sfinxul, cu trup de leu și chip de om, cioplit direct din stânca platoului, păzitor tăcut al complexului de milenii. În apropiere se află și piramida în trepte a lui Djoser, cea mai veche construcție de piatră din lume. Blocurile erau extrase din carierele de pe platou, despărțind piatra cu dalte de lemn umezite și pene de lemn care se umflau la apă, o metodă ingenioasă. De curând, oamenii de știință au folosit particule cosmice, numiți muoni, ca să vadă în interiorul piramidei fără să sape și au descoperit o cameră uriașă ascunsă, despre care nimeni nu știa nimic. Săpăturile au scos la lumină și orașele muncitorilor, cu brutării, băi și chiar spitale, dovadă că proiectul era o adevărată întreprindere națională. Unii cercetători leagă poziția piramidelor de centura constelației Orion, dar teoria rămâne dezbătută. Ceea ce este cert este altceva: timp de mii de ani, fiecare piatră a fost pusă la locul ei de mâini omenești, cu o precizie care astăzi ne obligă la smerenie. Vizitând platoul de la Giza la apus, când umbrele se lungesc peste nisip, înțelegi de ce egiptenii creau lucruri eterne: voiau să vorbească viitorului. Și, iată, ne vorbesc și nouă, peste patru milenii și jumătate. Ele rămân cele mai luminoase lecții de istorie pe care piatra le poate preda celor care știu să privească.",
     "questions": [
-      {"q": "Cât de veche este Marea Piramidă?", "options": ["Peste 4500 de ani", "O sută de ani", "Un milion de ani", "De ieri"], "answer": 0},
-      {"q": "Cât de înaltă este piramida?", "options": ["Aproape 147 de metri", "10 metri", "1000 de metri", "50 de metri"], "answer": 0},
-      {"q": "Câte blocuri de piatră are?", "options": ["Aproximativ 2,3 milioane", "O mie", "O sută", "Un milion de miliarde"], "answer": 0},
-      {"q": "Cum trăgeau egiptenii blocurile?", "options": ["Cu sănii pe rampe, udate pentru mai puțină frecare", "Cu elicoptere", "Cu trenuri", "Le aruncau de sus"], "answer": 0},
-      {"q": "Cine erau muncitorii?", "options": ["Oameni liberi, plătiți și organizați", "Doar sclavi", "Copii", "Străinii capturați"], "answer": 0},
-      {"q": "Ce s-a găsit în camerele piramidei?", "options": ["Niciun tezaur, mormintele fuseseră jefuite", "Aur și bijuterii", "Cărți vechi", "Mâncare"], "answer": 0},
-      {"q": "Cum sunt orientate laturile piramidei?", "options": ["Aproape perfect nord-sud-est-vest", "La întâmplare", "Spre mare", "Spre lună"], "answer": 0},
-      {"q": "Ce cred unii cercetători despre piramidă?", "options": ["Că a servit și ca observator astronomic", "Că era o fabrică", "Că era un ștrand", "Că era o școală"], "answer": 0},
-      {"q": "Ce statut are piramida astăzi?", "options": ["Este singura minune antică rămasă în picioare", "Este distrusă", "Este un mall", "Este o peșteră"], "answer": 0},
-      {"q": "Care este farmecul piramidei?", "options": ["Dovedește că munca organizată învinge timpul", "Are mult aur", "Este ușor de construit", "Este colorată"], "answer": 0}
+      {
+        "q": "Cât de veche este Marea Piramidă?",
+        "options": [
+          "Peste 4500 de ani",
+          "O sută de ani",
+          "Un milion de ani",
+          "De ieri"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cât de înaltă este piramida?",
+        "options": [
+          "Aproape 147 de metri",
+          "10 metri",
+          "50 de metri",
+          "1000 de metri"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Câte blocuri de piatră are?",
+        "options": [
+          "O sută",
+          "Aproximativ 2,3 milioane",
+          "Un milion de miliarde",
+          "O mie"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum trăgeau egiptenii blocurile?",
+        "options": [
+          "Cu sănii pe rampe, udate pentru mai puțină frecare",
+          "Cu trenuri",
+          "Cu elicoptere",
+          "Le aruncau de sus"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cine erau muncitorii?",
+        "options": [
+          "Doar sclavi",
+          "Oameni liberi, plătiți și organizați",
+          "Străinii capturați",
+          "Copii"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce s-a găsit în camerele piramidei?",
+        "options": [
+          "Aur și bijuterii",
+          "Niciun tezaur, mormintele fuseseră jefuite",
+          "Mâncare",
+          "Cărți vechi"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum sunt orientate laturile piramidei?",
+        "options": [
+          "Aproape perfect nord-sud-est-vest",
+          "Spre lună",
+          "La întâmplare",
+          "Spre mare"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce cred unii cercetători despre piramidă?",
+        "options": [
+          "Că era un ștrand",
+          "Că era o fabrică",
+          "Că era o școală",
+          "Că a servit și ca observator astronomic"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce statut are piramida astăzi?",
+        "options": [
+          "Este distrusă",
+          "Este o peșteră",
+          "Este singura minune antică rămasă în picioare",
+          "Este un mall"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Care este farmecul piramidei?",
+        "options": [
+          "Este ușor de construit",
+          "Dovedește că munca organizată învinge timpul",
+          "Are mult aur",
+          "Este colorată"
+        ],
+        "answer": 1
+      }
     ]
   },
   {
@@ -38,16 +218,106 @@
     "title": "Regii Carpaților: urșii și lupii",
     "text": "În pădurile dese ale Carpaților trăiesc cele mai mari animale sălbatice ale Europei: ursul brun și lupul. Ursul brun poate cântări și trei sute de kilograme, iar când se ridică în două picioare, depășește cu ușurință înălțimea unui om. Deși pare greoi, ursul aleargă mai repede decât un om, urcă în copaci când este pui și înoată excelent. El este omnivor: mănâncă fructe de pădure, miere, insecte, rădăcini, dar și pește sau animale mici. Toamna, ursul intră într-o luptă cu timpul: trebuie să acumuleze grăsime pentru hibernare, o somn lungă de iarnă în bârlog, în care inima îi bate foarte încet. În acest răstimp, femela naște pui mici și orbi, pe care îi hrănește cu lapte, iar primăvara îi scoate afară ca pe niște jucării vii. Lupul, în schimb, este vânătorul perfect al pădurii. Trăiește în haite bine organizate, conduse de o pereche dominantă, și vânează în echipă: unii lupi mână turma, alții așteaptă în ambuscadă. Comunicarea lor este bogată: urlă pentru a se reuni, își vorbesc prin priviri și prin poziția cozii. Un singur lup poate mânca zece kilograme de carne la o masă, dar poate rezista și zile întregi fără hrană. Contrar poveștilor înfricoșătoare, lupii evită oamenii și atacă extrem de rar, doar când sunt răniți sau alungați din teritoriu. Ambele animale sunt protejate prin lege în România, pentru că ele țin echilibrul pădurii: urșii împrăștie semințele fructelor, iar lupii mențin sănătoase turmele de cerbi, vânând animalele slabe. Conflictele apar când oamenii intră tot mai adânc în pădure sau lasă gunoaie care atrag animalele spre sate. Soluția nu este alungarea lor, ci respectarea spațiului lor și folosirea coșurilor de gunoi închise. O pădure cu urși și lupi este o pădure sănătoasă, iar întâlnirea cu aceste animale, de la distanță și în tăcere, rămâne o emoție pe care niciun parc de distracții nu o poate oferi. Carpații noștri se numără printre puținele locuri din Europa unde aceste creaturi mai trăiesc cu adevărat libere. România are una dintre cele mai mari populații de urși bruni din Europa, iar munții noștri sunt unul dintre ultimele refugii ale lupului european. Simțul mirosului ursului este de peste o sută de ori mai puternic decât al câinelui, motiv pentru care un urs poate mirosi hrana de la kilometri depărtare. Lupii, la rândul lor, au o auzire uimitoare și pot urla astfel încât mesajul lor să ajungă la zece kilometri distanță. Legenda spune că Romulus și Remus, întemeietorii Romei, au fost crescuți de o lupoaică, imagine care a rămas simbolul puterii și al grijii materne în multe culturi. În ultimii ani, turismul de observare a urșilor s-a dezvoltat responsabil: turiștii stau în observatoare ascunse, la distanță de siguranță, și admiră animalele fără a le deranja. Dacă te întâlnești vreodată cu un urs în pădure, regulile sunt clare: nu alerga, nu îi întoarce spatele, vorbește încet și retrage-te încet, mărind distanța. Ursul va prefera aproape mereu să plece singur. Un alt locatar discret al pădurii este râsul, cel mai mare pisic sălbatic din Europa, greu de zărit, care vânează în tăcere la crepuscul. Pădurea este o casă comună, iar noi, oamenii, avem datoria de a-i respecta regulile: liniștea, spațiul și libertatea locatarilor ei. O țară cu urși și lupi este o țară vie, iar întâlnirea cu sălbăticia, chiar și de departe, ne aduce aminte de unde venim.",
     "questions": [
-      {"q": "Cât poate cântări un urs brun?", "options": ["Chiar și 300 de kilograme", "10 kilograme", "O tonă", "500 de grame"], "answer": 0},
-      {"q": "Ce mănâncă ursul?", "options": ["Tot: fructe, miere, insecte, pește", "Doar iarbă", "Doar pește", "Doar miere"], "answer": 0},
-      {"q": "Ce este hibernarea?", "options": ["O somn lung de iarnă cu inima care bate încet", "O plimbare", "O vânătoare", "Un dans"], "answer": 0},
-      {"q": "Cum se nasc puii de urs?", "options": ["Mici și orbi, în bârlog", "Mari și autonomi", "În copaci", "În apă"], "answer": 0},
-      {"q": "Cum vânează lupii?", "options": ["În haite, cu roluri precise", "Fiecare pentru el", "Doar noaptea, singuri", "Nu vânează"], "answer": 0},
-      {"q": "Cum comunică lupii?", "options": ["Prin urlat, priviri și poziția cozii", "Prin scrisori", "Prin dans", "Prin telefoane"], "answer": 0},
-      {"q": "Cât mănâncă un lup la o masă?", "options": ["Până la zece kilograme de carne", "Un kilogram", "O sută de kilograme", "Doar fructe"], "answer": 0},
-      {"q": "Cum se comportă lupii față de oameni?", "options": ["Îi evită și atacă extrem de rar", "Îi caută mereu", "Sunt prietenoși din start", "Îi hrănesc"], "answer": 0},
-      {"q": "Cum țin animalele echilibrul pădurii?", "options": ["Urșii împrăștie semințe, lupii vânează animalele slabe", "Dorm toată ziua", "Mănâncă tot", "Sapă tuneluri"], "answer": 0},
-      {"q": "Care este soluția conflictelor cu animalele?", "options": ["Respectarea spațiului lor și gunoiul închis", "Alungarea lor definitivă", "Hrănirea lor cu mâna", "Tăierea pădurilor"], "answer": 0}
+      {
+        "q": "Cât poate cântări un urs brun?",
+        "options": [
+          "10 kilograme",
+          "Chiar și 300 de kilograme",
+          "O tonă",
+          "500 de grame"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce mănâncă ursul?",
+        "options": [
+          "Tot: fructe, miere, insecte, pește",
+          "Doar iarbă",
+          "Doar miere",
+          "Doar pește"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce este hibernarea?",
+        "options": [
+          "O vânătoare",
+          "Un dans",
+          "O somn lung de iarnă cu inima care bate încet",
+          "O plimbare"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum se nasc puii de urs?",
+        "options": [
+          "În copaci",
+          "În apă",
+          "Mari și autonomi",
+          "Mici și orbi, în bârlog"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cum vânează lupii?",
+        "options": [
+          "Nu vânează",
+          "Doar noaptea, singuri",
+          "În haite, cu roluri precise",
+          "Fiecare pentru el"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum comunică lupii?",
+        "options": [
+          "Prin dans",
+          "Prin urlat, priviri și poziția cozii",
+          "Prin scrisori",
+          "Prin telefoane"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cât mănâncă un lup la o masă?",
+        "options": [
+          "Până la zece kilograme de carne",
+          "Doar fructe",
+          "Un kilogram",
+          "O sută de kilograme"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum se comportă lupii față de oameni?",
+        "options": [
+          "Îi evită și atacă extrem de rar",
+          "Sunt prietenoși din start",
+          "Îi caută mereu",
+          "Îi hrănesc"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum țin animalele echilibrul pădurii?",
+        "options": [
+          "Sapă tuneluri",
+          "Dorm toată ziua",
+          "Mănâncă tot",
+          "Urșii împrăștie semințe, lupii vânează animalele slabe"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Care este soluția conflictelor cu animalele?",
+        "options": [
+          "Hrănirea lor cu mâna",
+          "Tăierea pădurilor",
+          "Alungarea lor definitivă",
+          "Respectarea spațiului lor și gunoiul închis"
+        ],
+        "answer": 3
+      }
     ]
   },
   {
@@ -55,16 +325,106 @@
     "title": "Cum călătorește un mesaj prin internet",
     "text": "Când trimiți un mesaj unui prieten, acesta ajunge la el într-o fracțiune de secundă, chiar dacă prietenul se află în celălalt capăt al lumii. Cum reușește internetul această magie? Secretul constă în modul în care informația este împărțită și transportată. Mesajul tău nu călătorește ca un porumbel voiajor, ci este tăiat în bucăți mici, numite pachete de date. Fiecare pachet primește adresa expeditorului și a destinatarului, exact ca un plic poștal, și pornește la drum independent. Drumul lor trece prin cabluri subțiri de sticlă, numite fibră optică, prin care informația circulă sub formă de lumină, cu viteza apropiată de cea a luminii. Aceste cabluri sunt îngropate sub pământ, trec pe sub oceane și înconjoară planeta, formând o rețea uriașă, invizibilă ochiului. Când un cablu se rupe, de exemplu sub mare, pachetele ocolesc obstacolul pe alte drumuri, așa cum o mașină se abate de la un drum blocat. La capetele rețelei se află centre de date, adevărate fabrici de calculatoare, care țin minte site-urile, fotografiile și filmele lumii întregi. Aceste centre consumă multă energie electrică și trebuie răcite permanent, pentru că motoarele lor se încing. Wi-Fi-ul din casă este doar ultima bucată a drumului: el leagă telefonul tău, prin unde radio, de router, care la rândul lui este legat la rețeaua globală. Interesant este că nimeni nu controlează internetul în întregime: el funcționează după reguli comune, numite protocoale, la care au convenit toate țările. Viteza cu care se mișcă datele depinde de calitatea cablurilor și de distanță, motiv pentru care unele pagini se deschid mai greu. Internetul este, așadar, cea mai mare construcție făcută vreodată de oameni împreună, o rețea de drumuri de lumină care a schimbat felul în care învățăm, muncim și ne jucăm. Istoria internetului a început în anul 1969, când patru calculatoare din America au fost legate între ele într-o rețea numită ARPANET, creată pentru cercetare și apărare. Primul mesaj trimis vreodată trebuia să fie cuvântul „login”, dar rețeaua s-a blocat după primele două litere: „lo”. Așa a început aventura comunicațiilor digitale! În 1989, un cercetător britanic, Tim Berners-Lee, a inventat World Wide Web-ul, adică paginile de internet pe care le deschizi cu un clic, iar primul site din lume a explicat chiar el ce este web-ul. De atunci, totul a mers fulgerător: email-ul a înlocuit scrisorile, mesageriile instant au înlocuit telefoanele fixe, iar fotografiile au devenit digitale. Astăzi, cablurile de fibră optică de sub oceane au o lungime cumulată de peste un milion de kilometri. Cu internetul vin însă și responsabilități: parolele trebuie ținute secrete, mesajele de la necunoscuți pot fi capcane, numite phishing, iar timpul petrecut în fața ecranului trebuie echilibrat cu mișcare și joacă afară. Regula de aur este simplă: nu spune niciodată online ce nu ai spune unui străin pe stradă. Folosit cu cap, internetul este cel mai mare bibliotecar, cel mai rapid poștaș și cel mai răbdător profesor din lume. În plus, el îi unește pe copiii din toată lumea: un elev din România poate face echipă la un proiect cu unul din Japonia sau din Brazilia, schimbând idei în timp real. Rețeaua aceasta invizibilă a făcut lumea mai mică și mai prietenoasă. Folosit cu înțelepciune, internetul rămâne cea mai valoroasă invenție a timpurilor noastre, la îndemâna oricui are un dispozitiv și o idee bună. Tehnologia se schimbă de la an la an, dar dorința oamenilor de a comunica rămâne la fel de veche ca vorbirea.",
     "questions": [
-      {"q": "Cum este împărțit mesajul trimis?", "options": ["În pachete de date mici", "În litere mari", "În cuvinte colorate", "Nu se împarte"], "answer": 0},
-      {"q": "Ce au pachetele de date?", "options": ["Adresa expeditorului și a destinatarului", "Doar fotografii", "Doar sunet", "Nimic"], "answer": 0},
-      {"q": "Prin ce circulă informația pe distanțe mari?", "options": ["Prin fibră optică, sub formă de lumină", "Prin porumbei", "Prin apă de ploaie", "Prin fum"], "answer": 0},
-      {"q": "Unde trec cablurile de internet?", "options": ["Sub pământ și pe sub oceane", "Doar prin aer", "Prin copaci", "Prin tuneluri de tren"], "answer": 0},
-      {"q": "Ce se întâmplă dacă un cablu se rupe?", "options": ["Pachetele ocolesc pe alte drumuri", "Internetul se oprește definitiv", "Se repară singur instant", "Mesajul se șterge"], "answer": 0},
-      {"q": "Ce sunt centrele de date?", "options": ["Fabrici de calculatoare care păstrează informațiile", "Biblioteci de hârtie", "Școli", "Parcuri"], "answer": 0},
-      {"q": "De ce trebuie răcite centrele de date?", "options": ["Pentru că motoarele se încing", "Pentru că plouă", "Pentru decor", "Ca să economisească apă"], "answer": 0},
-      {"q": "Ce face Wi-Fi-ul?", "options": ["Leagă telefonul de router prin unde radio", "Face cafea", "Încarcă bateria", "Spală haine"], "answer": 0},
-      {"q": "Cine controlează internetul în întregime?", "options": ["Nimeni, funcționează după reguli comune", "Un singur rege", "O firmă de jucării", "Poliția"], "answer": 0},
-      {"q": "Ce este internetul, la scară mare?", "options": ["Cea mai mare construcție făcută de oameni împreună", "Un munte", "Un ocean", "Un oraș"], "answer": 0}
+      {
+        "q": "Cum este împărțit mesajul trimis?",
+        "options": [
+          "În pachete de date mici",
+          "În cuvinte colorate",
+          "În litere mari",
+          "Nu se împarte"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce au pachetele de date?",
+        "options": [
+          "Doar sunet",
+          "Adresa expeditorului și a destinatarului",
+          "Nimic",
+          "Doar fotografii"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Prin ce circulă informația pe distanțe mari?",
+        "options": [
+          "Prin fibră optică, sub formă de lumină",
+          "Prin apă de ploaie",
+          "Prin fum",
+          "Prin porumbei"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Unde trec cablurile de internet?",
+        "options": [
+          "Doar prin aer",
+          "Prin copaci",
+          "Sub pământ și pe sub oceane",
+          "Prin tuneluri de tren"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce se întâmplă dacă un cablu se rupe?",
+        "options": [
+          "Pachetele ocolesc pe alte drumuri",
+          "Internetul se oprește definitiv",
+          "Mesajul se șterge",
+          "Se repară singur instant"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce sunt centrele de date?",
+        "options": [
+          "Biblioteci de hârtie",
+          "Parcuri",
+          "Fabrici de calculatoare care păstrează informațiile",
+          "Școli"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "De ce trebuie răcite centrele de date?",
+        "options": [
+          "Pentru că motoarele se încing",
+          "Pentru că plouă",
+          "Pentru decor",
+          "Ca să economisească apă"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce face Wi-Fi-ul?",
+        "options": [
+          "Spală haine",
+          "Încarcă bateria",
+          "Face cafea",
+          "Leagă telefonul de router prin unde radio"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cine controlează internetul în întregime?",
+        "options": [
+          "O firmă de jucării",
+          "Poliția",
+          "Nimeni, funcționează după reguli comune",
+          "Un singur rege"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce este internetul, la scară mare?",
+        "options": [
+          "Un munte",
+          "Un ocean",
+          "Cea mai mare construcție făcută de oameni împreună",
+          "Un oraș"
+        ],
+        "answer": 2
+      }
     ]
   },
   {
@@ -72,16 +432,106 @@
     "title": "Inima, motorul care nu se odihnește",
     "text": "Într-o viață de om, inima bate de aproximativ două miliarde și jumătate de ori, fără să ceară niciodată vacanță. Ea este un mușchi de mărimea pumnului tău, așezat în piept, ușor spre stânga, și lucrează ca o pompă dublă: partea dreaptă trimite sângele murdar de dioxid de carbon spre plămâni, iar partea stângă pompează sângele curat, bogat în oxigen, spre tot corpul. Inima are patru camere: două atrii, care primesc sângele, și doi ventriculi, care îl împing afară. La fiecare bătaie, valvele inimii se deschid și se închid exact ca niște uși bine unse, făcând sunetul acela pe care medicul îl ascultă cu stetoscopul: „tum-tum, tum-tum”. Un om adult are în corp aproximativ cinci litri de sânge, care fac un circuit complet în mai puțin de un minut. Sângele nu este doar un lichid roșu: el poartă oxigenul la celule, adună gunoaiele pentru a le elimina, luptă cu microbii prin globulele albe și închide rănile cu ajutorul trombocitelor. Vasele prin care curge sângele se numesc artere, dacă duc sângele de la inimă spre corp, și vene, dacă îl aduc înapoi. Dacă ai pune cap la cap toate vasele de sânge dintr-un om, ai obține un lanț lung de peste nouăzeci de mii de kilometri, de două ori înconjurul Pământului! Inima bate mai repede când alergi, când emoțiile o iau razna sau când ești speriat, pentru că mușchii au nevoie de mai mult oxigen. Sportul regulat, somnul liniștit și mâncarea sănătoasă o țin puternică, în vreme ce zahărul în exces, fumul și mișcarea lipsă o obosesc. Interesant este că inima are propriul ei sistem electric: ea ar bate chiar și fără ajutorul creierului, ceea ce o face cu adevărat un motor miraculos. De aceea, medicii spun că grija de inima ta, încă de mic, este cel mai bun cadou pentru bătrânețe. Inima unui nou-născut bate de aproape o sută douăzeci de ori pe minut, de două ori mai repede decât a unui adult, pentru că bebelușii au atât de multe de învățat despre lume. Inima unei balene albastre este atât de mare încât un copil ar putea încăpea în ea, iar a colibriului bate de peste o mie de ori pe minut. Prima operație de transplant de inimă din istorie a fost făcută în 1967, în Africa de Sud, de medicul Christiaan Barnard, un moment care a schimbat medicina pentru totdeauna. Astăzi, medicii pot repara inimi chiar și la copii născuți cu malformații, folosind operații uluitor de fine. Dacă cineva de lângă tine leșină și nu mai respiră, poți ajuta până vine ambulanța: suni la 112 și apeși ferm, cu palmele suprapuse, în centrul pieptului, de două ori pe secundă, pe ritmul melodiei „Staying Alive”. Râsul însuși face bine inimii, la fel ca mersul pe jos, joaca afară și dormitul la timp. Mâncărurile prietenoase cu inima sunt peștele, legumele, fructele, nucile și uleiul de măsline, în vreme ce dulciurile în exces o obosesc. Un vechi proverb spune că „inima este regele corpului”: câtă vreme ea bate, toate celelalte lucrează împreună. Ascult-o uneori cum bate în pieptul tău — este cel mai vechi sunet din viața ta, prezent dinainte de a te fi născut. Medicii recomandă ca măcar o oră pe zi să fie dedicată mișcării și jocului afară, pentru că inima iubește să fie pusă la treabă, nu cruțată peste măsură.",
     "questions": [
-      {"q": "De câte ori bate inima într-o viață?", "options": ["Aproximativ 2,5 miliarde de ori", "De o mie de ori", "De un milion de ori", "Încontinuu fără număr"], "answer": 0},
-      {"q": "Ce face partea dreaptă a inimii?", "options": ["Trimite sângele spre plămâni", "Trimite sângele la picioare", "Face aer", "Produce lapte"], "answer": 0},
-      {"q": "Câte camere are inima?", "options": ["Patru", "Două", "Șase", "Una"], "answer": 0},
-      {"q": "Ce fac valvele inimii?", "options": ["Se deschid și se închid ca niște uși", "Bat tobe", "Produc sânge", "Se dizolvă"], "answer": 0},
-      {"q": "Cât sânge are un om adult?", "options": ["Aproximativ cinci litri", "Un litru", "O sută de litri", "O jumătate de litru"], "answer": 0},
-      {"q": "Ce poartă sângele în corp?", "options": ["Oxigen, substanțe de apărare și ajutor la vindecare", "Doar apă", "Doar zahăr", "Aer cald"], "answer": 0},
-      {"q": "Cum se numesc vasele care duc sângele de la inimă?", "options": ["Artere", "Vene", "Nervi", "Oase"], "answer": 0},
-      {"q": "Când bate inima mai repede?", "options": ["Când alergi sau ești emoționat", "Când dormi", "Când citești calm", "Când e liniște"], "answer": 0},
-      {"q": "Ce ține inima puternică?", "options": ["Sportul, somnul și mâncarea sănătoasă", "Zahărul mult", "Statul în pat", "Fumul"], "answer": 0},
-      {"q": "Ce este special la sistemul electric al inimii?", "options": ["Ar bate chiar și fără ajutorul creierului", "Se oprește noaptea", "Are nevoie de baterii", "Depinde de ficat"], "answer": 0}
+      {
+        "q": "De câte ori bate inima într-o viață?",
+        "options": [
+          "Încontinuu fără număr",
+          "De un milion de ori",
+          "Aproximativ 2,5 miliarde de ori",
+          "De o mie de ori"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce face partea dreaptă a inimii?",
+        "options": [
+          "Trimite sângele la picioare",
+          "Produce lapte",
+          "Trimite sângele spre plămâni",
+          "Face aer"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Câte camere are inima?",
+        "options": [
+          "Două",
+          "Patru",
+          "Una",
+          "Șase"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce fac valvele inimii?",
+        "options": [
+          "Bat tobe",
+          "Produc sânge",
+          "Se deschid și se închid ca niște uși",
+          "Se dizolvă"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cât sânge are un om adult?",
+        "options": [
+          "O jumătate de litru",
+          "Aproximativ cinci litri",
+          "O sută de litri",
+          "Un litru"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce poartă sângele în corp?",
+        "options": [
+          "Doar zahăr",
+          "Doar apă",
+          "Oxigen, substanțe de apărare și ajutor la vindecare",
+          "Aer cald"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum se numesc vasele care duc sângele de la inimă?",
+        "options": [
+          "Vene",
+          "Artere",
+          "Oase",
+          "Nervi"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Când bate inima mai repede?",
+        "options": [
+          "Când alergi sau ești emoționat",
+          "Când dormi",
+          "Când citești calm",
+          "Când e liniște"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce ține inima puternică?",
+        "options": [
+          "Zahărul mult",
+          "Statul în pat",
+          "Sportul, somnul și mâncarea sănătoasă",
+          "Fumul"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce este special la sistemul electric al inimii?",
+        "options": [
+          "Depinde de ficat",
+          "Ar bate chiar și fără ajutorul creierului",
+          "Se oprește noaptea",
+          "Are nevoie de baterii"
+        ],
+        "answer": 1
+      }
     ]
   },
   {
@@ -89,16 +539,106 @@
     "title": "Expediție la Polul Nord",
     "text": "La Polul Nord, nu există uscat, ci doar un ocean acoperit cu un strat gros de gheață, care plutește peste apele înghețate ale Arcticului. Aici, soarele rămâne pe cer șase luni la rând, iar apoi urmează șase luni de întuneric total. Temperaturile pot coborî sub minus patruzeci de grade, iar vântul spulberă zăpada în formă de ceață deasă, care îți ia vederea. În aceste condiții de coșmar, oamenii tot au ajuns: prima expediție care a atins Polul Nord a fost, se pare, cea a americanului Robert Peary, în 1909, deși acest lucru este încă dezbătut de istorici. Călătoria spre pol este o luptă continuă cu frigul, cu oboseala și cu gheața care se mișcă sub picioare. Echipa de exploratori se deplasează cu schiuri și sănii trase de câini sau, astăzi, cu vehicule speciale pe șenile. Gheața mării poate crăpa oricând, deschizând canale de apă neagră, numite leads, peste care se construiesc poduri din scânduri. Sănii cu provizii se pot pierde într-o clipă, iar cortul este singura casă pentru luni de zile. Un pericol uriaș îl reprezintă ursul polar, cel mai mare vânător al ghețurilor, care miroase hrana și de la kilometri depărtare. Exploratorii păstrează mâncarea în containere metalice și fac de gardă prin schimburi, chiar și în viscol. În ciuda greutăților, Polul Nord are un farmec de necontestat: aurora boreală dansează pe cer în nuanțe verzi și violete, lumini pe care niciun ecran nu le poate reda cu adevărat. Astăzi, expedițiile științifice studiază aici schimbările climatice, pentru că gheața arctică se topește văzând cu ochii, iar ceea ce se întâmplă la pol influențează vremea din toată lumea. Unii turiști curajoși ajung astăzi la pol cu nave spărgătoare de gheață, trăind pentru câteva ore visul exploratorilor de altădată. Polul Nord rămâne unul dintre ultimele locuri sălbatice ale planetei, unde omul este doar un musafir trecător. Nu confunda Polul Nord cu Polul Sud: la nord este ocean acoperit de gheață, iar la sud este un continent întreg, Antarctica, acoperit cu un strat de gheață gros de peste două kilometri. Ursul polar, stăpânul nordului, este de fapt un animal marin: înoată zeci de kilometri între ghețuri și vânează foci, folosindu-se de răbdare și de mirosul lui excepțional. Popoarele Inuit trăiesc de milenii în aceste locuri grele, construind igluuri din blocuri de zăpadă, vânând cu harponul și purtând haine din blană care țin cald la cele mai joase temperaturi. Prima încercare faimoasă de a ajunge la pol a fost cea a suedezului Salomon Andrée, în 1897, cu un balon cu hidrogen, o expediție care s-a sfârșit tragic în ghețuri. Abia în 1926, exploratorul Roald Amundsen a survolat polul cu un dirijabil, iar primii oameni care au ajuns cu siguranță pe jos la Polul Nord au fost, se pare, sovieticii, în 1948. Astăzi, navele spărgătoare de gheață deschid drumuri prin sloi, iar turismul curajos aduce câteva sute de vizitatori pe an. Ce se întâmplă la pol nu rămâne la pol: topirea ghețurilor ridică nivelul mării peste tot în lume și schimbă curenții de aer. De aceea, cercetătorii instalează stații meteorologice și studiază gheața cu sateliții. A proteja Arctica înseamnă a proteja casele de pe coastele tuturor continentelor, inclusiv ale noastre. Curajul exploratorilor de altădată ne inspiră și astăzi să prețuim locurile sălbatice rămase pe planetă și să le lăsăm curate celor ce vin după noi.",
     "questions": [
-      {"q": "Ce este la Polul Nord?", "options": ["Un ocean acoperit cu gheață", "Un deșert cald", "Un munte", "O pădure"], "answer": 0},
-      {"q": "Cât stă soarele pe cer la pol?", "options": ["Șase luni la rând", "O oră pe zi", "Două minute", "Niciodată"], "answer": 0},
-      {"q": "Cât de joase pot fi temperaturile?", "options": ["Sub minus 40 de grade", "Zero grade", "Minus un grad", "Plus 10 grade"], "answer": 0},
-      {"q": "Cine a atins Polul Nord în 1909?", "options": ["Robert Peary", "Cristofor Columb", "Nadia Comăneci", "Traian"], "answer": 0},
-      {"q": "Cum se deplasează exploratorii?", "options": ["Cu schiuri, sănii și vehicule pe șenile", "Cu biciclete", "Cu barca cu vâsle", "Pe jos, în sandale"], "answer": 0},
-      {"q": "Ce sunt leads-urile?", "options": ["Canale de apă neagră în gheață", "Stele", "Corturi", "Munți de nisip"], "answer": 0},
-      {"q": "Care este pericolul cu ursul polar?", "options": ["Miroase hrana de la kilometri", "Doarme mult", "E prietenos", "E vegetarian"], "answer": 0},
-      {"q": "Cum își păstrează hrana exploratorii?", "options": ["În containere metalice", "În pungi de plastic", "În buzunar", "Sub pernă"], "answer": 0},
-      {"q": "Ce frumusețe naturală se vede la pol?", "options": ["Aurora boreală", "Curcubeul dublu", "Palmierii", "Florile de cireș"], "answer": 0},
-      {"q": "De ce studiază oamenii de știință Polul Nord?", "options": ["Gheața se topește și influențează clima lumii", "Pentru aur", "Pentru pescuit", "Pentru distracție"], "answer": 0}
+      {
+        "q": "Ce este la Polul Nord?",
+        "options": [
+          "Un ocean acoperit cu gheață",
+          "Un deșert cald",
+          "O pădure",
+          "Un munte"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cât stă soarele pe cer la pol?",
+        "options": [
+          "Șase luni la rând",
+          "Două minute",
+          "O oră pe zi",
+          "Niciodată"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cât de joase pot fi temperaturile?",
+        "options": [
+          "Zero grade",
+          "Minus un grad",
+          "Sub minus 40 de grade",
+          "Plus 10 grade"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cine a atins Polul Nord în 1909?",
+        "options": [
+          "Nadia Comăneci",
+          "Robert Peary",
+          "Traian",
+          "Cristofor Columb"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum se deplasează exploratorii?",
+        "options": [
+          "Cu barca cu vâsle",
+          "Cu schiuri, sănii și vehicule pe șenile",
+          "Cu biciclete",
+          "Pe jos, în sandale"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce sunt leads-urile?",
+        "options": [
+          "Corturi",
+          "Munți de nisip",
+          "Stele",
+          "Canale de apă neagră în gheață"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Care este pericolul cu ursul polar?",
+        "options": [
+          "Miroase hrana de la kilometri",
+          "E prietenos",
+          "E vegetarian",
+          "Doarme mult"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum își păstrează hrana exploratorii?",
+        "options": [
+          "În buzunar",
+          "În containere metalice",
+          "Sub pernă",
+          "În pungi de plastic"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce frumusețe naturală se vede la pol?",
+        "options": [
+          "Aurora boreală",
+          "Palmierii",
+          "Florile de cireș",
+          "Curcubeul dublu"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "De ce studiază oamenii de știință Polul Nord?",
+        "options": [
+          "Pentru pescuit",
+          "Pentru distracție",
+          "Pentru aur",
+          "Gheața se topește și influențează clima lumii"
+        ],
+        "answer": 3
+      }
     ]
   },
   {
@@ -106,16 +646,106 @@
     "title": "Brâncuși și Coloana fără sfârșit",
     "text": "Într-un orășel din Oltenia, la Hobița, s-a născut în 1876 un băiat care avea să schimbe arta lumii: Constantin Brâncuși. Crescut într-o familie de țărani, copilul învățat de mic să cioplească în lemn, meșteșug pe care l-a moștenit de la bunicul lui. Mai târziu, a plecat să studieze arta la Craiova și la București, apoi, în 1904, a pornit pe jos până la Paris, pentru că nu avea bani de tren. La Paris, Brâncuși a revoluționat sculptura: el a lăsat deoparte detaliile realiste și a căutat esența formelor, rotunjind piatra și lemnul în forme simple, care vorbesc direct sufletului. Opera sa cuprinde capodopere precum „Masa tăcerii”, „Poarta sărutului”, „Somnoroasa” sau „Pasărea în văzduh”. Cea mai cunoscută realizare a sa este însă „Coloana fără sfârșit” de la Târgu Jiu, un monument închinat eroilor căzuți în Primul Război Mondial. Coloana are aproape treizeci de metri înălțime și este formată din module romboidale, care se repetă, dând senzația că se ridică la nesfârșit spre cer. Ea simbolizează urcarea sufletului și legătura dintre pământ și cer, o idee la care Brâncuși s-a gândit toată viața. Sculptorul lucra singur, cu mâinile lui, șlefuind piatra până când aceasta căpăta o lucire de oglindă. Brâncuși spunea că „a vedea frumosul în urât este un dar al poeților” și că artistul trebuie să sape ca un miner în sufletul materiei. Când a murit, în 1957, a lăsat moștenire statului francez atelierul său, care poate fi vizitat și astăzi la Paris, lângă Centre Pompidou. În România, ansamblul de la Târgu Jiu, cu aleile, mesele și coloana sa, este loc de pelerinaj pentru iubitorii de artă din toată lumea. Brâncuși a demonstrat că lucrurile simple, făcute cu iubire și răbdare, pot deveni nemuritoare. Un fiu de țăran din Oltenia a devenit, astfel, cel mai mare sculptor al secolului al douăzecilea. Coloana de la Târgu Jiu are șaisprezece module întregi și două jumătăți, iar modulul de bază este tăiat astfel încât să pară o jumătate de romb, care se repetă la infinit. Ansamblul de la Târgu Jiu mai cuprinde „Masa tăcerii”, o masă rotundă din piatră, înconjurată de douăsprezece scaune-cărămidă, și „Poarta sărutului”, cu un sărut desenat în piatră, toate așezate pe o axă care duce spre coloană. Brâncuși a muncit la aceste opere fără plată, pentru comemorarea eroilor din Primul Război Mondial. În atelierul lui de la Paris, păstrat cu grijă, se văd încă uneltele, bucățile de piatră și păsările lui din bronz, care se înalță spre un cer deschis. El a fost un om simplu, care se îmbrăca modest, iubea muzica lăutarilor și spunea că „atunci când nu mai putem ajunge la cer, trebuie să rămânem pe pământ și să-l facem mai frumos”. În România, Muzeul de Artă din Craiova și Casa memorială de la Hobița păstrează amintirea lui vie. Studenți din toată lumea vin să învețe cum gândea el despre formă, iar sculpturile lui se vând la licitații cu sume uriașe. Brâncuși a învățat omenirea că frumosul nu stă în complicație, ci în curățenia formei și în adevărul materialului. Piatra, lemnul și metalul, sub mâinile lui, au devenit poezie. În fiecare an, la Târgu Jiu are loc un festival de artă în aer liber, iar tinerii sculptori îi calcă pe urme, încercând să găsească, la rândul lor, esența lucrurilor. Moștenirea lui Brâncuși este vie, ca o coloană care se înalță mereu.",
     "questions": [
-      {"q": "Unde s-a născut Brâncuși?", "options": ["La Hobița, în Oltenia", "La Paris", "La București, la bloc", "La mare"], "answer": 0},
-      {"q": "Ce meșteșug a învățat de mic?", "options": ["Cioplitul în lemn", "Gătitul", "Cântatul la pian", "Înotul"], "answer": 0},
-      {"q": "Cum a ajuns la Paris?", "options": ["A mers pe jos", "Cu avionul", "Cu vaporul", "Cu racheta"], "answer": 0},
-      {"q": "Ce a făcut Brâncuși în sculptură?", "options": ["A căutat esența formelor simple", "A sculptat doar portrete", "A pictat pereți", "A făcut jucării"], "answer": 0},
-      {"q": "Care este cea mai cunoscută operă a sa?", "options": ["Coloana fără sfârșit", "Mona Lisa", "Turnul Eiffel", "Sfinxul"], "answer": 0},
-      {"q": "Cât de înaltă este Coloana?", "options": ["Aproape 30 de metri", "3 metri", "300 de metri", "Un metru"], "answer": 0},
-      {"q": "Ce simbolizează Coloana?", "options": ["Urcarea sufletului dintre pământ și cer", "O scară de bloc", "Un copac", "Un far maritim"], "answer": 0},
-      {"q": "Cum lucra sculptorul?", "options": ["Singur, cu mâinile lui, șlefuind piatra", "Cu roboți", "Doar cu picioarele", "Prin telefon"], "answer": 0},
-      {"q": "Ce a lăsat moștenire Brâncuși?", "options": ["Atelierul său statului francez", "O fabrică", "O fermă", "Un tren"], "answer": 0},
-      {"q": "Care este lecția vieții lui?", "options": ["Lucrurile simple, făcute cu iubire, devin nemuritoare", "Arta e inutilă", "Doar banii contează", "Simplul e plictisitor"], "answer": 0}
+      {
+        "q": "Unde s-a născut Brâncuși?",
+        "options": [
+          "La Hobița, în Oltenia",
+          "La Paris",
+          "La București, la bloc",
+          "La mare"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce meșteșug a învățat de mic?",
+        "options": [
+          "Cântatul la pian",
+          "Cioplitul în lemn",
+          "Înotul",
+          "Gătitul"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum a ajuns la Paris?",
+        "options": [
+          "Cu avionul",
+          "Cu racheta",
+          "A mers pe jos",
+          "Cu vaporul"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce a făcut Brâncuși în sculptură?",
+        "options": [
+          "A făcut jucării",
+          "A sculptat doar portrete",
+          "A căutat esența formelor simple",
+          "A pictat pereți"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Care este cea mai cunoscută operă a sa?",
+        "options": [
+          "Sfinxul",
+          "Turnul Eiffel",
+          "Coloana fără sfârșit",
+          "Mona Lisa"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cât de înaltă este Coloana?",
+        "options": [
+          "Un metru",
+          "Aproape 30 de metri",
+          "3 metri",
+          "300 de metri"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce simbolizează Coloana?",
+        "options": [
+          "Un copac",
+          "Urcarea sufletului dintre pământ și cer",
+          "O scară de bloc",
+          "Un far maritim"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum lucra sculptorul?",
+        "options": [
+          "Doar cu picioarele",
+          "Cu roboți",
+          "Prin telefon",
+          "Singur, cu mâinile lui, șlefuind piatra"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce a lăsat moștenire Brâncuși?",
+        "options": [
+          "O fermă",
+          "Un tren",
+          "Atelierul său statului francez",
+          "O fabrică"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Care este lecția vieții lui?",
+        "options": [
+          "Doar banii contează",
+          "Simplul e plictisitor",
+          "Arta e inutilă",
+          "Lucrurile simple, făcute cu iubire, devin nemuritoare"
+        ],
+        "answer": 3
+      }
     ]
   },
   {
@@ -123,16 +753,106 @@
     "title": "De la bobul de cacao la tableta de ciocolată",
     "text": "Ciocolata pe care o savurezi la gustare are în spate o călătorie lungă, care începe în pădurile tropicale din America de Sud și Centrală. Acolo cresc copacii de cacao, cu fructe mari și colorate, care cresc direct din trunchi, un spectacol curios pentru oricine îi vede prima dată. În interiorul fiecărui fruct se află cam treizeci de boabe de cacao, înconjurate de o pulpă albă și dulce-acrișoară. Localnicii fermentează boabele în coșuri, timp de câteva zile, o operațiune în care mirosul devine asemănător cu cel al vinului. Apoi boabele sunt uscate la soare, ambalate și trimise cu vaporul în întreaga lume. La fabrică, boabele sunt prăjite, iar miezul lor, numit nibs, este măcinat până devine o pastă groasă: lichiorul de cacao. Din această pastă se separă untul de cacao de pudra de cacao, iar rețeta fiecărui tip de ciocolată stă în modul în care aceste două ingrediente sunt recombinate. Ciocolata neagră are mai multă pastă de cacao și zahăr puțin, ciocolata cu lapte adaugă lapte praf, iar cea albă este făcută aproape exclusiv din unt de cacao și zahăr. Amestecul este apoi rafinat, conchis — un proces de frecare îndelungat care îi dă finețea — și temperat, adică încălzit și răcit controlat, pentru ca tableta să fie lucioasă și să plesnească frumos când o rupi. Următorul pas este turnarea în forme și răcirea, apoi ambalarea. Interesant este că mayașii și aztecii nu mâncau ciocolată, ci o beau: o băutură amăruie, condimentată cu ardei iute, rezervată regilor și preoților. Boabele de cacao erau chiar folosite ca bani! Cuvântul „ciocolată” vine din limba aztecă și înseamnă „apă amară”. Astăzi, țara cu cel mai mare consum de ciocolată pe cap de locuitor este Elveția, deși niciun copac de cacao nu crește acolo. Ciocolata neagră, consumată cu măsură, conține substanțe care înveselesc creierul și protejează inima. Producerea cacaoului este însă o muncă grea, făcută adesea de familii sărace din Africa de Vest: Coasta de Fildeș și Ghana dau împreună mai mult de două treimi din cacaoa lumii. Copiii de acolo ar trebui să meargă la școală, nu să care saci grei, iar organizațiile internaționale luptă pentru ca boabele de cacao să fie cumpărate corect, plătind fermierilor un preț cinstit, așa-numitul comerț echitabil. Când cumperi ciocolată, poți căuta pe ambalaj semnele care promit că a fost produsă etic. Ciocolata are și reguli de degustare: o tabletă bună plesnește curat când o rupi, se topește încet în gură și lasă un gust lung, de fructe sau de nuci. În lume există muzee întregi dedicate ciocolatei, iar pe 13 septembrie se sărbătorește Ziua Internațională a Ciocolatei. Un lucru foarte important: ciocolata este otrăvitoare pentru câini și pisici, pentru că organismul lor nu poate distruge o substanță din cacao, numită teobromină. De aceea, niciodată nu îți lăsa prietenul cu blăniță să guste din tableta ta. Fie că preferi ciocolata amară, cu lapte sau albă, din spatele fiecărei bucăți stă o muncă de ani, de la floarea copacului tropical până la raftul magazinului. Prețuiește-o ca pe un dar, nu ca pe o banalitate. De la sămânța din fructul tropical până la bucata ruptă cu poftă din tabletă, ciocolata străbate oceane, fabrici și mâini harnice. Este, poate, cel mai iubit desert al planetei, o bucurie împărțită de copiii de pe toate continentele, în toate limbile lumii. Și totul a început cu un singur bob, într-un fruct atârnat de trunchiul unui copac tropical.",
     "questions": [
-      {"q": "Unde cresc copacii de cacao?", "options": ["În pădurile tropicale din America", "În Alpi", "În deșert", "În Delta Dunării"], "answer": 0},
-      {"q": "Unde cresc fructele de cacao?", "options": ["Direct din trunchi", "În vârful crengilor", "Sub pământ", "Pe apă"], "answer": 0},
-      {"q": "Ce se face cu boabele mai întâi?", "options": ["Se fermentează și se usucă la soare", "Se congelează", "Se fierb în lapte", "Se spală cu săpun"], "answer": 0},
-      {"q": "Cum se numește pasta groasă din boabe?", "options": ["Lichiorul de cacao", "Siropul de vișine", "Crema de zahăr", "Zeama de varză"], "answer": 0},
-      {"q": "Ce are ciocolata neagră?", "options": ["Mai multă pastă de cacao și puțin zahăr", "Doar lapte", "Doar unt", "Miere și oțet"], "answer": 0},
-      {"q": "Ce este conchisul?", "options": ["Un proces de frecare îndelungat care dă finețe", "O răcire rapidă", "O tăiere cu cuțitul", "Un dans"], "answer": 0},
-      {"q": "De ce se temperează ciocolata?", "options": ["Să fie lucioasă și să plesnească frumos", "Să fie sărată", "Să fie amară", "Să se topească repede"], "answer": 0},
-      {"q": "Cum o consumau mayașii și aztecii?", "options": ["Ca băutură amară cu ardei iute", "Ca înghețată", "Ca pâine", "Ca supă"], "answer": 0},
-      {"q": "Ce înseamnă cuvântul aztec „ciocolată”?", "options": ["Apă amară", "Dulceață regală", "Soare dulce", "Foc mic"], "answer": 0},
-      {"q": "Care țară consumă cel mai multă ciocolată?", "options": ["Elveția", "Brazilia", "România", "Mexic"], "answer": 0}
+      {
+        "q": "Unde cresc copacii de cacao?",
+        "options": [
+          "În Alpi",
+          "În Delta Dunării",
+          "În pădurile tropicale din America",
+          "În deșert"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Unde cresc fructele de cacao?",
+        "options": [
+          "Direct din trunchi",
+          "Sub pământ",
+          "Pe apă",
+          "În vârful crengilor"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce se face cu boabele mai întâi?",
+        "options": [
+          "Se fierb în lapte",
+          "Se congelează",
+          "Se spală cu săpun",
+          "Se fermentează și se usucă la soare"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cum se numește pasta groasă din boabe?",
+        "options": [
+          "Siropul de vișine",
+          "Zeama de varză",
+          "Crema de zahăr",
+          "Lichiorul de cacao"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce are ciocolata neagră?",
+        "options": [
+          "Mai multă pastă de cacao și puțin zahăr",
+          "Doar unt",
+          "Miere și oțet",
+          "Doar lapte"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce este conchisul?",
+        "options": [
+          "Un dans",
+          "O răcire rapidă",
+          "O tăiere cu cuțitul",
+          "Un proces de frecare îndelungat care dă finețe"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "De ce se temperează ciocolata?",
+        "options": [
+          "Să fie lucioasă și să plesnească frumos",
+          "Să se topească repede",
+          "Să fie amară",
+          "Să fie sărată"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum o consumau mayașii și aztecii?",
+        "options": [
+          "Ca supă",
+          "Ca băutură amară cu ardei iute",
+          "Ca pâine",
+          "Ca înghețată"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce înseamnă cuvântul aztec „ciocolată”?",
+        "options": [
+          "Dulceață regală",
+          "Foc mic",
+          "Apă amară",
+          "Soare dulce"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Care țară consumă cel mai multă ciocolată?",
+        "options": [
+          "România",
+          "Elveția",
+          "Brazilia",
+          "Mexic"
+        ],
+        "answer": 1
+      }
     ]
   },
   {
@@ -140,16 +860,106 @@
     "title": "Viața secretă a lacului de lângă casă",
     "text": "Un lac aparent liniștit este, de fapt, un oraș subacvatic, în care trăiesc sute de viețuitoare, fiecare cu rolul ei bine stabilit. La suprafață, nuferii își întind frunzele verzi ca niște farfurii, iar pe flori se odihnesc libelule cu aripi de sticlă. Sub apă, tulpinile plantelor sunt autostrăzi pentru insectele mici și locuri de ascuns pentru puii de pește. În mâlul de la fund, râmele și melcii curăță resturile, fiind adevărații măturători ai lacului. Peștii, precum crapul, șalăul sau plătica, vânează insecte și larve, iar ei, la rândul lor, devin hrana broaștelor țestoase și a păsărilor. Lângă mal, stufărișul este cartierul general al broaștelor: primăvara, corul lor se aude departe, o muzică de apă pe care oamenii o aud de secole. Barza și stârcul pescuiesc aici în zori, stând nemișcați ca niște statui, apoi lovind fulgerător cu ciocul. În apa lacului trăiesc și plante invizibile, algele, care fac oxigen prin fotosinteză, dar care, în exces, pot sufoca lacul dacă apa este poluată cu îngrășăminte de la câmpurile vecine. Ecosistemul lacului funcționează ca un lanț: soarele hrănește plantele, plantele hrănesc animalele mici, animalele mici hrănesc peștii, iar peștii hrănesc păsările. Dacă dispariția unei singure verigi, tot lanțul se cutremură. Oamenii pot ajuta lacul păstrându-l curat: nu aruncând gunoaie, nu spălând mașinile pe mal și plantând stuf acolo unde malurile se erodează. Un lac sănătos reglează clima din jur, adăpostește biodiversitate și oferă ore de liniște celor care îl privesc. Data viitoare când treci pe lângă un lac, oprește-te o clipă și ascultă: sub suprafața lucie se află o lume întreagă care își vede de viața ei, fără să aibă nevoie de telefoane sau de internet. Lacul se schimbă odată cu anotimpurile: primăvara, broaștele depun ouă în smocuri gelatinoase, din care ies mii de mormoloci, care se transformă în broaște în doar câteva săptămâni, una dintre cele mai uimitoare metamorfoze din natură. Vara, apa se încălzește și peștii se odihnesc la umbră, iar toamna, frunzele copacilor cad pe suprafață și devin hrană pentru insectele de apă. Iarna, dacă gerul este puternic, lacul se acoperă cu un capac de gheață, sub care viața continuă încet, la răcoare. Libelula, una dintre cele mai vechi insecte de pe planetă, trăiește doi ani sub formă de nimfă, în apă, și doar câteva săptămâni cu aripi, ca o zână zburătoare. Dacă vrei să studiezi viața lacului, îți trebuie doar o plasă fină, un borcan transparent și o lupă: prinzi cu grijă o picătură de apă și o privești la lumină, unde vei descoperi vietăți microscopice care se rostogolesc și se împletesc. Pune însă la loc tot ce ai prins, cu blândețe. Lacurile protejează satele de inundații, rețin apa în verile secetoase și sunt izvoare de liniște pentru oamenii grăbiți. În folclor, fiecare lac are povestea lui, cu ape fermecate și comori ascunse, dar adevărata comoară este însăși viața care dăinuie în el. O lume întreagă încape într-o picătură de apă de lac, dacă știi să te uiți. Vara, pe lac se oglindesc norii, iar seara, broaștele cântă de zdruncină tăcerea, un cor neobosit care se aude până departe, în casele satului. Chiar și o băltoacă după ploaie poate deveni, pentru o zi, universul unei broaște verzi. Natura nu face risipă de minuni: le așază pretutindeni, chiar și acolo unde nu ne așteptăm să le găsim. Învață să asculți locurile tăcute, iar ele îți vor spune povești pe care nicio carte nu le-a scris încă.",
     "questions": [
-      {"q": "Ce este un lac pentru viețuitoare?", "options": ["Un oraș subacvatic cu sute de locuitori", "Un deșert", "Un ghețar", "O parcare"], "answer": 0},
-      {"q": "Unde își fac insectele autostrăzi?", "options": ["Pe tulpinile plantelor sub apă", "Pe asfalt", "În aer", "În nisip"], "answer": 0},
-      {"q": "Cine sunt măturătorii lacului?", "options": ["Râmele și melcii din mâl", "Păsările", "Oamenii", "Peștii mari"], "answer": 0},
-      {"q": "Ce fac algele în lac?", "options": ["Fac oxigen, dar în exces îl pot sufoca", "Produc aur", "Fac zgomot", "Îngheață apa"], "answer": 0},
-      {"q": "Cum funcționează lanțul trofic?", "options": ["Plante → animale mici → pești → păsări", "Păsări → plante → oameni", "Doar plante", "Pietre → apă → soare"], "answer": 0},
-      {"q": "Ce se întâmplă dacă dispare o verigă din lanț?", "options": ["Tot lanțul se cutremură", "Nimic", "Lacul crește", "Ploaia se oprește"], "answer": 0},
-      {"q": "Cum pot ajuta oamenii lacul?", "options": ["Păstrându-l curat și plantând stuf", "Aruncând gunoaie", "Spălând mașinile pe mal", "Pescuind tot"], "answer": 0},
-      {"q": "Cine pescuiește în zori la lac?", "options": ["Barza și stârcul", "Delfinii", "Rechinii", "Pinguinii"], "answer": 0},
-      {"q": "Cum fac păsările prada?", "options": ["Stau nemișcate, apoi lovesc cu ciocul", "Aleargă după ea", "Cântă frumos", "Sapă gropi"], "answer": 0},
-      {"q": "Ce oferă un lac sănătos?", "options": ["Climă reglată, biodiversitate și liniște", "Doar pește pentru vânzare", "Energie electrică", "Nisip pentru construcții"], "answer": 0}
+      {
+        "q": "Ce este un lac pentru viețuitoare?",
+        "options": [
+          "Un oraș subacvatic cu sute de locuitori",
+          "Un ghețar",
+          "Un deșert",
+          "O parcare"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Unde își fac insectele autostrăzi?",
+        "options": [
+          "În aer",
+          "În nisip",
+          "Pe asfalt",
+          "Pe tulpinile plantelor sub apă"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cine sunt măturătorii lacului?",
+        "options": [
+          "Păsările",
+          "Peștii mari",
+          "Râmele și melcii din mâl",
+          "Oamenii"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce fac algele în lac?",
+        "options": [
+          "Produc aur",
+          "Îngheață apa",
+          "Fac oxigen, dar în exces îl pot sufoca",
+          "Fac zgomot"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum funcționează lanțul trofic?",
+        "options": [
+          "Plante → animale mici → pești → păsări",
+          "Păsări → plante → oameni",
+          "Pietre → apă → soare",
+          "Doar plante"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce se întâmplă dacă dispare o verigă din lanț?",
+        "options": [
+          "Tot lanțul se cutremură",
+          "Ploaia se oprește",
+          "Lacul crește",
+          "Nimic"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum pot ajuta oamenii lacul?",
+        "options": [
+          "Aruncând gunoaie",
+          "Păstrându-l curat și plantând stuf",
+          "Spălând mașinile pe mal",
+          "Pescuind tot"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cine pescuiește în zori la lac?",
+        "options": [
+          "Rechinii",
+          "Pinguinii",
+          "Barza și stârcul",
+          "Delfinii"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum fac păsările prada?",
+        "options": [
+          "Cântă frumos",
+          "Sapă gropi",
+          "Aleargă după ea",
+          "Stau nemișcate, apoi lovesc cu ciocul"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce oferă un lac sănătos?",
+        "options": [
+          "Doar pește pentru vânzare",
+          "Energie electrică",
+          "Nisip pentru construcții",
+          "Climă reglată, biodiversitate și liniște"
+        ],
+        "answer": 3
+      }
     ]
   },
   {
@@ -157,16 +967,106 @@
     "title": "Marie Curie și lumina științei",
     "text": "În Varșovia anului 1867, s-a născut Maria Skłodowska, o fată care iubea învățătura într-o țară în care femeile nu aveau voie să meargă la universitate. Pentru a-și continua studiile, Maria a lucrat guvernantă ani de zile, adunând bani ca să plece la Paris, unde s-a înscris la Sorbona. Acolo, cunoscută deja ca Marie, a studiat fizica și matematica, trăind modest, într-un mansardă rece, dar cu capul plin de idei. L-a cunoscut pe Pierre Curie, un savant pasionat de magnetism, iar cei doi s-au căsătorit, formând una dintre cele mai frumoase echipe din istoria științei. Împreună au studiat o substanță curioasă, uraniul, care emitea radiații fără să fie stimulată de nimic. Marie a numit fenomenul „radioactivitate”. Pentru a izola elementele responsabile, cei doi soți au prelucrat tone de minereu într-o magazie cu acoperiș de sticlă, fără condiții de laborator. Din efortul lor uriaș au ieșit două elemente noi: poloniul, botezat după patria Mariei, și radiul. În 1903, Marie Curie a primit Premiul Nobel pentru fizică, împreună cu Pierre și cu un coleg, devenind prima femeie din lume care primea această distincție. După moartea tragică a lui Pierre, Marie a continuat singură și, în 1911, a primit al doilea Premiul Nobel, de data aceasta pentru chimie, rămânând singura persoană premiată în două domenii științifice diferite. În Primul Război Mondial, ea a creat unități mobile de radiografie, numite „micuțele Curi”, care îi ajutau pe medici să vadă gloanțele din corpul răniților. Marie Curie a murit în 1934, de o boală provocată chiar de radiațiile pe care le studiase toată viața, neștiind pe atunci cât de periculoase sunt. Astăzi, radiul este folosit în medicină pentru tratarea cancerului, iar numele ei rămâne un simbol al curajului și al tenacității. Fiicele ei au continuat tradiția: Irène Joliot-Curie a câștigat și ea Premiul Nobel. Povestea Mariei Curie arată că nicio ușă închisă nu poate opri o minte hotărâtă. Caietele de laborator ale Mariei Curie sunt încă radioactive și se păstrează în cutii de plumb la Biblioteca Națională din Paris; cine vrea să le consulte poartă echipament de protecție. În onoarea familiei, un element chimic descoperit mai târziu a fost numit curiu. Marie spunea că „nimic în viață nu este de temut, ci doar de înțeles”, cuvinte care i-au încurajat pe cercetători de pretutindeni. Ea și-a donat banii premiului Nobel pentru a ajuta efortul de război al Franței. Fiica ei, Irène, a continuat cercetările pe radioactivitate și a câștigat propriul ei Nobel împreună cu soțul ei, Frédéric. Astăzi, radioterapia folosește descoperirile ei pentru a distruge celulele canceroase, salvând milioane de vieți în fiecare an. La școala din Varșovia pe care a frecventat-o funcționează astăzi un muzeu în memoria sa. Un crater de pe Lună și un asteroid îi poartă numele, la fel ca Universitatea din Varșovia. Povestea ei începe într-o mansardă rece și se termină între stele: exact traseul pe care îl poate face orice minte curioasă, susținută de muncă și de curaj. În fiecare an, fetele care visează la cariere științifice îi citesc povestea și descoperă că un laborator poate fi un loc de aventură, nu doar de muncă. Un premiu important pentru tinerele cercetătoare poartă astăzi numele Mariei Skłodowska Curie, ca o flacără aprinsă de la torța ei. Știința are nevoie de oameni care nu se sperie de ușile închise și de munca grea de zi cu zi.",
     "questions": [
-      {"q": "Unde s-a născut Marie Curie?", "options": ["În Varșovia", "La Paris", "La Londra", "La București"], "answer": 0},
-      {"q": "De ce a lucrat ca guvernantă?", "options": ["Să adune bani pentru studii la Paris", "Să învețe să gătească", "Să călătorească", "Să scrie cărți"], "answer": 0},
-      {"q": "Ce a numit „radioactivitate”?", "options": ["Emisia de radiații a unor substanțe", "Un fel de lumină colorată", "Un dans", "O boală"], "answer": 0},
-      {"q": "Unde au lucrat soții Curie la început?", "options": ["Într-o magazie cu acoperiș de sticlă", "Într-un palat", "Într-o navă", "Într-o peșteră"], "answer": 0},
-      {"q": "Ce elemente noi au descoperit?", "options": ["Poloniul și radiul", "Aurul și argintul", "Fierul și cuprul", "Oxigenul și hidrogenul"], "answer": 0},
-      {"q": "Câte Premii Nobel a primit Marie Curie?", "options": ["Două", "Unul", "Trei", "Niciunul"], "answer": 0},
-      {"q": "Pentru ce domenii a primit premiile?", "options": ["Fizică și chimie", "Muzică și pictură", "Medicină și literatură", "Sport și geografie"], "answer": 0},
-      {"q": "Ce erau „micuțele Curi”?", "options": ["Unități mobile de radiografie în război", "Jucării", "Păpuși", "Mașini de curse"], "answer": 0},
-      {"q": "De ce a murit Marie Curie?", "options": ["De o boală provocată de radiații", "Într-un accident de tren", "De bătrânețe", "Înecată"], "answer": 0},
-      {"q": "Ce ne învață povestea ei?", "options": ["Că o minte hotărâtă trece de orice ușă închisă", "Că știința e ușoară", "Că femeile nu trebuie să studieze", "Că premiile nu contează"], "answer": 0}
+      {
+        "q": "Unde s-a născut Marie Curie?",
+        "options": [
+          "În Varșovia",
+          "La București",
+          "La Paris",
+          "La Londra"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "De ce a lucrat ca guvernantă?",
+        "options": [
+          "Să călătorească",
+          "Să adune bani pentru studii la Paris",
+          "Să învețe să gătească",
+          "Să scrie cărți"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce a numit „radioactivitate”?",
+        "options": [
+          "Emisia de radiații a unor substanțe",
+          "Un dans",
+          "O boală",
+          "Un fel de lumină colorată"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Unde au lucrat soții Curie la început?",
+        "options": [
+          "Într-o peșteră",
+          "Într-un palat",
+          "Într-o navă",
+          "Într-o magazie cu acoperiș de sticlă"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce elemente noi au descoperit?",
+        "options": [
+          "Oxigenul și hidrogenul",
+          "Aurul și argintul",
+          "Poloniul și radiul",
+          "Fierul și cuprul"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Câte Premii Nobel a primit Marie Curie?",
+        "options": [
+          "Două",
+          "Trei",
+          "Unul",
+          "Niciunul"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Pentru ce domenii a primit premiile?",
+        "options": [
+          "Medicină și literatură",
+          "Fizică și chimie",
+          "Muzică și pictură",
+          "Sport și geografie"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce erau „micuțele Curi”?",
+        "options": [
+          "Unități mobile de radiografie în război",
+          "Jucării",
+          "Păpuși",
+          "Mașini de curse"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "De ce a murit Marie Curie?",
+        "options": [
+          "De o boală provocată de radiații",
+          "Într-un accident de tren",
+          "Înecată",
+          "De bătrânețe"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce ne învață povestea ei?",
+        "options": [
+          "Că premiile nu contează",
+          "Că știința e ușoară",
+          "Că femeile nu trebuie să studieze",
+          "Că o minte hotărâtă trece de orice ușă închisă"
+        ],
+        "answer": 3
+      }
     ]
   },
   {
@@ -174,16 +1074,106 @@
     "title": "De ce visăm? Lumea viselor",
     "text": "În fiecare noapte, când închizi ochii și adormi, creierul tău își deschide un teatru privat: lumea viselor. Visele apar în cea mai activă fază a somnului, numită REM, în care ochii se mișcă rapid sub pleoape, mușchii sunt paralizați pentru scurt timp, iar creierul lucrează la fel de intens ca atunci când ești treaz. Un om visează în medie patru până la șapte vise pe noapte, dar își amintește de obicei doar pe ultimul, cel de dimineață. De ce visăm? Oamenii de știință au mai multe teorii. Una spune că visele sunt modul în care creierul își face ordine: sortează amintirile zilei, păstrează ce este important și aruncă ce este inutil, exact ca un bibliotecar harnic. O altă teorie crede că visele sunt un fel de antrenament de siguranță: în vis, creierul simulează pericole, ca să fim pregătiți în viața reală, de aceea uneori visăm că alergăm, că ne pierdem sau că cădem. Emoțiile puternice din timpul zilei se revarsă în vise: dacă ai avut o zi grea la școală, s-ar putea să visezi examene sau întârzieri. Visele pot fi haotice, amestecând locuri și oameni în chipuri imposibile, pentru că zona creierului care se ocupă cu logica doarme și ea. Unii oameni își controlează visele, practicând „visul lucid”: ei știu că visează și pot chiar să decidă ce se întâmplă, să zboare sau să viziteze locuri fantastice. Coșmarurile, deși neplăcute, au și ele rostul lor: ele ne ajută să procesăm fricile și să ne trezim mai puternici. Animalele visează și ele: dacă ai văzut vreodată un cățel care dă din picioare în somn, ai asistat la un vis de vânătoare. Somnul odihnitor este esențial pentru memorie, pentru creștere și pentru o dispoziție bună. Așadar, în fiecare noapte, în capul tău se joacă cel mai ieftin și mai surprinzător spectacol din lume, iar biletul de intrare este simplu: închide ochii. Visele au dat omenirii idei geniale: chimistul Kekulé a visat un șarpe care își mușca coada și așa a descoperit structura moleculei de benzen, iar inventatorul Elias Howe și-a rezolvat mașina de cusut visând că este atacat de lănci cu găuri în vârf. Compozitorul Paul McCartney susține că melodia „Yesterday” i-a venit în vis, completă. Somnul are mai multe cicluri de câte aproximativ nouăzeci de minute, iar cele mai vii vise apar spre dimineață. Copiii visează mai mult decât adulții și mai des despre animale, jocuri și școală. Oamenii orbi visează cu sunete, mirosuri și emoții, nu cu imagini, ceea ce dovedește că visul este creația creierului, nu doar a ochilor. Coșmarurile repetate pot fi semnul unor griji pe care merită să le discuți cu cineva de încredere. Câteva trucuri pentru somnul bun: ora fixă de culcare, fără ecrane cu o oră înainte, o cameră răcoroasă și întunecată și, dacă îți place, un vis frumos povestit dimineața la micul dejun. Unii oameni își notează visele într-un jurnal de vise și descoperă modele uimitoare. Așa că, diseară, când închizi ochii, amintește-ți: înăuntru se pregătește un spectacol pe care niciun regizor nu l-ar putea inventa. Cercetătorii au descoperit că, în medie, omul petrece circa șase ani din viață visând, un interval uriaș, plin de povești pe care le scrie singur creierul. Poate că tocmai de aceea, dimineața, uneori zâmbești fără să știi de ce. Somnul bun este cel mai bun prieten al învățării: creierul odihnit păstrează mai bine tot ce ai învățat peste zi.",
     "questions": [
-      {"q": "Când apar visele?", "options": ["În faza REM a somnului", "Când ești treaz", "La masa de seară", "Când alergi"], "answer": 0},
-      {"q": "Ce se întâmplă cu ochii în faza REM?", "options": ["Se mișcă rapid sub pleoape", "Rămân complet nemișcați", "Se deschid larg", "Se rostogolesc"], "answer": 0},
-      {"q": "Câte vise are un om pe noapte?", "options": ["Patru până la șapte", "Un singur vis", "O sută", "Niciunul"], "answer": 0},
-      {"q": "De ce nu ne amintim toate visele?", "options": ["De obicei doar ultimul, de dimineață, rămâne în memorie", "Sunt prea lungi", "Sunt secrete", "Creierul le șterge pe toate"], "answer": 0},
-      {"q": "Ce face creierul cu amintirile în vis, după o teorie?", "options": ["Le sortează și face ordine", "Le aruncă pe toate", "Le vinde", "Le colorează"], "answer": 0},
-      {"q": "De ce visăm pericole, după altă teorie?", "options": ["Ca un antrenament de siguranță", "Ca să ne speriem degeaba", "Ca să dormim mai puțin", "Ca să uităm"], "answer": 0},
-      {"q": "De ce visele sunt uneori haotice?", "options": ["Zona de logică a creierului doarme și ea", "Pentru că plouă", "Pentru că e frig", "Pentru că mâncăm"], "answer": 0},
-      {"q": "Ce este visul lucid?", "options": ["Când știi că visezi și poți decide ce se întâmplă", "Un coșmar lung", "Un somn fără vise", "O boală"], "answer": 0},
-      {"q": "Ce rost au coșmarurile?", "options": ["Ne ajută să procesăm fricile", "Nu au niciun rost", "Aduc ghinion", "Sunt semne rele"], "answer": 0},
-      {"q": "Ce face un cățel care dă din picioare în somn?", "options": ["Visează, probabil o vânătoare", "Face sport", "Are frig", "Dansează conștient"], "answer": 0}
+      {
+        "q": "Când apar visele?",
+        "options": [
+          "La masa de seară",
+          "Când alergi",
+          "Când ești treaz",
+          "În faza REM a somnului"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce se întâmplă cu ochii în faza REM?",
+        "options": [
+          "Se rostogolesc",
+          "Se mișcă rapid sub pleoape",
+          "Rămân complet nemișcați",
+          "Se deschid larg"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Câte vise are un om pe noapte?",
+        "options": [
+          "Niciunul",
+          "O sută",
+          "Un singur vis",
+          "Patru până la șapte"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "De ce nu ne amintim toate visele?",
+        "options": [
+          "De obicei doar ultimul, de dimineață, rămâne în memorie",
+          "Creierul le șterge pe toate",
+          "Sunt prea lungi",
+          "Sunt secrete"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce face creierul cu amintirile în vis, după o teorie?",
+        "options": [
+          "Le sortează și face ordine",
+          "Le colorează",
+          "Le vinde",
+          "Le aruncă pe toate"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "De ce visăm pericole, după altă teorie?",
+        "options": [
+          "Ca să uităm",
+          "Ca un antrenament de siguranță",
+          "Ca să ne speriem degeaba",
+          "Ca să dormim mai puțin"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "De ce visele sunt uneori haotice?",
+        "options": [
+          "Zona de logică a creierului doarme și ea",
+          "Pentru că plouă",
+          "Pentru că mâncăm",
+          "Pentru că e frig"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce este visul lucid?",
+        "options": [
+          "Un coșmar lung",
+          "Când știi că visezi și poți decide ce se întâmplă",
+          "O boală",
+          "Un somn fără vise"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce rost au coșmarurile?",
+        "options": [
+          "Sunt semne rele",
+          "Nu au niciun rost",
+          "Aduc ghinion",
+          "Ne ajută să procesăm fricile"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce face un cățel care dă din picioare în somn?",
+        "options": [
+          "Face sport",
+          "Visează, probabil o vânătoare",
+          "Dansează conștient",
+          "Are frig"
+        ],
+        "answer": 1
+      }
     ]
   },
   {
@@ -191,16 +1181,106 @@
     "title": "Călătoria incredibilă a fluturilor monarh",
     "text": "Fluturele monarh, cu aripile lui portocalii cu nervuri negre, este unul dintre cei mai uimitori călători ai lumii vii. În fiecare toamnă, milioane de monarhi pornesc din Canada și Statele Unite spre sud, parcurgând până la patru mii de kilometri, pentru a ierna în pădurile de molizi din Mexic, la altitudini de peste trei mii de metri. Niciun fluture nu a făcut vreodată drumul acesta întreg: călătoria se întinde pe patru generații. Prima generație pleacă toamna și ajunge în Mexic, trăind acolo toată iarna, ghemuiți pe crengi în așa număr încât îndoaie copacii. Primăvara, acești fluturi depun ouă în sudul Statelor Unite și mor, obosiți de drum. Din ouă ies fluturi care continuă drumul spre nord, depunând la rândul lor ouă, iar generația a treia și a patra finalizează călătoria, ajungând înapoi în Canada, în locuri unde niciunul dintre strămoșii lor nu a fost vreodată. Cum se orientează ei? Aripile fluturelui conțin un fel de busolă magnetică, sensibilă la câmpul magnetic al Pământului, și se ghidează și după soare. Oamenii de știință au descoperit că monarhii au nevoie de o plantă anume ca să supraviețuiască: laptele-de-câmp, singura hrană a omizilor lor. Dacă planta dispare, dispar și fluturii. Din păcate, defrișările și pesticidele amenință atât pădurile mexicane, cât și câmpurile cu lapte-de-câmp. În Mexic, s-au creat rezervații speciale unde tăierea copacilor este interzisă, iar localnicii, care trăiau cândva din tăierea molizilor, s-au transformat în ghizi și pădurari. Vizitarea unei astfel de rezervații este copleșitoare: când soarele se încălzește, milioane de fluturi se ridică deodată, umplând cerul ca o ninsoare portocalie. Călătoria monarhului ne dovedește că și cele mai fragile creaturi pot face lucruri colosale, câtă vreme natura le lasă loc să trăiască. Cercetătorii au marcat fluturi cu etichete minuscule, lipite pe aripi, și au aflat că se întorc în aceiași copaci din Mexic, în aceleași poieni, ca și cum ar avea hartă în suflet. Generația care se întoarce primăvara din Mexic trăiește de opt ori mai mult decât rudele ei de vară, fiind o generație specială, numită „super generație”. În cultura mexicană, monarhii sosesc la începutul lunii noiembrie, exact când se sărbătorește Ziua Morților, iar oamenii cred că fluturii sunt sufletele celor plecați, care se întorc acasă. Este o imagine emoționantă: pădurea întreagă tresare în aripi portocalii. Schimbarea climei îi tulbură însă: verile prea calde și iernile furtunoase îi omoară pe fluturi în drumul lor. Copiii din America de Nord plantează flori de lapte-de-câmp în grădini, în așa-numitele „grădini de monarhi”, ca să le ofere hrană pe drum. Fiecare plantă contează, fiecare grădină poate fi o stație de odihnă. Fluturele care zboară azi pe lângă tine a parcurs poate mii de kilometri, cu aripi mai subțiri decât hârtia. Dacă un lucru atât de fragil poate duce la bun sfârșit o călătorie atât de mare, atunci și omul poate avea grijă de o planetă întreagă. În grădinile școlilor din România, copiii pot planta și ei flori pentru fluturi: crăițe, zâmbete, levănțică, care atrag nu doar fluturii călători, ci și speciile noastre autohtone. Un proiect simplu de grădină poate deveni o lecție vie despre migrare, răbdare și grijă. Fiecare fluture care se odihnește pe o floare din curtea școlii tale este un mic ambasador al naturii, care îți mulțumește în limbajul aripilor. Natura nu are granițe pe hărțile oamenilor: pentru un fluture, toată lumea este o singură grădină imensă.",
     "questions": [
-      {"q": "Unde zboară monarhii toamna?", "options": ["În Mexic, în pădurile de molizi", "În Antarctica", "În Australia", "În Marea Neagră"], "answer": 0},
-      {"q": "Cât de lungă este călătoria?", "options": ["Până la 4000 de kilometri", "100 de metri", "Un kilometru", "10 kilometri"], "answer": 0},
-      {"q": "Câte generații fac drumul întreg?", "options": ["Patru", "Una", "Două", "Zece"], "answer": 0},
-      {"q": "Unde depun ouă fluturii primăvara?", "options": ["În sudul Statelor Unite", "În Canada", "În România", "Pe lună"], "answer": 0},
-      {"q": "Cum se orientează fluturii?", "options": ["Cu o busolă magnetică și după soare", "După mirosul florilor", "După hărți", "După vânt doar"], "answer": 0},
-      {"q": "Ce plantă este vitală pentru omizi?", "options": ["Laptele-de-câmp", "Trandafirul", "Stejarul", "Grâul"], "answer": 0},
-      {"q": "Ce amenință fluturii?", "options": ["Defrișările și pesticidele", "Prea multă ploaie", "Zăpada", "Turiștii prea zgomotoși"], "answer": 0},
-      {"q": "Ce s-a făcut pentru protecția lor în Mexic?", "options": ["Rezervații unde tăierea copacilor e interzisă", "Parcuri acvatice", "Autostrăzi", "Mine"], "answer": 0},
-      {"q": "Cu ce se ocupă localnicii acum?", "options": ["Sunt ghizi și pădurari", "Taie molizii", "Pescuiesc", "Fabrică jucării"], "answer": 0},
-      {"q": "Cum arată ridicarea fluturilor?", "options": ["Ca o ninsoare portocalie", "Ca o ploaie neagră", "Ca un curcubeu fix", "Ca un nor"], "answer": 0}
+      {
+        "q": "Unde zboară monarhii toamna?",
+        "options": [
+          "În Australia",
+          "În Antarctica",
+          "În Marea Neagră",
+          "În Mexic, în pădurile de molizi"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cât de lungă este călătoria?",
+        "options": [
+          "100 de metri",
+          "Un kilometru",
+          "10 kilometri",
+          "Până la 4000 de kilometri"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Câte generații fac drumul întreg?",
+        "options": [
+          "Patru",
+          "Zece",
+          "Două",
+          "Una"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Unde depun ouă fluturii primăvara?",
+        "options": [
+          "Pe lună",
+          "În sudul Statelor Unite",
+          "În Canada",
+          "În România"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum se orientează fluturii?",
+        "options": [
+          "Cu o busolă magnetică și după soare",
+          "După vânt doar",
+          "După hărți",
+          "După mirosul florilor"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce plantă este vitală pentru omizi?",
+        "options": [
+          "Laptele-de-câmp",
+          "Grâul",
+          "Trandafirul",
+          "Stejarul"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce amenință fluturii?",
+        "options": [
+          "Prea multă ploaie",
+          "Turiștii prea zgomotoși",
+          "Zăpada",
+          "Defrișările și pesticidele"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce s-a făcut pentru protecția lor în Mexic?",
+        "options": [
+          "Rezervații unde tăierea copacilor e interzisă",
+          "Mine",
+          "Parcuri acvatice",
+          "Autostrăzi"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cu ce se ocupă localnicii acum?",
+        "options": [
+          "Taie molizii",
+          "Fabrică jucării",
+          "Sunt ghizi și pădurari",
+          "Pescuiesc"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum arată ridicarea fluturilor?",
+        "options": [
+          "Ca o ploaie neagră",
+          "Ca un nor",
+          "Ca un curcubeu fix",
+          "Ca o ninsoare portocalie"
+        ],
+        "answer": 3
+      }
     ]
   },
   {
@@ -208,16 +1288,106 @@
     "title": "Tainele oceanului adânc",
     "text": "Sub valurile albastre ale oceanelor se ascunde o lume mai puțin cunoscută decât suprafața Lunii: adâncurile mării. Mai mult de optzeci la sută din oceanele lumii nu au fost încă explorate, iar ceea ce au găsit submarinele până acum întrece orice fantezie. Când cobori în adânc, lumina soarelui se stinge treptat, iar la aproape o mie de metri începe așa-numita „zona amurgului”, unde domnește o semiîntuneric permanent. Mai jos, la patru mii de metri, este beznă totală, presiunea apei strivește orice obiect obișnuit, iar temperatura apei stă aproape de îngheț. Și totuși, viața duduie acolo! Multe creaturi își produc propria lumină, prin fenomenul numit biolumiscență: peștii-lanternă, calmarii-vampir sau meduzele aprind becuri albastre-verzi, pentru a se atrage, a speria dușmanii sau a-și vâna prada. Peștele-abisal are dinți uriași și o gură care se deschide la proporții imposibile, ca să înghită orice pradă, oricât de mare, pentru că mesele sunt rare în adânc. La gurile de hidrotermale, apa clocotitoare iese din pământ la peste trei sute de grade și poartă substanțe chimice, iar în jurul lor trăiesc ecosisteme întregi care nu au nevoie de soare: bacterii care fac hrană din chimicale, tuburi uriașe, crabi și scoici gigantice. Aceste descoperiri au schimbat ideile oamenilor de știință despre viață și i-au făcut să creadă că și pe alte planete, sub gheața oceanelor cosmice, ar putea exista organisme similare. Explorarea adâncurilor se face cu submarine speciale, capabile să reziste presiunii imense, iar fiecare coborâre aduce imagini și specii noi. Oceanul adânc este ultima frontieră a Pământului, o comoară de biodiversitate pe care trebuie să o protejăm, mai ales de plasticul care ajunge acolo din neglijența noastră. În Groapa Marianelor, cel mai adânc loc din ocean, peste unsprezece kilometri sub suprafață, au coborât până astăzi doar câțiva oameni. În 1960, doi exploratori, Don Walsh și Jacques Piccard, au coborât într-o batiscafă, iar în 2012, regizorul James Cameron a făcut singur aceeași călătorie. La adâncimea aceea, presiunea este de peste o mie de ori mai mare decât la suprafață, de parcă deasupra ta ar sta o sută de elefanți. Printre creaturile stranii de acolo se numără peștele-undă, cu o siluetă de panglică, calmarii-vampir, care strălucesc în întuneric, și peștele-balon, cel mai adânc pește filmat vreodată. Medicina modernă are de câștigat din adâncuri: enzimele unor bacterii care trăiesc la gurile hidrotermale sunt folosite în testele de laborator, inclusiv în cele care au ajutat la diagnosticarea bolilor recente. În același timp, oamenii vor să extragă metale rare de pe fundul mării, ceea ce ar putea distruge ecosisteme încă necunoscute înainte de a le înțelege. Cercetătorii cer reguli stricte: să explorăm mai întâi și să tăiem abia apoi, dacă va fi vreodată nevoie. Oceanul ne-a dat până acum mistere, medicamente și minuni; rândul nostru este să îi dăm înapoi respect. Fiecare sticlă pe care nu o arunci astăzi în râu ajunge mâine mai curată în mare, iar într-un final, în adâncul pe care nu l-am văzut niciodată. De fiecare dată când oamenii de știință coboară în adâncuri, întorc cu echipamente speciale imagini care lasă o lume întreagă cu gura căscată. Poate că tocmai în acele întunecimi se află răspunsuri la întrebări pe care încă nu le-am pus: cum a început viața, cum rezistă organismele în condiții extreme și cât de inventivă poate fi natura pe planeta noastră. Mările și oceanele ne leagă pe toți, indiferent de țara în care ne-am născut.",
     "questions": [
-      {"q": "Cât din oceane a fost explorat?", "options": ["Mai puțin de 20%", "Tot", "Jumătate", "Nimic"], "answer": 0},
-      {"q": "Cum este la peste 1000 de metri adâncime?", "options": ["Începe zona amurgului, semiîntuneric", "E lumină ca ziua", "E cald", "E gheață"], "answer": 0},
-      {"q": "Ce este biolumiscența?", "options": ["Producerea propriei lumini de către viețuitoare", "Un fel de tunet", "O mișcare a valurilor", "Un curent marin"], "answer": 0},
-      {"q": "De ce își fac creaturile lumină?", "options": ["Să atragă, să sperie sau să vâneze", "Să încălzească apa", "Să facă fotografii", "Să gătească"], "answer": 0},
-      {"q": "Cum este peștele-abisal?", "options": ["Cu dinți uriași și gură enormă", "Mic și colorat", "Fără dinți", "Ca un delfin"], "answer": 0},
-      {"q": "Ce iese la gurile hidrotermale?", "options": ["Apă clocotitoare peste 300 de grade", "Aer rece", "Nisip", "Gheață"], "answer": 0},
-      {"q": "Cum trăiesc ecosistemele de acolo?", "options": ["Fără soare, din substanțe chimice", "Cu fotosinteză", "Cu electricitate", "Cu vânt"], "answer": 0},
-      {"q": "Ce cred oamenii de știință despre alte planete?", "options": ["Că ar putea exista viață sub gheața oceanelor cosmice", "Că sunt goale", "Că sunt din aur", "Că nu există"], "answer": 0},
-      {"q": "Cu ce se explorează adâncurile?", "options": ["Cu submarine speciale rezistente", "Cu bărci cu vâsle", "Cu baloane", "Cu scări"], "answer": 0},
-      {"q": "Ce amenință oceanul adânc?", "options": ["Plasticul din neglijența noastră", "Prea mulți pești", "Lumina soarelui", "Valurile mici"], "answer": 0}
+      {
+        "q": "Cât din oceane a fost explorat?",
+        "options": [
+          "Mai puțin de 20%",
+          "Tot",
+          "Jumătate",
+          "Nimic"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum este la peste 1000 de metri adâncime?",
+        "options": [
+          "E gheață",
+          "E cald",
+          "E lumină ca ziua",
+          "Începe zona amurgului, semiîntuneric"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce este biolumiscența?",
+        "options": [
+          "O mișcare a valurilor",
+          "Un fel de tunet",
+          "Producerea propriei lumini de către viețuitoare",
+          "Un curent marin"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "De ce își fac creaturile lumină?",
+        "options": [
+          "Să încălzească apa",
+          "Să facă fotografii",
+          "Să atragă, să sperie sau să vâneze",
+          "Să gătească"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum este peștele-abisal?",
+        "options": [
+          "Fără dinți",
+          "Ca un delfin",
+          "Cu dinți uriași și gură enormă",
+          "Mic și colorat"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce iese la gurile hidrotermale?",
+        "options": [
+          "Apă clocotitoare peste 300 de grade",
+          "Gheață",
+          "Nisip",
+          "Aer rece"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum trăiesc ecosistemele de acolo?",
+        "options": [
+          "Cu vânt",
+          "Cu fotosinteză",
+          "Cu electricitate",
+          "Fără soare, din substanțe chimice"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce cred oamenii de știință despre alte planete?",
+        "options": [
+          "Că sunt goale",
+          "Că ar putea exista viață sub gheața oceanelor cosmice",
+          "Că nu există",
+          "Că sunt din aur"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cu ce se explorează adâncurile?",
+        "options": [
+          "Cu scări",
+          "Cu submarine speciale rezistente",
+          "Cu bărci cu vâsle",
+          "Cu baloane"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce amenință oceanul adânc?",
+        "options": [
+          "Lumina soarelui",
+          "Plasticul din neglijența noastră",
+          "Valurile mici",
+          "Prea mulți pești"
+        ],
+        "answer": 1
+      }
     ]
   },
   {
@@ -225,16 +1395,106 @@
     "title": "Podul lui Anghel Saligny, o mândrie românească",
     "text": "La sfârșitul secolului al nouăsprezecelea, România avea o problemă uriașă: grâul și petrolul din Oltenia și din Muntenia trebuiau duse la Dunăre și la mare, dar fluviul despărțea țara în două, iar trecerea cu bacul era înceată și primejdioasă. Răspunsul a venit de la un inginer de origine franceză, stabilit în România: Anghel Saligny. El a proiectat un pod de metal, la Cernavodă, care să lege cele două maluri ale Dunării, o operă pe care puțini credeau că este posibilă. La vremea aceea, era cel mai lung pod din Europa și al treilea din lume: aproape patru kilometri, cu trei deschideri uriașe de peste o sută patruzeci de metri fiecare. Construcția a durat cinci ani, între 1890 și 1895, și a cerut mii de muncitori, care lucrau în apele Dunării, în condiții grele, cu tehnologia acelor vremuri. Pilonii podului au fost săpați adânc în albia fluviului, folosind aer comprimat, o tehnică îndrăzneață pentru acele timpuri. Saligny a inventat chiar și un sistem propriu de îmbinare a tablelor de metal, care a sporit rezistența structurii. Când podul a fost inaugurat, regele Carol I a trecut peste el cu trenul, iar țara întreagă a sărbătorit: grâul românesc putea acum ajunge rapid în toată Europa. Podul de la Cernavodă a schimbat economia României și a devenit un simbol al priceperii inginerilor noștri. Astăzi, lângă el se înalță un pod nou, de autostradă, dar vechiul pod de metal stă încă mărturie a curajului de acum peste o sută de ani. Anghel Saligny a spus odată că „un inginer trebuie să fie un om de caracter”, iar opera sa îi confirmă vorbele. Când treci cu trenul peste Dunăre la Cernavodă, uită-te pe fereastră: zeci de mii de tone de metal țin de peste un secol drumul deasupra apei, ca o lecție vie despre cât de departe poate ajunge o idee bună. Anghel Saligny nu a construit doar podul de la Cernavodă: el a proiectat și silozuri, rezervoare de petrol și alte poduri, care au pus bazele ingineriei românești moderne. La acea vreme, România era una dintre cele mai mari țări producătoare de grâu și petrol din Europa, iar podul a deschis calea exporturilor spre porturile dunărene și spre Constanța. Când s-a tăiat panglica, un tren încărcat cu grâu a trecut primul peste fluviu, iar ziarele din toată Europa au scris despre realizarea inginerului stabilit în România. Construcția podului a cerut și curaj: muncitorii coborau în clopote de aer comprimat, sub presiunea apei, o muncă periculoasă care a lăsat urme asupra sănătății lor. Saligny a fost și profesor, și rector al Școlii de Poduri, formând generații de ingineri care au construit apoi căile ferate și drumurile țării. El credea că ingineria trebuie să slujească oamenilor, nu doar hârtiilor. Astăzi, numele lui apare în manuale de tehnologie, în numele unor școli și al unor străzi, dar cea mai frumoasă amintire rămâne însăși structura de metal care respiră peste Dunăre la fiecare tren care trece. O țară se măsoară și prin podurile pe care le construiește peste apele ei grele. Anghel Saligny ne-a lăsat mai mult decât un pod: ne-a lăsat încrederea că putem construi lucruri mari, care dăinuie. Istoria ne învață că o țară se ridică prin oamenii care au curajul să lege malurile, la propriu și la figurat. Podurile bune țin nu doar trenurile, ci și legăturile dintre oameni și regiuni.",
     "questions": [
-      {"q": "Care era problema României la sfârșitul secolului al XIX-lea?", "options": ["Dunărea despărțea țara și transportul era greu", "Nu exista sare", "Era prea mult zăpadă", "Nu erau râuri"], "answer": 0},
-      {"q": "Cine a proiectat podul?", "options": ["Anghel Saligny", "Brâncuși", "Eminescu", "Cuza"], "answer": 0},
-      {"q": "Unde se află podul?", "options": ["La Cernavodă", "La București", "La Cluj", "La mare"], "answer": 0},
-      {"q": "Ce statut avea podul la inaugurare?", "options": ["Cel mai lung din Europa", "Cel mai scurt din lume", "Primul de lemn", "Un pod plutitor"], "answer": 0},
-      {"q": "Cât de lung este podul?", "options": ["Aproape patru kilometri", "O sută de metri", "Un kilometru", "Zece kilometri"], "answer": 0},
-      {"q": "Cât a durat construcția?", "options": ["Cinci ani", "O lună", "O zi", "Cincizeci de ani"], "answer": 0},
-      {"q": "Cum au fost săpați pilonii?", "options": ["Folosind aer comprimat", "Cu mâna goală", "Cu explozibili", "Cu buldozere"], "answer": 0},
-      {"q": "Ce a inventat Saligny pentru pod?", "options": ["Un sistem propriu de îmbinare a tablelor", "Roata", "Becul", "Telefonul"], "answer": 0},
-      {"q": "Ce a însemnat podul pentru economie?", "options": ["Grâul putea ajunge rapid în Europa", "A oprit comerțul", "A închis Dunărea", "A distrus recoltele"], "answer": 0},
-      {"q": "Ce spunea Saligny despre ingineri?", "options": ["Că trebuie să fie oameni de caracter", "Că trebuie să fie bogați", "Că trebuie să cânte", "Că nu contează"], "answer": 0}
+      {
+        "q": "Care era problema României la sfârșitul secolului al XIX-lea?",
+        "options": [
+          "Nu exista sare",
+          "Era prea mult zăpadă",
+          "Nu erau râuri",
+          "Dunărea despărțea țara și transportul era greu"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cine a proiectat podul?",
+        "options": [
+          "Eminescu",
+          "Anghel Saligny",
+          "Cuza",
+          "Brâncuși"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Unde se află podul?",
+        "options": [
+          "La Cernavodă",
+          "La București",
+          "La mare",
+          "La Cluj"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce statut avea podul la inaugurare?",
+        "options": [
+          "Cel mai scurt din lume",
+          "Cel mai lung din Europa",
+          "Primul de lemn",
+          "Un pod plutitor"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cât de lung este podul?",
+        "options": [
+          "Un kilometru",
+          "O sută de metri",
+          "Zece kilometri",
+          "Aproape patru kilometri"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cât a durat construcția?",
+        "options": [
+          "Cinci ani",
+          "O lună",
+          "O zi",
+          "Cincizeci de ani"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum au fost săpați pilonii?",
+        "options": [
+          "Cu explozibili",
+          "Folosind aer comprimat",
+          "Cu mâna goală",
+          "Cu buldozere"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce a inventat Saligny pentru pod?",
+        "options": [
+          "Becul",
+          "Un sistem propriu de îmbinare a tablelor",
+          "Telefonul",
+          "Roata"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce a însemnat podul pentru economie?",
+        "options": [
+          "Grâul putea ajunge rapid în Europa",
+          "A închis Dunărea",
+          "A oprit comerțul",
+          "A distrus recoltele"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce spunea Saligny despre ingineri?",
+        "options": [
+          "Că nu contează",
+          "Că trebuie să fie oameni de caracter",
+          "Că trebuie să cânte",
+          "Că trebuie să fie bogați"
+        ],
+        "answer": 1
+      }
     ]
   },
   {
@@ -242,16 +1502,106 @@
     "title": "Oina, jocul străvechi al românilor",
     "text": "Cu mult înainte ca fotbalul să cucerească lumea, copiii din satele românești se jucau oină, un joc vechi de peste cinci sute de ani, atestat documentar încă din secolul al paisprezecelea. Oina se joacă pe un teren lung, împărțit în două: zona de bătaie și zona de ducere, asemănătoare cu baseball-ul american, deși românii o jucau cu mult înainte ca baseball-ul să fie inventat. Echipele sunt formate din unsprezece jucători, ca la fotbal. Jocul începe cu „bătaia”: un jucător, numit bătător, lovește mingea de piele cu bățul și aleargă printre „seturi”, niște zone marcate, încercând să adune cât mai multe puncte. Mingea de oină este mică și tare, iar bățul este ușor, făcut de obicei din lemn de frasin. Ceilalți jucători din echipa de bătaie îl ajută pe bătător, fugind și ei, în timp ce echipa adversă încearcă să îl elimine, lovindu-l cu mingea, dar nu de la o distanță mai mică de zece pași. Jocul cere viteză, îndemânare, ochi ager și, mai ales, lucru în echipă. Există reguli precise pentru fiecare fază: „bătaia cu fugă”, „bătaia simplă” sau „darea din mână”, iar arbitrul veghează ca totul să se desfășoare corect. Oina era cândva jocul național al României, la sărbători și hramuri, în care satele întregi se adunau pe câmp ca să privească și să încurajeze. În perioada comunistă, jocul a fost oarecum uitat, dar în ultimii ani a fost readus în școli și în competiții, cu campionate naționale și echipe de juniori. Unii sportivi cred că oina i-a ajutat să devină mai buni la alte sporturi, pentru că dezvoltă viteza de reacție și simțul spațiului. Spre deosebire de multe jocuri moderne, oina nu are nevoie de echipament scump: o minge, un băț și un teren de iarbă. Este, așadar, sportul perfect pentru curtea școlii sau pentru câmpul din spatele casei. Cine învață oina păstrează vie o tradiție de secole și descoperă bucuria simplă a jocului afară, la soare, împreună cu prietenii. Jocul are faze precise: echipa la bătaie își trimite jucătorii pe teren, iar echipa la prindere se așază strategic, ca să apere cât mai mult spațiu. Când bătătorul lovește mingea, toată lumea fuge: unii adună puncte, alții încearcă să aducă mingea înapoi cât mai repede. Arbitrul ține scorul și fluieră abaterile, iar un meci bun cere de la fiecare jucător atenție constantă. Federația Română de Oină organizează campionate naționale pentru copii, juniori și adulți, iar în unele școli există chiar ore de oină în programul „Școala altfel”. În trecut, meciurile de oină erau evenimentele satului: se jucau de Hram, de Rusalii sau de sărbătorile câmpenești, iar premiile erau adesea simbolice — o năframă, un miel sau mândria satului pentru un an. Băieții și fetele pot juca deopotrivă, iar jocul îi învață pe toți să respecte regulile, să își ajute echipa și să piardă cu demnitate. Unii antrenori spun că oina dezvoltă „ochiul de vânător”: capacitatea de a anticipa unde va cădea mingea și de a reacționa într-o clipă. Spre deosebire de jocurile pe calculator, oina îți lasă obrajii rumeni, genunchii juliți și amintiri care rămân o viață. Dacă ai un teren de iarbă și câțiva prieteni, poți începe chiar azi: un băț, o minge și regulile, care se învață în câteva minute. Vechiul joc al strămoșilor așteaptă să fie jucat din nou, cu râsete și cu strigăte de bucurie, exact ca acum cinci sute de ani.",
     "questions": [
-      {"q": "Cât de veche este oina?", "options": ["Peste 500 de ani, atestată din secolul al XIV-lea", "De 10 ani", "De ieri", "Un milion de ani"], "answer": 0},
-      {"q": "Cu ce se aseamănă terenul de oină?", "options": ["Cu baseball-ul", "Cu terenul de șah", "Cu piscina", "Cu pista de atletism"], "answer": 0},
-      {"q": "Câți jucători are o echipă?", "options": ["Unsprezece", "Cinci", "Douăzeci", "Doi"], "answer": 0},
-      {"q": "Cum începe jocul?", "options": ["Cu bătaia mingii cu bățul", "Cu un fluier lung", "Cu o săritură", "Cu un dans"], "answer": 0},
-      {"q": "Din ce este mingea de oină?", "options": ["Din piele, mică și tare", "Din cauciuc moale", "Din hârtie", "Din sticlă"], "answer": 0},
-      {"q": "Cum se elimină un jucător?", "options": ["Este lovit cu mingea, de la cel puțin zece pași", "Este legat", "Este împins", "Strigă arbitrul"], "answer": 0},
-      {"q": "Ce calități cere oina?", "options": ["Viteză, îndemânare și lucru în echipă", "Doar forță", "Doar noroc", "Doar memorie"], "answer": 0},
-      {"q": "Ce statut a avut oina?", "options": ["Jocul național al României", "Joc interzis", "Joc de import", "Joc de iarnă"], "answer": 0},
-      {"q": "Ce se întâmplă cu oina în ultimii ani?", "options": ["A fost readusă în școli și competiții", "A dispărut complet", "S-a interzis", "S-a transformat în fotbal"], "answer": 0},
-      {"q": "Care este avantajul oinei?", "options": ["Nu are nevoie de echipament scump", "Se joacă în casă", "E pe calculator", "Cere mingi de aur"], "answer": 0}
+      {
+        "q": "Cât de veche este oina?",
+        "options": [
+          "De ieri",
+          "Peste 500 de ani, atestată din secolul al XIV-lea",
+          "Un milion de ani",
+          "De 10 ani"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cu ce se aseamănă terenul de oină?",
+        "options": [
+          "Cu terenul de șah",
+          "Cu pista de atletism",
+          "Cu piscina",
+          "Cu baseball-ul"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Câți jucători are o echipă?",
+        "options": [
+          "Cinci",
+          "Doi",
+          "Unsprezece",
+          "Douăzeci"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum începe jocul?",
+        "options": [
+          "Cu un fluier lung",
+          "Cu bătaia mingii cu bățul",
+          "Cu un dans",
+          "Cu o săritură"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Din ce este mingea de oină?",
+        "options": [
+          "Din piele, mică și tare",
+          "Din cauciuc moale",
+          "Din sticlă",
+          "Din hârtie"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum se elimină un jucător?",
+        "options": [
+          "Este împins",
+          "Strigă arbitrul",
+          "Este legat",
+          "Este lovit cu mingea, de la cel puțin zece pași"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce calități cere oina?",
+        "options": [
+          "Doar memorie",
+          "Doar forță",
+          "Viteză, îndemânare și lucru în echipă",
+          "Doar noroc"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce statut a avut oina?",
+        "options": [
+          "Joc interzis",
+          "Joc de iarnă",
+          "Joc de import",
+          "Jocul național al României"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce se întâmplă cu oina în ultimii ani?",
+        "options": [
+          "S-a interzis",
+          "S-a transformat în fotbal",
+          "A fost readusă în școli și competiții",
+          "A dispărut complet"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Care este avantajul oinei?",
+        "options": [
+          "Se joacă în casă",
+          "E pe calculator",
+          "Cere mingi de aur",
+          "Nu are nevoie de echipament scump"
+        ],
+        "answer": 3
+      }
     ]
   }
 ]

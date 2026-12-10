@@ -4,16 +4,106 @@
     "title": "Cum a apărut viața pe Pământ",
     "text": "Acum patru miliarde și jumătate de ani, Pământul era o minge uriașă de rocă topită, lovită fără încetare de asteroizi, cu un cer întunecat și o căldură pe care nicio creatură nu ar fi putut-o suporta. Milioane de ani mai târziu, planeta s-a răcit, s-au format norii, iar ploile care au căzut mii de ani au umplut bazinele cu primele oceane. În apa acestor oceane primitive, amestecată cu substanțe chimice aduse de comete și de vulcani, s-a petrecut cel mai mare miracol al istoriei: a apărut viața. Primele ființe au fost celule simple, asemănătoare unor săculeți cu apă, care se hrăneau cu substanțe din jur și se înmulțeau prin împărțire. Ele trăiau acum aproape patru miliarde de ani, mult înaintea oricărei plante sau animale. Unele dintre aceste celule au învățat un truc uimitor: să folosească lumina soarelui pentru a-și face hrana, proces numit fotosinteză. Rezultatul secundar a fost un gaz pe care noi îl respirăm astăzi: oxigenul. Timp de sute de milioane de ani, oxigenul s-a acumulat în atmosferă, schimbând complet fața planetei și pregătind terenul pentru ființele mari. Au urmat celulele complexe, cu nucleu și organite, apoi organismele multicelulare, în care miliarde de celule au învățat să lucreze împreună, ca într-o echipă. Acum circa cinci sute patruzeci de milioane de ani, în așa-numita explozie cambriană, mările s-au umplut de animale cu ochi, cozi, dinți și carapace, o diversitate care îi uimește și astăzi pe cercetători. Peștii au apărut, apoi plantele au cucerit uscatul, urmate de amfibieni, de reptilele uriașe — dinozaurii — și, după dispariția acestora, de mamifere. Viața a trecut prin cinci catastrofe mari: erupții vulcanice uriașe, glaciațiuni, căderi de asteroizi, care au șters din registru sute de mii de specii. De fiecare dată, însă, viața a renăscut, mai adaptată, mai inventivă. Mecanismul acestei schimbări se numește evoluție, prin selecție naturală: indivizii mai bine adaptați lasă mai mulți urmași, iar trăsăturile lor utile se transmit din generație în generație. În România, la Țara Hațegului, paleontologii au descoperit oasele unor dinozauri pitici, care trăiau pe o insulă în mijlocul mării străvechi, dovadă că evoluția își are propriile ei experimente. În urmă cu doar câteva milioane de ani, în Africa, au apărut primii strămoși umerzi, care mergeau în două picioare, iar apoi, acum trei sute de mii de ani, Homo sapiens, specia din care facem și noi parte. Fosilele, urmele de pași pietrificate și ADN-ul sunt paginile acestei cărți uriașe, scrise cu litere de piatră. Povestea vieții este o carte încă deschisă: fiecare specie care trăiește astăzi, inclusiv omul, scrie un rând nou în fiecare zi. Suntem, așadar, cei mai tineri veniți la o masă foarte veche, și avem datoria de a nu răsturna masa. Cum aflăm toate aceste lucruri, dacă nimeni nu era acolo să vadă? Răspunsul se numește fosile: oase, scoici, frunze și chiar urme de pași, păstrate în roci ca într-o arhivă de piatră. Paleontologii, detectivii vieții străvechi, sapă cu răbdare, curăță fiecare os cu pensule fine și reconstituie schelete întregi, muzeu cu muzeu. Primul dinozaur descris științific a fost Iguanodon, la începutul secolului al nouăsprezecelea, când oamenii nici măcar nu aveau cuvântul „dinozaur”: acesta a fost inventat de sir Richard Owen, în 1842, și înseamnă „șopârlă înfricoșătoare”. De atunci, au fost descoperite mii de specii, de la uriașul Argentinosaurus, lung cât un teren de fotbal, până la micul Compsognathus, de mărimea unei găini. În România, Țara Hațegului a fost, acum optzeci de milioane de ani, o insulă într-o mare caldă, iar dinozaurii de acolo au devenit pitici, pentru că insulele mici își micșorează locuitorii: Magyarosaurus avea mărimea unui cal, deși rudele lui continentale erau colosale. Tot acolo s-a găsit Hatzegopteryx, una dintre cele mai mari zburătoare din toate timpurile, cu aripile întinse cât un avion mic. O altă ramură a detectivelor vieții este studiul ADN-ului: din oase vechi de zeci de mii de ani se poate extrage material genetic, care ne spune cine erau strămoșii noștri și cum arătau. Astfel am aflat că europenii de astăzi poartă în gene urme de la neandertali, verișorii noștri dispăruți, cu care Homo sapiens s-a întâlnit și împrietenit acum circa șaizeci de mii de ani. Fiecare descoperire nouă rescrie câteva rânduri din carte: de aceea, știința este cea mai mare aventură colectivă a omenirii, în care fiecare generație adaugă ceva. Poate că într-o zi, un copil care citește aceste rânduri va ține în mână pensula de paleontolog și va adăuga el însuși o pagină nouă. Aflarea adevărului despre trecutul vieții este o muncă de echipă, întinsă peste veacuri, la care participă savanți din toate țările lumii.",
     "questions": [
-      {"q": "Cum era Pământul la început?", "options": ["O minge de rocă topită, lovită de asteroizi", "O planetă verde cu păduri", "Acoperit de gheață", "Un ocean fără uscat"], "answer": 0},
-      {"q": "Unde a apărut prima viață?", "options": ["În oceanele primitive", "Pe uscat, în păduri", "În aer", "În spațiu"], "answer": 0},
-      {"q": "Ce este fotosinteza?", "options": ["Procesul prin care unele celule își fac hrana din lumină", "Un fel de dans", "Respirația peștilor", "Căderea ploilor"], "answer": 0},
-      {"q": "Ce gaz a produs fotosinteza?", "options": ["Oxigenul", "Dioxidul de carbon", "Heliul", "Metanul"], "answer": 0},
-      {"q": "Ce este explozia cambriană?", "options": ["Perioada în care mările s-au umplut de animale complexe", "O explozie nucleară", "Un cutremur mare", "O ploaie de meteoriți"], "answer": 0},
-      {"q": "Câte catastrofe mari a traversat viața?", "options": ["Cinci", "Una", "Douăzeci", "Niciuna"], "answer": 0},
-      {"q": "Cum funcționează evoluția?", "options": ["Cei mai adaptați lasă mai mulți urmași cu trăsături utile", "Animalele decid cum să se schimbe", "Natura se odihnește", "Totul rămâne la fel"], "answer": 0},
-      {"q": "Ce s-a descoperit la Țara Hațegului?", "options": ["Dinozauri pitici de pe o insulă străveche", "Aur", "O peșteră de cristale", "Un oraș roman"], "answer": 0},
-      {"q": "Cine este Homo sapiens?", "options": ["Specia din care facem noi parte", "Un dinozaur", "O plantă antică", "Un pește de adâncime"], "answer": 0},
-      {"q": "Ce sunt fosilele?", "options": ["Paginile de piatră ale poveștii vieții", "Pietre prețioase", "Rămășițe de meteorit", "Cărți vechi"], "answer": 0}
+      {
+        "q": "Cum era Pământul la început?",
+        "options": [
+          "Un ocean fără uscat",
+          "O planetă verde cu păduri",
+          "Acoperit de gheață",
+          "O minge de rocă topită, lovită de asteroizi"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Unde a apărut prima viață?",
+        "options": [
+          "În oceanele primitive",
+          "În spațiu",
+          "În aer",
+          "Pe uscat, în păduri"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce este fotosinteza?",
+        "options": [
+          "Căderea ploilor",
+          "Respirația peștilor",
+          "Un fel de dans",
+          "Procesul prin care unele celule își fac hrana din lumină"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce gaz a produs fotosinteza?",
+        "options": [
+          "Metanul",
+          "Oxigenul",
+          "Dioxidul de carbon",
+          "Heliul"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce este explozia cambriană?",
+        "options": [
+          "Perioada în care mările s-au umplut de animale complexe",
+          "Un cutremur mare",
+          "O explozie nucleară",
+          "O ploaie de meteoriți"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Câte catastrofe mari a traversat viața?",
+        "options": [
+          "Una",
+          "Niciuna",
+          "Douăzeci",
+          "Cinci"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cum funcționează evoluția?",
+        "options": [
+          "Cei mai adaptați lasă mai mulți urmași cu trăsături utile",
+          "Natura se odihnește",
+          "Totul rămâne la fel",
+          "Animalele decid cum să se schimbe"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce s-a descoperit la Țara Hațegului?",
+        "options": [
+          "O peșteră de cristale",
+          "Dinozauri pitici de pe o insulă străveche",
+          "Aur",
+          "Un oraș roman"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cine este Homo sapiens?",
+        "options": [
+          "Un dinozaur",
+          "Specia din care facem noi parte",
+          "Un pește de adâncime",
+          "O plantă antică"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce sunt fosilele?",
+        "options": [
+          "Paginile de piatră ale poveștii vieții",
+          "Pietre prețioase",
+          "Cărți vechi",
+          "Rămășițe de meteorit"
+        ],
+        "answer": 0
+      }
     ]
   },
   {
@@ -21,16 +111,106 @@
     "title": "O zi din viața unui copil în Egiptul antic",
     "text": "Îl cheamă Sfat, are zece ani și trăiește în orașul Memphis, acum trei mii cinci sute de ani, la marginea Nilului. Viața lui, ca și a tuturor egiptenilor, se învârte în jurul fluviului: Nilul se revarsă o dată pe an, lăsând în urmă pământ negru și gras, în care grâul și inul cresc ca în povești. Anul egiptean are trei anotimpuri: revărsarea, semănatul și recoltarea, iar calendarul lor se bazează pe stea Sirius, care răsare exact când Nilul începe să crească. Sfat se trezește cu soarele, într-o casă de lut cu acoperiș plat, unde doarme toată familia pe rogojini. Se spală la un lighean, își pune tunica de in și sandalele de papură, iar mama îi dă o pâine rotundă și o ceapă pentru drum. Micul dejun al copiilor egipteni e simplu: pâine, ceapă, curmale, uneori o bucată de brânză de capră, iar băutura lor de bază este o bere slabă, din orz, pe care o beau chiar și copiii, pentru că apa nu era întotdeauna sigură. Sfat merge la școala de scribi, o curte acoperită, unde un preot bătrân îi învață pe băieți să scrie pe tăblițe de calcar. Scrierea hieroglifică are sute de semne, iar un scrib priceput poate scrie și citi documentele regelui, contractele și textele religioase. Școala este dură: cine nu știe lecția primește nuiaua, iar profesorul spune că „urechea copilului este la spatele lui”, adică învață când e pedepsit. Unii copii, fiii nobililor, învață și matematică, astronomie și medicină. Fetele nu merg de obicei la școala de scribi, dar învață acasă țesutul, gătitul și administrarea casei; câteva fete din familii bogate devin chiar preotese sau dansatoare la temple. După-amiaza, Sfat mănâncă acasă: pește din Nil, legume, pâine cu miere, iar duminica, poate, o bucată de rață friptă. Familia lui are o curte mică, cu un smochin și un cuptor de lut; mama coace pâine, iar tatăl, agricultor, se întoarce cu mâinile pline de mâl roditor. Joaca lui Sfat e la fel de veselă ca a copiilor de azi: aruncarea suliței, întrecerile de alergare, corzile, păpușile din cârpe și jocul de table senet, preferatul tuturor. Seara, casa se luminează cu lămpi de ulei, iar bunica spune povești despre zei: despre Ra, zeul soarelui, care trece ziua cu barca pe cer, despre Isis și Osiris, despre Anubis, cu cap de șacal, care păzește drumul sufletelor. Egiptenii cred în viața de apoi, de aceea mumifică morții și le pun în morminte provizii, ustensile și chiar jucării, ca să aibă cu ce porni în cealaltă lume. Înainte de culcare, Sfat mulțumește zeilor pentru revărsarea Nilului și pentru sănătatea familiei. Dacă închizi ochii și îți imaginezi mirosul de pâine caldă, ciripitul greierilor și lumina aurie a lămpii, poți intra pentru o clipă în casa lui. Peste trei mii de ani, noi îi citim tăblițele, îi vizităm casele și ne minunăm de lumea lui, dovadă că o zi trăită cu grijă poate dăinui milenii. Mai există însă o lume paralelă în viața lui Sfat: cea a palatului și a templelor. Faraonul este considerat un zeu viu, fiul lui Ra, iar tot ce se întâmplă în țară depinde de el: de la revărsarea Nilului până la războaie. Vizita la templu, chiar și de departe, este o sărbătoare: preoții poartă haine de in alb, tămâia fumegă, statuile zeilor sunt purtate în bărci aurite, iar muzicanții cântă din harpă, fluier și tobe. Sfat a văzut o dată o procesiune și nu a uitat niciodată mirosul de tămâie și sclipirea aurului. O dată pe an, în sărbătoarea Opet, statuia lui Amun este dusă din Karnak la Luxor, iar mii de oameni cântă și dansează de-a lungul drumului. În restul timpului, viața curge după munca câmpului: în sezonul revărsării, când câmpurile sunt sub apă, oamenii repară uneltele, construiesc și țes; la semănat, toată familia merge la câmp, cu boii în față și plugul de lemn; la recoltare, se seceră grâul cu seceri de piatră și se bate snopul pentru a elibera boabele. Copiii ajută și ei: păzesc gâștele, aduc apă, culeg legumele din grădina de lângă casă. Mama lui Sfat coace pâine la un cuptor de lut, frământând aluatul cu picioarele, ca să iasă pufos. Seara, familiile se adună în curte, unde e mai răcoare, și mănâncă la o masă joasă, cu degetele, pentru că furculițele nu există încă. În zilele de sărbătoare, berea curge liber, se mănâncă gâște fripte și prăjituri cu miere și susan, iar copiii primesc jucării noi. Când se întâmplă o nenorocire — o boală, o secetă — oamenii se roagă zeilor și cheamă medicul-preot, care îmbină leacurile cu descântecele. În ciuda greutăților, Sfat se simte ocrotit: are familie, prieteni, un fluviu darnic și zei pe care îi înțelege. Lumea lui se va sfârși, ca toate lumile, dar mormintele și tăblițele vor rămâne, ca o scrisoare către viitor, scrisă cu cerneală neagră pe piatră albă.",
     "questions": [
-      {"q": "Unde trăia Sfat?", "options": ["În Memphis, lângă Nil", "La Roma", "În Babilon", "Pe Olimp"], "answer": 0},
-      {"q": "Ce aducea revărsarea Nilului?", "options": ["Pământ negru și gras pentru culturi", "Zăpadă", "Aur", "Nisip uscat"], "answer": 0},
-      {"q": "Câte anotimpuri avea anul egiptean?", "options": ["Trei", "Patru", "Două", "Unul"], "answer": 0},
-      {"q": "Ce mâncau copiii dimineața?", "options": ["Pâine, ceapă, curmale", "Înghețată", "Cereale cu lapte", "Pizza"], "answer": 0},
-      {"q": "Unde învăța Sfat să scrie?", "options": ["La școala de scribi, sub un preot", "Acasă, singur", "În piață", "Pe navă"], "answer": 0},
-      {"q": "Ce era scrierea hieroglifică?", "options": ["O scriere cu sute de semne", "Alfabetul latin", "Cifre arabe", "Note muzicale"], "answer": 0},
-      {"q": "Ce se întâmpla cu cine nu știa lecția?", "options": ["Primea nuiaua", "Primea dulciuri", "Ea trimis la joacă", "Nimic"], "answer": 0},
-      {"q": "Ce jocuri aveau copiii?", "options": ["Senet, sulițe, corzi, păpuși", "PlayStation", "Fotbal pe gazon", "Șah pe calculator"], "answer": 0},
-      {"q": "De ce îi mumificau pe morți?", "options": ["Credeau în viața de apoi", "Pentru distracție", "Ca să facă loc", "De frig"], "answer": 0},
-      {"q": "Cine era Ra?", "options": ["Zeul soarelui", "Zeul mării", "Un rege", "Un meșter"], "answer": 0}
+      {
+        "q": "Unde trăia Sfat?",
+        "options": [
+          "Pe Olimp",
+          "În Memphis, lângă Nil",
+          "La Roma",
+          "În Babilon"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce aducea revărsarea Nilului?",
+        "options": [
+          "Zăpadă",
+          "Pământ negru și gras pentru culturi",
+          "Nisip uscat",
+          "Aur"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Câte anotimpuri avea anul egiptean?",
+        "options": [
+          "Unul",
+          "Patru",
+          "Trei",
+          "Două"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce mâncau copiii dimineața?",
+        "options": [
+          "Pizza",
+          "Cereale cu lapte",
+          "Înghețată",
+          "Pâine, ceapă, curmale"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Unde învăța Sfat să scrie?",
+        "options": [
+          "Pe navă",
+          "În piață",
+          "La școala de scribi, sub un preot",
+          "Acasă, singur"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce era scrierea hieroglifică?",
+        "options": [
+          "Note muzicale",
+          "Cifre arabe",
+          "Alfabetul latin",
+          "O scriere cu sute de semne"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce se întâmpla cu cine nu știa lecția?",
+        "options": [
+          "Primea dulciuri",
+          "Ea trimis la joacă",
+          "Primea nuiaua",
+          "Nimic"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce jocuri aveau copiii?",
+        "options": [
+          "Senet, sulițe, corzi, păpuși",
+          "PlayStation",
+          "Șah pe calculator",
+          "Fotbal pe gazon"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "De ce îi mumificau pe morți?",
+        "options": [
+          "Ca să facă loc",
+          "De frig",
+          "Credeau în viața de apoi",
+          "Pentru distracție"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cine era Ra?",
+        "options": [
+          "Zeul soarelui",
+          "Un rege",
+          "Zeul mării",
+          "Un meșter"
+        ],
+        "answer": 0
+      }
     ]
   },
   {
@@ -38,16 +218,106 @@
     "title": "Simțurile: cinci uși către lume",
     "text": "Lumea pe care o cunoaștem ne ajunge prin cinci uși: ochii, urechile, nasul, limba și pielea. Fără ele, creierul nostru ar fi ca un computer fără tastatură, puternic, dar tăcut. Vederea este cel mai bogat simț al omului: ochiul are peste o sută de milioane de celule sensibile la lumină, numite bastonașe și conuri, care transformă fotonii în impulsuri nervoase. Conurile văd culorile — roșu, verde și albastru — și din amestecul lor se nasc toate nuanțele curcubeului; bastonașele lucrează la întuneric și ne ajută să vedem stelele și contururile nopții. Ochiul lucrează împreună cu creierul: ceea ce „vezi” este, de fapt, o reconstrucție făcută de creier, care completează spațiile goale și corectează imaginea. De aceea, iluziile optice reușesc să ne păcălească atât de ușor. Auzul ne aduce sunetele lumii, de la șoaptă la tunet: urechea are un timpan subțire ca hârtia și trei oscicule minuscule, cele mai mici oase din corp, care amplifică vibrațiile. Urechea interioară se ocupă și de echilibru, motiv pentru care, atunci când te rotești, amețești. Oamenii aud sunete între 20 și 20.000 de vibrații pe secundă, dar delfinii și liliecii aud sunete de zeci de ori mai înalte, cu care se navighează în apă și în întuneric. Mirosul ne leagă de amintiri mai direct decât orice alt simț: o singură moleculă de miros poate trezi imaginea bunicii care coace pâine. Nasul uman are circa cinci milioane de receptori, dar un câine are de peste două sute de ori mai mulți, motiv pentru care urmărește mirosul ca o hartă vie. Gustul are cinci arome de bază: dulce, sărat, amar, acru și umami, gustul bogat al cărnii și al brânzei. De fapt, ceea ce numim „gust” este în mare parte miros: când ești răcit și nasul îți este înfundat, mâncarea pare fadă. Pipăitul, al cincilea simț, este răspândit pe toată pielea și ne spune despre presiune, căldură, frig și durere. Durerea nu este dușmanul, ci aliatul: ea ne avertizează că ceva nu e în regulă și ne ferește de vătămări mai mari. Pielea noastră are peste patru mii de puncte de presiune pe vârful degetelor, de aceea putem citi cu degetele, în sistemul Braille, inventat pentru nevăzători. Animalele au și simțuri pe care noi nu le avem: păsările simt câmpul magnetic al Pământului și migrează fără hartă, rechinii detectează câmpurile electrice ale prăzii, iar șerpii văd căldura în întuneric. Creierul combină totul într-o experiență unică: când muști dintr-un măr, gustul, mirosul, sunetul pocnetului și senzația de rece se topesc într-un singur cuvânt: „măr”. Simțurile se pot proteja: muzica prea tare distruge auzul, soarele puternic cere ochelari de protecție, iar mâinile spălate feresc nasul și gura de microbi. Lumea este un ospăț de senzații, servit în fiecare secundă, iar rândul tău este să guști din toate cu atenție și recunoștință. Există însă și simțuri despre care nu se vorbește la ore: propriocepția, care îți spune unde îți sunt mâinile și picioarele fără să te uiți la ele, și senzația de sete sau de foame, care este tot un simț, al corpului. Un fenomen uimitor se numește sinestezie: oamenii sinestezici „văd” culori când aud muzică sau „gustă” forme, pentru că în creierul lor firele simțurilor se încrucișează. Sunetul poate fi văzut și în alt fel: copiii orbi învață să se orienteze cu ecoul pașilor și al bastonului, percepând obstacolele înainte de a le atinge, o abilitate care uimește pe toată lumea. Muzica lucrează cu toate simțurile deodată: o melodie veselă îți ridică pulsul, una tristă îl încetinește, iar anumite sunete de pe scenă pot da fiori pe piele, o reacție pe care cercetătorii au botezat-o „frison muzical”. Animalele duc simțurile la extreme: rechinul miroase o picătură de sânge într-un bazin olimpic, vulturul vede o mișcare de la doi kilometri, iar cârtița trăiește practic fără vedere, ghidându-se după miros și atingere. Liliacul își vânează prada în întuneric total, emitând sunete înalte și ascultând ecoul, un sistem atât de perfect încât poate prinde un țânțar în zbor. Oamenii au învățat să copieze din aceste minuni: sonarul navelor, radarul avioanelor și ecografiile din spitale sunt inspirate din natură. Pentru a-ți proteja simțurile, sunt de ajuns câteva reguli simple: căștile la volum moderat, ochelari de soare cu protecție, pauze de la ecrane, mâncare variată pentru gust și miros, spălatul mâinilor înainte de a-ți atinge fața. Iar cel mai important: folosește-le conștient. Oprește-te uneori și ascultă trei sunete din jur; privește trei culori; miroase florile de pe marginea drumului. Viața devine de trei ori mai bogată când o trăiești cu toate ușile deschise și cu toată curiozitatea trează.",
     "questions": [
-      {"q": "Ce fac celulele conuri din ochi?", "options": ["Văd culorile", "Văd doar alb-negru", "Detectează mirosul", "Măsoară timpul"], "answer": 0},
-      {"q": "Cine completează imaginea pe care o vedem?", "options": ["Creierul", "Ochiul singur", "Urechea", "Nasul"], "answer": 0},
-      {"q": "Care sunt cele mai mici oase din corp?", "options": ["Osciculele din ureche", "Oasele de la degete", "Oasele de la nas", "Coloana"], "answer": 0},
-      {"q": "Ce simț ține de echilibru?", "options": ["Urechea interioară", "Vederea", "Gustul", "Mirosul"], "answer": 0},
-      {"q": "De ce pare mâncarea fadă când ești răcit?", "options": ["Pentru că mare parte din „gust” este miros", "Pentru că se răcește", "Pentru că se schimbă sarea", "Pentru că limba doarme"], "answer": 0},
-      {"q": "Câte arome de bază are gustul?", "options": ["Cinci", "Două", "Zece", "Una"], "answer": 0},
-      {"q": "De ce este utilă durerea?", "options": ["Ne avertizează și ne ferește de vătămări", "Nu are niciun rost", "Ne face mai puternici", "Este doar o pedeapsă"], "answer": 0},
-      {"q": "Ce pot citi nevăzătorii cu degetele?", "options": ["Texte în sistemul Braille", "Cărți obișnuite", "Doar fotografii", "Note muzicale"], "answer": 0},
-      {"q": "Ce simt păsările călătoare?", "options": ["Câmpul magnetic al Pământului", "Gustul aerului", "Muzica vântului", "Căldura focului"], "answer": 0},
-      {"q": "Cum se protejează simțurile?", "options": ["Muzică nu prea tare, ochelari de soare, mâini spălate", "Fără reguli", "Doar cu medicamente", "Stând în întuneric"], "answer": 0}
+      {
+        "q": "Ce fac celulele conuri din ochi?",
+        "options": [
+          "Văd doar alb-negru",
+          "Detectează mirosul",
+          "Văd culorile",
+          "Măsoară timpul"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cine completează imaginea pe care o vedem?",
+        "options": [
+          "Creierul",
+          "Ochiul singur",
+          "Urechea",
+          "Nasul"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Care sunt cele mai mici oase din corp?",
+        "options": [
+          "Oasele de la nas",
+          "Coloana",
+          "Osciculele din ureche",
+          "Oasele de la degete"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce simț ține de echilibru?",
+        "options": [
+          "Gustul",
+          "Vederea",
+          "Mirosul",
+          "Urechea interioară"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "De ce pare mâncarea fadă când ești răcit?",
+        "options": [
+          "Pentru că mare parte din „gust” este miros",
+          "Pentru că se răcește",
+          "Pentru că se schimbă sarea",
+          "Pentru că limba doarme"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Câte arome de bază are gustul?",
+        "options": [
+          "Două",
+          "Cinci",
+          "Una",
+          "Zece"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "De ce este utilă durerea?",
+        "options": [
+          "Ne face mai puternici",
+          "Este doar o pedeapsă",
+          "Nu are niciun rost",
+          "Ne avertizează și ne ferește de vătămări"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce pot citi nevăzătorii cu degetele?",
+        "options": [
+          "Texte în sistemul Braille",
+          "Cărți obișnuite",
+          "Note muzicale",
+          "Doar fotografii"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce simt păsările călătoare?",
+        "options": [
+          "Muzica vântului",
+          "Câmpul magnetic al Pământului",
+          "Gustul aerului",
+          "Căldura focului"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum se protejează simțurile?",
+        "options": [
+          "Fără reguli",
+          "Doar cu medicamente",
+          "Muzică nu prea tare, ochelari de soare, mâini spălate",
+          "Stând în întuneric"
+        ],
+        "answer": 2
+      }
     ]
   },
   {
@@ -55,16 +325,106 @@
     "title": "Povestea timpului: cum măsoară oamenii orele",
     "text": "Înainte de ceasuri, oamenii își citeau orele de pe soare. Egiptenii au ridicat obeliscuri, iar umbra lor, care se mișca încet pe pavaj, arăta orele zilei. Primul ceas adevărat, cadranul solar, a fost perfecționat de greci și de romani: un băț înfipt într-o placă împărțită în ore, care funcționează și astăzi în multe grădini. Seara și noaptea, însă, soarele lipsește, iar oamenii au inventat alte trucuri: lumânările gradate, care ardeau într-un ritm constant, candelele cu ulei măsurat, și clepsidra, cu nisip care curgea dintr-o sticlă în alta. Egiptenii aveau și ceasuri cu apă, în care un firicel de apă umplea un vas gradat. Adevărata revoluție a venit în Evul Mediu, în turnurile mănăstirilor și ale primăriilor, unde meșterii au construit ceasuri mecanice cu roți dințate și greutăți. La început, aceste ceasuri nu aveau ace, ci băteau clopotul la fiecare oră, chemând oameni la muncă, la rugăciune sau la închiderea porților orașului. În secolul al șaptesprezecelea, savantul Christiaan Huygens a inventat pendula, care a mărit acuratețea de la ore de eroare pe zi la doar câteva minute. Ceasul de buzunar a apărut ca o bijuterie, iar cel de mână, la început purtat de doamne, a devenit instrumentul de bază al soldaților în Primul Război Mondial, când operațiunile cereau sincronizare la secundă. Secolul al douăzecilea a adus ceasul cu cuarț, care bate cu ajutorul unui cristal, iar astăzi ceasurile atomice sunt cele mai exacte instrumente făcute de om: un ceas atomic greșește o secundă la câteva milioane de ani. Fără ceasurile atomice, sistemele GPS ar fi inutile: sateliții compară timpul cu precizie de nanosecundă pentru a-ți arăta poziția pe hartă. Timpul oficial al României este stabilit de Institutul Național de Metrologie, care menține ceasurile țării în pas cu lumea. Pământul este împărțit în fusuri orare: când la București este prânz, la Londra este dimineață, iar la Tokyo seara, pentru că pământul se învârte, iar soarele luminează pe rând. Ora de vară, inventată pentru a economisi energie, mută ceasurile cu o oră primăvara și le readuce toamna. Curiozitatea cea mare vine însă din astronomie: lumina stelelor face ani de zile până la noi, așadar când privești o stea, o vezi cum era în trecut; unele stele pe care le vezi au apus poate chiar acum milioane de ani. Einstein a arătat că timpul nu curge la fel pretutindeni: cu cât te miști mai repede sau te afli lângă o gravitație puternică, cu atât timpul încetinește, un efect măsurabil la astronauții de pe stația spațială. Pentru viața de zi cu zi, timpul rămâne însă cea mai prețioasă resursă: nu se cumpără, nu se economisește, doar se folosește. De aceea, înțelepții spun că punctualitatea este politețea regilor, iar fiecare oră bine petrecută este o comoară în palmaresul vieții. În cultura românească, timpul are un loc de cinste în proverbe: „Timpul trece, rămân faptele”, „Nu lăsa pe mâine ce poți face astăzi” sau „Graba strică treaba”. Bunicile noastre măsurau timpul după treburi: cât fierbe mămăliga, cât dospește aluatul, cât cântă cucul. La sate, clopotul bisericii era ceasul tuturor, chemând oamenii la slujbă, la muncă sau la adunare. Astăzi, școala începe după un sunet de clopoțel, iar trenurile merg după mers, orare precise care leagă orașele țării. Călătorii care traversează multe fusuri orare simt pe piele ce înseamnă timpul relativ: „jet-lag-ul”, acea stare de oboseală când corpul tău crede că e noapte, iar ceasul de la încheietură spune că e amiază. Interesant este că timpul subiectiv, cel pe care îl simțim, curge altfel în copilărie decât la maturitate: pentru un copil, o vară pare veșnică, pentru că fiecare zi aduce experiențe noi, iar creierul marchează mai multe amintiri; pentru un adult, zilele se aseamănă, iar anii par tot mai scurți. De aceea, copiii se plictisesc „la veșnicie” la doctor, dar vara trece ca un fulger. Unii filosofi spun că timpul este cel mai mare învățător, dar, din păcate, își omoară elevii; alții, mai blânzi, spun că timpul este cel mai bun prieten al adevărului: tot ce este fals cade în uitare. În fizica modernă, timpul face parte dintr-o țesătură împreună cu spațiul, numită spațiu-timp, care se îndoaie în preajma planetelor și a stelelor. Poate că, într-o zi, oamenii vor călători prin timp; până atunci, avem la îndemână un singur moment sigur: prezentul. Înțelepciunea înseamnă să îl trăiești din plin, pentru că el este singurul ceas care nu se înșală niciodată. Amintirile frumoase sunt ceasurile care nu se strică niciodată: ele păstrează orele bune ale vieții, ferite de rugină și de uitare. Prețuiește-le pe măsură ce le faci.",
     "questions": [
-      {"q": "Cum își citeau oamenii orele înainte de ceasuri?", "options": ["După soare și umbre", "După stele", "După mirosul florilor", "După vânt"], "answer": 0},
-      {"q": "Ce este clepsidra?", "options": ["Un ceas cu nisip care curge", "Un ceas cu apă", "Un far maritim", "O busolă"], "answer": 0},
-      {"q": "Ce au construit meșterii în Evul Mediu?", "options": ["Ceasuri mecanice cu roți dințate", "Calculatoare", "Rachete", "Poduri"], "answer": 0},
-      {"q": "Cine a inventat pendula?", "options": ["Christiaan Huygens", "Galileo", "Newton", "Edison"], "answer": 0},
-      {"q": "Când a devenit ceasul de mână util pentru soldați?", "options": ["În Primul Război Mondial", "În evul mediu", "În Antichitate", "Săptămâna trecută"], "answer": 0},
-      {"q": "Cât de exact este un ceas atomic?", "options": ["Greșește o secundă la milioane de ani", "Greșește o oră pe zi", "Deloc exact", "Se oprește des"], "answer": 0},
-      {"q": "De ce depinde GPS-ul de ceasuri?", "options": ["Sateliții compară timpul cu precizie", "Ca să arate ora", "Ca să lumineze", "Ca să răcească"], "answer": 0},
-      {"q": "De ce sunt fusuri orare diferite?", "options": ["Pământul se învârte și soarele luminează pe rând", "Oamenii au ales așa", "Din cauza munților", "Pentru sport"], "answer": 0},
-      {"q": "Ce înseamnă când privești o stea?", "options": ["O vezi cum era în trecut, din cauza luminii", "O vezi în viitor", "Nimic special", "E o iluzie"], "answer": 0},
-      {"q": "Ce a descoperit Einstein despre timp?", "options": ["Că nu curge la fel pretutindeni", "Că e mereu identic", "Că se oprește noaptea", "Că e doar în ceasuri"], "answer": 0}
+      {
+        "q": "Cum își citeau oamenii orele înainte de ceasuri?",
+        "options": [
+          "După soare și umbre",
+          "După stele",
+          "După vânt",
+          "După mirosul florilor"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce este clepsidra?",
+        "options": [
+          "O busolă",
+          "Un far maritim",
+          "Un ceas cu apă",
+          "Un ceas cu nisip care curge"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce au construit meșterii în Evul Mediu?",
+        "options": [
+          "Calculatoare",
+          "Ceasuri mecanice cu roți dințate",
+          "Poduri",
+          "Rachete"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cine a inventat pendula?",
+        "options": [
+          "Newton",
+          "Edison",
+          "Christiaan Huygens",
+          "Galileo"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Când a devenit ceasul de mână util pentru soldați?",
+        "options": [
+          "În Primul Război Mondial",
+          "Săptămâna trecută",
+          "În evul mediu",
+          "În Antichitate"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cât de exact este un ceas atomic?",
+        "options": [
+          "Deloc exact",
+          "Se oprește des",
+          "Greșește o secundă la milioane de ani",
+          "Greșește o oră pe zi"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "De ce depinde GPS-ul de ceasuri?",
+        "options": [
+          "Ca să arate ora",
+          "Ca să lumineze",
+          "Ca să răcească",
+          "Sateliții compară timpul cu precizie"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "De ce sunt fusuri orare diferite?",
+        "options": [
+          "Pământul se învârte și soarele luminează pe rând",
+          "Pentru sport",
+          "Din cauza munților",
+          "Oamenii au ales așa"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce înseamnă când privești o stea?",
+        "options": [
+          "O vezi cum era în trecut, din cauza luminii",
+          "O vezi în viitor",
+          "Nimic special",
+          "E o iluzie"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce a descoperit Einstein despre timp?",
+        "options": [
+          "Că e doar în ceasuri",
+          "Că nu curge la fel pretutindeni",
+          "Că se oprește noaptea",
+          "Că e mereu identic"
+        ],
+        "answer": 1
+      }
     ]
   },
   {
@@ -72,16 +432,106 @@
     "title": "Unirea Principatelor și Alexandru Ioan Cuza",
     "text": "În prima jumătate a secolului al nouăsprezecelea, românii trăiau în două țări surori, despărțite de un râu: Moldova și Țara Românească. Ambele aveau domni numiți de puterea otomană, armate mici și popoare care vorbeau aceeași limbă și visau la aceleași lucruri: libertate, dreptate și unitate. Ideile revoluționare care bântuiau Europa au ajuns și la noi: tinerii care studiaseră la Paris și la Viena s-au întors acasă cu gânduri mari, iar în 1848 au pornit revoluția, cerând desființarea iobăgiei, drepturi egale și, mai presus de toate, unirea celor două principate. Revoluția a fost înăbușită, iar mulți lideri, printre care și un tânăr ofițer numit Alexandru Ioan Cuza, au fost alungați în exil. Însă ideea nu a murit. După Războiul Crimeii, marile puteri europene au acceptat ca principatele să își aleagă singure domnii, sub supraveghere internațională. Adunările elective din ambele țări căutau un domn străin de familiile domnitoare locale, pentru a nu stârni gelozii. Și atunci s-a produs minunea: la 5 ianuarie 1859, Adunarea din Țara Românească l-a ales domn pe Alexandru Ioan Cuza, la fel cum făcuse și Adunarea Moldovei pe 5 ianuarie. Dubla alegere, recunoscută de puterile garante, a însemnat, de fapt, Unirea Principatelor, sărbătorită astăzi la 24 ianuarie. La București, mulțimile au ieșit în stradă și au jucat Hora Unirii, un cântec care a rămas până azi simbolul acelor zile. Domnia lui Cuza, deși scurtă, a schimbat țara din temelii. El a pus capăt privilegiilor boierești și a dat țăranilor pământ, prin reforma agrară din 1864: peste patru sute de mii de familii au primit loturi de pământ, iar robia a fost desființată. A înființat Universitatea din Iași și pe cea din București, a făcut școala primară gratuită și obligatorie, a introdus Codul Civil și Codul Penal după model francez, a creat moneda națională — leul — și a unificat armata și administrația. Soția sa, Elena Cuza, a sprijinit școlile pentru fete și orfelinatele, fiind una dintre primele doamne implicate în viața publică a țării. Regele Napoleon al III-lea al Franței l-a apreciat pe Cuza, iar poporul îl alinta „Cuza-Vodă”. În 1866, însă, un grup de conspiratori l-a constrâns să abdice, iar în locul său a venit un prinț german, Carol de Hohenzollern, care avea să devină regele Carol I al României. Unirea mică din 1859 a fost piatra de temelie a Marii Uniri din 1918, când toate provinciile românești s-au strâns într-o singură țară. Povestea lui Cuza ne învață că schimbările mari nu vin dintr-o dată: ele încep cu un vis, trec prin greutăți și se împlinesc când oamenii cred în ele cu adevărat. La 24 ianuarie, copiii din toată țara încă joacă Hora Unirii, ținându-se de mână, exact ca acum mai bine de o sută șaizeci de ani. Reformele lui Cuza nu au fost ușoare: boierii s-au împotrivit, creditorii străini preseau, iar țara era săracă. Dar Cuza, un om hotărât și modest, care umbla des printre oameni, a mers înainte. A desființat clasificarea după avere, a introdus impozitul unic, a reorganizat armata după model francez și a creat primul sistem statistic al țării. Școala a fost prioritatea inimii lui: a înființat școli normale pentru dascăli, a trimis bursieri la studii în străinătate și a cerut ca învățământul primar să fie gratuit pentru toți copiii, fete și băieți deopotrivă. Elena Cuza, soția sa, era o femeie cultă și curajoasă, care a strâns fonduri pentru orfelinate și a vizitat spitalele în timpul epidemiei de holeră. Hora Unirii, cântecul de la 1859, are versurile lui Vasile Alecsandri și muzica lui Alexandru Flechtenmacher și se cântă și astăzi la fiecare 24 ianuarie, când elevii ies în curtea școlii și joacă hora, strigând „Trăiască Unirea românilor!”. După abdicarea lui Cuza, în 1866, el a plecat în exil, la Viena și Paris, unde a murit în 1873, departe de țara pe care o slujise. Trupul i-a fost adus în România și îngropat la Mănăstirea Trei Ierarhi din Iași, lângă mormântul lui Ștefan cel Mare, ca și cum istoria ar fi vrut să îi așeze pe cei doi mari învățați ai pământului românesc unul lângă altul. Vizitând mormântul lui, îți poți aminti că unitatea nu a venit de la sine: ea a fost construită de oameni cu nume și cu vise, care au riscat totul pentru un gând mare. Astăzi, când România este un stat unitar, membru al unor alianțe europene, munca lor pare cu atât mai prețioasă. 24 ianuarie nu este doar o zi liberă din calendar, ci o lecție vie despre ce poate face un popor când crede în el și rămâne unit.",
     "questions": [
-      {"q": "Cum erau organizate principatele române înainte de 1859?", "options": ["Moldova și Țara Românească, două țări surori", "O singură țară", "Trei regate", "Un imperiu"], "answer": 0},
-      {"q": "Ce au cerut revoluționarii în 1848?", "options": ["Libertate, dreptate, unire și desființarea iobăgiei", "Mai multe castele", "Război", "Desființarea școlilor"], "answer": 0},
-      {"q": "Cine a fost ales domn în ambele principate?", "options": ["Alexandru Ioan Cuza", "Carol I", "Ștefan cel Mare", "Napoleon"], "answer": 0},
-      {"q": "Ce a însemnat dubla alegere?", "options": ["Unirea Principatelor", "Război cu turcii", "Alegerea unui rege francez", "Împărțirea țării"], "answer": 0},
-      {"q": "Ce cântec s-a jucat la București?", "options": ["Hora Unirii", "Deșteaptă-te, române", "Săracă inimă", "Doina"], "answer": 0},
-      {"q": "Ce a făcut reforma agrară din 1864?", "options": ["A dat țăranilor pământ", "A luat pământul", "A mărit dările", "A închis satele"], "answer": 0},
-      {"q": "Ce universități a înființat Cuza?", "options": ["Din Iași și București", "Din Paris și Berlin", "Din Cluj și Viena", "Niciuna"], "answer": 0},
-      {"q": "Care este moneda națională creată de Cuza?", "options": ["Leul", "Dolarul", "Francul", "Aurul"], "answer": 0},
-      {"q": "Cine a venit după abdicarea lui Cuza?", "options": ["Carol de Hohenzollern (Carol I)", "Un rege rus", "Un sultan", "Un președinte"], "answer": 0},
-      {"q": "La ce a dus Unirea din 1859?", "options": ["La Marea Unire din 1918", "La împărțirea țării", "La război civil", "La nimic"], "answer": 0}
+      {
+        "q": "Cum erau organizate principatele române înainte de 1859?",
+        "options": [
+          "Moldova și Țara Românească, două țări surori",
+          "O singură țară",
+          "Un imperiu",
+          "Trei regate"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce au cerut revoluționarii în 1848?",
+        "options": [
+          "Libertate, dreptate, unire și desființarea iobăgiei",
+          "Război",
+          "Desființarea școlilor",
+          "Mai multe castele"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cine a fost ales domn în ambele principate?",
+        "options": [
+          "Alexandru Ioan Cuza",
+          "Carol I",
+          "Napoleon",
+          "Ștefan cel Mare"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce a însemnat dubla alegere?",
+        "options": [
+          "Împărțirea țării",
+          "Unirea Principatelor",
+          "Război cu turcii",
+          "Alegerea unui rege francez"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce cântec s-a jucat la București?",
+        "options": [
+          "Doina",
+          "Hora Unirii",
+          "Deșteaptă-te, române",
+          "Săracă inimă"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce a făcut reforma agrară din 1864?",
+        "options": [
+          "A dat țăranilor pământ",
+          "A luat pământul",
+          "A mărit dările",
+          "A închis satele"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce universități a înființat Cuza?",
+        "options": [
+          "Niciuna",
+          "Din Paris și Berlin",
+          "Din Cluj și Viena",
+          "Din Iași și București"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Care este moneda națională creată de Cuza?",
+        "options": [
+          "Dolarul",
+          "Leul",
+          "Aurul",
+          "Francul"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cine a venit după abdicarea lui Cuza?",
+        "options": [
+          "Un președinte",
+          "Un rege rus",
+          "Un sultan",
+          "Carol de Hohenzollern (Carol I)"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "La ce a dus Unirea din 1859?",
+        "options": [
+          "La Marea Unire din 1918",
+          "La nimic",
+          "La război civil",
+          "La împărțirea țării"
+        ],
+        "answer": 0
+      }
     ]
   },
   {
@@ -89,16 +539,106 @@
     "title": "Cum gândește un computer",
     "text": "Calculatorul din buzunarul tău, adică telefonul, este de mii de ori mai puternic decât computerele care au trimis oamenii pe Lună. Dar cum reușește el, o cutie de sticlă și metal, să socotească, să deseneze și să vorbească cu tine? Răspunsul începe cu cea mai simplă idee din lume: becul aprins sau stins. Un computer nu știe despre culori, muzică sau litere; el știe doar două stări, numite 0 și 1, care pot fi reprezentate de un curent electric care trece sau nu trece prin un minuscul comutator. Această pereche se numește bit, iar computerul gândește în biți, exact cum tu gândești în cuvinte. Opt biți la un loc formează un octet, iar prin combinarea biților se pot scrie litere, cifre și semne: de exemplu, litera „A” este reprezentată de șirul 01000001. O fotografie nu este decât un munte de octeți care spun fiecărui punct ce culoare să aibă, iar o melodie este o listă de numere care descriu vibrațiile aerului. Inima computerului este procesorul, o pătrățică de siliciu cu miliarde de tranzistori minusculi, care se aprind și se sting de miliarde de ori pe secundă. Procesorul are un ritm, ceasul lui, măsurat în gigaherți: un procesor de trei gigaherți poate executa miliarde de operații într-o secundă. Alături de el stă memoria RAM, masa de lucru a computerului, unde se așază temporar tot ce folosești acum, iar pe discul dur sau pe memoria flash se păstrează, ca într-o bibliotecă, fotografiile și fișierele tale pentru totdeauna. Un program este pur și simplu o listă lungă de instrucțiuni pe care procesorul le execută una câte una: citește instrucțiunea, o înțelege, o execută, apoi trece la următoarea. Aceste instrucțiuni sunt scrise în limbaje de programare, precum Scratch, cu piese colorate, sau Python, cu cuvinte aproape englezești, iar logica lor se bazează pe reguli simple: dacă se întâmplă una, fă alta; repetă acest lucru de zece ori; alege cea mai mare valoare. Sistemul de operare, Windows sau Android, este dirijorul orchestrei: el împarte timpul procesorului între aplicații, ține evidența fișierelor și vorbește cu tastatura, ecranul și difuzoarele. Când trimiți un mesaj, computerul îl taie în pachețele de biți, le trimite prin cabluri sau prin undele Wi-Fi, iar computerul prietenului tău le adună la loc, într-o fracțiune de secundă. Inteligența artificială este un fel de program care învață din exemple: i se arată mii de fotografii de pisici și învață singur ce înseamnă „pisică”, apoi recunoaște una nouă, pe care nu a văzut-o niciodată. Istoria acestei mașini începe cu abacul, continuă cu mașina de calcul a lui Pascal, cu mașina analitică a lui Charles Babbage și cu prima programatoare din istorie, Ada Lovelace, fiica poetului Byron, care a intuit că mașinile pot face mai mult decât aritmetică. În 1946, computerul ENIAC ocupa o întreagă cameră și făcea calcule pentru artilerie; astăzi, același calcul încape într-un bob de orez. Copiii care învață să programeze învață, de fapt, să vorbească limba acestor mașini uimitoare. Dar să nu uităm niciodată: computerul este cel mai deștept instrument făcut de om, însă ideile, visurile și bunătatea tot de la noi trebuie să vină. Un mic experiment: numerotarea în baza doi. Noi numărăm în baza zece, pentru că avem zece degete, dar computerul numără doar cu două „degete”: 0, 1, apoi 10 înseamnă doi, 11 înseamnă trei, și tot așa. Din acest dans al zerourilor și al unităților ies toate comenzile jocurilor tale preferate. Computerele fac și greșeli, dar de obicei nu din proprie inițiativă: ele execută exact ce li se spune, inclusiv instrucțiuni greșite scrise de oameni. Virușii de calculator sunt programe-vătămătoare, scrise intenționat, care se ascund în fișiere și fură date sau strică dispozitive; împotriva lor, antivirusul este scutul, dar cea mai bună apărare este atenția ta: nu deschide fișiere necunoscute și nu da parole nimănui. Marile centre de date, adevărate uzine de calcul, consumă atât de multă energie încât companiile le construiesc lângă râuri reci sau le alimentează cu energia vântului și a soarelui. Următoarea revoluție se numește calculul cuantic: folosind ciudățeniile fizicii, computerele cuantice vor rezolva în ore probleme pe care un computer clasic le-ar calcula milioane de ani. Folosit cu înțelepciune, computerul poate vindeca, educa și apropia oamenii; folosit fără grijă, poate risipi timpul prețios al copilăriei. Alege mereu să fii stăpânul mașinii, nu robul ei. În plus, meseria de programator devine una dintre cele mai căutate din lume, iar școlile îi învață pe copii să gândească logic, pas cu pas, exact ca un algoritm bine scris. Gândirea clară rămâne cel mai bun program al tuturor timpurilor.",
     "questions": [
-      {"q": "Cu ce două stări lucrează un computer?", "options": ["0 și 1", "Da și nu", "Cald și rece", "Mare și mic"], "answer": 0},
-      {"q": "Câți biți are un octet?", "options": ["Opt", "Zece", "O sută", "Doi"], "answer": 0},
-      {"q": "Cum este reprezentată o fotografie?", "options": ["Printr-un munte de octeți cu culori", "Pe hârtie", "Cu creionul", "Prin sunete"], "answer": 0},
-      {"q": "Ce este procesorul?", "options": ["Inima computerului, cu miliarde de tranzistori", "Ecranul", "Tastatura", "Bateria"], "answer": 0},
-      {"q": "La ce servește memoria RAM?", "options": ["Masa de lucru temporară a computerului", "Păstrează fotografiile pentru totdeauna", "Încarcă bateria", "Face sunetul"], "answer": 0},
-      {"q": "Ce este un program?", "options": ["O listă de instrucțiuni executate una câte una", "Un joc video", "Un cablu", "Un bec aprins"], "answer": 0},
-      {"q": "Cine a fost Ada Lovelace?", "options": ["Prima programatoare din istorie", "O regină", "O cântăreață", "O pictoriță"], "answer": 0},
-      {"q": "Ce face sistemul de operare?", "options": ["Dirijează resursele computerului, ca un dirijor", "Gătește", "Desenează", "Doarme"], "answer": 0},
-      {"q": "Cum învață inteligența artificială?", "options": ["Din exemple multe", "Din vise", "De la sine, fără date", "Din baterie"], "answer": 0},
-      {"q": "Ce a fost ENIAC?", "options": ["Un computer uriaș din 1946, cât o cameră", "Un avion", "Un ceas", "O navă"], "answer": 0}
+      {
+        "q": "Cu ce două stări lucrează un computer?",
+        "options": [
+          "Mare și mic",
+          "0 și 1",
+          "Cald și rece",
+          "Da și nu"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Câți biți are un octet?",
+        "options": [
+          "Zece",
+          "Doi",
+          "O sută",
+          "Opt"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cum este reprezentată o fotografie?",
+        "options": [
+          "Cu creionul",
+          "Prin sunete",
+          "Printr-un munte de octeți cu culori",
+          "Pe hârtie"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce este procesorul?",
+        "options": [
+          "Bateria",
+          "Inima computerului, cu miliarde de tranzistori",
+          "Ecranul",
+          "Tastatura"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "La ce servește memoria RAM?",
+        "options": [
+          "Păstrează fotografiile pentru totdeauna",
+          "Masa de lucru temporară a computerului",
+          "Încarcă bateria",
+          "Face sunetul"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce este un program?",
+        "options": [
+          "O listă de instrucțiuni executate una câte una",
+          "Un joc video",
+          "Un cablu",
+          "Un bec aprins"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cine a fost Ada Lovelace?",
+        "options": [
+          "O regină",
+          "O pictoriță",
+          "O cântăreață",
+          "Prima programatoare din istorie"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce face sistemul de operare?",
+        "options": [
+          "Dirijează resursele computerului, ca un dirijor",
+          "Doarme",
+          "Desenează",
+          "Gătește"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum învață inteligența artificială?",
+        "options": [
+          "Din exemple multe",
+          "Din vise",
+          "De la sine, fără date",
+          "Din baterie"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce a fost ENIAC?",
+        "options": [
+          "O navă",
+          "Un avion",
+          "Un computer uriaș din 1946, cât o cameră",
+          "Un ceas"
+        ],
+        "answer": 2
+      }
     ]
   },
   {
@@ -106,16 +646,106 @@
     "title": "Amazonia: pădurea care respiră pentru întreaga lume",
     "text": "Dacă ai zbura deasupra Americii de Sud, ai vedea sub aripi o mare verde, nesfârșită, cu râuri late cât niște străzi de apă: aceasta este Amazonia, cea mai mare pădure tropicală de pe Pământ. Ea se întinde pe țări întregi — Brazilia, Peru, Columbia și alte șase — și acoperă o suprafață de peste cinci milioane de kilometri pătrați, cam de două ori cât India. Amazonia se numește „plămânul planetei” pentru că milioanele ei de copaci produc oxigen și trag din aer dioxidul de carbon, gazul care încălzește clima. În pădurea amazoniană trăiește una din zece specii cunoscute de pe glob: jaguari, tucani, maimuțe urlătoare, papagali vorbăreți, broaște de toate culorile, unele otrăvitoare ca niște bijuterii vii. Un singur hectar de pădure poate adăposti sute de specii de copaci, mai multe decât toată Europa la un loc. În copacii uriași, numiți copaie, care cresc peste cincizeci de metri, se întinde baldachinul, un etaj întreg de viață în care unele maimuțe nu coboară niciodată la pământ. Pădurea are etaje ca o clădire: la sol întuneric și umbră, la mijloc liane și ferigi, sus, în lumină, florile și colibiile de păsări. Râul Amazon, cel mai mare râu din lume după volumul de apă, transportă atât de multă apă încât diluează sarea oceanului la zeci de kilometri de țărm; în el trăiesc delfini roz, pești uriași ca arapaima și temuții piranha, care, de fapt, se sperie mai mult decât sperie. Solul pădurii este surprinzător de sărac: toți nutrienții sunt blocați în plante, iar frunzele căzute sunt devorate rapid de insecte și ciuperci, într-un circuit închis al vieții. Oamenii pădurii — indienii Yanomami, Kayapó și multe alte triburi — trăiesc aici de mii de ani, cunoscând fiecare plantă de leac și fiecare sunet al nopții. Unii dintre ei nu au avut niciodată contact cu lumea exterioară și este datoria noastră să le respectăm liniștea. Din plantele Amazoniei s-au făcut medicamente pentru inimă, pentru tensiune și pentru durere, iar multe leacuri încă neașteptate așteaptă să fie descoperite. Pericolul cel mare îl reprezintă defrișările: pădurea este tăiată pentru pășuni, pentru culturi de soia și pentru lemn, iar incendiile scapă de sub control în anii secetoși. Când pădurea dispare, pământul seacă, râurile se micșorează, iar animalele își pierd casele. Activistul Chico Mendes, un culegător de cauciuc devenit apărător al pădurii, spunea că „ecologia este o luptă fără violență”; el a fost ucis pentru curajul său, dar ideile lui trăiesc. Astăzi, rezervațiile s-au înmulțit, sateliții urmăresc fiecare tăiere, iar tineri din toată lumea cer protejarea Amazoniei. Chiar și tu poți ajuta: alege hârtie reciclată, produse din lemn certificat și nu risipi nimic. Pădurea nu are voce, dar noi putem vorbi pentru ea, iar fiecare copac salvat este o gură de aer curat pentru copiii din viitor. Pădurea are și un secret meteorologic: ea își face singură ploile. Copacii evaporă apă prin frunze, ridicând nori care se adună și plouă la loc, într-un circuit numit de oamenii de știință „râuri zburătoare”. Când pădurea se taie, ploile se mută în altă parte, iar seceta lovește câmpiile de la mii de kilometri distanță, unde se cultivă exact cerealele care au dus la tăiere. Delfinul roz din Amazon este o creatură de basm: are bot lung, se rotește printre rădăcini, iar legenda spune că noaptea se transformă într-un tânăr fermecător. Amazonul ne-a dat și gusturi pe care le iubim: vanilia, ananasul, ardeiul iute și multe soiuri de fasole au pornit din pădurile Americii. Copiii triburilor cresc cu pădurea ca o a doua mamă: învață de mici care plantă vindecă, ce insecte anunță ploaia și cum se vânează fără a distruge. Ei nu au jucării de plastic, dar au întreaga junglă ca teren de joacă, iar seara, adulții spun povești în care animalele vorbesc și râurile au nume. Când un copil din Europa află despre lumea aceasta, se naște o punte: două lumi diferite, un singur viitor. Poate că tocmai în aceasta stă speranța Amazoniei: în copiii care o învață, o iubesc și o vor apăra când le va veni rândul. Un lucru sigur: dacă întreaga lume ar planta câte un copac pentru fiecare copil născut, planeta ar respira mai ușor. Amazonia nu este doar problema Braziliei, ci a tuturor: apa și aerul nu cunosc granițe. Așadar, când auzi de pădurea amazoniană, gândește-te la ea ca la o rudă îndepărtată care are nevoie de ajutorul tău, prin alegerile pe care le faci zi de zi. Fiecare generație are pădurea ei de apărat, iar pădurea aceasta este chiar a noastră, a tuturor celor care respirăm același aer.",
     "questions": [
-      {"q": "Cât de mare este Amazonia?", "options": ["Peste 5 milioane km pătrați, cât de două ori India", "Cât un oraș", "Cât o țară mică", "Cât un parc"], "answer": 0},
-      {"q": "De ce se numește „plămânul planetei”?", "options": ["Produce oxigen și absoarbe dioxid de carbon", "Are formă de plămân", "Face zgomot", "E roșie"], "answer": 0},
-      {"q": "Câte specii din lume trăiesc în Amazonia?", "options": ["Una din zece", "Jumătate", "Toate", "Niciuna"], "answer": 0},
-      {"q": "Ce este baldachinul?", "options": ["Etajul superior al pădurii, în copacii uriași", "Un cort", "Un râu", "O stâncă"], "answer": 0},
-      {"q": "Cum este solul pădurii tropicale?", "options": ["Sărac, pentru că nutrienții stau în plante", "Foarte fertil", "De aur", "Acoperit de zăpadă"], "answer": 0},
-      {"q": "Cine sunt Yanomami?", "options": ["Indieni care trăiesc în pădure de mii de ani", "O specie de maimuță", "Un râu", "Un munte"], "answer": 0},
-      {"q": "Ce pericol amenință Amazonia?", "options": ["Defrișările și incendiile", "Prea multe ploi", "Zăpada", "Cutremurele"], "answer": 0},
-      {"q": "Cine a fost Chico Mendes?", "options": ["Un activist apărător al pădurii", "Un explorator al spațiului", "Un împărat", "Un pictor"], "answer": 0},
-      {"q": "Ce poți face tu pentru Amazonia?", "options": ["Hârtie reciclată, produse certificate, fără risipă", "Nimic", "Să tai copaci", "Să arunci gunoi"], "answer": 0},
-      {"q": "Ce animale trăiesc în Amazonia?", "options": ["Jaguari, tucani, delfini roz, maimuțe", "Urși polari", "Pinguini", "Cămile"], "answer": 0}
+      {
+        "q": "Cât de mare este Amazonia?",
+        "options": [
+          "Peste 5 milioane km pătrați, cât de două ori India",
+          "Cât un oraș",
+          "Cât un parc",
+          "Cât o țară mică"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "De ce se numește „plămânul planetei”?",
+        "options": [
+          "Produce oxigen și absoarbe dioxid de carbon",
+          "Are formă de plămân",
+          "E roșie",
+          "Face zgomot"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Câte specii din lume trăiesc în Amazonia?",
+        "options": [
+          "Toate",
+          "Niciuna",
+          "Una din zece",
+          "Jumătate"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce este baldachinul?",
+        "options": [
+          "O stâncă",
+          "Un cort",
+          "Etajul superior al pădurii, în copacii uriași",
+          "Un râu"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum este solul pădurii tropicale?",
+        "options": [
+          "Foarte fertil",
+          "Sărac, pentru că nutrienții stau în plante",
+          "Acoperit de zăpadă",
+          "De aur"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cine sunt Yanomami?",
+        "options": [
+          "Indieni care trăiesc în pădure de mii de ani",
+          "Un râu",
+          "O specie de maimuță",
+          "Un munte"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce pericol amenință Amazonia?",
+        "options": [
+          "Defrișările și incendiile",
+          "Prea multe ploi",
+          "Cutremurele",
+          "Zăpada"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cine a fost Chico Mendes?",
+        "options": [
+          "Un pictor",
+          "Un explorator al spațiului",
+          "Un activist apărător al pădurii",
+          "Un împărat"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce poți face tu pentru Amazonia?",
+        "options": [
+          "Să tai copaci",
+          "Hârtie reciclată, produse certificate, fără risipă",
+          "Nimic",
+          "Să arunci gunoi"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce animale trăiesc în Amazonia?",
+        "options": [
+          "Cămile",
+          "Urși polari",
+          "Jaguari, tucani, delfini roz, maimuțe",
+          "Pinguini"
+        ],
+        "answer": 2
+      }
     ]
   },
   {
@@ -123,16 +753,106 @@
     "title": "De la Galileo la James Webb: ochii omenirii îndreptați spre stele",
     "text": "Mii de ani, oamenii au privit cerul doar cu ochiul liber, ghicind în stele destine și povești. Unii gânditori curajoși au îndrăznit însă să creadă altceva: că soarele nu se învârte în jurul Pământului, ci Pământul în jurul soarelui. La începutul secolului al șaisprezecelea, astronomul Nicolaus Copernic a așezat soarele în centrul sistemului solar, răsturnând o convingere veche de o mie cinci sute de ani. La început, puțini l-au crezut, iar unii, precum Giordano Bruno, au plătit cu viața curajul de a gândi altfel. Schimbarea decisivă a venit în 1609, când Galileo Galilei a îndreptat un tub cu lentile, primul telescop, spre cer. Ce a văzut a schimbat lumea: munți pe Lună, patru lumi care se învârteau în jurul lui Jupiter, fazele planetei Venus și Calea Lactee împărțită în nenumărate stele. Galileo a spus că „lumea este scrisă în limbajul matematicii”, iar biserica l-a condamnat la arest la domiciliu pentru descoperirile sale. După el, Johannes Kepler a descoperit că planetele nu se rotesc în cercuri perfecte, ci în elipse, ovale alungite, iar Isaac Newton a explicat de ce: forța gravitației, care ține merele în copaci și planetele pe orbită. De-a lungul veacurilor, telescoapele au crescut în oglinzi și în putere, mutându-se pe vârfuri de munte, unde aerul e subțire și senin, precum Mauna Kea din Hawaii sau deșertul Atacama din Chile. Un alt pas uriaș a fost spectroscopul, care descompune lumina stelelor în culori: din aceste dungi de culoare, astronomii află din ce sunt făcute stelele, cât de fierbinți sunt și cum se mișcă. În 1990, telescopul Hubble a fost pus în orbită, deasupra atmosferei, și a trimis fotografii de o claritate uimitoare: nebuloase colorate, galaxii în coliziune și „câmpul profund” al Hubble, o fotografie a unei bucăți de cer aparent goală, care s-a dovedit a adăposti mii de galaxii, fiecare cu miliarde de stele. În 2021, a fost lansat telescopul James Webb, uriaș și pliabil ca un origami, care privește în infraroșu și poate vedea lumina primelor galaxii, pornită la drum acum peste treisprezece miliarde de ani: este, la propriu, o mașină a timpului. Nu doar lumina vizibilă ne aduce vești: radiotelescoapele, farfurii uriașe îndreptate spre cer, ascultă sunetele universului și au descoperit pulsarii, stele care trimit semnale regulate ca un far cosmic. România are o tradiție frumoasă în astronomie: observatorul din Cluj, planetele minorare descoperite de români, iar primul român ajuns în spațiu, Dumitru Prunariu, a zburat în 1981, la bordul navei Soiuz, privind Pământul întreg cu ochii lui. Astăzi, astronomii caută planete în jurul altor stele, în așa-numita „zonă locuibilă”, unde apa poate fi lichidă, și speră să găsească semne de viață, poate chiar semnale trimise de cineva. Fiecare telescop nou nu ne doar arată mai departe, ci ne arată mai adânc în trecut. Privind cerul înstelat, să nu uităm: fiecare stea este un soare, fiecare soare poate avea lumi, iar curiozitatea este pasul cu care omul începe orice călătorie. De la Pământ vedem cu ochiul liber circa șase mii de stele, iar grecii le-au legat în constelații: Orion vânătorul, Ursa Mare, Lebăda. Planetele se deosebesc de stele prin faptul că nu pâlpâie și că se mișcă încet printre constelații: Venus, „luceafărul de dimineață”, Marte, cel roșu, și Jupiter, cu luncile lui, se văd și de la noi, fără telescop. O unitate de măsură a distanțelor cosmice este anul-lumină, drumul făcut de lumină într-un an: peste nouă trilioane de kilometri; cea mai apropiată stea, Proxima Centauri, este la patru ani-lumină, ceea ce înseamnă că lumina pe care o vezi acum de la ea a plecat la drum când erai mic. În centrul galaxiei noastre se ascunde o gaură neagră uriașă, un loc unde gravitația este atât de puternică încât nici lumina nu poate scăpa. Oamenii de știință au reușit chiar să fotografieze umbra unei găuri negre, o realizare pe care mulți o credeau imposibilă. Cometele, bile de gheață cu cozi, ne vizitează din când în când, iar unele se întorc periodic, precum cometa Halley. Căutarea vieții inteligente, proiectul SETI, ascultă de decenii undele spațiului, dar încă nu a primit un răspuns clar: poate că suntem primii care întreabă, sau poate că ceilalți ne ascultă și ei, în tăcere. Cerul ne învață răbdarea și smerenia: suntem mici, dar suntem capabili să înțelegem măreția din jur, iar asta nu este puțin lucru. Cine știe, poate că tocmai acum, când citești aceste rânduri, undeva în univers, un alt copil privește cerul de pe altă planetă și se întreabă exact același lucru: oare suntem singuri în această imensitate minunată și nesfârșită?",
     "questions": [
-      {"q": "Ce a propus Copernic?", "options": ["Că Pământul se învârte în jurul Soarelui", "Că Soarele e o lună", "Că Pământul e plat", "Că stelele sunt becuri"], "answer": 0},
-      {"q": "Ce a văzut Galileo prin telescop?", "options": ["Luni pe Jupiter, munți pe Lună, fazele lui Venus", "Dragonii", "Oceane de lapte", "Îngeri"], "answer": 0},
-      {"q": "Ce formă au orbitele planetelor?", "options": ["Elipse", "Cercuri perfecte", "Pătrate", "Linii drepte"], "answer": 0},
-      {"q": "Ce este gravitația?", "options": ["Forța care atrage lucrurile unele spre altele", "Un vânt tare", "O culoare", "Un sunet"], "answer": 0},
-      {"q": "De ce se construiesc observatoarele pe munte?", "options": ["Aerul e subțire și senin", "E mai cald", "Sunt mai ieftine", "E mai aproape de Lună"], "answer": 0},
-      {"q": "Ce face spectroscopul?", "options": ["Descompune lumina și arată din ce sunt stelele", "Măsoară distanțe", "Face fotografii", "Ascultă sunete"], "answer": 0},
-      {"q": "Ce a arătat „câmpul profund” al Hubble?", "options": ["Mii de galaxii într-o bucățică de cer", "O gaură neagră", "Un nor", "Nimic"], "answer": 0},
-      {"q": "Ce poate vedea telescopul James Webb?", "options": ["Lumina primelor galaxii, acum peste 13 miliarde de ani", "Doar Luna", "Frunzele copacilor", "Fundul oceanului"], "answer": 0},
-      {"q": "Cine este primul român ajuns în spațiu?", "options": ["Dumitru Prunariu", "Henri Coandă", "Mihai Eminescu", "Traian Vuia"], "answer": 0},
-      {"q": "Ce este „zona locuibilă”?", "options": ["Regiunea unde apa poate fi lichidă", "Un oraș", "O gară", "Un deșert"], "answer": 0}
+      {
+        "q": "Ce a propus Copernic?",
+        "options": [
+          "Că stelele sunt becuri",
+          "Că Pământul e plat",
+          "Că Soarele e o lună",
+          "Că Pământul se învârte în jurul Soarelui"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce a văzut Galileo prin telescop?",
+        "options": [
+          "Luni pe Jupiter, munți pe Lună, fazele lui Venus",
+          "Dragonii",
+          "Îngeri",
+          "Oceane de lapte"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce formă au orbitele planetelor?",
+        "options": [
+          "Pătrate",
+          "Linii drepte",
+          "Elipse",
+          "Cercuri perfecte"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce este gravitația?",
+        "options": [
+          "Un vânt tare",
+          "Un sunet",
+          "Forța care atrage lucrurile unele spre altele",
+          "O culoare"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "De ce se construiesc observatoarele pe munte?",
+        "options": [
+          "E mai aproape de Lună",
+          "Sunt mai ieftine",
+          "Aerul e subțire și senin",
+          "E mai cald"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce face spectroscopul?",
+        "options": [
+          "Ascultă sunete",
+          "Descompune lumina și arată din ce sunt stelele",
+          "Face fotografii",
+          "Măsoară distanțe"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce a arătat „câmpul profund” al Hubble?",
+        "options": [
+          "Un nor",
+          "O gaură neagră",
+          "Nimic",
+          "Mii de galaxii într-o bucățică de cer"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce poate vedea telescopul James Webb?",
+        "options": [
+          "Lumina primelor galaxii, acum peste 13 miliarde de ani",
+          "Doar Luna",
+          "Fundul oceanului",
+          "Frunzele copacilor"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cine este primul român ajuns în spațiu?",
+        "options": [
+          "Henri Coandă",
+          "Traian Vuia",
+          "Mihai Eminescu",
+          "Dumitru Prunariu"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce este „zona locuibilă”?",
+        "options": [
+          "Un oraș",
+          "Un deșert",
+          "O gară",
+          "Regiunea unde apa poate fi lichidă"
+        ],
+        "answer": 3
+      }
     ]
   },
   {
@@ -140,16 +860,106 @@
     "title": "Drumul oamenilor prin lume",
     "text": "Povestea noastră începe într-un singur loc: savana Africii. Acolo, acum circa trei sute de mii de ani, au trăit primii Homo sapiens, strămoșii tuturor oamenilor de astăzi, indiferent unde s-au născut. Timp de sute de mii de ani, oamenii au trăit în grupuri mici de vânători și culegători, urmărind turmele și anotimpurile, inventând unelte de piatră și primul lor mare instrument: focul. Focul le-a dat căldură, lumină, protecție împotriva fiarelor și mâncare gătită, mai ușor de digerat, care a dat creierului energia de care avea nevoie. Acum circa șaptezeci de mii de ani, un val de oameni a părăsit Africa, trecând prin Orientul Mijlociu, într-o călătorie care avea să îi ducă pe toate continentele. Un grup a ajuns în Australia acum peste cincizeci de mii de ani, ceea ce înseamnă că au trecut brațe de mare cu bărci improvizate, una dintre cele mai curajoase călătorii ale omului primitiv. Alții au pornit spre nord și spre vest, în Europa, unde s-au întâlnit cu verii lor mai vechi, neandertalienii, oameni robuși, adaptați la frig, care pictau deja în peșteri. Celebrele picturi de la Lascaux și Chauvet, cu cai, zimbri și lei, vechi de peste treizeci de mii de ani, ne arată că omul a fost artist înainte de a fi agricultor. În Asia, oamenii s-au răspândit de la jungle la stepile reci ale Siberiei, iar de acolo, peste un pod de uscat în locul strâmtorii Bering, au ajuns în Americi, cu douăzeci de mii de ani în urmă sau poate chiar mai devreme. De-a lungul mileniilor, pielea oamenilor s-a adaptat la soare și la frig, părul și ochii au căpătat nuanțe diferite, dar în interior suntem cu toții aceeași specie: diferențele dintre noi sunt mai mici decât între două rase de câini. Acum zece mii de ani a venit o revoluție la fel de importantă ca focul: agricultura. Oamenii au început să cultive grâu, porumb și orez, să crească animale, să clădească sate și apoi orașe. Așezarea stabilă a adus scrisul, legile, școlile și marile imperii. Limbile oamenilor s-au despărțit și ele în familii: latina străveche a dat naștere limbilor romanice, între care și româna noastră, o insulă latină înconjurată de limbi slave și de maghiară. Drumurile s-au înmulțit: negustorii de pe Drumul Mătăsii, pelerinii, navigatorii care au dat ocol Pământului, iar astăzi avioanele care leagă continentele în câteva ore. Popoarele se mută și azi, în căutarea unei vieți mai bune, așa cum făceau strămoșii noștri acum șaptezeci de mii de ani. Istoria migrațiilor ne învață un lucru simplu: toate familiile omenirii pornesc din același loc, iar granițele de pe hărți sunt mult mai tinere decât noi. Suntem o singură familie mare, care a umblat mult și a învățat multe. Iar drumul continuă: poate că următorul mare pas nu va fi pe uscat, ci spre stele. Călătoriile de altădată se făceau cu riscul vieții: caravanele de cămile traversau deșerturile luni întregi, corăbiile cu vele se încredeau în vânt și în stele, iar drumurile de munte cereau ghizi curajoși. Pe Drumul Mătăsii, mătasea din China ajungea la Roma, iar de la noi pleca chihlimbarul din Marea Neagră; împreună cu mărfurile, călătoreau poveștile, bolile, semințele și ideile. Când navigatorii au legat continentele, în secolul al cincisprezecelea, s-au schimbat pentru totdeauna culturile: porumbul din America a hrănit Europa, cartoful a salvat de foamete sate întregi, iar roșiile au ajuns în salata noastră. De la primele semne de pe tăblițe de lut, la hieroglifele egiptene, la alfabetul grecesc și la cel latin, drumul scrisului a fost drumul memoriei omenirii; tiparul lui Gutenberg, în 1450, a pus cărțile în mâinile tuturor, iar internetul a pus bibliotecile în buzunare. Românii înșiși au fost un popor de călători: ciobanii cu turmele lor, negustorii de sare, apoi exilații, studenții și, în secolele noastre, milioanele de români care muncesc departe de casă, purtând în suflet satul, limba și dorul. Oriunde s-ar afla, ei duc cu ei obiceiurile, cântecele și vorba românească, dovedind că oamenii își pot lua țara cu ei fără a o părăsi vreodată. Povestea migrației nu s-a încheiat: fiecare generație își scrie propriul ei capitol, cu pași noi pe harta veche a lumii. În școlile noastre, copiii învață despre aceste drumuri la ora de istorie și descoperă că harta lumii este, de fapt, o hartă a familiei lor extinse. Să călătorești cu mintea prin aceste povești înseamnă să înțelegi de ce suntem așa cum suntem și de ce merită să cunoaștem, nu să ne temem, de cei care vin de departe. Istoria ne aparține tuturor, ca o moștenire comună, lăsată de pașii strămoșilor pe toate continentele.",
     "questions": [
-      {"q": "Unde au trăit primii Homo sapiens?", "options": ["În savana Africii", "În Europa", "În America", "În Australia"], "answer": 0},
-      {"q": "Ce le-a dat focul oamenilor primitivi?", "options": ["Căldură, lumină, protecție și mâncare gătită", "Doar lumină", "Aur", "Apă"], "answer": 0},
-      {"q": "Cum au ajuns oamenii în Australia?", "options": ["Cu bărci improvizate peste brațe de mare", "Cu avionul", "Pe jos prin Europa", "Nu au ajuns"], "answer": 0},
-      {"q": "Cine erau neandertalienii?", "options": ["Veri ai oamenilor moderni, adaptați la frig", "Dinozauri", "Păsări uriașe", "Roboți"], "answer": 0},
-      {"q": "Ce sunt picturile de la Lascaux?", "options": ["Picturi rupestre vechi de peste 30.000 de ani", "Fotografii moderne", "Picturi pe pânză", "Grafitti"], "answer": 0},
-      {"q": "Cum au ajuns oamenii în Americi?", "options": ["Peste un pod de uscat în zona Bering", "Cu barca peste Atlantic", "Cu racheta", "Înot"], "answer": 0},
-      {"q": "Ce revoluție a urmat acum 10.000 de ani?", "options": ["Agricultura", "Internetul", "Roata abia mai târziu", "Tiparul"], "answer": 0},
-      {"q": "De unde vine limba română?", "options": ["Din latină", "Din greacă", "Din arabă", "Din chineză"], "answer": 0},
-      {"q": "Ce ne învață istoria migrațiilor?", "options": ["Că toți oamenii pornesc din același loc și suntem o familie", "Că oamenii sunt diferiți", "Că granițele sunt eterne", "Că unii au venit de pe Lună"], "answer": 0},
-      {"q": "Cât de vechi este Homo sapiens?", "options": ["Circa 300.000 de ani", "5.000 de ani", "Un milion de ani", "De săptămâna trecută"], "answer": 0}
+      {
+        "q": "Unde au trăit primii Homo sapiens?",
+        "options": [
+          "În savana Africii",
+          "În Europa",
+          "În America",
+          "În Australia"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce le-a dat focul oamenilor primitivi?",
+        "options": [
+          "Doar lumină",
+          "Căldură, lumină, protecție și mâncare gătită",
+          "Aur",
+          "Apă"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum au ajuns oamenii în Australia?",
+        "options": [
+          "Cu bărci improvizate peste brațe de mare",
+          "Nu au ajuns",
+          "Cu avionul",
+          "Pe jos prin Europa"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cine erau neandertalienii?",
+        "options": [
+          "Dinozauri",
+          "Păsări uriașe",
+          "Roboți",
+          "Veri ai oamenilor moderni, adaptați la frig"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce sunt picturile de la Lascaux?",
+        "options": [
+          "Picturi pe pânză",
+          "Fotografii moderne",
+          "Grafitti",
+          "Picturi rupestre vechi de peste 30.000 de ani"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cum au ajuns oamenii în Americi?",
+        "options": [
+          "Cu racheta",
+          "Înot",
+          "Peste un pod de uscat în zona Bering",
+          "Cu barca peste Atlantic"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce revoluție a urmat acum 10.000 de ani?",
+        "options": [
+          "Roata abia mai târziu",
+          "Internetul",
+          "Agricultura",
+          "Tiparul"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "De unde vine limba română?",
+        "options": [
+          "Din arabă",
+          "Din greacă",
+          "Din chineză",
+          "Din latină"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce ne învață istoria migrațiilor?",
+        "options": [
+          "Că unii au venit de pe Lună",
+          "Că granițele sunt eterne",
+          "Că oamenii sunt diferiți",
+          "Că toți oamenii pornesc din același loc și suntem o familie"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cât de vechi este Homo sapiens?",
+        "options": [
+          "Circa 300.000 de ani",
+          "5.000 de ani",
+          "Un milion de ani",
+          "De săptămâna trecută"
+        ],
+        "answer": 0
+      }
     ]
   },
   {
@@ -157,16 +967,106 @@
     "title": "Zborul visat de oameni",
     "text": "De când lumea, oamenii au privit păsările cu invidia de a zbura. Grecii au spus povestea lui Dedal și a fiului său Icar, care și-au făcut aripi din pene și ceară; Icar, în entuziasmul lui, s-a apropiat prea mult de soare, ceara s-a topit, iar visul s-a sfârșit în mare. Povestea ne învață însă ceva adevărat: zborul cere și curaj, și măsură. Prima reușită practică a fost zmeul, inventat în China cu peste două mii de ani în urmă, care rămâne în aer pentru că vântul îl împinge în sus, iar șnurul îl ține legat de pământ. Leonardo da Vinci, geniul Renașterii, a desenat la 1500 aparate de zbor, elicoptere primitive și parașute, cu trei sute de ani înainte ca ele să fie construite. Primul zbor adevărat, cu un aparat mai greu decât aerul, s-a petrecut pe 17 decembrie 1903, la Kitty Hawk, în America: frații Orville și Wilbur Wright au ridicat în aer biplanul lor de lemn și pânză, un zbor de doisprezece secunde și treizeci și șase de metri, cât o aruncătură de băț, dar care a schimbat lumea. Doi ani și jumătate mai târziu, un inventator român, Traian Vuia, a decolat la Paris cu un aparat de concepție proprie, autopropulsat, fără să fie lansat de nimeni, o premieră mondială recunoscută de istoria aviației. Un alt român, Henri Coandă, a construit în 1910 primul avion cu reacție din lume, Coandă-1, o minune a vremii care prefigura avioanele moderne. În Primul Război Mondial, avioanele au devenit mașini de luptă, dar și eroii romanelor: așii aerului, cu eșarfe colorate, își duelau biplanele deasupra tranșeelor. În 1927, Charles Lindbergh a traversat singur Oceanul Atlantic, fără escală, în treizeci și șapte de ore, devenind cel mai faimos om al planetei; după el, Amelia Earhart a devenit prima femeie care a trecut Atlanticul cu avionul. În paralel, uriașele dirijabile, nave cu pânze de gaz, cum a fost Zepelinul, au purtat pasageri de lux peste oceane, până când dezastrul Hindenburg, în 1937, le-a pus capăt epocii. După cel de-al Doilea Război Mondial, avioanele cu reacție au învins distanțele: Concorde zbura de la Paris la New York în trei ore, iar Boeingul 747 a făcut călătoriile accesibile milioanelor de oameni. Apoi, visul a urcat și mai sus: în 1961, Iuri Gagarin a devenit primul om în spațiu, spunând că „Pământul este albastru”; în 1969, Neil Armstrong a pășit pe Lună, un pas mic pentru om, dar un salt uriaș pentru omenire. Astăzi, drona zboară cu telefonul, avioanele electrice se testează pe aeroporturi, iar inginerii visează taxiuri aeriene și călătorii spre Marte. România își păstrează locul în această poveste prin Școala de Aviație și prin specialiștii care lucrează în marile companii aerospațiale. De la zmeul de hârtie pe care îl ridici în vânt, la racheta care sparge norii, toate pornesc de la aceeași privire în sus: cerul este încă deschis și are nevoie de visători. Zborul are și o fizică a lui: aripa este cioplită astfel încât aerul de deasupra curge mai repede decât cel de dedesubt, iar presiunea mai mare de jos împinge avionul în sus, o forță numită portanță; motoarele îl împing înainte, cârmele îl controlează, iar pilotul citește instrumentele ca pe o carte. Păsările sunt în continuare profesorii aviației: albatrosul poate plana ore întregi fără să bată din aripi, iar ciocănitoarea a inspirat trenurile de aterizare. Avioanele moderne sunt niște minuni de inginerie: un Boeing 747 are peste șase milioane de piese, cutia neagră înregistrează tot ce se întâmplă la bord, iar piloții se antrenează ani de zile în simulatoare înainte de a primi comanda unei nave cu pasageri. În România, avionul de vânătoare IAR-80 a fost unul dintre cele mai bune din Europa în anii celui de-al Doilea Război Mondial, iar școlile de pilotaj au format generații de aviatori. Astăzi, companiile lucrează la combustibili curați, la aripi mai eficiente și la avioane care nu mai au nevoie de pilot uman în cabina de comandă. Spațiul devine și el un loc de muncă: sateliții ne dau hărțile și vremea, iar astronauții repară stații și fac experimente pentru Pământ. Poate că într-o zi, zborul va fi la fel de obișnuit ca mersul cu autobuzul, iar copiii își vor petrece vacanțele pe orbită. Până atunci, orice zmeu ridicat în vânt rămâne primul pas: începutul unei povești care se scrie de peste o sută de ani, cu nume mari și cu motoare tot mai tari. Iar dacă vrei să înțelegi cel mai bine zborul, ieși afară într-o zi cu vânt și ridică un zmeu: în mâinile tale se joacă aceleași forțe care țin în aer cele mai mari avioane.",
     "questions": [
-      {"q": "Ce se întâmplă în povestea lui Icar?", "options": ["Aripile lui se topesc de la soare", "Câștigă o cursă", "Găsește aur", "Înoată peste ocean"], "answer": 0},
-      {"q": "Unde a fost inventat zmeul?", "options": ["În China", "În România", "În Egipt", "În Grecia"], "answer": 0},
-      {"q": "Cine a făcut primul zbor cu aparat mai greu decât aerul?", "options": ["Frații Wright, în 1903", "Leonardo da Vinci", "Traian Vuia", "Icar"], "answer": 0},
-      {"q": "Cine este Traian Vuia?", "options": ["Inventator român care a zburat în 1906 cu un aparat autopropulsat", "Un pictor", "Un rege", "Un explorator polar"], "answer": 0},
-      {"q": "Ce a construit Henri Coandă în 1910?", "options": ["Primul avion cu reacție din lume", "Primul vapor", "Primul telescop", "Prima bicicletă"], "answer": 0},
-      {"q": "Cine a traversat Atlanticul singur în 1927?", "options": ["Charles Lindbergh", "Traian Vuia", "Amelia Earhart", "Neil Armstrong"], "answer": 0},
-      {"q": "Ce s-a întâmplat cu dirijabilele?", "options": ["Dezastrul Hindenburg din 1937 le-a pus capăt", "Au devenit mai rapide", "Zboară încă zilnic", "Au fost interzise de Napoleon"], "answer": 0},
-      {"q": "Cine a fost primul om în spațiu?", "options": ["Iuri Gagarin, în 1961", "Neil Armstrong", "Dumitru Prunariu", "Edwin Hubble"], "answer": 0},
-      {"q": "Ce a spus Gagarin despre Pământ?", "options": ["Că este albastru", "Că este plat", "Că este verde", "Că este mic"], "answer": 0},
-      {"q": "Ce visează inginerii aerospațiali de mâine?", "options": ["Taxiuri aeriene, avioane electrice, drumul spre Marte", "Mașini sub apă doar", "Trenuri fără roți", "Nimic nou"], "answer": 0}
+      {
+        "q": "Ce se întâmplă în povestea lui Icar?",
+        "options": [
+          "Aripile lui se topesc de la soare",
+          "Înoată peste ocean",
+          "Găsește aur",
+          "Câștigă o cursă"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Unde a fost inventat zmeul?",
+        "options": [
+          "În România",
+          "În Grecia",
+          "În China",
+          "În Egipt"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cine a făcut primul zbor cu aparat mai greu decât aerul?",
+        "options": [
+          "Icar",
+          "Leonardo da Vinci",
+          "Frații Wright, în 1903",
+          "Traian Vuia"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cine este Traian Vuia?",
+        "options": [
+          "Un pictor",
+          "Inventator român care a zburat în 1906 cu un aparat autopropulsat",
+          "Un explorator polar",
+          "Un rege"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce a construit Henri Coandă în 1910?",
+        "options": [
+          "Prima bicicletă",
+          "Primul vapor",
+          "Primul telescop",
+          "Primul avion cu reacție din lume"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cine a traversat Atlanticul singur în 1927?",
+        "options": [
+          "Traian Vuia",
+          "Charles Lindbergh",
+          "Neil Armstrong",
+          "Amelia Earhart"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce s-a întâmplat cu dirijabilele?",
+        "options": [
+          "Dezastrul Hindenburg din 1937 le-a pus capăt",
+          "Au fost interzise de Napoleon",
+          "Zboară încă zilnic",
+          "Au devenit mai rapide"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cine a fost primul om în spațiu?",
+        "options": [
+          "Iuri Gagarin, în 1961",
+          "Neil Armstrong",
+          "Dumitru Prunariu",
+          "Edwin Hubble"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce a spus Gagarin despre Pământ?",
+        "options": [
+          "Că este verde",
+          "Că este mic",
+          "Că este plat",
+          "Că este albastru"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce visează inginerii aerospațiali de mâine?",
+        "options": [
+          "Trenuri fără roți",
+          "Nimic nou",
+          "Taxiuri aeriene, avioane electrice, drumul spre Marte",
+          "Mașini sub apă doar"
+        ],
+        "answer": 2
+      }
     ]
   },
   {
@@ -174,16 +1074,106 @@
     "title": "ADN-ul: scrisoarea vieții din celulele noastre",
     "text": "În interiorul fiecărei celule din corpul tău se ascunde o scrisoare uriașă, scrisă cu un alfabet de doar patru litere. Această scrisoare se numește ADN, iar ea conține toate instrucțiunile de fabricație ale corpului tău: culoarea ochilor, textura părului, înălțimea, felul în care inima bate și miile de trăsături care te fac să fii unic. Dacă ai întinde firul de ADN dintr-o singură celulă, ai obține circa doi metri; dacă ai întinde tot ADN-ul din toate celulele tale, ai ajunge de la Pământ la Soare de mai multe ori. ADN-ul stă răsucit într-o scară dublă, numită helix, descoperită în 1953 de James Watson și Francis Crick, bazându-se pe fotografiile de cristalografie ale lui Rosalind Franklin, o savantă a cărei contribuție a fost multă vreme trecută cu vederea. Scara are trepte alcătuite din perechi de „litere” chimice: adenina, timina, guanina și citozina, prescurtate A, T, G, C. Ordinea acestor litere este o rețetă: trei litere la rând spun o celulei să fabrice un anumit aminoacid, iar aminoacizii, înșirați ca mărgelele, formează proteinele din care suntem construiți. Genele sunt bucăți din această scrisoare, fiecare cu misiunea ei: una determină dacă vei avea părul creț, alta cum răspunde organismul la vitamine, alta la ce oră ți se face somn. Nu tot ADN-ul este o rețetă; o mare parte din el este încă un mister, un fel de arhivă veche a cărei înțeles oamenii de știință îl caută și astăzi. ADN-ul se copiază cu uimitor de multă grijă la fiecare diviziune celulară, dar uneori apare o greșeală, o mutație: cele mai multe sunt inofensive, unele sunt chiar utile, altele pot produce boli. Prin ADN putem citi și istoria: comparația genelor arată că toți oamenii înrudiți provin din strămoși comuni, iar urmele din oasele vechi ne spun cum arătau străbunicile noastre de acum mii de ani. Testele ADN pot identifica persoane, pot dovedi cine este tatăl unui copil și îi ajută pe polițiști să rezolve cazuri vechi; în medicină, ele pot arăta din timp riscurile unor boli, pentru a le preveni. Poliția judiciară folosește probe biologice ca pe niște amprente invizibile, iar anchetatorii spun că ADN-ul nu minte niciodată. În agricultură, oamenii de știință studiază genele plantelor pentru a obține culturi mai rezistente la secetă, însă cu mare grijă și respect pentru natură. Părinții își transmit copiilor o jumătate din scrisoarea lor: de aceea semeni cu ei, dar ești în același timp cu totul altcineva, o combinație care nu s-a mai repetat niciodată în istorie și nu se va mai repeta. Gemenii identici sunt singurii care împart aceeași scrisoare, dar chiar și ei se deosebesc prin amintiri, alegeri și vise. Când te uiți în oglindă și te minunezi de un detaliu — de o aluniță, de un zâmbet, de un fel de a râde — să știi că toate sunt rânduri scrise în alfabetul A, T, G, C. ADN-ul este cel mai vechi jurnal din lume, pe care viața îl scrie de trei miliarde de ani, și tu ești cea mai nouă filă. Un lucru uimitor: dacă am compara ADN-ul tău cu al unei maimuțe, am găsi peste nouăzeci și opt la sută asemănare; cu un șoarece, aproape nouăzeci la sută; chiar și cu bananele împărțim aproape jumătate din gene, pentru că toată viața de pe Pământ are același alfabet comun. Această asemănare ne arată că suntem ramuri ale aceluiași pom uriaș. Cercetătorii din laboratoare lucrează acum cu foarfece genetice, precum CRISPR, care pot tăia și repara gene ca pe niște rânduri de text; promisiunea este uriașă — boli ereditare vindecate înainte de a se manifesta — dar și responsabilitatea este pe măsură, de aceea întreaga lume discută reguli stricte despre ce este permis. Un alt vis este medicina personalizată: tratamente croite exact după scrisoarea ta genetică, care să funcționeze perfect pentru corpul tău. În grădini, oamenii pot citi acum ADN-ul plantelor pentru a salva specii rare, iar pădurarii strâng mostre din frunze pentru a afla ce animale trec prin pădure fără să fie văzute vreodată. ADN-ul a fost folosit și la rezolvarea unor mistere vechi: osemintele regale au fost identificate, cazuri de dispariție au fost elucidate, iar unele familii își regăsesc rădăcinile pierdute. Poate că, într-o zi, vei studia și tu aceste litere la ora de biologie, cu microscopul în față, descoperind că viața are o gramatică a ei, la fel de elegantă ca matematica. Fiecare celulă din tine poartă aceeași carte, dar tu ești singurul care poate decide ce povești frumoase trăiește și ce urme luminoase lasă cel care o poartă în lume.",
     "questions": [
-      {"q": "Ce este ADN-ul?", "options": ["Scrisoarea cu instrucțiuni din celule", "Un os", "O vitamină", "Un mușchi"], "answer": 0},
-      {"q": "Cum este așezat ADN-ul?", "options": ["Într-o scară dublă răsucită (helix)", "Într-un cub", "Într-un cerc plat", "În linie dreaptă"], "answer": 0},
-      {"q": "Cine a descoperit structura ADN-ului?", "options": ["Watson, Crick, cu contribuția lui Rosalind Franklin", "Galileo și Newton", "Marie Curie", "Frații Wright"], "answer": 0},
-      {"q": "Care sunt cele patru „litere” ale ADN-ului?", "options": ["A, T, G, C", "A, B, C, D", "Doar A și T", "Un milion de litere"], "answer": 0},
-      {"q": "Ce sunt genele?", "options": ["Bucăți din ADN cu misiuni precise", "Celule roșii", "Oase mici", "Dinți"], "answer": 0},
-      {"q": "Ce este o mutație?", "options": ["O greșeală la copierea ADN-ului", "Un cutremur", "O emoție", "Un fel de mâncare"], "answer": 0},
-      {"q": "De ce semeni cu părinții tăi?", "options": ["Primești o jumătate din ADN-ul fiecăruia", "Din întâmplare", "Pentru că locuiți împreună", "Pentru că mâncați la fel"], "answer": 0},
-      {"q": "Cum ajută ADN-ul poliția?", "options": ["Identifică persoane din probe biologice", "Face fotografii", "Ghidează mașinile", "Încuie ușile"], "answer": 0},
-      {"q": "Cât ADN are o celulă dacă îl întinzi?", "options": ["Circa doi metri", "Un milimetru", "Un kilometru", "Cât un fir de păr"], "answer": 0},
-      {"q": "Cât de diferit este ADN-ul tău?", "options": ["Comunic unic, nu s-a mai repetat", "Identic cu al tuturor", "Se schimbă zilnic", "E același la toți copiii"], "answer": 0}
+      {
+        "q": "Ce este ADN-ul?",
+        "options": [
+          "Un os",
+          "Un mușchi",
+          "Scrisoarea cu instrucțiuni din celule",
+          "O vitamină"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum este așezat ADN-ul?",
+        "options": [
+          "În linie dreaptă",
+          "Într-o scară dublă răsucită (helix)",
+          "Într-un cub",
+          "Într-un cerc plat"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cine a descoperit structura ADN-ului?",
+        "options": [
+          "Watson, Crick, cu contribuția lui Rosalind Franklin",
+          "Marie Curie",
+          "Galileo și Newton",
+          "Frații Wright"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Care sunt cele patru „litere” ale ADN-ului?",
+        "options": [
+          "A, B, C, D",
+          "A, T, G, C",
+          "Un milion de litere",
+          "Doar A și T"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce sunt genele?",
+        "options": [
+          "Bucăți din ADN cu misiuni precise",
+          "Celule roșii",
+          "Dinți",
+          "Oase mici"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce este o mutație?",
+        "options": [
+          "Un fel de mâncare",
+          "O emoție",
+          "O greșeală la copierea ADN-ului",
+          "Un cutremur"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "De ce semeni cu părinții tăi?",
+        "options": [
+          "Pentru că locuiți împreună",
+          "Primești o jumătate din ADN-ul fiecăruia",
+          "Din întâmplare",
+          "Pentru că mâncați la fel"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum ajută ADN-ul poliția?",
+        "options": [
+          "Identifică persoane din probe biologice",
+          "Face fotografii",
+          "Ghidează mașinile",
+          "Încuie ușile"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cât ADN are o celulă dacă îl întinzi?",
+        "options": [
+          "Cât un fir de păr",
+          "Un milimetru",
+          "Un kilometru",
+          "Circa doi metri"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cât de diferit este ADN-ul tău?",
+        "options": [
+          "Identic cu al tuturor",
+          "Comunic unic, nu s-a mai repetat",
+          "E același la toți copiii",
+          "Se schimbă zilnic"
+        ],
+        "answer": 1
+      }
     ]
   },
   {
@@ -191,16 +1181,106 @@
     "title": "Comorile scufundate ale Mării Negre",
     "text": "Marea Neagră nu este doar o mare de vacanță, cu nisip cald și valuri jucăușe; sub valurile ei întunecate se ascunde una dintre cele mai bogate arhive ale istoriei. Numele i se trage de la culoarea apelor adânci, unde hidrogenul sulfurat face ca lumina să pară înghițită, dar și de la vremurile când navigatorii îi spuneau „Marea cea Mare” și o traversau cu frică. De-a lungul mileniilor, pe fundul ei au ajuns corăbii grecești, romane, bizantine și otomane, fiecare cu povestea și cu încărcătura ei. Arheologii subacvatici, scafandrii care sapă în mâlul marin, au găsit amfore întregi, vase de vin și de ulei, monede, ancore și bijuterii, care astăzi împodobesc muzeele din Constanța și din toată lumea. Sarea din Marea Neagră omoară microbii și lemnul se păstrează uimitor de bine: epavele vechi de două mii de ani zac încă acolo, cu catarge și frânghii, ca niște fantome ale negoțului antic. Una dintre cele mai faimoase descoperiri este epava de la Tekirdág, o corabie bizantină cu sute de amfore, dar și epavele grecești de lângă Mangalia, care vorbesc despre coloniile mileniilor înnainte de Hristos. Grecii au înființat la malul mării orașe precum Histria, Tomis și Callatis, unde poetul Ovidiu a fost exilat de împăratul Augustin și unde a scris versuri triste despre ținutul înghețat și despre „barbari”. Marea Neagră are și o particularitate unică: sub adâncimea de circa două sute de metri, apa nu mai conține deloc oxigen, iar acolo, în întuneric, lemnul vechi rezistă milenii, un muzeu natural de neegalat. Scafandrii lucrează cu sonare și cu roboți subacvatici, cartografiind fundul mării centimetru cu centimetru, ca niște arheologi ai adâncurilor. Din păcate, comorile sunt amenințate: braconierii fură monede și amfore, ancorele navelor distrug epavele, iar poluarea își lasă și ea urmele. Legile spun că tot ce se află pe fundul mării aparține patrimoniului național, iar cine găsește o comoară trebuie să o predea muzeului, pentru că istoria este a tuturor. Copiii care vizitează Muzeul de Istorie din Constanța pot vedea amfore ca niște uriașe ouă de lut, cu semnele olarilor de acum două mii de ani. Pescarii spun și ei povești: despre stuf care se mișcă singur, despre lumini ciudate în adânc și despre pești uriași care nu ies niciodată la mal. Marea Neagră ne învață că istoria nu se termină la țărm: ea continuă sub valuri, în tăcere, așteptând răbdătoare să fie citită. Iar fiecare scoică ridicată de pe plajă poate fi, cine știe, martorul tăcut al unui naufragiu de altădată. Așadar, data viitoare când intri în valuri, adu-ți aminte: calci pe acoperișul unui muzeu fără pereți, cel mai mare muzeu al țării, cu exponate de aur, de bronz și de amintire. Mai mult, Marea Neagră are un ritm al ei: iarna, furtunile de nord zguduie falezele, primăvara delfinii se apropie de țărm, iar vara plajele devin saloane de soare pentru milioane de turiști. Delfinii, ultimele mamifere marine ale mării noastre, sunt protejați prin lege și bucură copiii cu salturile lor grațioase; marinarii îi numesc cu afecțiune și spun că prezența lor este semnul unei mări sănătoase. Stufărișurile Deltei Dunării, acolo unde fluviul se varsă în mare, sunt un paradis al păsărilor: pelicani, egrete, lebede și peste trei sute de alte specii trăiesc în acest labirint de ape, iar Delta este rezervație a biosferei, protejată de întreaga lume. Pescarii din Delta au o vorbă: „Marea nu iartă, dar nici nu uită să dea”, iar plasele lor duc mai departe o meserie veche de milenii. Navele moderne de cercetare scanează fundul mării cu sonare și roboți, descoperind încă epave necunoscute, cu comori care completează puzzle-ul istoriei noastre. Când un scafandru atinge o amforă veche de două mii de ani, spune că simte o emoție aparte: parcă dă mâna cu olarul care a modelat-o. Poveștile acestea se spun acum în cărți, în filme documentare și în sălile de clasă, unde copiii învață că a proteja marea înseamnă a proteja memoria. Iar memoria, ca și marea, are adâncimile ei: cu cât cobori mai mult, cu atât descoperi mai multe. Așa că, data viitoare când construiești un castel de nisip, amintește-ți că sub valuri se află un alt fel de castele, cu turnuri de catarge și pereți de amintiri, iar tu ești moștenitorul lor. Pescarii, scafandrii, muzeografii și copiii curioși formează împreună lanțul care păstrează această comoară vie. Iar tu, chiar dacă ești departe de țărm, poți face parte din el, pur și simplu respectând marea și povestind mai departe ce ai aflat astăzi despre ea, despre comorile ei și despre oamenii ei cei vrednici.",
     "questions": [
-      {"q": "Ce se află pe fundul Mării Negre?", "options": ["Epave, amfore, monede, comori istorice", "Doar nisip", "Un oraș modern", "Gheață"], "answer": 0},
-      {"q": "Ce sunt amforele?", "options": ["Vase de lut pentru vin și ulei", "Arme", "Instrumente muzicale", "Corăbii"], "answer": 0},
-      {"q": "De ce se păstrează bine epavele?", "options": ["Apa sărată și lipsa oxigenului ucid microbii", "Sunt din plastic", "Sunt congelate", "Sunt vopsite"], "answer": 0},
-      {"q": "Cine a fost exilat la Tomis?", "options": ["Poetul Ovidiu", "Eminescu", "Napoleon", "Galileo"], "answer": 0},
-      {"q": "Ce particularitate are Marea Neagră?", "options": ["Sub 200 m apa nu are deloc oxigen", "Nu are valuri", "E dulce peste tot", "Îngheață mereu"], "answer": 0},
-      {"q": "Cine sunt arheologii subacvatici?", "options": ["Scafandri care sapă în mâlul marin", "Pescari", "Marinari de croazieră", "Meteorologi"], "answer": 0},
-      {"q": "Cui aparțin comorile de pe fundul mării?", "options": ["Patrimoniului național, deci tuturor", "Primului care le găsește", "Pescarilor", "Nimanui"], "answer": 0},
-      {"q": "Ce pericol amenință epavele?", "options": ["Braconierii, ancorele, poluarea", "Delfinii", "Algele", "Ploaia"], "answer": 0},
-      {"q": "Ce orașe grecești erau la Marea Neagră?", "options": ["Histria, Tomis, Callatis", "Roma și Atena", "Paris și Berlin", "Babilon"], "answer": 0},
-      {"q": "Unde pot fi văzute amfore astăzi?", "options": ["La Muzeul de Istorie din Constanța", "În supermarket", "Pe stadioane", "În aeroporturi"], "answer": 0}
+      {
+        "q": "Ce se află pe fundul Mării Negre?",
+        "options": [
+          "Un oraș modern",
+          "Gheață",
+          "Epave, amfore, monede, comori istorice",
+          "Doar nisip"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce sunt amforele?",
+        "options": [
+          "Vase de lut pentru vin și ulei",
+          "Instrumente muzicale",
+          "Corăbii",
+          "Arme"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "De ce se păstrează bine epavele?",
+        "options": [
+          "Apa sărată și lipsa oxigenului ucid microbii",
+          "Sunt din plastic",
+          "Sunt congelate",
+          "Sunt vopsite"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cine a fost exilat la Tomis?",
+        "options": [
+          "Galileo",
+          "Napoleon",
+          "Poetul Ovidiu",
+          "Eminescu"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce particularitate are Marea Neagră?",
+        "options": [
+          "Sub 200 m apa nu are deloc oxigen",
+          "Nu are valuri",
+          "E dulce peste tot",
+          "Îngheață mereu"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cine sunt arheologii subacvatici?",
+        "options": [
+          "Pescari",
+          "Meteorologi",
+          "Marinari de croazieră",
+          "Scafandri care sapă în mâlul marin"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cui aparțin comorile de pe fundul mării?",
+        "options": [
+          "Primului care le găsește",
+          "Nimanui",
+          "Pescarilor",
+          "Patrimoniului național, deci tuturor"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce pericol amenință epavele?",
+        "options": [
+          "Algele",
+          "Ploaia",
+          "Braconierii, ancorele, poluarea",
+          "Delfinii"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce orașe grecești erau la Marea Neagră?",
+        "options": [
+          "Roma și Atena",
+          "Paris și Berlin",
+          "Histria, Tomis, Callatis",
+          "Babilon"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Unde pot fi văzute amfore astăzi?",
+        "options": [
+          "Pe stadioane",
+          "În supermarket",
+          "La Muzeul de Istorie din Constanța",
+          "În aeroporturi"
+        ],
+        "answer": 2
+      }
     ]
   },
   {
@@ -208,16 +1288,106 @@
     "title": "De ce ne place muzica",
     "text": "Nu există popor pe lume fără cântece. Dinaintea scrisului, înaintea roții, oamenii băteau tobele, fluierau din oase de vânat și cântau împrejurul focului. De ce ne face însă muzica atât de mult bine? Răspunsul se află în creierul nostru, care reacționează la sunete într-un mod cu totul special. Când auzi o melodie care îți place, creierul eliberează dopamină, aceeași substanță care apare când mănânci ceva delicios sau când te întâlnești cu un prieten drag. Practic, muzica este o mâncare pentru emoții, fără calorii. Ritmul este scheletul muzicii, iar corpul nostru îl recunoaște spontan: inima se poate sincroniza cu bătăile tobei, piciorul bate singur podeaua, iar bebelușii de doar câteva luni se clatină pe ritm, înainte de a ști să vorbească. Oamenii de știință au descoperit că muzica îi ajută pe copii să învețe mai bine: cântecele de memorare — alfabetul, anotimpurile, înmulțirile — rămân în minte mult mai mult decât listele simple, pentru că melodia le ancorează în memorie. Pe bolnavii de Alzheimer, melodiile tinereții pot trezi amintiri pe care boala le ascunsese, o dovadă emoționantă că muzica ajunge unde cuvintele nu mai pot. Muzica are și corpul ei fizic: undele sonore sunt vibrații ale aerului, care lovesc timpanul, sunt transmise prin oscicule și transformate în impulsuri electrice, pe care creierul le sortează în înălțime, intensitate și timbru. Diferența dintre un pian și o vioară care cântă aceeași notă se numește timbru: este „culoarea” sunetului, semnătura fiecărui instrument. Cele mai vechi instrumente descoperite de arheologi sunt fluiere de os, vechi de peste patruzeci de mii de ani, iar cele mai moderne sunt sintetizatoarele, care pot imita orice sunet din univers. România are o bogăție muzicală uriașă: doina, cântecul de leagăn, colindele, horele și sârbele, lăutarii care știu sute de melodii pe de rost, și instrumente precum naiul, pe care Gheorghe Zamfir l-a făcut celebru în întreaga lume. În fiecare județ, cântecele au altă haină: o horă din Moldova nu sună ca una din Banat, iar colindele din Maramureș păstrează ritmuri străvechi, păgâne chiar. Muzica unește oamenii altfel decât orice: la un concert, mii de necunoscuți respiră în același ritm, iar la un meci de fotbal, tribuna cântă ca un singur uriaș. Ea poate vindeca tristețea, poate ține companie singurătății și poate transforma o zi obișnuită într-o sărbătoare. Studiile arată că elevii care cântă la un instrument își dezvoltă atenția, răbdarea și chiar capacitățile matematice. De aceea, școala de muzică nu este doar pentru cei care vor să devină artiști, ci pentru toți cei care vor să înțeleagă mai bine lumea. Când îți pui căștile și închizi ochii, se deschide o cameră secretă a creierului, unde nu există granițe, ci doar sunete care se împletesc. Ascultă muzica, cântă, bate ritmul pe masă, inventează-ți propriile cântece: muzica este cel mai liber mod de a vorbi fără cuvinte, iar universul tău interior are nevoie de coloana lui sonoră. Cercetătorii au mai descoperit că ritmurile lente — doina, cântecul de leagăn — încetinesc respirația și liniștesc neliniștea, în vreme ce ritmurile vesele, hora și sârba, pun sângele în mișcare și adună oamenii în horă. În spitale, muzica este folosită ca terapie: pacienții care ascultă înainte de operații se recuperează mai bine, iar copiii cu autism găsesc în cântec o punte de comunicare acolo unde cuvintele ezită. Animalele aud și ele muzică în felul lor: pisicile torc pe anumite frecvențe, păsările învață cântece de la părinți, ca noi, iar balenele cântă „imnuri” care se schimbă de la an la an, transmise din generație în generație. Oamenii de știință care studiază balenele spun că aceste cântece sunt cele mai lungi compoziții din natură, cu teme care se repetă și se transformă încet. În zilele noastre, muzica a devenit mai accesibilă ca oricând: orice copil cu un telefon poate compune, înregistra și împărți o melodie cu prietenii din celălalt capăt al lumii. Dar să nu uităm plăcerea simplă a cântatului în cor, la școală, unde vocile se amestecă și unde greșelile nu contează, pentru că bucuria le acoperă. Cine cântă își dublează prieteniile și își înjumătățește supărările, spune un vechi proverb. Așa că lasă muzica să intre în viața ta, în fiecare zi măcar un cântec, fie el vechi sau nou, și vei vedea că lumea sună mai bine. Se spune că muzica este limbajul sufletului; poate tocmai de aceea nu are nevoie de traducere nicăieri în lume. Când două inimi bat pe aceeași melodie, ele nu mai sunt niciodată străine, ci devin pentru o clipă una, în același cântec, fără nicio altă vorbă în plus, niciodată.",
     "questions": [
-      {"q": "Ce eliberează creierul când auzi o melodie plăcută?", "options": ["Dopamină", "Adrenalină", "Insulină", "Aer"], "answer": 0},
-      {"q": "Ce este ritmul?", "options": ["Scheletul muzicii, pe care corpul îl simte", "Un instrument", "Un cântăreț", "O notă greșită"], "answer": 0},
-      {"q": "Cum îi ajută muzica pe copii la învățat?", "options": ["Cântecele de memorare rămân mai bine în memorie", "Face orele mai lungi", "Înlocuiește cărțile", "Nu ajută"], "answer": 0},
-      {"q": "Ce se întâmplă la bolnavii de Alzheimer cu muzica?", "options": ["Melodiile vechi pot trezi amintiri", "Nu se întâmplă nimic", "Se pierd amintiri", "Devine zgomot"], "answer": 0},
-      {"q": "Ce este timbrul unui sunet?", "options": ["„Culoarea” sunetului, semnătura instrumentului", "Volumul", "Lungimea notei", "Viteza melodiei"], "answer": 0},
-      {"q": "Care sunt cele mai vechi instrumente?", "options": ["Fluiere de os de peste 40.000 de ani", "Pianele", "Chitarele electrice", "Tobe de metal"], "answer": 0},
-      {"q": "Cine a făcut celebru naiul în lume?", "options": ["Gheorghe Zamfir", "Enescu", "Ovidiu", "Coandă"], "answer": 0},
-      {"q": "Cum influențează muzica creierul?", "options": ["Dezvoltă atenția, răbdarea și gândirea", "Îl obosește mereu", "Nu are efect", "Îl încetinește"], "answer": 0},
-      {"q": "Ce sunt colindele din Maramureș?", "options": ["Cântece tradiționale cu ritmuri vechi", "Cântece moderne", "Imnuri școlare", "Melodii de film"], "answer": 0},
-      {"q": "De ce cântă oamenii împreună la evenimente?", "options": ["Muzica unește și sincronizează mulțimile", "Ca să nu tacă", "Din obligație", "Ca să audă vecinii"], "answer": 0}
+      {
+        "q": "Ce eliberează creierul când auzi o melodie plăcută?",
+        "options": [
+          "Insulină",
+          "Aer",
+          "Adrenalină",
+          "Dopamină"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce este ritmul?",
+        "options": [
+          "Un cântăreț",
+          "Scheletul muzicii, pe care corpul îl simte",
+          "Un instrument",
+          "O notă greșită"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum îi ajută muzica pe copii la învățat?",
+        "options": [
+          "Cântecele de memorare rămân mai bine în memorie",
+          "Face orele mai lungi",
+          "Înlocuiește cărțile",
+          "Nu ajută"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce se întâmplă la bolnavii de Alzheimer cu muzica?",
+        "options": [
+          "Devine zgomot",
+          "Se pierd amintiri",
+          "Nu se întâmplă nimic",
+          "Melodiile vechi pot trezi amintiri"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce este timbrul unui sunet?",
+        "options": [
+          "Volumul",
+          "Viteza melodiei",
+          "Lungimea notei",
+          "„Culoarea” sunetului, semnătura instrumentului"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Care sunt cele mai vechi instrumente?",
+        "options": [
+          "Chitarele electrice",
+          "Pianele",
+          "Tobe de metal",
+          "Fluiere de os de peste 40.000 de ani"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cine a făcut celebru naiul în lume?",
+        "options": [
+          "Enescu",
+          "Gheorghe Zamfir",
+          "Coandă",
+          "Ovidiu"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum influențează muzica creierul?",
+        "options": [
+          "Nu are efect",
+          "Îl obosește mereu",
+          "Îl încetinește",
+          "Dezvoltă atenția, răbdarea și gândirea"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce sunt colindele din Maramureș?",
+        "options": [
+          "Melodii de film",
+          "Imnuri școlare",
+          "Cântece moderne",
+          "Cântece tradiționale cu ritmuri vechi"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "De ce cântă oamenii împreună la evenimente?",
+        "options": [
+          "Din obligație",
+          "Ca să audă vecinii",
+          "Muzica unește și sincronizează mulțimile",
+          "Ca să nu tacă"
+        ],
+        "answer": 2
+      }
     ]
   },
   {
@@ -225,16 +1395,106 @@
     "title": "Povestea limbii române: o insulă latină într-o mare slavă",
     "text": "Limba pe care o vorbești astăzi are o călătorie de două mii de ani în spate, o călătorie de la Roma până la satul bunicilor tăi. Începutul poveștii se află în anul 106 după Hristos, când împăratul Traian a cucerit Dacia, țara lui Decebal, și a adus aici legiunile romane, cu soldați, negustori și coloniști din toate colțurile Imperiului Roman. Limba lor, latina vulgară — cea vorbită de oamenii obișnuiți, nu cea elegantă a scriitorilor — s-a amestecat cu limba tracilor, geto-dacilor, și din această întâlnire s-a născut ceva nou: protoromâna, sămânța limbilor române de astăzi. Timp de aproape o mie de ani, această limbă a crescut în taină, pe câmpiile și la poalele munților, ferită de valurile de popoare migratoare — goți, huni, avari, slavi — care au trecut peste ținuturile noastre ca vijeliile. Când secolele de furtună au trecut, limba română s-a arătat lumii deja mare, cu frații ei de la sud de Dunăre: aromâna, meglenoromâna și istroromâna, vorbite de aromânii din Balcani, mărturii ale aceleiași rădăcini latine. Prima atestare scrisă a limbii române este scrisoarea lui Neacșu din Câmpulung, din 1521, un bilet de avertizare trimis primarului Brașovului despre mișcările otomanilor: „...ce au scris avem, și mâine le mergem înainte...” scria negustorul, cu o ortografie slavonă, dar cu vorbire curat românească. Slavona, limba bisericii, a dat multe cuvinte românei: „milă”, „dragoste”, „vreme”, „gorun”; greaca și turca au adăugat și ele cuvinte: „bucuros”, „dușman”, „scăunele”. Și totuși, scheletul limbii rămâne latin: „mamă”, „apă”, „pământ”, „lumină”, „a fi”, „a avea” — cuvinte pe care le-ar înțelege și un italian sau un spaniol. Reformatorii secolului al nouăsprezecelea, între care Ion Heliade-Rădulescu și Școala Ardeleană, au curățat limba de străinătăți și au introdus alfabetul latin, în locul celui chirilic, spunând că româna este „fiica cea mică a Romei”. Mihai Eminescu, poetul nostru național, a arătat cât de adâncă și de muzicală poate fi româna, scriind o poezie în care cuvintele curg ca o apă de munte. Astăzi, limba română are peste douăzeci și cinci de milioane de vorbitori, în România, Republica Moldova, Ucraina, Serbia, dar și în comunitățile de peste hotare, din Italia, Spania și din toată lumea. La Chișinău, ca și la București, copiii învață aceleași povești, cântă aceleași colinde și citesc aceiași poeți, pentru că limba îi ține laolaltă mai tare decât orice graniță. Limba română are un ritm ei special: verbele stau la sfârșitul frazei în poezie, diminutivele sună cald — „floricică”, „puișor”, „inimioară” — iar doina este, poate, cel mai românesc fel de a cânta tristețea. Învață-ți limba ca pe o comoară: citește, scrie corect, prețuiește diacriticele, care sunt semnătura scrisului nostru — ă, â, î, ș, ț. O limbă vie se hrănește cu vorbitori care o respectă, iar tu ești unul dintre grădinarii ei. De la soldații Romei la mesajele de pe telefonul tău, limba română a mers un drum lung: ai grijă de ea și du-o mai departe, frumoasă și curată, cum ai primit-o. Un joc frumos: compară româna cu italiana. „Apă” este „acqua”, „mamă” este „mamma”, „lumină” este „luce”, „a cânta” este „cantare” — descoperi asemănările cu ochiul liber și înțelegi de ce românii se înțeleg repede în vacanțele din Peninsula Italică. Diferențele sunt la fel de prețioase: româna a păstrat cuvinte pe care latina le-a pierdut și a inventat altele noi, cu farmecul ei specific. Poeții noștri — Eminescu, Coșbuc, Blaga, Arghezi — au arătat că româna poate exprima totul, de la dorul nesfârșit până la râsul copiilor. Proverbele adună înțelepciunea neamului: „Cine se scoală de dimineață, departe ajunge”, „Omul sfințește locul” sau „Limba română este patria mea”, vorba lui Nicolae Bălcescu. Și cântecele au contribuit la păstrarea limbii: când haiducii nu puteau scrie, doina le ducea vorba mai departe, iar la 1848, cântecele revoluționare au unit ideile înaintea oștilor. Astăzi, un copil din Republica Moldova și unul din București pot citi aceeași carte și pot râde la același banc, iar distanța dintre ei se micșorează cu fiecare pagină. Limbile se schimbă firesc, împrumută și dăruiesc cuvinte, dar rădăcina rămâne: dacă ai ști să treci înapoi prin timp, ai recunoaște vorbirea bunicilor din satul străvechi. Prețuiește fiecare cuvânt, fiecare literă cu căciuliță, fiecare vers care îți rămâne în minte: ele sunt cărămizile unei case care dăinuie de două mii de ani. Și casa aceasta are nevoie de locatari care vorbesc frumos, scriu corect și citesc cu plăcere. Fii tu unul dintre ei, iar limba îți va mulțumi, rând cu rând, cuvânt cu cuvânt, așa cum știe ea cel mai bine și cel mai frumos.",
     "questions": [
-      {"q": "Cine a adus latina în Dacia?", "options": ["Împăratul Traian și legiunile romane", "Grecii", "Egiptenii", "Vikingii"], "answer": 0},
-      {"q": "Ce este protoromâna?", "options": ["Sămânța limbii române, din latina vulgară și tracă", "O limbă slavonă", "Limba greacă", "O limbă moartă"], "answer": 0},
-      {"q": "Care este prima atestare scrisă a limbii române?", "options": ["Scrisoarea lui Neacșu din 1521", "Biblia de la București", "Poezia lui Eminescu", "Hrisovul lui Ștefan"], "answer": 0},
-      {"q": "Ce limbi au dat cuvinte limbii române?", "options": ["Slavona, greaca, turca, pe lângă latina", "Doar latina", "Chineza", "Engleza veche"], "answer": 0},
-      {"q": "Cine a introdus alfabetul latin?", "options": ["Reformatorii secolului XIX, Școala Ardeleană", "Romanii", "Turcii", "Slavii"], "answer": 0},
-      {"q": "Cum i se spune limbii române?", "options": ["Fiica cea mică a Romei", "Regina limbilor", "Limba aurului", "Vorba veche"], "answer": 0},
-      {"q": "Câți vorbitori are româna astăzi?", "options": ["Peste 25 de milioane", "Sub un milion", "Un miliard", "Exact 1000"], "answer": 0},
-      {"q": "Ce sunt diacriticele românești?", "options": ["ă, â, î, ș, ț", "Doar x și y", "Semne de punctuație", "Cifre"], "answer": 0},
-      {"q": "Ce este doina?", "options": ["Cel mai românesc fel de a cânta", "Un dans", "O mâncare", "O sărbătoare"], "answer": 0},
-      {"q": "De ce limba ține oamenii laolaltă?", "options": ["Pentru că poeții, colindele și poveștile sunt comune", "Pentru că are granițe", "Pentru că e nouă", "Pentru că e scrisă în cifre"], "answer": 0}
+      {
+        "q": "Cine a adus latina în Dacia?",
+        "options": [
+          "Împăratul Traian și legiunile romane",
+          "Vikingii",
+          "Grecii",
+          "Egiptenii"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce este protoromâna?",
+        "options": [
+          "Limba greacă",
+          "Sămânța limbii române, din latina vulgară și tracă",
+          "O limbă slavonă",
+          "O limbă moartă"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Care este prima atestare scrisă a limbii române?",
+        "options": [
+          "Scrisoarea lui Neacșu din 1521",
+          "Hrisovul lui Ștefan",
+          "Poezia lui Eminescu",
+          "Biblia de la București"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce limbi au dat cuvinte limbii române?",
+        "options": [
+          "Chineza",
+          "Doar latina",
+          "Engleza veche",
+          "Slavona, greaca, turca, pe lângă latina"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cine a introdus alfabetul latin?",
+        "options": [
+          "Slavii",
+          "Reformatorii secolului XIX, Școala Ardeleană",
+          "Turcii",
+          "Romanii"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum i se spune limbii române?",
+        "options": [
+          "Limba aurului",
+          "Regina limbilor",
+          "Vorba veche",
+          "Fiica cea mică a Romei"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Câți vorbitori are româna astăzi?",
+        "options": [
+          "Peste 25 de milioane",
+          "Sub un milion",
+          "Un miliard",
+          "Exact 1000"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce sunt diacriticele românești?",
+        "options": [
+          "Doar x și y",
+          "Semne de punctuație",
+          "ă, â, î, ș, ț",
+          "Cifre"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce este doina?",
+        "options": [
+          "O mâncare",
+          "Cel mai românesc fel de a cânta",
+          "Un dans",
+          "O sărbătoare"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "De ce limba ține oamenii laolaltă?",
+        "options": [
+          "Pentru că are granițe",
+          "Pentru că e scrisă în cifre",
+          "Pentru că poeții, colindele și poveștile sunt comune",
+          "Pentru că e nouă"
+        ],
+        "answer": 2
+      }
     ]
   },
   {
@@ -242,16 +1502,106 @@
     "title": "Pământul se încălzește: ce putem face",
     "text": "În ultimii o sută de ani, Pământul s-a încălzit mai repede decât oricând în istoria cunoscută, iar cauza principală suntem noi, oamenii. Când ardem cărbuni, petrol și gaze — pentru mașini, pentru electricitate, pentru fabrici — se ridică în aer un gaz numit dioxid de carbon, care ține căldura soarelui aproape de Pământ, ca o plapumă tot mai groasă. Efectul de seră este bun în doze mici: fără el, planeta ar fi un glob înghețat; dar plapuma noastră a devenit prea grea, iar temperatura medie a crescut cu peste un grad față de epoca preindustrială, un număr care pare mic, dar care schimbă echilibre uriașe. Ghețarii de pe munții înalți și de la poli se topesc, iar apa lor ridică nivelul mărilor: insule întregi din Pacific riscă să dispară sub valuri, iar orașe de pe coastă — Veneția, Amsterdam, Miami — trăiesc cu frica inundațiilor. Vremea devine mai capricioasă: valuri de căldură fără precedent, secete care usucă recoltele, furtuni tot mai puternice și ploi torențiale care rup poduri. În România, verile devin mai secetoase, iernile mai blânde și mai puțin cu zăpadă, iar agricultorii simt pe piele schimbarea: culturile de altădată nu mai dau aceleași roade. Animalele suferă și ele: urșii polari pierd gheața de sub labe, coralii din mări se albesc și mor de căldură, iar păsările migratoare își pierd busola anotimpurilor. Oamenii de știință din toată lumea, uniți în panelul climatic internațional, au arătat clar: dacă nu reducem emisiile, încălzirea va depăși praguri după care schimbările devin ireversibile. Vestea bună este că soluțiile există și funcționează. Energia solară și cea eoliană se ieftinesc de la an la an, iar în România, parcuri de panouri și morți de vânt produc deja curent curat. Pădurile, care absorb dioxidul de carbon, merită protejate și replantate; transportul public, bicicleta și trenul lasă urme mult mai mici decât mașina personală. Fiecare bec stins, fiecare ambalaj refuzat, fiecare haină purtată mai mult timp, fiecare plantă din ghiveci contează, pentru că milioane de decizii mici formează o schimbare mare. Țările s-au angajat, prin acorduri internaționale, să ajungă la emisii net zero în a doua jumătate a secolului, iar tinerii din toată lumea ies în stradă, cerând adulților să respecte promisiunile. Școlile devin verzi: reciclarea hârtiei, economisirea apei, grădinile de legume și orele de ecologie sunt deja obiceiuri în multe clase. Să nu crezi niciodată că ești prea mic ca să contezi: Greta Thunberg avea cincisprezece ani când a pornit o mișcare care a înconjurat planeta. Pământul este singura noastră casă din universul cunoscut; nu avem o a doua adresă unde să ne mutăm. A-l proteja nu este o modă, ci o datorie de familie față de bunicii care l-au moștenit de la strămoși și față de copiii care îl vor moșteni de la noi. Mâinele planetei se construiește astăzi, cu mâinile noastre. Să vorbim puțin despre speranță, pentru că fără ea nicio problemă nu are rezolvare. Istoria ne arată că oamenii pot repara greșelile: când s-a descoperit că gazele de frigider distrugeau stratul de ozon, țările s-au unit și le-au interzis, iar gaura din ozon se vindecă încet. La fel se poate face și cu clima, dacă voința este la fel de mare ca problema. Copiii pot fi ambasadori: vorbind în familie despre risipă, despre apa economisită și despre alegerile verzi, schimbă obiceiuri întregi. Școlile verzi din România au început să își instaleze panouri solare, să colecteze selectiv gunoiul și să planteze pomi în curți, iar elevii devin gardienii acestor mici ecosisteme. Orașele lumii experimentează transportul electric, piste de biciclete și grădini pe acoperișuri, iar inginerii lucrează la baterii mai bune și la combustibili din plante. Chiar și meseriile viitorului se schimbă: vor fi tot mai mulți specialiști în energie curată, în reciclare și în protecția mediului, slujbe care vor hrăni planeta în loc să o consume. Când vezi un pui de vrabie care ciugulește în zăpadă, o albină care trece pe lângă tine sau un copac care înfrunzește primăvara, amintește-ți că toate acestea depind de alegerile noastre mici, repetate zi de zi. Pământul are peste patru miliarde de ani și a trecut prin multe; noi suntem însă prima generație care știe exact ce face și care poate alege să facă altfel. Alegerea începe astăzi, la masa din bucătărie, la școală, pe stradă, în fiecare gest care spune simplu și tare: îmi pasă, și nu sunt singur. Împreună, gesturile mici devin o forță pe care nicio furtună nu o poate doborî. Pământul ne așteaptă să fim mai buni cu el. Alege să fii dintre cei care lasă locul mai curat decât l-au găsit.",
     "questions": [
-      {"q": "De ce se încălzește Pământul?", "options": ["Din cauza gazelor de la arderea combustibililor", "Pentru că e mai aproape de Soare", "Din cauza televizoarelor", "De la ploi"], "answer": 0},
-      {"q": "Ce este dioxidul de carbon?", "options": ["Un gaz care ține căldura aproape de Pământ", "Un nor", "Un metal", "Un miros"], "answer": 0},
-      {"q": "Ce se întâmplă cu ghețarii?", "options": ["Se topesc și ridică nivelul mării", "Cresc mereu", "Se înmulțesc", "Nu se schimbă"], "answer": 0},
-      {"q": "Cum devine vremea din cauza încălzirii?", "options": ["Mai capricioasă: căldură, secete, furtuni", "Mai liniștită", "Mai rece peste tot", "Mereu la fel"], "answer": 0},
-      {"q": "Cu cât s-a încălzit Pământul în medie?", "options": ["Cu peste un grad față de epoca preindustrială", "Cu 50 de grade", "Deloc", "S-a răcit"], "answer": 0},
-      {"q": "Ce energii curate există?", "options": ["Solară și eoliană", "Doar cărbune", "Petrolul", "Gazele"], "answer": 0},
-      {"q": "De ce sunt importante pădurile?", "options": ["Absorb dioxidul de carbon", "Produc plastic", "Încălzesc aerul", "Consumă oxigen"], "answer": 0},
-      {"q": "Cine este Greta Thunberg?", "options": ["O tânără care a pornit o mișcare climatică", "O regină", "O cântăreață", "O exploratoare"], "answer": 0},
-      {"q": "Ce poți face tu pentru mediu?", "options": ["Să nu risipești, să reciclezi, să mergi pe jos", "Nimic", "Să arunci gunoiul în râu", "Să ții toate becurile aprinse"], "answer": 0},
-      {"q": "De ce e important să protejăm Pământul?", "options": ["Este singura noastră casă cunoscută", "Ca să fie mai frig", "Pentru note bune", "Nu e important"], "answer": 0}
+      {
+        "q": "De ce se încălzește Pământul?",
+        "options": [
+          "De la ploi",
+          "Pentru că e mai aproape de Soare",
+          "Din cauza televizoarelor",
+          "Din cauza gazelor de la arderea combustibililor"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce este dioxidul de carbon?",
+        "options": [
+          "Un nor",
+          "Un metal",
+          "Un miros",
+          "Un gaz care ține căldura aproape de Pământ"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce se întâmplă cu ghețarii?",
+        "options": [
+          "Cresc mereu",
+          "Se înmulțesc",
+          "Nu se schimbă",
+          "Se topesc și ridică nivelul mării"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cum devine vremea din cauza încălzirii?",
+        "options": [
+          "Mai liniștită",
+          "Mai capricioasă: căldură, secete, furtuni",
+          "Mai rece peste tot",
+          "Mereu la fel"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cu cât s-a încălzit Pământul în medie?",
+        "options": [
+          "S-a răcit",
+          "Cu peste un grad față de epoca preindustrială",
+          "Deloc",
+          "Cu 50 de grade"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce energii curate există?",
+        "options": [
+          "Petrolul",
+          "Solară și eoliană",
+          "Doar cărbune",
+          "Gazele"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "De ce sunt importante pădurile?",
+        "options": [
+          "Consumă oxigen",
+          "Încălzesc aerul",
+          "Absorb dioxidul de carbon",
+          "Produc plastic"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cine este Greta Thunberg?",
+        "options": [
+          "O exploratoare",
+          "O regină",
+          "O tânără care a pornit o mișcare climatică",
+          "O cântăreață"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce poți face tu pentru mediu?",
+        "options": [
+          "Să ții toate becurile aprinse",
+          "Nimic",
+          "Să nu risipești, să reciclezi, să mergi pe jos",
+          "Să arunci gunoiul în râu"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "De ce e important să protejăm Pământul?",
+        "options": [
+          "Nu e important",
+          "Este singura noastră casă cunoscută",
+          "Pentru note bune",
+          "Ca să fie mai frig"
+        ],
+        "answer": 1
+      }
     ]
   }
 ]
