@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Flame, Pause, Play, RotateCcw } from 'lucide-react';
 import {
   LV,
+  PIC,
   SYL,
   WORDS,
   nums,
@@ -1500,11 +1501,12 @@ const SequenceTapMode: React.FC<{ isAbc: boolean; ctx: EngineCtx }> = ({ isAbc, 
 
 /* -------------------- 15. ANAG (Cuvinte amestecate) -------------------- */
 const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
-  const [words] = useState<string[]>(() => {
-    const pool = WORDS.filter(
-      (w) => [w.length <= 6, true, w.length >= 7, w.length >= 8][ctx.lv]
+  // Cuvintele vin din bancul cu imagini, ca să primească un indiciu vizual
+  const [words] = useState<Array<[string, string]>>(() => {
+    const pool = PIC.filter(([, w]) =>
+      [w.length <= 6, w.length <= 7, w.length >= 6, w.length >= 7][ctx.lv]
     );
-    return shuf(pool.length >= 6 ? pool : WORDS).slice(0, 6);
+    return shuf(pool.length >= 6 ? pool : PIC).slice(0, 6);
   });
 
   const scramble = (w: string) => {
@@ -1516,14 +1518,15 @@ const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   };
 
   const [wIdx, setWIdx] = useState(0);
-  const [tiles, setTiles] = useState<string[]>(() => scramble(words[0]));
+  const [tiles, setTiles] = useState<string[]>(() => scramble(words[0][1]));
   const [used, setUsed] = useState<Set<number>>(new Set());
   const [pos, setPos] = useState(0);
   const [badIdx, setBadIdx] = useState<number | null>(null);
   const scoreRef = useRef(0);
   const t0Ref = useRef(Date.now());
 
-  const currentChars = [...words[wIdx]];
+  const [hintEmoji, currentWord] = words[wIdx];
+  const currentChars = [...currentWord];
 
   useEffect(() => {
     ctx.setProgress(((wIdx + 1) / words.length) * 100, `Cuvânt ${wIdx + 1} / ${words.length}`);
@@ -1547,7 +1550,7 @@ const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
           if (wIdx + 1 >= words.length) {
             ctx.finish(scoreRef.current);
           } else {
-            const nextW = words[wIdx + 1];
+            const nextW = words[wIdx + 1][1];
             setWIdx(wIdx + 1);
             setTiles(scramble(nextW));
             setUsed(new Set());
@@ -1567,9 +1570,11 @@ const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div className="anim-fade-up">
       <div className="bg-white/95 rounded-3xl border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] p-5 text-center mb-4">
-        <small className="block font-body text-xs font-bold text-[#8397bb] mb-2">
+        <small className="block font-body text-xs font-bold text-[#8397bb] mb-1">
           Cuvânt {wIdx + 1} / {words.length} · Formează cuvântul
+          {ctx.lv >= 3 ? ' (fără indiciu!)' : ''}
         </small>
+        {ctx.lv < 3 && <div className="text-5xl leading-none mb-2.5">{hintEmoji}</div>}
         <div className="flex items-center justify-center flex-wrap gap-1.5">
           {currentChars.map((ch, idx) => (
             <span
@@ -1638,6 +1643,7 @@ const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const t0Ref = useRef(Date.now());
 
   const current = words[wIdx];
+  const hint = ctx.lv < 3 ? PIC.find(([, w]) => w === current.join(''))?.[0] : undefined;
 
   useEffect(() => {
     ctx.setProgress(((wIdx + 1) / words.length) * 100, `Cuvânt ${wIdx + 1} / ${words.length}`);
@@ -1681,10 +1687,11 @@ const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div className="anim-fade-up">
       <div className="bg-white/95 rounded-3xl border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] p-6 text-center mb-4">
-        <small className="block font-body text-xs font-bold text-[#8397bb] mb-2">
+        <small className="block font-body text-xs font-bold text-[#8397bb] mb-1">
           Cuvânt {wIdx + 1} / {words.length} · Pune silabele în ordine
           {ctx.lv === 3 ? ' (2 sunt capcane!)' : ''}
         </small>
+        {hint && <div className="text-4xl leading-none mb-2">{hint}</div>}
         <div className="text-3xl sm:text-4xl font-extrabold text-[#253358] min-h-[48px] flex items-center justify-center">
           {pos > 0 ? (
             <>
@@ -1754,8 +1761,9 @@ const RecallMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         await sl(t0 + K * 300);
         if (!alive) return;
 
-        const opts = shuf(neg ? [...shown.slice(0, 3), out[0]] : [shown[0], ...out.slice(0, 3)]);
-        const right = neg ? out[0] : shown[0];
+        // Cuvântul întrebat e ales aleator din listă (nu mereu primul!)
+        const right = neg ? out[rnd(0, out.length - 1)] : shown[rnd(0, shown.length - 1)];
+        const opts = shuf(neg ? [right, ...shuf(shown).slice(0, 3)] : [right, ...shuf(out).slice(0, 3)]);
         setQuestion({ neg, opts, ci: opts.indexOf(right), key: r });
 
         const ok = await new Promise<boolean>((res) => {

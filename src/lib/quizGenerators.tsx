@@ -37,6 +37,56 @@ function filterWords(lv: number): string[] {
   return pool.length ? pool : WORDS;
 }
 
+/** Litere care se confundă frecvent în ortografia românească. */
+const CONFUSABLE: Record<string, string[]> = {
+  a: ['ă', 'â', 'e'], ă: ['a', 'â', 'e'], â: ['a', 'ă', 'i'], e: ['a', 'i', 'o'],
+  i: ['î', 'e', 'a'], î: ['i', 'ă', 'e'], o: ['a', 'u', 'e'], u: ['o', 'i', 'a'],
+  s: ['ș', 'z', 'c'], ș: ['s', 'z', 't'], t: ['ț', 'd', 'c'], ț: ['t', 'd', 'z'],
+  c: ['k', 'g', 't'], k: ['c', 'g'], g: ['c', 'j', 'b'], z: ['s', 'ș', 'd'],
+  b: ['d', 'p', 'f'], d: ['b', 't', 'p'], p: ['b', 'f', 'd'], f: ['v', 't', 'p'],
+  v: ['f', 'u', 'b'], m: ['n', 'r'], n: ['m', 'u', 'r'], r: ['l', 'n', 'u'],
+  l: ['i', 'r', 'n'], j: ['g', 'i'], h: ['c', 'k'],
+};
+
+/** O greșeală plauzibilă de ortografie (nu litere aleatorii fără sens). */
+function misspellOnce(w: string): string {
+  const a = [...w];
+  const type = rnd(0, 3);
+  if (type === 0) {
+    for (const i of shuf(a.map((_, j) => j))) {
+      const reps = CONFUSABLE[a[i]];
+      if (reps) {
+        a[i] = reps[rnd(0, reps.length - 1)];
+        return a.join('');
+      }
+    }
+    return '';
+  }
+  if (type === 1 && a.length >= 4) {
+    const i = rnd(1, a.length - 2);
+    [a[i], a[i + 1]] = [a[i + 1], a[i]];
+    return a.join('');
+  }
+  if (type === 2 && a.length >= 4) {
+    const i = rnd(1, a.length - 2);
+    return a.slice(0, i).join('') + a.slice(i + 1).join('');
+  }
+  const i = rnd(1, a.length - 1);
+  return a.slice(0, i).join('') + a[i] + a.slice(i).join('');
+}
+
+/** Aplică una sau mai multe greșeli plauzibile; garantează rezultat ≠ w. */
+export function misspell(w: string, times = 1): string {
+  let out = w;
+  for (let t = 0; t < times; t++) {
+    let nx = misspellOnce(out);
+    let guard = 0;
+    while ((!nx || nx === out) && guard++ < 12) nx = misspellOnce(out);
+    if (nx && nx !== out) out = nx;
+  }
+  return out === w ? sim(w, 1) : out;
+}
+
 export function generateQuizQuestion(id: string, lv: number, score: number): QuizQuestion {
   switch (id) {
     case 'calc': {
@@ -107,16 +157,21 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       while ((y[1] === x[1] || Math.abs(y[1] - x[1]) > gap) && t++ < 35) {
         y = ex();
       }
-      if (y[1] === x[1]) y = [`${y[1] + 1}`, y[1] + 1];
+      let t2 = 0;
+      while (y[1] === x[1] && t2++ < 50) y = ex();
+      if (y[1] === x[1]) y = [`${y[1] + 1} + 0`, y[1] + 1];
+      const askBig = rnd(0, 1) === 1;
       return {
         prompt: (
           <div>
             <span className="text-3xl block mb-1">⚖️</span>
-            <span className="text-2xl sm:text-3xl font-extrabold">Care rezultat e mai mare?</span>
+            <span className="text-2xl sm:text-3xl font-extrabold">
+              Care rezultat e mai {askBig ? 'mare' : 'MIC'}?
+            </span>
           </div>
         ),
         options: [x[0], y[0]],
-        correctIdx: x[1] > y[1] ? 0 : 1,
+        correctIdx: askBig ? (x[1] > y[1] ? 0 : 1) : (x[1] < y[1] ? 0 : 1),
       };
     }
 
@@ -234,12 +289,15 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     case 'pic': {
       const p = PIC[rnd(0, PIC.length - 1)];
       const s = new Set<string>([p[1]]);
+      // Distractori = cuvinte REALE din banc (test de vocabular, nu șiruri fără sens)
+      const others = PIC.filter((x) => x[1] !== p[1]);
       let guard = 0;
-      while (s.size < 4 && guard++ < 60) {
-        s.add(lv ? sim(p[1], lv === 1 ? 2 : 1) : PIC[rnd(0, PIC.length - 1)][1]);
+      while (s.size < 4 && guard++ < 120) {
+        const cand = others[rnd(0, others.length - 1)][1];
+        if (lv === 0 || Math.abs(cand.length - p[1].length) <= 2) s.add(cand);
       }
-      let fallback = 0;
-      while (s.size < 4) s.add(PIC[fallback++ % PIC.length][1]);
+      let fi = 0;
+      while (s.size < 4 && fi < others.length) s.add(others[fi++][1]);
       const opts = shuf([...s]);
       return {
         prompt: (
@@ -443,13 +501,44 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'tf': {
-      const isMul = lv > 1 && rnd(0, 1) === 1;
+      // 0: + · 1: × · 2: − · 3: ÷ (tot mai multe operații la nivele grele)
+      const op = [[0], [0], [0, 1, 2], [0, 1, 2, 3]][lv][rnd(0, [1, 1, 3, 4][lv] - 1)];
       const m = [10, 30, 60, 99][lv];
-      const a = isMul ? rnd(2, 12) : rnd(2, m);
-      const b = isMul ? rnd(2, 12) : rnd(2, m);
-      const exact = isMul ? a * b : a + b;
+      let a = rnd(2, m);
+      let b = rnd(2, m);
+      let exact = 0;
+      let sym = '+';
+      if (op === 1) {
+        a = rnd(2, 12);
+        b = rnd(2, 12);
+        exact = a * b;
+        sym = '×';
+      } else if (op === 2) {
+        if (b > a) [a, b] = [b, a];
+        exact = a - b;
+        sym = '−';
+      } else if (op === 3) {
+        b = rnd(2, 12);
+        const q = rnd(2, 12);
+        a = b * q;
+        exact = q;
+        sym = '÷';
+      } else {
+        exact = a + b;
+      }
+      // Erori tot mai subtile pe măsură ce nivelul crește
+      const offs = [
+        [1, -1, 2, -2, 5, 10],
+        [1, -1, 2, -2, 5],
+        [1, -1, 2, -2],
+        [1, -1, 2, -2],
+      ][lv];
       const ok = rnd(0, 1) === 1;
-      const shown = ok ? exact : Math.max(0, exact + [1, -1, 2, -2, 10][rnd(0, 4)]);
+      let shown = exact;
+      if (!ok) {
+        shown = exact + offs[rnd(0, offs.length - 1)];
+        if (shown < 0 || shown === exact) shown = exact + Math.abs(offs[0]) + 1;
+      }
       const actualOk = shown === exact;
       return {
         prompt: (
@@ -458,7 +547,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
               Este calculul corect?
             </small>
             <span className="text-4xl sm:text-5xl font-extrabold">
-              {a} {isMul ? '×' : '+'} {b} = {shown}
+              {a} {sym} {b} = {shown}
             </span>
           </div>
         ),
@@ -499,6 +588,13 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       const al = [...'aeioulnrstmcdpbfgvzăîșțâ'];
       const L = new Set<string>([c]);
       const targetCount = lv > 1 ? 6 : 4;
+      // Opțiuni plauzibile: litere confundabile + litere chiar din cuvânt
+      for (const x of shuf(CONFUSABLE[c] || [])) {
+        if (L.size < targetCount) L.add(x);
+      }
+      for (const x of shuf([...new Set(chars)])) {
+        if (L.size < targetCount && x !== c) L.add(x);
+      }
       let guard = 0;
       while (L.size < targetCount && guard++ < 60) {
         L.add(al[rnd(0, al.length - 1)]);
@@ -528,16 +624,8 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     case 'typo': {
       const pool = filterWords(lv);
       const w = pool[rnd(0, pool.length - 1)];
-      let wrong: string;
-      if (lv === 3 && [...w].length >= 4) {
-        const a = [...w];
-        const i = rnd(1, a.length - 3);
-        [a[i], a[i + 1]] = [a[i + 1], a[i]];
-        wrong = a.join('');
-        if (wrong === w) wrong = sim(w, 1);
-      } else {
-        wrong = sim(w, [3, 2, 1][Math.min(lv, 2)]);
-      }
+      // Greșeli plauzibile de ortografie (diacritice, litere schimbate/dublate/șterse)
+      const wrong = misspell(w, [2, 2, 1, 1][lv]);
       const flip = rnd(0, 1);
       return {
         prompt: (

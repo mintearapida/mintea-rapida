@@ -119,33 +119,77 @@ export const LV: LevelDef[] = [
 ];
 
 export const WORDS = [
+  // existente
   'soare', 'mașină', 'pisică', 'fereastră', 'prietenie', 'calculator', 'bibliotecă', 'curcubeu',
   'ciocolată', 'telefon', 'grădină', 'aventură', 'pădure', 'minge', 'castel', 'zmeu',
   'planetă', 'înghețată', 'școală', 'vacanță', 'dinozaur', 'călătorie', 'floare', 'pește',
   'carte', 'lună', 'mare', 'casă', 'copac', 'rață',
+  // scurte (≤ 6 litere)
+  'munte', 'râu', 'lac', 'nor', 'vânt', 'zăpadă', 'gheață', 'frig', 'cald', 'sticlă',
+  'lămâie', 'pară', 'nucă', 'miere', 'unt', 'sare', 'piper', 'supă', 'ciorbă', 'papuc',
+  'șosetă', 'cămașă', 'fustă', 'rochie', 'bluză', 'haină', 'geacă', 'fes', 'mănușă', 'fular',
+  'pat', 'masă', 'scaun', 'dulap', 'pernă', 'covor', 'bec', 'ușă', 'horn', 'poartă',
+  'gard', 'drum', 'sat', 'țară', 'cal', 'leu', 'lup', 'urs', 'iepure', 'vulpe',
+  'găină', 'porc', 'oaie', 'morcov', 'cartof', 'porumb', 'ceas', 'vișină', 'banană', 'ardei',
+  // lungi (≥ 7 litere)
+  'prieten', 'poveste', 'coridor', 'fântână', 'plăcintă', 'prăjitură', 'scrisoare', 'grădiniță',
+  'excursie', 'jucărie', 'medalie', 'campion', 'pastilă', 'vitamină', 'mâncare', 'băutură',
+  'parașută', 'explorator', 'fluture', 'bicicletă', 'portocală', 'căpșună', 'pălărie', 'umbrelă',
+  'elicopter', 'rachetă', 'ciupercă', 'strugure', 'piersică', 'maimuță', 'șoarece',
+  'albină', 'țestoasă', 'elefant', 'ghiozdan', 'creion', 'carnet', 'peștișor', 'cărămidă',
 ];
 
 export const PIC: Array<[string, string]> = [
+  // existente
   ['🐱', 'pisică'], ['🐶', 'câine'], ['🏠', 'casă'], ['☀️', 'soare'], ['🌳', 'copac'],
   ['🚗', 'mașină'], ['🍎', 'măr'], ['🌙', 'lună'], ['📖', 'carte'], ['⚽', 'minge'],
   ['🐟', 'pește'], ['🌸', 'floare'], ['✈️', 'avion'], ['🚲', 'bicicletă'], ['🐴', 'cal'],
   ['🐄', 'vacă'], ['🍌', 'banană'], ['🍞', 'pâine'], ['⭐', 'stea'], ['🔑', 'cheie'],
-  ['🎈', 'balon'], ['🦋', 'fluture'],
-  ['🎄', 'brad'], ['🎁', 'cadou'], ['❄️', 'fulg'], ['🔔', 'clopot'],
+  ['🎈', 'balon'], ['🦋', 'fluture'], ['🎄', 'brad'], ['🎁', 'cadou'], ['❄️', 'fulg'], ['🔔', 'clopot'],
+  // animale
+  ['🐻', 'urs'], ['🐰', 'iepure'], ['🦁', 'leu'], ['🐯', 'tigru'], ['🦊', 'vulpe'],
+  ['🐺', 'lup'], ['🦆', 'rață'], ['🐔', 'găină'], ['🐖', 'porc'], ['🐑', 'oaie'],
+  ['🐘', 'elefant'], ['🐒', 'maimuță'], ['🐭', 'șoarece'], ['🐝', 'albină'], ['🐢', 'țestoasă'],
+  // fructe și legume
+  ['🍇', 'strugure'], ['🍑', 'piersică'], ['🍒', 'vișină'], ['🍋', 'lămâie'], ['🍊', 'portocală'],
+  ['🍓', 'căpșună'], ['🥕', 'morcov'], ['🌽', 'porumb'], ['🥔', 'cartof'], ['🍄', 'ciupercă'],
+  ['🫑', 'ardei'], ['🍅', 'roșie'],
+  // obiecte și mâncare
+  ['📱', 'telefon'], ['⌚', 'ceas'], ['💡', 'bec'], ['☂️', 'umbrelă'], ['🎩', 'pălărie'],
+  ['✏️', 'creion'], ['🍫', 'ciocolată'], ['🍦', 'înghețată'], ['🧀', 'brânză'], ['🥛', 'lapte'],
+  ['🍯', 'miere'], ['🍕', 'pizza'], ['📚', 'bibliotecă'], ['💻', 'calculator'],
+  // locuri și natură
+  ['🏰', 'castel'], ['🏫', 'școală'], ['🌈', 'curcubeu'], ['🪐', 'planetă'], ['🏔️', 'munte'],
+  ['🌊', 'mare'], ['💧', 'strop'], ['⚡', 'fulger'], ['❤️', 'inimă'], ['🚌', 'autobuz'],
+  ['🚢', 'vapor'], ['🚁', 'elicopter'], ['🚀', 'rachetă'], ['🦕', 'dinozaur'], ['🌪️', 'vârtej'],
 ];
 
 export const SYL: string[][][] = [
+  // 2 silabe
   [
     ['soa', 're'], ['floa', 're'], ['car', 'te'], ['min', 'ge'],
     ['cas', 'tel'], ['școa', 'lă'], ['co', 'pac'],
+    ['mun', 'te'], ['lun', 'ă'], ['cas', 'ă'], ['mas', 'ă'], ['ghea', 'ță'],
+    ['sa', 're'], ['sal', 'cie'], ['noap', 'te'], ['frun', 'ză'], ['o', 'chi'],
+    ['vul', 'pe'], ['mie', 're'], ['po', 'rumb'], ['mo', 'rcov'], ['car', 'tof'],
   ],
+  // 3 silabe
   [
     ['pi', 'si', 'că'], ['ma', 'și', 'nă'], ['te', 'le', 'fon'], ['gră', 'di', 'nă'],
     ['pla', 'ne', 'tă'], ['va', 'can', 'ță'], ['pă', 'du', 're'], ['cur', 'cu', 'beu'],
+    ['ză', 'pa', 'dă'], ['ca', 'me', 'ră'], ['pi', 'a', 'tră'], ['pic', 'tu', 'ră'],
+    ['na', 'tu', 'ră'], ['co', 'pi', 'lă'], ['ie', 'pu', 're'], ['vi', 'și', 'nă'],
+    ['ra', 'che', 'tă'], ['șoa', 're', 'ce'], ['gă', 'i', 'nă'], ['lă', 'mâ', 'ie'],
+    ['pier', 'si', 'că'], ['stru', 'gu', 're'], ['ciu', 'per', 'că'], ['um', 'bre', 'lă'],
+    ['pă', 'lă', 'rie'], ['e', 'le', 'fant'], ['căp', 'șu', 'nă'],
   ],
+  // 4 silabe
   [
     ['cio', 'co', 'la', 'tă'], ['a', 'ven', 'tu', 'ră'], ['în', 'ghe', 'ța', 'tă'],
     ['cal', 'cu', 'la', 'tor'], ['bi', 'blio', 'te', 'că'],
+    ['bi', 'ci', 'cle', 'tă'], ['li', 'mo', 'na', 'dă'], ['in', 'vi', 'ta', 'ție'],
+    ['ex', 'pe', 'di', 'ție'], ['că', 'lă', 'to', 'rie'], ['e', 'li', 'cop', 'ter'],
+    ['por', 'to', 'ca', 'lă'], ['pa', 'ra', 'șu', 'tă'], ['ex', 'plo', 'ra', 'tor'],
   ],
 ];
 
