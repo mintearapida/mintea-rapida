@@ -1,0 +1,257 @@
+[
+  {
+    "id": "L1-01",
+    "title": "Pisica năzdrăvană",
+    "text": "Mia este o pisică neagră, cu ochi verzi și coada lungă. Într-o seară, stăpâna ei, Ana, nu își mai găsea cheile de la casă. A căutat prin toate buzunarele, pe masă și în poștă, dar cheile nu apăreau nicăieri. Mia a mirosit podeaua, a sărit sub canapea și a scos cu botul un obiect mic și rece: era chiar cheia! Ana a râs și a mângâiat-o pe pisică. De atunci, de fiecare dată când se pierde ceva prin casă, toată lumea strigă: „Mia, vino încoace!” Iar pisica vine, pentru că știe că va primi o recompensă gustoasă: o bucățică de pește. Pisica toarce fericită lângă stăpâna ei.",
+    "questions": [
+      {"q": "Ce culoare avea pisica Mia?", "options": ["Neagră", "Albă", "Roșie", "Pestriță"], "answer": 0},
+      {"q": "Ce nu își mai găsea Ana?", "options": ["Ochelarii", "Cheile", "Poșeta", "Cartea"], "answer": 1},
+      {"q": "Unde se afla cheia pierdută?", "options": ["Pe masă", "În buzunar", "Sub canapea", "În poștă"], "answer": 2},
+      {"q": "Cum a scos Mia cheia?", "options": ["Cu labele", "Cu botul", "Cu coada", "Cu dinții"], "answer": 1},
+      {"q": "Ce culoare aveau ochii lui Mia?", "options": ["Albaștri", "Verzi", "Căprui", "Negri"], "answer": 1},
+      {"q": "Ce recompensă primește Mia?", "options": ["Lapte", "Pâine", "Pește", "Biscuiți"], "answer": 2},
+      {"q": "Ce strigă familia când se pierde ceva?", "options": ["„Vino la masă!”", "„Mia, vino încoace!”", "„Unde ești?”", "„Gata!”"], "answer": 1},
+      {"q": "Cum se simțea pisica la finalul poveștii?", "options": ["Speriată", "Tristă", "Fericită", "Obosită"], "answer": 2},
+      {"q": "Cine este stăpâna pisicii?", "options": ["Maria", "Ana", "Elena", "Ioana"], "answer": 1},
+      {"q": "Cum se numește pisica?", "options": ["Luna", "Maya", "Mia", "Dona"], "answer": 2}
+    ]
+  },
+  {
+    "id": "L1-02",
+    "title": "Cum se face mierea",
+    "text": "Albinele fac mierea din nectarul florilor. O albină lucrătoare vizitează sute de flori într-o singură zi. Ea adună nectarul cu trompa și îl duce în stup. Acolo, alte albine îl mestecă și îl transformă în miere aurie. Apoi îl depozitează în celule de ceară și le acoperă cu capace subțiri. Mierea este hrana lor pentru iarnă, când nu mai sunt flori pe câmp. Un kilogram de miere cere albinelor un drum lung, echivalent cu înconjurul Pământului de trei ori. De aceea trebuie să fim recunoscători acestor insecte harnice și să nu le deranjăm stupii niciodată. Gustul mierii ne amintește de florile verii.",
+    "questions": [
+      {"q": "Din ce fac albinele mierea?", "options": ["Din frunze", "Din nectarul florilor", "Din apă", "Din fructe"], "answer": 1},
+      {"q": "Cu ce adună albinele nectarul?", "options": ["Cu aripile", "Cu picioarele", "Cu trompa", "Cu coada"], "answer": 2},
+      {"q": "Unde duc albinele nectarul?", "options": ["În copaci", "În stup", "În cuib", "În râu"], "answer": 1},
+      {"q": "Din ce sunt făcute celulele din stup?", "options": ["Din lut", "Din lemn", "Din ceară", "Din piatră"], "answer": 2},
+      {"q": "Când au nevoie albinele de miere?", "options": ["Primăvara", "Vara", "Toamna", "Iarna"], "answer": 3},
+      {"q": "Ce formează albinele cu nectarul mestecat?", "options": ["Miere", "Ceai", "Sirop", "Oțet"], "answer": 0},
+      {"q": "Câtă miere cer drumurile lungi ale albinelor pentru un kilogram?", "options": ["Multă", "Puțină", "Deloc", "Un gram"], "answer": 0},
+      {"q": "Ce acoperă albinele cu capace subțiri?", "options": ["Florile", "Stupul", "Celulele cu miere", "Intrarea"], "answer": 2},
+      {"q": "Ce sunt albinele pentru noi, potrivit textului?", "options": ["Periculoase", "Harnice și de ajutor", "Leneșe", "Inutile"], "answer": 1},
+      {"q": "Cum trebuie să ne comportăm cu stupii?", "options": ["Să-i deranjăm", "Să-i mutăm", "Să nu-i deranjăm", "Să-i deschidem"], "answer": 2}
+    ]
+  },
+  {
+    "id": "L1-03",
+    "title": "Cățelul Max",
+    "text": "Max este un cățel maro, cu o pată albă pe nas și cu urechi lungi. În fiecare dimineață, își trezește stăpânul, Andrei, lingându-l pe obraz. Ei merg împreună în parc, unde Max aleargă după mingi și se joacă cu alți câini. Când Andrei este trist, Max își pune capul în poala lui și îl ascultă fără să miște. Când Andrei este bucuros, Max dă din coadă și sare în jurul lui. Prietenia lor a început acum trei ani, când Max era doar un pui mic și speriat. Astăzi, el este cel mai curajos paznic și cel mai bun prieten al lui Andrei.",
+    "questions": [
+      {"q": "Ce culoare avea Max?", "options": ["Negru", "Maro", "Alb", "Gri"], "answer": 1},
+      {"q": "Ce pată specială avea Max?", "options": ["O pată albă pe nas", "O pată neagră pe coadă", "O pată roșie pe ureche", "Nicio pată"], "answer": 0},
+      {"q": "Cum îl trezea Max pe Andrei?", "options": ["Lătra", "Sărea pe pat", "Îl lingea pe obraz", "Bătea din picior"], "answer": 2},
+      {"q": "Unde mergeau ei împreună?", "options": ["La școală", "În parc", "La magazin", "La bunici"], "answer": 1},
+      {"q": "Ce făcea Max când Andrei era trist?", "options": ["Dormea", "Alerga", "Își punea capul în poala lui", "Pleca departe"], "answer": 2},
+      {"q": "Cum era Max când l-a cunoscut Andrei?", "options": ["Mare și puternic", "Mic și speriat", "Bătrân și leneș", "Rău și supărat"], "answer": 1},
+      {"q": "De când durează prietenia lor?", "options": ["De o lună", "De un an", "De trei ani", "De zece ani"], "answer": 2},
+      {"q": "Ce face Max când Andrei este bucuros?", "options": ["Doarme", "Dă din coadă și sare", "Plânge", "Se ascunde"], "answer": 1},
+      {"q": "Cum este Max ca paznic?", "options": ["Leneș", "Speriat", "Curajos", "Neascultător"], "answer": 2},
+      {"q": "Cine este cel mai bun prieten al lui Max?", "options": ["Ana", "Andrei", "Maria", "Bunicul"], "answer": 1}
+    ]
+  },
+  {
+    "id": "L1-04",
+    "title": "Soarele și planetele",
+    "text": "Soarele este o stea uriașă și fierbinte, în jurul căreia se rotesc opt planete. Pământul este a treia planetă de la Soare și singura pe care există apă și viață. Mercur este cea mai apropiată planetă de Soare și este foarte caldă. Uranus și Neptun sunt cele mai depărtate și foarte reci. Jupiter este cea mai mare planetă din sistemul nostru, iar Saturn are inele frumoase din gheață și praf. Lumina Soarelui ajunge la noi în opt minute. Fără Soare, pe Pământ ar fi întuneric și frig veșnic. De aceea, Soarele este cel mai important vecin al nostru în spațiu.",
+    "questions": [
+      {"q": "Ce este Soarele?", "options": ["O planetă", "O stea", "O lună", "Un nor"], "answer": 1},
+      {"q": "Câte planete se rotesc în jurul Soarelui?", "options": ["Șapte", "Opt", "Nouă", "Zece"], "answer": 1},
+      {"q": "Care este a treia planetă de la Soare?", "options": ["Mercur", "Venus", "Pământul", "Marte"], "answer": 2},
+      {"q": "Care planetă este cea mai apropiată de Soare?", "options": ["Mercur", "Venus", "Pământul", "Jupiter"], "answer": 0},
+      {"q": "Care este cea mai mare planetă?", "options": ["Saturn", "Pământul", "Jupiter", "Neptun"], "answer": 2},
+      {"q": "Din ce sunt inelele lui Saturn?", "options": ["Din aur", "Din gheață și praf", "Din piatră", "Din foc"], "answer": 1},
+      {"q": "Cât durează până ajunge lumina Soarelui la noi?", "options": ["Opt secunde", "Opt minute", "Opt ore", "Opt zile"], "answer": 1},
+      {"q": "Ce planetă are viață și apă?", "options": ["Marte", "Venus", "Pământul", "Mercur"], "answer": 2},
+      {"q": "Cum sunt Uranus și Neptun?", "options": ["Foarte calde", "Foarte reci", "Verzi", "Mici"], "answer": 1},
+      {"q": "Ce ar fi pe Pământ fără Soare?", "options": ["Lumină", "Căldură", "Întuneric și frig", "Ploaie"], "answer": 2}
+    ]
+  },
+  {
+    "id": "L1-05",
+    "title": "Mărțișorul",
+    "text": "La 1 martie, românii oferă mărțișoare: șnururi albe și roșii, cu un mic obiect prins de ele. Albul înseamnă iarna care trece, iar roșul înseamnă primăvara care vine. Fetele poartă mărțișorul la piept toată luna martie. La sfârșitul lunii, atârnă șnurul de un copac înflorit, ca să aducă noroc. Tradiția este veche de sute de ani și se păstrează în toată România și Republica Moldova. Copiii confecționează mărțișoare la școală și le dăruiesc mamelor, bunicilor și prietenelor. Primăvara începe, așadar, cu un mic cadou plin de culoare și de bucurie. Obiceiul îi bucură pe copii, dar și pe cei mari, în fiecare an.",
+    "questions": [
+      {"q": "Când se oferă mărțișoare?", "options": ["La 1 martie", "La 1 iunie", "La Crăciun", "Toamna"], "answer": 0},
+      {"q": "Ce culori are șnurul mărțișorului?", "options": ["Albastru și galben", "Alb și roșu", "Roșu și negru", "Verde și alb"], "answer": 1},
+      {"q": "Ce înseamnă culoarea albă?", "options": ["Vara", "Iarna care trece", "Soarele", "Zăpada"], "answer": 1},
+      {"q": "Ce înseamnă culoarea roșie?", "options": ["Toamna", "Focul", "Primăvara care vine", "Marea"], "answer": 2},
+      {"q": "Unde poartă fetele mărțișorul?", "options": ["La mână", "La piept", "În păr", "În buzunar"], "answer": 1},
+      {"q": "Ce fac fetele cu șnurul la sfârșitul lunii martie?", "options": ["Îl aruncă", "Îl atârnă de un copac înflorit", "Îl dăruiesc", "Îl păstrează în cutie"], "answer": 1},
+      {"q": "Unde se păstrează tradiția mărțișorului?", "options": ["Doar la oraș", "În România și Republica Moldova", "Doar la sate", "În toată Europa"], "answer": 1},
+      {"q": "Cine confecționează mărțișoare la școală?", "options": ["Bunicii", "Copiii", "Părinții", "Bucătarii"], "answer": 1},
+      {"q": "Cui le dăruiesc copiii mărțișoare?", "options": ["Doar colegilor", "Mamelor, bunicilor și prietenelor", "Doar profesorilor", "Vecinilor"], "answer": 1},
+      {"q": "Cum începe primăvara, potrivit textului?", "options": ["Cu ploaie", "Cu un cadou plin de culoare", "Cu frig", "Cu zăpadă"], "answer": 1}
+    ]
+  },
+  {
+    "id": "L1-06",
+    "title": "Pădurea fermecată",
+    "text": "Într-o pădure departe de oraș trăia un iepuraș pe nume Tim. Într-o dimineață, Tim a găsit o potecă nouă, plină de ciuperci roșii cu buline albe. A mers pe ea până a ajuns la un izvor care cânta ca o muzică. Lângă izvor, o bufniță bătrână i-a spus: „Acesta este izvorul dorințelor. Spune o dorință bună și ți se va împlini.” Tim s-a gândit și a dorit ca toate animalele din pădure să aibă mereu hrană și apă. Bufnița a dat din cap și a zâmbit înțelept. De atunci, pădurea a rămas verde și bogată în fiecare an, iar Tim a rămas cel mai iubit iepuraș.",
+    "questions": [
+      {"q": "Cum îl chema pe iepuraș?", "options": ["Max", "Tim", "Leo", "Bobi"], "answer": 1},
+      {"q": "Ce a găsit Tim într-o dimineață?", "options": ["O minge", "O potecă nouă", "O cutie", "O carte"], "answer": 1},
+      {"q": "Cum erau ciupercile de pe potecă?", "options": ["Verzi cu buline", "Roșii cu buline albe", "Albastre", "Galbene"], "answer": 1},
+      {"q": "Ce făcea izvorul?", "options": ["Plângea", "Cânta ca o muzică", "Tăcea", "Fierbea"], "answer": 1},
+      {"q": "Cine stătea lângă izvor?", "options": ["O vulpe", "O bufniță bătrână", "Un lup", "Un urs"], "answer": 1},
+      {"q": "Ce avea izvorul special?", "options": ["Era sărat", "Împlinea dorințe", "Era înghețat", "Era uscat"], "answer": 1},
+      {"q": "Ce dorință a avut Tim?", "options": ["O jucărie", "Să zboare", "Hrană și apă pentru toate animalele", "O casă nouă"], "answer": 2},
+      {"q": "Cum a reacționat bufnița?", "options": ["A țipat", "A dat din cap și a zâmbit", "A plecat", "A plâns"], "answer": 1},
+      {"q": "Cum a rămas pădurea de atunci?", "options": ["Uscată", "Verde și bogată", "Goală", "Înghețată"], "answer": 1},
+      {"q": "Ce fel de poveste este aceasta?", "options": ["Una adevărată", "Una fermecată", "Una științifică", "Una sportivă"], "answer": 1}
+    ]
+  },
+  {
+    "id": "L1-07",
+    "title": "Cum crește o plantă",
+    "text": "Pentru a crește o plantă, ai nevoie de o sămânță, apă, lumină și pământ. Pune sămânța de fasole într-un borcan cu vată udă și așteaptă cu răbdare. După câteva zile, din sămânță iese o rădăcină subțire, apoi o tulpină verde. Planta caută lumina și crește spre ea, ca și cum ar vrea să ajungă la Soare. Frunzele prind lumina și fac hrana plantei. Dacă uiți să o uzi, planta se va ofili tristă. Dacă o pui lângă fereastră, va crește repede și sănătoasă. În câteva săptămâni, planta ta va fi mare și puternică, la fel ca un copac în miniatură.",
+    "questions": [
+      {"q": "De ce ai nevoie pentru a crește o plantă?", "options": ["Doar de apă", "De sămânță, apă, lumină și pământ", "Doar de soare", "De o cutie"], "answer": 1},
+      {"q": "Unde pui sămânța de fasole?", "options": ["În pământ direct", "Într-un borcan cu vată udă", "Într-un pahar uscat", "Pe masă"], "answer": 1},
+      {"q": "Ce iese întâi din sămânță?", "options": ["Frunza", "Floarea", "Rădăcina", "Fructul"], "answer": 2},
+      {"q": "Spre ce crește planta?", "options": ["Spre întuneric", "Spre lumină", "Spre apă", "În jos"], "answer": 1},
+      {"q": "Ce fac frunzele?", "options": ["Dorm", "Fac hrana plantei", "Cad imediat", "Nu au rol"], "answer": 1},
+      {"q": "Ce se întâmplă dacă nu uzi planta?", "options": ["Crește mai repede", "Se ofilește", "Înflorște", "Nimic"], "answer": 1},
+      {"q": "Unde crește planta sănătoasă?", "options": ["Lângă fereastră", "În dulap", "Sub pat", "În pivniță"], "answer": 0},
+      {"q": "Cum este planta după câteva săptămâni?", "options": ["Mică și slabă", "Mare și puternică", "Uscată", "Invizibilă"], "answer": 1},
+      {"q": "Cu ce este comparată planta crescută?", "options": ["Cu o floare", "Cu un copac în miniatură", "Cu o piatră", "Cu o minge"], "answer": 1},
+      {"q": "Ce înseamnă „a aștepta cu răbdare”?", "options": ["A fugi", "A aștepta calm", "A striga", "A dormi"], "answer": 1}
+    ]
+  },
+  {
+    "id": "L1-08",
+    "title": "Dinozaurii",
+    "text": "Dinozaurii au trăit pe Pământ acum milioane de ani, cu mult înaintea oamenilor. Unii erau uriași, precum Brachiosaurus, care avea gâtul lung și mânca frunze din vârful copacilor. Alții erau periculoși, precum Tyrannosaurus Rex, cu dinți ascuțiți și picioare puternice. Unii dinozauri aveau solzi, iar alții aveau pene colorate. Ei trăiau în haită sau singuri, pe uscat, în apă sau chiar în aer. Acum 66 de milioane de ani, dinozaurii au dispărut, cel mai probabil din cauza unui asteroid uriaș care a lovit Pământul. Astăzi, oasele lor se găsesc în muzee, iar copiii îi admiră cu multă uimire. Unii copii visează chiar să devină paleontologi, cei care studiază dinozaurii.",
+    "questions": [
+      {"q": "Când au trăit dinozaurii?", "options": ["Anul trecut", "Acum milioane de ani", "Acum 100 de ani", "Odată cu oamenii"], "answer": 1},
+      {"q": "Ce mânca Brachiosaurus?", "options": ["Carne", "Frunze din copaci", "Pietre", "Pește"], "answer": 1},
+      {"q": "Cum avea gâtul Brachiosaurus?", "options": ["Scurt", "Lung", "Gros", "Lipsă"], "answer": 1},
+      {"q": "Cu ce era înzestrat Tyrannosaurus Rex?", "options": ["Cu aripi", "Cu dinți ascuțiți", "Cu solzi de aur", "Cu coarne"], "answer": 1},
+      {"q": "Ce aveau unii dinozauri pe corp?", "options": ["Pene sau solzi", "Haine", "Lână", "Sticlă"], "answer": 0},
+      {"q": "Unde trăiau dinozaurii?", "options": ["Doar în apă", "Doar în aer", "Pe uscat, în apă sau în aer", "Doar în copaci"], "answer": 2},
+      {"q": "Când au dispărut dinozaurii?", "options": ["Acum 66 de milioane de ani", "Acum 1000 de ani", "Săptămâna trecută", "Niciodată"], "answer": 0},
+      {"q": "Din ce cauză au dispărut ei?", "options": ["Din cauza frigului", "Probabil din cauza unui asteroid", "Din cauza oamenilor", "Din cauza ploii"], "answer": 1},
+      {"q": "Unde putem vedea oase de dinozaur astăzi?", "options": ["În pădure", "În muzee", "În magazine", "În mare"], "answer": 1},
+      {"q": "Ce înseamnă „dispărut”?", "options": ["Că se vede mai bine", "Că nu mai există", "Că a crescut", "Că s-a schimbat numele"], "answer": 1}
+    ]
+  },
+  {
+    "id": "L1-09",
+    "title": "O zi la școală",
+    "text": "La ora opt, clopoțelul sună vesel și toată lumea intră în clasă. Mai întâi, învățătoarea salută și ne întreabă cum ne simțim. Apoi facem matematică: numărăm, adunăm și scădem. Urmează limba română, unde citim povești frumoase și învățăm cuvinte noi. La pauză, mâncăm gustarea și alergăm în curte cu prietenii. După pauză, avem desen sau muzică, materiile preferate ale multor copii. Desenăm case, copaci și animale, iar la muzică cântăm împreună. La prânz, plecăm acasă cu teme puține și cu multe povești de spus părinților. O zi la școală trece repede când ești cu prietenii tăi și când înveți lucruri interesante în fiecare oră.",
+    "questions": [
+      {"q": "La ce oră începe școala?", "options": ["La ora șapte", "La ora opt", "La ora nouă", "La ora zece"], "answer": 1},
+      {"q": "Ce se aude la începutul zilei?", "options": ["Tobe", "Clopoțelul", "Muzica", "Ploaia"], "answer": 1},
+      {"q": "Ce fac întâi la matematică?", "options": ["Cântă", "Numără, adună și scad", "Desenează", "Aleargă"], "answer": 1},
+      {"q": "Ce fac la limba română?", "options": ["Citesc povești și învață cuvinte noi", "Scriu litere", "Numără", "Dorm"], "answer": 0},
+      {"q": "Ce fac copiii în pauză?", "options": ["Învăță", "Mănâncă gustarea și aleargă", "Scriu teme", "Cântă"], "answer": 1},
+      {"q": "Care sunt materiile preferate ale multor copii?", "options": ["Matematica", "Desenul și muzica", "Istoria", "Sportul"], "answer": 1},
+      {"q": "Ce desenează copiii?", "options": ["Numere", "Case, copaci și animale", "Doar cercuri", "Hărți"], "answer": 1},
+      {"q": "Cu ce pleacă elevii acasă?", "options": ["Cu multe teme", "Cu teme puține și povești", "Cu flori", "Cu mingi"], "answer": 1},
+      {"q": "Cine este în clasă cu copiii?", "options": ["Bunicul", "Învățătoarea", "Părinții", "Bucătarul"], "answer": 1},
+      {"q": "Cum trece o zi la școală?", "options": ["Foarte încet", "Repede, cu prietenii", "Anost", "Fără pauză"], "answer": 1}
+    ]
+  },
+  {
+    "id": "L1-10",
+    "title": "Fulgii de nea",
+    "text": "Când norii sunt plini de apă și aerul este foarte rece, apa se transformă în fulgi de nea. Fiecare fulg are o formă unică, cu șase brațe subțiri, dar niciunul nu seamănă perfect cu altul. Fulgii se formează sus, în nori, și cad încet spre pământ. Când mulți fulgi se adună, ei acoperă totul cu o pătură albă: case, copaci și străzi. Copiii se bucură tare, pentru că pot face oameni de zăpadă și se pot da cu săniuța. Zăpada ne amintește că iarna este un anotimp plin de magie, în care lumea parcă se schimbă peste noapte. Totul strălucește curat și liniștit sub lumina soarelui.",
+    "questions": [
+      {"q": "Când se formează fulgii de nea?", "options": ["Când aerul este foarte rece", "Când e cald", "Când plouă cald", "Noaptea vara"], "answer": 0},
+      {"q": "Din ce se transformă fulgii?", "options": ["Din praf", "Din apă", "Din foc", "Din nisip"], "answer": 1},
+      {"q": "Câte brațe are un fulg?", "options": ["Patru", "Cinci", "Șase", "Zece"], "answer": 2},
+      {"q": "Cum sunt formele fulgilor?", "options": ["Toate la fel", "Unice", "Pătrate", "Fără formă"], "answer": 1},
+      {"q": "Unde se formează fulgii?", "options": ["În râu", "În nori", "Pe pământ", "În copaci"], "answer": 1},
+      {"q": "Cum cad fulgii?", "options": ["Repede", "Încet", "Înapoi", "Orizontal"], "answer": 1},
+      {"q": "Cu ce acoperă fulgii totul?", "options": ["Cu o pătură albă", "Cu o pătură roșie", "Cu frunze", "Cu nisip"], "answer": 0},
+      {"q": "Ce pot face copiii cu zăpada?", "options": ["Oameni de zăpadă și săniuță", "Doar teme", "Mâncare", "Plimbări cu barca"], "answer": 0},
+      {"q": "Ce anotimp amintește zăpada?", "options": ["Vara", "Toamna", "Iarna", "Primăvara"], "answer": 2},
+      {"q": "Cum este iarna, potrivit textului?", "options": ["Plină de magie", "Plictisitoare", "Fără zăpadă", "Foarte caldă"], "answer": 0}
+    ]
+  },
+  {
+    "id": "L1-11",
+    "title": "Curcubeul",
+    "text": "După ploaie, când Soarele apare din nou, pe cer se poate vedea uneori un curcubeu frumos. El are șapte culori: roșu, portocaliu, galben, verde, albastru, indigo și violet. Curcubeul se formează atunci când lumina Soarelui trece prin picăturile de apă rămase în aer după ploaie. Lumina se sparge în culori, la fel ca într-o prismă de sticlă. Curcubeul este mereu în partea cerului opusă Soarelui. Nu poți ajunge niciodată la capătul lui, oricât ai merge după el. Curcubeul este unul dintre cele mai frumoase spectacole ale naturii și apare doar pentru câteva minute. De aceea, ne bucurăm de fiecare dată când îl zărim.",
+    "questions": [
+      {"q": "Când apare curcubeul?", "options": ["Înainte de ploaie", "După ploaie, când iese Soarele", "Noaptea", "Iarna"], "answer": 1},
+      {"q": "Câte culori are curcubeul?", "options": ["Cinci", "Șase", "Șapte", "Zece"], "answer": 2},
+      {"q": "Ce culoare NU este menționată în text?", "options": ["Roșu", "Verde", "Maro", "Violet"], "answer": 2},
+      {"q": "Prin ce trece lumina Soarelui?", "options": ["Prin pietre", "Prin picăturile de apă", "Prin nori groși", "Prin zăpadă"], "answer": 1},
+      {"q": "Ce se întâmplă cu lumina când trece prin picături?", "options": ["Se stinge", "Se sparge în culori", "Se încălzește", "Dispare"], "answer": 1},
+      {"q": "Unde apare curcubeul față de Soare?", "options": ["În partea Soarelui", "În partea opusă Soarelui", "Deasupra Soarelui", "Sub Soare"], "answer": 1},
+      {"q": "Poți ajunge la capătul curcubeului?", "options": ["Da, repede", "Da, încet", "Nu, niciodată", "Doar iarna"], "answer": 2},
+      {"q": "Cu ce este comparată lumina spartă în culori?", "options": ["Cu o prismă de sticlă", "Cu o oglindă", "Cu un bec", "Cu o minge"], "answer": 0},
+      {"q": "Cât timp se vede curcubeul?", "options": ["O zi întreagă", "Câteva minute", "O săptămână", "Tot anul"], "answer": 1},
+      {"q": "Ce este curcubeul?", "options": ["Un spectacol al naturii", "Un nor", "Un munte", "Un râu"], "answer": 0}
+    ]
+  },
+  {
+    "id": "L1-12",
+    "title": "Furnica harnică",
+    "text": "Toată vara, o furnică mică a adunat boabe de grâu și le-a dus în mușuroi. Greierele, vecinul ei, cânta toată ziua la vioară și râdea de ea. „De ce muncești atât? Vara abia a început!”, striga el vesel. Furnica nu a răspuns și a continuat să lucreze fără oprire. Când a venit iarna, zăpada a acoperit câmpia cu o pătură groasă. Greierele a bătut la ușa furnicii, flămând și tremurând de frig. Furnica l-a primit la masă, dar i-a dat și o mătură. „Data viitoare, pregătește-te din timp”, i-a spus ea cu blândețe. Greierele a înțeles atunci: munca din vreme aduce liniște mai târziu.",
+    "questions": [
+      {"q": "Ce aduna furnica toată vara?", "options": ["Frunze", "Boabe de grâu", "Apă", "Pietre"], "answer": 1},
+      {"q": "Unde ducea furnica boabele?", "options": ["În copac", "În mușuroi", "În râu", "Pe acoperiș"], "answer": 1},
+      {"q": "Ce făcea greierele toată ziua?", "options": ["Muncea", "Cânta la vioară", "Dormea", "Pescuia"], "answer": 1},
+      {"q": "Ce o întreba greierele pe furnică?", "options": ["De ce muncește atât", "De ce doarme", "De ce mănâncă", "De ce cântă"], "answer": 0},
+      {"q": "Cum a venit iarna?", "options": ["Cu ploaie", "Cu zăpadă groasă", "Cu soare", "Cu vânt cald"], "answer": 1},
+      {"q": "Cum era greierele când a bătut la ușă?", "options": ["Sătul și fericit", "Flămând și tremurând", "Bogat", "Obosit de muncă"], "answer": 1},
+      {"q": "Ce i-a dat furnica greierelui?", "options": ["Doar mâncare", "Mâncare și o mătură", "O vioară", "Bani"], "answer": 1},
+      {"q": "Ce sfat i-a dat furnica?", "options": ["Să cânte mai mult", "Să se pregătească din timp", "Să doarmă", "Să plece"], "answer": 1},
+      {"q": "Ce a înțeles greierele?", "options": ["Că munca din vreme aduce liniște", "Că iarna e caldă", "Că vioara e grea", "Că furnica e rea"], "answer": 0},
+      {"q": "Ce înseamnă „flămând”?", "options": ["Bucuros", "Când vrei să mănânci", "Obosit", "Speriat"], "answer": 1}
+    ]
+  },
+  {
+    "id": "L1-13",
+    "title": "Apa din jurul nostru",
+    "text": "Apa este peste tot: în râuri, în mare, în nori și chiar în aerul pe care îl respirăm. Când Soarele încălzește marea, apa se ridică în cer și formează nori albi și pufoși. Apoi norii plouă pe munți, apa curge în râuri și se întoarce din nou în mare. Acesta este un drum fără sfârșit, numit circuitul apei în natură. Apa ne ajută să bem, să ne spălăm și să creștem plantele din grădină. Trebuie să o păstrăm curată, pentru că este cel mai de preț dar al Pământului. Fără apă, viața nu ar exista nicăieri, nici măcar a celor mai mici viețuitoare.",
+    "questions": [
+      {"q": "Unde găsim apă?", "options": ["Doar în mare", "În râuri, mare, nori și aer", "Doar în pahar", "Doar în râu"], "answer": 1},
+      {"q": "Ce face apa când Soarele încălzește marea?", "options": ["Îngheață", "Se ridică în cer", "Dispare", "Se face sare"], "answer": 1},
+      {"q": "Ce formează apa ridicată în cer?", "options": ["Pietre", "Nori", "Fulgi", "Stele"], "answer": 1},
+      {"q": "Unde plouă norii?", "options": ["În mare", "Pe munți", "În deșert", "Pe lună"], "answer": 1},
+      {"q": "Cum se numește drumul apei în natură?", "options": ["Circuitul apei", "Drumul soarelui", "Calea lactee", "Ploaia"], "answer": 0},
+      {"q": "Cu ce ne ajută apa?", "options": ["Să bem și să creștem plante", "Să zburăm", "Să dormim", "Să cântăm"], "answer": 0},
+      {"q": "Cum trebuie păstrată apa?", "options": ["Murdară", "Curată", "Sărată", "Înghețată"], "answer": 1},
+      {"q": "Ce este apa pentru Pământ?", "options": ["Cel mai de preț dar", "O piatră", "Un nor", "Un munte"], "answer": 0},
+      {"q": "Ce s-ar întâmpla fără apă?", "options": ["Viața nu ar exista", "Ar fi mai cald", "Ar ploua mereu", "Nimic"], "answer": 0},
+      {"q": "Ce înseamnă „circuit”?", "options": ["Un drum care se repetă", "O casă", "Un animal", "O carte"], "answer": 0}
+    ]
+  },
+  {
+    "id": "L1-14",
+    "title": "Fotbalul",
+    "text": "Fotbalul este cel mai iubit sport din lume. Se joacă pe un teren verde, cu două echipe de unsprezece jucători. Scopul este să trimiți mingea în poarta adversarului, fără să folosești mâinile. Portarul este singurul jucător care poate prinde mingea cu mâinile. Un meci durează 90 de minute, împărțite în două reprize egale. Copiii învață la fotbal să fie rapizi, atenți și să lucreze împreună, ca o echipă adevărată. Nu contează dacă câștigi sau pierzi, important este să te bucuri de joc și să respecți ceilalți. Fotbalul aduce prietenii împreună, pe teren și în tribune. Mulți copii visează să joace pe stadioane mari, în fața a mii de oameni.",
+    "questions": [
+      {"q": "Unde se joacă fotbalul?", "options": ["Pe apă", "Pe un teren verde", "În casă", "În aer"], "answer": 1},
+      {"q": "Câți jucători are o echipă?", "options": ["Nouă", "Zece", "Unsprezece", "Doisprezece"], "answer": 2},
+      {"q": "Care este scopul jocului?", "options": ["Să prinzi mingea", "Să trimiți mingea în poarta adversarului", "Să alergi cât poți", "Să faci gimnastică"], "answer": 1},
+      {"q": "Cine poate folosi mâinile?", "options": ["Toți jucătorii", "Doar portarul", "Doar antrenorul", "Nimeni"], "answer": 1},
+      {"q": "Cât durează un meci?", "options": ["30 de minute", "60 de minute", "90 de minute", "O oră"], "answer": 2},
+      {"q": "Cum sunt împărțite cele 90 de minute?", "options": ["În trei reprize", "În două reprize", "În cinci reprize", "Fără pauză"], "answer": 1},
+      {"q": "Ce învață copiii la fotbal?", "options": ["Să fie rapizi și să lucreze în echipă", "Să doarmă", "Să cânte", "Să gătească"], "answer": 0},
+      {"q": "Ce este cel mai important, potrivit textului?", "options": ["Să câștigi mereu", "Să te bucuri de joc", "Să strigi", "Să alergi singur"], "answer": 1},
+      {"q": "Cine este adversarul?", "options": ["Celălalt coechipier", "Echipa împotriva căreia joci", "Portarul", "Arbitrul"], "answer": 1},
+      {"q": "Ce aduce fotbalul?", "options": ["Certuri", "Prietenii împreună", "Frică", "Somn"], "answer": 1}
+    ]
+  },
+  {
+    "id": "L1-15",
+    "title": "Bunicul și pescuitul",
+    "text": "În fiecare sâmbătă, bunicul merge la lac cu undița și cu un coș plin de sandvișuri. Mă ia și pe mine, iar noi stăm cuminți pe mal, așteptând peștele. Bunicul spune că pescuitul cere multă răbdare: poți sta ore întregi fără nicio captură. Săptămâna trecută, am prins împreună un pește mic și argintiu. L-am lăsat înapoi în apă, pentru că era prea tânăr și mai avea de crescut. Bunicul m-a îmbrățișat și mi-a spus că am făcut un lucru înțelept. Seara, plecăm acasă fericiți, chiar dacă uneori coșul este gol. Cel mai important este timpul petrecut împreună și poveștile pe care le spune bunicul pe malul lacului.",
+    "questions": [
+      {"q": "Când merge bunicul la lac?", "options": ["În fiecare zi", "În fiecare sâmbătă", "Duminica", "O dată pe an"], "answer": 1},
+      {"q": "Ce duce bunicul cu el?", "options": ["O minge", "Undița și sandvișuri", "O carte", "Tobe"], "answer": 1},
+      {"q": "Cu cine merge la pescuit?", "options": ["Singur", "Cu nepotul", "Cu vecinii", "Cu cățelul"], "answer": 1},
+      {"q": "Ce cere pescuitul?", "options": ["Multă răbdare", "Viteză", "Zgomot", "Bani"], "answer": 0},
+      {"q": "Ce au prins săptămâna trecută?", "options": ["Un pește mare", "Un pește mic și argintiu", "O rățușcă", "O broască"], "answer": 1},
+      {"q": "Ce au făcut cu peștele prins?", "options": ["L-au gătit", "L-au lăsat înapoi în apă", "L-au dăruit", "L-au păstrat"], "answer": 1},
+      {"q": "De ce l-au lăsat în apă?", "options": ["Era prea tânăr", "Era urât", "Era prea greu", "Era bolnav"], "answer": 0},
+      {"q": "Cum i-a vorbit bunicul nepotului?", "options": ["Cu asprime", "Cu mândrie și îmbrățișare", "Cu frică", "Cu indiferență"], "answer": 1},
+      {"q": "Cum pleacă ei acasă seara?", "options": ["Triști", "Fericiți", "Supărați", "Obosiți rău"], "answer": 1},
+      {"q": "Ce este cel mai important?", "options": ["Peștele prins", "Timpul petrecut împreună", "Coșul plin", "Ora plecării"], "answer": 1}
+    ]
+  }
+]
