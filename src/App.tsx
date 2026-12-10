@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  Award,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -690,34 +689,26 @@ export function App() {
                 className="toy-btn flex items-center gap-2 bg-white/95 rounded-2xl px-3 py-1.5 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] min-w-0"
                 title="Vezi progresul și insignele"
               >
-                <span className="text-xl leading-none">{me ? me.e : '👤'}</span>
-                <span className="font-extrabold text-[#253358] truncate max-w-[115px] text-sm sm:text-base">
-                  {me ? me.name : 'Oaspete'}
-                </span>
-                {streak.current > 0 && (
-                  <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold bg-[#ffedd5] text-[#c2410c] px-1.5 py-0.5 rounded-full shrink-0">
-                    <Flame className="w-3 h-3 fill-[#f97316] text-[#ea580c]" />
-                    {streak.current}
-                  </span>
-                )}
-              </button>
-
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.tap();
-                    setView('prog');
-                  }}
-                  className="toy-btn toy-icon-btn relative"
-                  aria-label="Progres și insigne"
-                  title="Progres, insigne și setări"
-                >
-                  <Award className="w-5 h-5 text-[#e23b48]" />
+                <span className="relative text-xl leading-none shrink-0">
+                  {me ? me.e : '👤'}
                   {dailyMissionsDone < dailyMissions.length && (
                     <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#26cc6b] ring-2 ring-white" />
                   )}
-                </button>
+                </span>
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+                  <span className="font-extrabold text-[#253358] text-sm sm:text-base leading-tight break-words">
+                    {me ? me.name : 'Oaspete'}
+                  </span>
+                  {streak.current > 0 && (
+                    <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold bg-[#ffedd5] text-[#c2410c] px-1.5 py-0.5 rounded-full shrink-0">
+                      <Flame className="w-3 h-3 fill-[#f97316] text-[#ea580c]" />
+                      {streak.current}
+                    </span>
+                  )}
+                </span>
+              </button>
+
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={toggleSound}
