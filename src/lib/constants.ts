@@ -221,12 +221,21 @@ export const SENT: Array<[string, string, string[], number]> = [
   ['Câinele e cel mai bun ___ al omului.', 'prieten', ['dușman', 'vecin', 'frate'], 1],
   ['Apa mării e ___.', 'sărată', ['dulce', 'verde', 'uscată'], 2],
   ['Frunzele cad toamna din ___.', 'copaci', ['flori', 'mașini', 'nori'], 2],
-  ['Înainte de miercuri e ___.', 'marți', ['joi', 'vineri', 'luni'], 2],
+  ['Înainte de miercuri e ___.', 'marți', ['joi', 'vineri', 'luni'], 3],
   ['Ziua de naștere o sărbătorim o dată pe ___.', 'an', ['zi', 'lună', 'săptămână'], 2],
-  ['Cartea are multe ___.', 'pagini', ['copaci', 'roți', 'dinți'], 2],
-  ['Bicicleta are două ___.', 'roți', ['aripi', 'cozi', 'urechi'], 2],
+  ['Cartea are multe ___.', 'pagini', ['copaci', 'roți', 'dinți'], 1],
+  ['Bicicleta are două ___.', 'roți', ['aripi', 'cozi', 'urechi'], 1],
   ['Ca să nu ne udăm pe ploaie luăm ___.', 'umbrelă', ['minge', 'televizor', 'farfurie'], 2],
   ['Elevul ridică mâna la ___.', 'școală', ['somn', 'plajă', 'baie'], 2],
+  // ── nivel avansat (3): inferențe, capcane, cunoștințe ──
+  ['Toamna, copacii își pierd ___.', 'frunzele', ['ramurile', 'rădăcinile', 'scoarța'], 3],
+  ['Creionul este folosit pentru a ___.', 'scrie', ['șterge', 'tăia', 'lipi'], 3],
+  ['Ploaia vine din ___.', 'nori', ['râu', 'pământ', 'copac'], 3],
+  ['După-amiaza vine după ___.', 'prânz', ['dimineață', 'seară', 'miezul nopții'], 3],
+  ['Al doilea anotimp al anului este ___.', 'vara', ['primăvara', 'toamna', 'iarna'], 3],
+  ['Pentru a tăia hârtia folosim ___.', 'foarfeca', ['lipiciul', 'rigla', 'penarul'], 3],
+  ['Un sfert de oră are ___.', 'cincisprezece minute', ['zece minute', 'douăzeci de minute', 'o jumătate de oră'], 3],
+  ['Luna februarie are, de obicei, ___.', 'douăzeci și opt de zile', ['treizeci de zile', 'douăzeci și nouă de zile', 'treizeci și una de zile'], 3],
 ];
 
 /** Perechi de sinonime: [cuvânt, sinonim, greșeli, dificultate 0-2] */
@@ -259,6 +268,16 @@ export const SYN: Array<[string, string, string[], number]> = [
   ['vechi', 'antic', ['nou', 'modern', 'proaspăt'], 2],
   ['bogat', 'avut', ['sărac', 'trist', 'bolnav'], 2],
   ['furtună', 'vijelie', ['soare', 'ceață', 'lapoviță'], 2],
+  // ── nivel avansat (3): sinonime mai puțin obișnuite ──
+  ['a zăbovi', 'a întârzia', ['a grăbi', 'a pleca', 'a sosi'], 3],
+  ['a îngădui', 'a permite', ['a interzice', 'a pedepsi', 'a uita'], 3],
+  ['a iscodi', 'a cerceta', ['a ignora', 'a ascunde', 'a rupe'], 3],
+  ['a dezmierda', 'a alinta', ['a certa', 'a lovi', 'a striga'], 3],
+  ['a tărăgăna', 'a amâna', ['a termina', 'a începe', 'a grăbi'], 3],
+  ['cumplit', 'groaznic', ['frumos', 'liniștit', 'vesel'], 3],
+  ['a ocroti', 'a proteja', ['a răni', 'a alunga', 'a speria'], 3],
+  ['șiret', 'viclean', ['cinstit', 'naiv', 'lent'], 3],
+  ['a nădăjdui', 'a spera', ['a deznădăjdui', 'a se teme', 'a uita'], 3],
 ];
 
 export const SB_URL = 'https://hqqdijquzafodbvxxlbl.supabase.co';
