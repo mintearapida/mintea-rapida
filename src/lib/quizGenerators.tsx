@@ -1,5 +1,5 @@
 import React from 'react';
-import { PIC, WORDS, nums, rnd, shuf, sim } from './constants';
+import { PIC, SENT, SYN, WORDS, nums, rnd, shuf, sim } from './constants';
 import { AnalogClock, DieFace } from '../components/Mascot';
 
 export interface QuizQuestion {
@@ -30,11 +30,66 @@ export const TIMED_QUIZ_IDS = new Set([
   'vow',
   'dice',
   'logic',
+  'sent',
+  'syn',
+  'pattern',
+  'money',
+  'cal',
 ]);
 
 function filterWords(lv: number): string[] {
   const pool = WORDS.filter((w) => [w.length <= 6, true, w.length >= 7, w.length >= 8][lv]);
   return pool.length ? pool : WORDS;
+}
+
+/** Litere care se confundă frecvent în ortografia românească. */
+const CONFUSABLE: Record<string, string[]> = {
+  a: ['ă', 'â', 'e'], ă: ['a', 'â', 'e'], â: ['a', 'ă', 'i'], e: ['a', 'i', 'o'],
+  i: ['î', 'e', 'a'], î: ['i', 'ă', 'e'], o: ['a', 'u', 'e'], u: ['o', 'i', 'a'],
+  s: ['ș', 'z', 'c'], ș: ['s', 'z', 't'], t: ['ț', 'd', 'c'], ț: ['t', 'd', 'z'],
+  c: ['k', 'g', 't'], k: ['c', 'g'], g: ['c', 'j', 'b'], z: ['s', 'ș', 'd'],
+  b: ['d', 'p', 'f'], d: ['b', 't', 'p'], p: ['b', 'f', 'd'], f: ['v', 't', 'p'],
+  v: ['f', 'u', 'b'], m: ['n', 'r'], n: ['m', 'u', 'r'], r: ['l', 'n', 'u'],
+  l: ['i', 'r', 'n'], j: ['g', 'i'], h: ['c', 'k'],
+};
+
+/** O greșeală plauzibilă de ortografie (nu litere aleatorii fără sens). */
+function misspellOnce(w: string): string {
+  const a = [...w];
+  const type = rnd(0, 3);
+  if (type === 0) {
+    for (const i of shuf(a.map((_, j) => j))) {
+      const reps = CONFUSABLE[a[i]];
+      if (reps) {
+        a[i] = reps[rnd(0, reps.length - 1)];
+        return a.join('');
+      }
+    }
+    return '';
+  }
+  if (type === 1 && a.length >= 4) {
+    const i = rnd(1, a.length - 2);
+    [a[i], a[i + 1]] = [a[i + 1], a[i]];
+    return a.join('');
+  }
+  if (type === 2 && a.length >= 4) {
+    const i = rnd(1, a.length - 2);
+    return a.slice(0, i).join('') + a.slice(i + 1).join('');
+  }
+  const i = rnd(1, a.length - 1);
+  return a.slice(0, i).join('') + a[i] + a.slice(i).join('');
+}
+
+/** Aplică una sau mai multe greșeli plauzibile; garantează rezultat ≠ w. */
+export function misspell(w: string, times = 1): string {
+  let out = w;
+  for (let t = 0; t < times; t++) {
+    let nx = misspellOnce(out);
+    let guard = 0;
+    while ((!nx || nx === out) && guard++ < 12) nx = misspellOnce(out);
+    if (nx && nx !== out) out = nx;
+  }
+  return out === w ? sim(w, 1) : out;
 }
 
 export function generateQuizQuestion(id: string, lv: number, score: number): QuizQuestion {
@@ -107,16 +162,21 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       while ((y[1] === x[1] || Math.abs(y[1] - x[1]) > gap) && t++ < 35) {
         y = ex();
       }
-      if (y[1] === x[1]) y = [`${y[1] + 1}`, y[1] + 1];
+      let t2 = 0;
+      while (y[1] === x[1] && t2++ < 50) y = ex();
+      if (y[1] === x[1]) y = [`${y[1] + 1} + 0`, y[1] + 1];
+      const askBig = rnd(0, 1) === 1;
       return {
         prompt: (
           <div>
             <span className="text-3xl block mb-1">⚖️</span>
-            <span className="text-2xl sm:text-3xl font-extrabold">Care rezultat e mai mare?</span>
+            <span className="text-2xl sm:text-3xl font-extrabold">
+              Care rezultat e mai {askBig ? 'mare' : 'MIC'}?
+            </span>
           </div>
         ),
         options: [x[0], y[0]],
-        correctIdx: x[1] > y[1] ? 0 : 1,
+        correctIdx: askBig ? (x[1] > y[1] ? 0 : 1) : (x[1] < y[1] ? 0 : 1),
       };
     }
 
@@ -234,12 +294,15 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     case 'pic': {
       const p = PIC[rnd(0, PIC.length - 1)];
       const s = new Set<string>([p[1]]);
+      // Distractori = cuvinte REALE din banc (test de vocabular, nu șiruri fără sens)
+      const others = PIC.filter((x) => x[1] !== p[1]);
       let guard = 0;
-      while (s.size < 4 && guard++ < 60) {
-        s.add(lv ? sim(p[1], lv === 1 ? 2 : 1) : PIC[rnd(0, PIC.length - 1)][1]);
+      while (s.size < 4 && guard++ < 120) {
+        const cand = others[rnd(0, others.length - 1)][1];
+        if (lv === 0 || Math.abs(cand.length - p[1].length) <= 2) s.add(cand);
       }
-      let fallback = 0;
-      while (s.size < 4) s.add(PIC[fallback++ % PIC.length][1]);
+      let fi = 0;
+      while (s.size < 4 && fi < others.length) s.add(others[fi++][1]);
       const opts = shuf([...s]);
       return {
         prompt: (
@@ -443,13 +506,44 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'tf': {
-      const isMul = lv > 1 && rnd(0, 1) === 1;
+      // 0: + · 1: × · 2: − · 3: ÷ (tot mai multe operații la nivele grele)
+      const op = [[0], [0], [0, 1, 2], [0, 1, 2, 3]][lv][rnd(0, [1, 1, 3, 4][lv] - 1)];
       const m = [10, 30, 60, 99][lv];
-      const a = isMul ? rnd(2, 12) : rnd(2, m);
-      const b = isMul ? rnd(2, 12) : rnd(2, m);
-      const exact = isMul ? a * b : a + b;
+      let a = rnd(2, m);
+      let b = rnd(2, m);
+      let exact = 0;
+      let sym = '+';
+      if (op === 1) {
+        a = rnd(2, 12);
+        b = rnd(2, 12);
+        exact = a * b;
+        sym = '×';
+      } else if (op === 2) {
+        if (b > a) [a, b] = [b, a];
+        exact = a - b;
+        sym = '−';
+      } else if (op === 3) {
+        b = rnd(2, 12);
+        const q = rnd(2, 12);
+        a = b * q;
+        exact = q;
+        sym = '÷';
+      } else {
+        exact = a + b;
+      }
+      // Erori tot mai subtile pe măsură ce nivelul crește
+      const offs = [
+        [1, -1, 2, -2, 5, 10],
+        [1, -1, 2, -2, 5],
+        [1, -1, 2, -2],
+        [1, -1, 2, -2],
+      ][lv];
       const ok = rnd(0, 1) === 1;
-      const shown = ok ? exact : Math.max(0, exact + [1, -1, 2, -2, 10][rnd(0, 4)]);
+      let shown = exact;
+      if (!ok) {
+        shown = exact + offs[rnd(0, offs.length - 1)];
+        if (shown < 0 || shown === exact) shown = exact + Math.abs(offs[0]) + 1;
+      }
       const actualOk = shown === exact;
       return {
         prompt: (
@@ -458,7 +552,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
               Este calculul corect?
             </small>
             <span className="text-4xl sm:text-5xl font-extrabold">
-              {a} {isMul ? '×' : '+'} {b} = {shown}
+              {a} {sym} {b} = {shown}
             </span>
           </div>
         ),
@@ -499,6 +593,13 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       const al = [...'aeioulnrstmcdpbfgvzăîșțâ'];
       const L = new Set<string>([c]);
       const targetCount = lv > 1 ? 6 : 4;
+      // Opțiuni plauzibile: litere confundabile + litere chiar din cuvânt
+      for (const x of shuf(CONFUSABLE[c] || [])) {
+        if (L.size < targetCount) L.add(x);
+      }
+      for (const x of shuf([...new Set(chars)])) {
+        if (L.size < targetCount && x !== c) L.add(x);
+      }
       let guard = 0;
       while (L.size < targetCount && guard++ < 60) {
         L.add(al[rnd(0, al.length - 1)]);
@@ -528,16 +629,8 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     case 'typo': {
       const pool = filterWords(lv);
       const w = pool[rnd(0, pool.length - 1)];
-      let wrong: string;
-      if (lv === 3 && [...w].length >= 4) {
-        const a = [...w];
-        const i = rnd(1, a.length - 3);
-        [a[i], a[i + 1]] = [a[i + 1], a[i]];
-        wrong = a.join('');
-        if (wrong === w) wrong = sim(w, 1);
-      } else {
-        wrong = sim(w, [3, 2, 1][Math.min(lv, 2)]);
-      }
+      // Greșeli plauzibile de ortografie (diacritice, litere schimbate/dublate/șterse)
+      const wrong = misspell(w, [2, 2, 1, 1][lv]);
       const flip = rnd(0, 1);
       return {
         prompt: (
@@ -622,6 +715,328 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         options: opts,
         correctIdx: ci,
       };
+    }
+
+    case 'sent': {
+      const pool = SENT.filter((s) => s[3] <= lv);
+      const list = pool.length ? pool : SENT;
+      const [template, answer, wrongs] = list[rnd(0, list.length - 1)];
+      const opts = shuf([answer, ...shuf(wrongs).slice(0, 3)]);
+      const [left, right] = template.split('___');
+      return {
+        prompt: (
+          <div>
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1.5">
+              Completează propoziția:
+            </small>
+            <span className="text-2xl sm:text-3xl font-extrabold inline-flex items-center justify-center flex-wrap gap-1.5">
+              <span>{left}</span>
+              <span className="inline-flex items-center justify-center px-3 py-0.5 rounded-2xl bg-[#ffe470] border-2 border-[#dfb930] text-[#253358]">
+                ?
+              </span>
+              <span>{right}</span>
+            </span>
+          </div>
+        ),
+        options: opts,
+        correctIdx: opts.indexOf(answer),
+      };
+    }
+
+    case 'syn': {
+      const pool = SYN.filter((s) => s[3] <= lv);
+      const list = pool.length ? pool : SYN;
+      const [w1, w2, wrongs] = list[rnd(0, list.length - 1)];
+      const askFirst = rnd(0, 1) === 1;
+      const asked = askFirst ? w1 : w2;
+      const answer = askFirst ? w2 : w1;
+      const opts = shuf([answer, ...shuf(wrongs).slice(0, 3)]);
+      return {
+        prompt: (
+          <div>
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1.5">
+              Care cuvânt înseamnă <u>la fel</u>?
+            </small>
+            <span className="text-4xl sm:text-5xl font-extrabold">{asked}</span>
+          </div>
+        ),
+        options: opts,
+        correctIdx: opts.indexOf(answer),
+      };
+    }
+
+    case 'pattern': {
+      const pool = ['🔴', '🔵', '🟢', '🟡', '🟣', '⭐'];
+      const k = [2, 2, 3, 3][lv];
+      const syms = shuf(pool).slice(0, k);
+      const unit = shuf(syms.slice());
+      if (lv > 0 && rnd(0, 1)) unit.splice(rnd(0, unit.length), 0, syms[rnd(0, k - 1)]);
+      const repeats = unit.length <= 2 ? 3 : 2;
+      const seq: string[] = [];
+      for (let r = 0; r < repeats; r++) seq.push(...unit);
+      const next = unit[seq.length % unit.length];
+      const wrongs = shuf(pool.filter((s) => s !== next));
+      const opts = shuf([next, ...wrongs.slice(0, 3)]);
+      return {
+        prompt: (
+          <div>
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">
+              Ce formă urmează în șir?
+            </small>
+            <div className="flex items-center justify-center flex-wrap gap-1.5">
+              {seq.map((s, i) => (
+                <span
+                  key={i}
+                  className="w-11 h-11 rounded-xl bg-[#f2f9ff] border-2 border-[#cfe8f8] inline-flex items-center justify-center text-2xl"
+                >
+                  {s}
+                </span>
+              ))}
+              <span className="w-11 h-11 rounded-xl bg-[#e23b48] text-white text-2xl font-extrabold inline-flex items-center justify-center">
+                ?
+              </span>
+            </div>
+          </div>
+        ),
+        options: opts.map((s) => <span className="text-4xl leading-none">{s}</span>),
+        correctIdx: opts.indexOf(next),
+        compactCard: true,
+      };
+    }
+
+    case 'money': {
+      const SHOP: Array<[string, number]> = [
+        ['🍦', 5], ['🍫', 7], ['🍪', 3], ['🎈', 8], ['📖', 15], ['✏️', 4],
+        ['🧸', 25], ['🥤', 6], ['🍎', 2], ['🎁', 20], ['⚽', 18], ['🧢', 12],
+      ];
+      const chips = (picks: Array<[string, number]>) => (
+        <div className="flex items-center justify-center gap-2 flex-wrap">
+          {picks.map(([em, price], i) => (
+            <div
+              key={i}
+              className="flex flex-col items-center bg-[#f2f9ff] rounded-2xl px-2.5 py-1.5 border-2 border-[#cfe8f8]"
+            >
+              <span className="text-2xl leading-none">{em}</span>
+              <span className="text-[11px] font-extrabold text-[#5b6a91] mt-1">{price} lei</span>
+            </div>
+          ))}
+        </div>
+      );
+      const kind = lv === 0 ? 0 : lv === 1 ? rnd(0, 1) : rnd(0, 2);
+      if (kind === 0) {
+        const picks = shuf(SHOP).slice(0, lv === 0 ? 2 : rnd(2, 3));
+        const total = picks.reduce((s, p) => s + p[1], 0);
+        const [opts, ci] = nums(total);
+        return {
+          compactCard: true,
+          prompt: (
+            <div>
+              <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">
+                Cât costă împreună?
+              </small>
+              {chips(picks)}
+            </div>
+          ),
+          options: opts,
+          correctIdx: ci,
+        };
+      }
+      if (kind === 1) {
+        const [em, price] = SHOP[rnd(0, SHOP.length - 1)];
+        const n = rnd(2, 4);
+        const [opts, ci] = nums(price * n);
+        return {
+          compactCard: true,
+          prompt: (
+            <div>
+              <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">
+                Cât costă {n} bucăți?
+              </small>
+              {chips(Array.from({ length: n }, () => [em, price] as [string, number]))}
+            </div>
+          ),
+          options: opts,
+          correctIdx: ci,
+        };
+      }
+      const picks = shuf(SHOP).slice(0, rnd(1, 3));
+      const total = picks.reduce((s, p) => s + p[1], 0);
+      const note = [10, 20, 50, 100].find((x) => x > total) ?? total + 5;
+      const paid = lv === 3 && rnd(0, 1) ? note + rnd(1, 9) : note;
+      const [opts, ci] = nums(paid - total);
+      return {
+        compactCard: true,
+        prompt: (
+          <div>
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">
+              Ai plătit {paid} lei. Cât primești <u>rest</u>?
+            </small>
+            {chips(picks)}
+          </div>
+        ),
+        options: opts,
+        correctIdx: ci,
+      };
+    }
+
+    case 'cal': {
+      const D = ['luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă', 'duminică'];
+      const M = [
+        'ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie',
+        'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie',
+      ];
+      const pickStr = (correct: string, pool: string[]): [string[], number] => {
+        const s = new Set<string>([correct]);
+        let guard = 0;
+        while (s.size < 4 && guard++ < 60) s.add(pool[rnd(0, pool.length - 1)]);
+        const opts = shuf([...s]);
+        return [opts, opts.indexOf(correct)];
+      };
+      const qText = (emoji: string, text: string): QuizQuestion['prompt'] => (
+        <div>
+          <span className="text-3xl block mb-1">{emoji}</span>
+          <span className="text-2xl sm:text-3xl font-extrabold">{text}</span>
+        </div>
+      );
+      type Gen = { tag: number; make: () => QuizQuestion };
+      const gens: Gen[] = [
+        {
+          tag: 0,
+          make: () => {
+            const i = rnd(0, 6);
+            const [opts, ci] = pickStr(D[(i + 1) % 7], D);
+            return { prompt: qText('📅', `După ${D[i]} vine…`), options: opts, correctIdx: ci };
+          },
+        },
+        {
+          tag: 0,
+          make: () => {
+            const i = rnd(0, 6);
+            const [opts, ci] = pickStr(D[(i + 6) % 7], D);
+            return { prompt: qText('📅', `Înainte de ${D[i]} e…`), options: opts, correctIdx: ci };
+          },
+        },
+        {
+          tag: 0,
+          make: () => {
+            const i = rnd(0, 11);
+            const [opts, ci] = pickStr(M[(i + 1) % 12], M);
+            return { prompt: qText('🗓️', `După ${M[i]} vine luna…`), options: opts, correctIdx: ci };
+          },
+        },
+        {
+          tag: 0,
+          make: () => {
+            const [opts, ci] = nums(7);
+            return { prompt: qText('📅', 'Câte zile are o săptămână?'), options: opts, correctIdx: ci };
+          },
+        },
+        {
+          tag: 0,
+          make: () => {
+            const [opts, ci] = nums(12);
+            return { prompt: qText('🗓️', 'Câte luni are un an?'), options: opts, correctIdx: ci };
+          },
+        },
+        {
+          tag: 1,
+          make: () => {
+            const i = rnd(0, 6);
+            const [opts, ci] = nums(i + 1);
+            return {
+              prompt: qText('📅', `A câta zi a săptămânii e ${D[i]}?`),
+              options: opts,
+              correctIdx: ci,
+            };
+          },
+        },
+        {
+          tag: 1,
+          make: () => {
+            const i = rnd(0, 6);
+            const [opts, ci] = pickStr(D[(i + 5) % 7], D);
+            return { prompt: qText('📅', `Poimâine e ${D[i]}. Ce zi e azi?`), options: opts, correctIdx: ci };
+          },
+        },
+        {
+          tag: 1,
+          make: () => {
+            const i = rnd(0, 6);
+            const [opts, ci] = pickStr(D[(i + 2) % 7], D);
+            return {
+              prompt: qText('📅', `A doua zi după ${D[i]} este…`),
+              options: opts,
+              correctIdx: ci,
+            };
+          },
+        },
+        {
+          tag: 1,
+          make: () => {
+            const [opts, ci] = pickStr('decembrie', M);
+            return { prompt: qText('🎄', 'Crăciunul este în luna…'), options: opts, correctIdx: ci };
+          },
+        },
+        {
+          tag: 2,
+          make: () => {
+            const n = rnd(3, 24);
+            const [opts, ci] = nums(n + 2);
+            return {
+              prompt: qText('📅', `Azi e ${n}. Ce dată e poimâine?`),
+              options: opts,
+              correctIdx: ci,
+            };
+          },
+        },
+        {
+          tag: 2,
+          make: () => {
+            const n = rnd(5, 27);
+            const [opts, ci] = nums(n + 1);
+            return { prompt: qText('📅', `Ieri a fost ${n}. Ce dată e azi?`), options: opts, correctIdx: ci };
+          },
+        },
+        {
+          tag: 2,
+          make: () => {
+            const i = rnd(0, 6);
+            const mid = (i + 1) % 7;
+            const [opts, ci] = pickStr(D[mid], D);
+            return {
+              prompt: qText('📅', `Ziua dintre ${D[i]} și ${D[(i + 2) % 7]} e…`),
+              options: opts,
+              correctIdx: ci,
+            };
+          },
+        },
+        {
+          tag: 3,
+          make: () => {
+            const i = rnd(0, 6);
+            const [opts, ci] = pickStr(D[(i + 3) % 7], D);
+            return {
+              prompt: qText('📅', `A treia zi după ${D[i]} este…`),
+              options: opts,
+              correctIdx: ci,
+            };
+          },
+        },
+        {
+          tag: 3,
+          make: () => {
+            const n = rnd(8, 25);
+            const [opts, ci] = nums(n + 2);
+            return {
+              prompt: qText('📅', `Alaltăieri a fost ${n}. Ce dată e azi?`),
+              options: opts,
+              correctIdx: ci,
+            };
+          },
+        },
+      ];
+      const avail = gens.filter((g) => g.tag <= lv);
+      return (avail.length ? avail : gens)[rnd(0, (avail.length ? avail : gens).length - 1)].make();
     }
 
     case 'logic':

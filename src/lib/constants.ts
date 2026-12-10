@@ -86,6 +86,11 @@ const RAW_GAMES: Array<{ id: string; e: string; n: string; d: string; grp: Group
   { id: 'gone', e: '🕵️', n: 'Ce lipsește?', d: 'Care obiect a dispărut?', grp: 'mem' },
   { id: 'hunt', e: '🔎', n: 'Vânătoare de litere', d: 'Găsește toate literele cerute', grp: 'att' },
   { id: 'clock', e: '🕒', n: 'Citește ceasul', d: 'Cât arată ceasul?', grp: 'spec' },
+  { id: 'sent', e: '📖', n: 'Propoziția', d: 'Completează cuvântul lipsă', grp: 'let' },
+  { id: 'syn', e: '🤝', n: 'Sinonime', d: 'Care cuvânt înseamnă la fel?', grp: 'let' },
+  { id: 'pattern', e: '🔷', n: 'Ce urmează?', d: 'Ghicește forma din șir', grp: 'num' },
+  { id: 'money', e: '🛒', n: 'La magazin', d: 'Calculează prețul și restul', grp: 'spec' },
+  { id: 'cal', e: '📅', n: 'Calendarul', d: 'Zile, luni și date', grp: 'spec' },
   { id: 'chess', e: '♟️', n: 'Șah', d: 'Tutorial, robot, joc online', grp: 'online' },
   { id: 'dame', e: '🔴', n: 'Dame', d: 'Tutorial, robot, joc online', grp: 'online' },
   { id: 'duel', e: '⚔️', n: 'Duelul minții', d: 'Calcule rapide, față în față', grp: 'online' },
@@ -102,10 +107,10 @@ export const GAME_MAP: Record<string, GameDef> = Object.fromEntries(GAMES.map((g
 export const GROUPS: GroupDef[] = [
   { id: 'online', e: '🌐', n: 'Jocuri online', desc: 'Șah, Dame & Duel live', color: '#a3d2f7', lip: '#4f96da' },
   { id: 'num', e: '🔢', n: 'Jocuri cu cifre', desc: 'Matematică și logică', color: '#ffe596', lip: '#d4af37' },
-  { id: 'let', e: '🔤', n: 'Jocuri cu litere', desc: 'Cuvinte, silabe, vocale', color: '#97e2ac', lip: '#43ac67' },
+  { id: 'let', e: '🔤', n: 'Jocuri cu litere', desc: 'Cuvinte, propoziții, sinonime', color: '#97e2ac', lip: '#43ac67' },
   { id: 'mem', e: '🧠', n: 'Jocuri de memorie', desc: 'Modele, culori, liste', color: '#c7bdf3', lip: '#8577d0' },
   { id: 'att', e: '🎯', n: 'Atenție și reflexe', desc: 'Viteză și concentrare', color: '#f7a3a3', lip: '#d96a6a' },
-  { id: 'spec', e: '✨', n: 'Jocuri deosebite', desc: 'Ceas, zaruri, intrus', color: '#8fe0f5', lip: '#3fa9cd' },
+  { id: 'spec', e: '✨', n: 'Jocuri deosebite', desc: 'Ceas, bani, calendar, zaruri', color: '#8fe0f5', lip: '#3fa9cd' },
 ];
 
 export const FREE_IDS = ['calc', 'flash', 'read', 'pairs'] as const;
@@ -119,34 +124,141 @@ export const LV: LevelDef[] = [
 ];
 
 export const WORDS = [
+  // existente
   'soare', 'mașină', 'pisică', 'fereastră', 'prietenie', 'calculator', 'bibliotecă', 'curcubeu',
   'ciocolată', 'telefon', 'grădină', 'aventură', 'pădure', 'minge', 'castel', 'zmeu',
   'planetă', 'înghețată', 'școală', 'vacanță', 'dinozaur', 'călătorie', 'floare', 'pește',
   'carte', 'lună', 'mare', 'casă', 'copac', 'rață',
+  // scurte (≤ 6 litere)
+  'munte', 'râu', 'lac', 'nor', 'vânt', 'zăpadă', 'gheață', 'frig', 'cald', 'sticlă',
+  'lămâie', 'pară', 'nucă', 'miere', 'unt', 'sare', 'piper', 'supă', 'ciorbă', 'papuc',
+  'șosetă', 'cămașă', 'fustă', 'rochie', 'bluză', 'haină', 'geacă', 'fes', 'mănușă', 'fular',
+  'pat', 'masă', 'scaun', 'dulap', 'pernă', 'covor', 'bec', 'ușă', 'horn', 'poartă',
+  'gard', 'drum', 'sat', 'țară', 'cal', 'leu', 'lup', 'urs', 'iepure', 'vulpe',
+  'găină', 'porc', 'oaie', 'morcov', 'cartof', 'porumb', 'ceas', 'vișină', 'banană', 'ardei',
+  // lungi (≥ 7 litere)
+  'prieten', 'poveste', 'coridor', 'fântână', 'plăcintă', 'prăjitură', 'scrisoare', 'grădiniță',
+  'excursie', 'jucărie', 'medalie', 'campion', 'pastilă', 'vitamină', 'mâncare', 'băutură',
+  'parașută', 'explorator', 'fluture', 'bicicletă', 'portocală', 'căpșună', 'pălărie', 'umbrelă',
+  'elicopter', 'rachetă', 'ciupercă', 'strugure', 'piersică', 'maimuță', 'șoarece',
+  'albină', 'țestoasă', 'elefant', 'ghiozdan', 'creion', 'carnet', 'peștișor', 'cărămidă',
 ];
 
 export const PIC: Array<[string, string]> = [
+  // existente
   ['🐱', 'pisică'], ['🐶', 'câine'], ['🏠', 'casă'], ['☀️', 'soare'], ['🌳', 'copac'],
   ['🚗', 'mașină'], ['🍎', 'măr'], ['🌙', 'lună'], ['📖', 'carte'], ['⚽', 'minge'],
   ['🐟', 'pește'], ['🌸', 'floare'], ['✈️', 'avion'], ['🚲', 'bicicletă'], ['🐴', 'cal'],
   ['🐄', 'vacă'], ['🍌', 'banană'], ['🍞', 'pâine'], ['⭐', 'stea'], ['🔑', 'cheie'],
-  ['🎈', 'balon'], ['🦋', 'fluture'],
-  ['🎄', 'brad'], ['🎁', 'cadou'], ['❄️', 'fulg'], ['🔔', 'clopot'],
+  ['🎈', 'balon'], ['🦋', 'fluture'], ['🎄', 'brad'], ['🎁', 'cadou'], ['❄️', 'fulg'], ['🔔', 'clopot'],
+  // animale
+  ['🐻', 'urs'], ['🐰', 'iepure'], ['🦁', 'leu'], ['🐯', 'tigru'], ['🦊', 'vulpe'],
+  ['🐺', 'lup'], ['🦆', 'rață'], ['🐔', 'găină'], ['🐖', 'porc'], ['🐑', 'oaie'],
+  ['🐘', 'elefant'], ['🐒', 'maimuță'], ['🐭', 'șoarece'], ['🐝', 'albină'], ['🐢', 'țestoasă'],
+  // fructe și legume
+  ['🍇', 'strugure'], ['🍑', 'piersică'], ['🍒', 'vișină'], ['🍋', 'lămâie'], ['🍊', 'portocală'],
+  ['🍓', 'căpșună'], ['🥕', 'morcov'], ['🌽', 'porumb'], ['🥔', 'cartof'], ['🍄', 'ciupercă'],
+  ['🫑', 'ardei'], ['🍅', 'roșie'],
+  // obiecte și mâncare
+  ['📱', 'telefon'], ['⌚', 'ceas'], ['💡', 'bec'], ['☂️', 'umbrelă'], ['🎩', 'pălărie'],
+  ['✏️', 'creion'], ['🍫', 'ciocolată'], ['🍦', 'înghețată'], ['🧀', 'brânză'], ['🥛', 'lapte'],
+  ['🍯', 'miere'], ['🍕', 'pizza'], ['📚', 'bibliotecă'], ['💻', 'calculator'],
+  // locuri și natură
+  ['🏰', 'castel'], ['🏫', 'școală'], ['🌈', 'curcubeu'], ['🪐', 'planetă'], ['🏔️', 'munte'],
+  ['🌊', 'mare'], ['💧', 'strop'], ['⚡', 'fulger'], ['❤️', 'inimă'], ['🚌', 'autobuz'],
+  ['🚢', 'vapor'], ['🚁', 'elicopter'], ['🚀', 'rachetă'], ['🦕', 'dinozaur'], ['🌪️', 'vârtej'],
 ];
 
 export const SYL: string[][][] = [
+  // 2 silabe
   [
     ['soa', 're'], ['floa', 're'], ['car', 'te'], ['min', 'ge'],
     ['cas', 'tel'], ['școa', 'lă'], ['co', 'pac'],
+    ['mun', 'te'], ['lun', 'ă'], ['cas', 'ă'], ['mas', 'ă'], ['ghea', 'ță'],
+    ['sa', 're'], ['sal', 'cie'], ['noap', 'te'], ['frun', 'ză'], ['o', 'chi'],
+    ['vul', 'pe'], ['mie', 're'], ['po', 'rumb'], ['mo', 'rcov'], ['car', 'tof'],
   ],
+  // 3 silabe
   [
     ['pi', 'si', 'că'], ['ma', 'și', 'nă'], ['te', 'le', 'fon'], ['gră', 'di', 'nă'],
     ['pla', 'ne', 'tă'], ['va', 'can', 'ță'], ['pă', 'du', 're'], ['cur', 'cu', 'beu'],
+    ['ză', 'pa', 'dă'], ['ca', 'me', 'ră'], ['pi', 'a', 'tră'], ['pic', 'tu', 'ră'],
+    ['na', 'tu', 'ră'], ['co', 'pi', 'lă'], ['ie', 'pu', 're'], ['vi', 'și', 'nă'],
+    ['ra', 'che', 'tă'], ['șoa', 're', 'ce'], ['gă', 'i', 'nă'], ['lă', 'mâ', 'ie'],
+    ['pier', 'si', 'că'], ['stru', 'gu', 're'], ['ciu', 'per', 'că'], ['um', 'bre', 'lă'],
+    ['pă', 'lă', 'rie'], ['e', 'le', 'fant'], ['căp', 'șu', 'nă'],
   ],
+  // 4 silabe
   [
     ['cio', 'co', 'la', 'tă'], ['a', 'ven', 'tu', 'ră'], ['în', 'ghe', 'ța', 'tă'],
     ['cal', 'cu', 'la', 'tor'], ['bi', 'blio', 'te', 'că'],
+    ['bi', 'ci', 'cle', 'tă'], ['li', 'mo', 'na', 'dă'], ['in', 'vi', 'ta', 'ție'],
+    ['ex', 'pe', 'di', 'ție'], ['că', 'lă', 'to', 'rie'], ['e', 'li', 'cop', 'ter'],
+    ['por', 'to', 'ca', 'lă'], ['pa', 'ra', 'șu', 'tă'], ['ex', 'plo', 'ra', 'tor'],
   ],
+];
+
+/** Propoziții cu cuvântul lipsă: [propoziție, răspuns, greșeli, dificultate 0-2] */
+export const SENT: Array<[string, string, string[], number]> = [
+  ['Am cumpărat un ___.', 'creion', ['munte', 'nor', 'vânt'], 0],
+  ['Am cumpărat o ___.', 'pâine', ['stâncă', 'fântână', 'grădină'], 0],
+  ['Pisica stă pe ___.', 'masă', ['cer', 'vânt', 'foc'], 0],
+  ['Bea apă din ___.', 'pahar', ['munte', 'cer', 'acoperiș'], 0],
+  ['Păsările ___ pe cer.', 'zboară', ['înoată', 'aleargă', 'dorm'], 0],
+  ['Peștii ___ în apă.', 'înoată', ['zboară', 'cântă', 'gătesc'], 0],
+  ['Albina face ___.', 'miere', ['lapte', 'pâine', 'foc'], 0],
+  ['Bea vaca ___.', 'apă', ['miere', 'foc', 'piatră'], 0],
+  ['În clasă sunt ___.', 'bănci', ['munți', 'valuri', 'nori'], 0],
+  ['Oul vine de la ___.', 'găină', ['cal', 'pește', 'câine'], 0],
+  ['Renul trage ___.', 'sania', ['barca', 'mașina', 'bicicleta'], 0],
+  ['Fratele meu învață la ___.', 'școală', ['magazin', 'gară', 'stadion'], 1],
+  ['Doctorul lucrează la ___.', 'spital', ['magazin', 'bucătărie', 'stadion'], 1],
+  ['Scriem în ___.', 'caiet', ['pahar', 'mătură', 'cort'], 1],
+  ['Mergem la culcare ___.', 'seara', ['la prânz', 'la școală', 'în apă'], 1],
+  ['Îmi place să mănânc ___.', 'înghețată', ['frunze', 'pietre', 'creioane'], 1],
+  ['Bunica face o ___.', 'plăcintă', ['fereastră', 'ușă', 'munte'], 1],
+  ['În grădină cresc ___.', 'flori', ['pești', 'mașini', 'trenuri'], 1],
+  ['Câinele e cel mai bun ___ al omului.', 'prieten', ['dușman', 'vecin', 'frate'], 1],
+  ['Apa mării e ___.', 'sărată', ['dulce', 'verde', 'uscată'], 2],
+  ['Frunzele cad toamna din ___.', 'copaci', ['flori', 'mașini', 'nori'], 2],
+  ['Înainte de miercuri e ___.', 'marți', ['joi', 'vineri', 'luni'], 2],
+  ['Ziua de naștere o sărbătorim o dată pe ___.', 'an', ['zi', 'lună', 'săptămână'], 2],
+  ['Cartea are multe ___.', 'pagini', ['copaci', 'roți', 'dinți'], 2],
+  ['Bicicleta are două ___.', 'roți', ['aripi', 'cozi', 'urechi'], 2],
+  ['Ca să nu ne udăm pe ploaie luăm ___.', 'umbrelă', ['minge', 'televizor', 'farfurie'], 2],
+  ['Elevul ridică mâna la ___.', 'școală', ['somn', 'plajă', 'baie'], 2],
+];
+
+/** Perechi de sinonime: [cuvânt, sinonim, greșeli, dificultate 0-2] */
+export const SYN: Array<[string, string, string[], number]> = [
+  ['iute', 'rapid', ['rece', 'greu', 'trist'], 0],
+  ['bucuros', 'fericit', ['flămând', 'obosit', 'speriat'], 0],
+  ['frumos', 'drăguț', ['urât', 'trist', 'bolnav'], 0],
+  ['mare', 'uriaș', ['mic', 'scund', 'subțire'], 0],
+  ['greu', 'dificil', ['ușor', 'simplu', 'cald'], 0],
+  ['ușor', 'simplu', ['greu', 'complicat', 'înalt'], 0],
+  ['frig', 'rece', ['cald', 'mare', 'verde'], 0],
+  ['cald', 'călduros', ['rece', 'ud', 'tare'], 0],
+  ['copil', 'puști', ['bătrân', 'muncitor', 'șofer'], 0],
+  ['casă', 'locuință', ['mașină', 'drum', 'grădină'], 0],
+  ['a alerga', 'a fugi', ['a merge', 'a dormi', 'a sta'], 0],
+  ['a privi', 'a vedea', ['a auzi', 'a mânca', 'a dormi'], 0],
+  ['prieten', 'amic', ['dușman', 'rival', 'străin'], 1],
+  ['vesel', 'voios', ['trist', 'mânios', 'obosit'], 1],
+  ['isteț', 'deștept', ['uituc', 'lent', 'visător'], 1],
+  ['curajos', 'viteaz', ['fricos', 'laș', 'timid'], 1],
+  ['întuneric', 'beznă', ['lumină', 'soare', 'zi'], 1],
+  ['zgomot', 'gălăgie', ['liniște', 'tăcere', 'pace'], 1],
+  ['început', 'start', ['sfârșit', 'final', 'pauză'], 1],
+  ['sfârșit', 'final', ['început', 'mijloc', 'start'], 1],
+  ['liniște', 'pace', ['zgomot', 'ceartă', 'vuiet'], 1],
+  ['doctor', 'medic', ['profesor', 'brutar', 'zidar'], 1],
+  ['învățător', 'profesor', ['elev', 'medic', 'inginer'], 1],
+  ['vacanță', 'concediu', ['muncă', 'școală', 'examen'], 1],
+  ['curat', 'imaculat', ['murdar', 'plin', 'prăfuit'], 2],
+  ['vechi', 'antic', ['nou', 'modern', 'proaspăt'], 2],
+  ['bogat', 'avut', ['sărac', 'trist', 'bolnav'], 2],
+  ['furtună', 'vijelie', ['soare', 'ceață', 'lapoviță'], 2],
 ];
 
 export const SB_URL = 'https://hqqdijquzafodbvxxlbl.supabase.co';
