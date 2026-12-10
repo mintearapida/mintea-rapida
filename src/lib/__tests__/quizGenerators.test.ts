@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { generateQuizQuestion, misspell } from '../quizGenerators';
+import { SYL, WORDS, PIC, SENT, SYN } from '../constants';
 
 const LEVELS = [0, 1, 2, 3];
 
@@ -243,5 +244,74 @@ describe('generateQuizQuestion — invariante de dificultate (nivel greu/avansat
       if (d2 - d1 === d3 - d2 && d2 - d1 > 0) sawSecondOrder = true;
     }
     expect(sawSecondOrder).toBe(true);
+  });
+});
+
+describe('limbă română — băncile de cuvinte (reguli DOOM3)', () => {
+  const VOWELS = 'aăâîioue';
+  const ONSETS = ['bl', 'br', 'cl', 'cr', 'dr', 'fl', 'fr', 'gl', 'gr', 'pl', 'pr', 'tr', 'ch', 'gh'];
+
+  it('SYL: silabele recompun cuvântul și fiecare conține o vocală', () => {
+    for (const entry of SYL.flat()) {
+      const word = entry.join('');
+      if (!/^[a-zăâîșț]+$/.test(word)) throw new Error(`cuvânt invalid: "${word}"`);
+      for (const s of entry) {
+        if (!s) throw new Error(`silabă goală în "${word}"`);
+        if (![...s].some((c) => VOWELS.includes(c))) throw new Error(`silabă fără vocală: "${s}" (${word})`);
+      }
+    }
+  });
+
+  it('SYL: orice silabă neinițială are un atac valid (prinde „mor-cov", „pi-a-tră")', () => {
+    for (const entry of SYL.flat()) {
+      const word = entry.join('-');
+      for (let i = 1; i < entry.length; i++) {
+        const s = entry[i];
+        const ok =
+          VOWELS.includes(s[0]) ||
+          ONSETS.includes(s.slice(0, 2)) ||
+          (!VOWELS.includes(s[0]) && VOWELS.includes(s[1] ?? ''));
+        if (!ok) throw new Error(`atac invalid: silaba "${s}" în ${word}`);
+      }
+    }
+  });
+
+  it('SYL: despărțiri corecte verificate DOOM3 (regresie)', () => {
+    const all = new Map(SYL.flat().map((e) => [e.join(''), e.join('-')]));
+    const expected: Record<string, string> = {
+      morcov: 'mor-cov', piatră: 'pia-tră', pălărie: 'pă-lă-ri-e',
+      bibliotecă: 'bi-bli-o-te-că', călătorie: 'că-lă-to-ri-e',
+      expediție: 'ex-pe-di-ți-e', invitație: 'in-vi-ta-ți-e',
+      salcie: 'sal-ci-e', lămâie: 'lă-mâ-ie', găină: 'gă-i-nă',
+      curcubeu: 'cur-cu-beu', lămâia: 'lă-mâ-ia', curcubeie: 'cur-cu-be-ie',
+    };
+    for (const [word, split] of Object.entries(expected)) {
+      expect(`${word}=${all.get(word) ?? 'LIPSĂ'}`).toBe(`${word}=${split}`);
+    }
+  });
+
+  it('SENT: șabloane cu ordine firească și variante valide', () => {
+    for (const [t, a, wrongs] of SENT) {
+      expect(t).toMatch(/^[A-ZĂÂÎȘȚ].*[.?!]$/);
+      expect(t).toContain('___');
+      expect(t.startsWith('___')).toBe(false);
+      expect(wrongs).toHaveLength(3);
+      expect(wrongs).not.toContain(a);
+    }
+  });
+
+  it('SYN: perechi și distractori valizi', () => {
+    for (const [a, s, wrongs] of SYN) {
+      expect(a).not.toBe(s);
+      expect(wrongs).toHaveLength(3);
+      expect(wrongs).not.toContain(s);
+    }
+  });
+
+  it('nicio formă veche cu sedilă (Ş ş Ţ ţ) în bănci', () => {
+    const blob = JSON.stringify({ SYL, WORDS, PIC, SENT, SYN });
+    for (const c of ['\u015E', '\u015F', '\u0162', '\u0163']) {
+      expect(blob.includes(c)).toBe(false);
+    }
   });
 });

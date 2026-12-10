@@ -175,26 +175,33 @@ export const SYL: string[][][] = [
     ['soa', 're'], ['floa', 're'], ['car', 'te'], ['min', 'ge'],
     ['cas', 'tel'], ['școa', 'lă'], ['co', 'pac'],
     ['mun', 'te'], ['lun', 'ă'], ['cas', 'ă'], ['mas', 'ă'], ['ghea', 'ță'],
-    ['sa', 're'], ['sal', 'cie'], ['noap', 'te'], ['frun', 'ză'], ['o', 'chi'],
-    ['vul', 'pe'], ['mie', 're'], ['po', 'rumb'], ['mo', 'rcov'], ['car', 'tof'],
+    ['sa', 're'], ['noap', 'te'], ['frun', 'ză'], ['o', 'chi'],
+    ['vul', 'pe'], ['mie', 're'], ['po', 'rumb'], ['mor', 'cov'], ['car', 'tof'],
+    ['pia', 'tră'],
   ],
   // 3 silabe
   [
     ['pi', 'si', 'că'], ['ma', 'și', 'nă'], ['te', 'le', 'fon'], ['gră', 'di', 'nă'],
     ['pla', 'ne', 'tă'], ['va', 'can', 'ță'], ['pă', 'du', 're'], ['cur', 'cu', 'beu'],
-    ['ză', 'pa', 'dă'], ['ca', 'me', 'ră'], ['pi', 'a', 'tră'], ['pic', 'tu', 'ră'],
+    ['ză', 'pa', 'dă'], ['ca', 'me', 'ră'], ['pic', 'tu', 'ră'],
     ['na', 'tu', 'ră'], ['co', 'pi', 'lă'], ['ie', 'pu', 're'], ['vi', 'și', 'nă'],
     ['ra', 'che', 'tă'], ['șoa', 're', 'ce'], ['gă', 'i', 'nă'], ['lă', 'mâ', 'ie'],
     ['pier', 'si', 'că'], ['stru', 'gu', 're'], ['ciu', 'per', 'că'], ['um', 'bre', 'lă'],
-    ['pă', 'lă', 'rie'], ['e', 'le', 'fant'], ['căp', 'șu', 'nă'],
+    ['e', 'le', 'fant'], ['căp', 'șu', 'nă'], ['sal', 'ci', 'e'], ['lă', 'mâ', 'ia'],
   ],
   // 4 silabe
   [
     ['cio', 'co', 'la', 'tă'], ['a', 'ven', 'tu', 'ră'], ['în', 'ghe', 'ța', 'tă'],
-    ['cal', 'cu', 'la', 'tor'], ['bi', 'blio', 'te', 'că'],
-    ['bi', 'ci', 'cle', 'tă'], ['li', 'mo', 'na', 'dă'], ['in', 'vi', 'ta', 'ție'],
-    ['ex', 'pe', 'di', 'ție'], ['că', 'lă', 'to', 'rie'], ['e', 'li', 'cop', 'ter'],
+    ['cal', 'cu', 'la', 'tor'], ['li', 'mo', 'na', 'dă'], ['pă', 'lă', 'ri', 'e'],
+    ['bi', 'ci', 'cle', 'tă'], ['e', 'li', 'cop', 'ter'],
     ['por', 'to', 'ca', 'lă'], ['pa', 'ra', 'șu', 'tă'], ['ex', 'plo', 'ra', 'tor'],
+    ['cur', 'cu', 'be', 'ie'],
+  ],
+  // 5 silabe (DOOM3: „ie" și „io" neaccentuate se despart — bi-bli-o, ri-e, ți-e)
+  [
+    ['bi', 'bli', 'o', 'te', 'că'], ['că', 'lă', 'to', 'ri', 'e'],
+    ['ex', 'pe', 'di', 'ți', 'e'], ['in', 'vi', 'ta', 'ți', 'e'],
+    ['lă', 'mu', 'ri', 'toa', 're'],
   ],
 ];
 
@@ -207,7 +214,7 @@ export const SENT: Array<[string, string, string[], number]> = [
   ['Păsările ___ pe cer.', 'zboară', ['înoată', 'aleargă', 'dorm'], 0],
   ['Peștii ___ în apă.', 'înoată', ['zboară', 'cântă', 'gătesc'], 0],
   ['Albina face ___.', 'miere', ['lapte', 'pâine', 'foc'], 0],
-  ['Bea vaca ___.', 'apă', ['miere', 'foc', 'piatră'], 0],
+  ['Vaca bea ___.', 'apă', ['miere', 'foc', 'piatră'], 0],
   ['În clasă sunt ___.', 'bănci', ['munți', 'valuri', 'nori'], 0],
   ['Oul vine de la ___.', 'găină', ['cal', 'pește', 'câine'], 0],
   ['Renul trage ___.', 'sania', ['barca', 'mașina', 'bicicleta'], 0],
@@ -262,7 +269,7 @@ export const SYN: Array<[string, string, string[], number]> = [
   ['sfârșit', 'final', ['început', 'mijloc', 'start'], 1],
   ['liniște', 'pace', ['zgomot', 'ceartă', 'vuiet'], 1],
   ['doctor', 'medic', ['profesor', 'brutar', 'zidar'], 1],
-  ['învățător', 'profesor', ['elev', 'medic', 'inginer'], 1],
+  ['învățător', 'dascăl', ['elev', 'medic', 'inginer'], 1],
   ['vacanță', 'concediu', ['muncă', 'școală', 'examen'], 1],
   ['curat', 'imaculat', ['murdar', 'plin', 'prăfuit'], 2],
   ['vechi', 'antic', ['nou', 'modern', 'proaspăt'], 2],

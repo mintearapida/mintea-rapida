@@ -1617,7 +1617,7 @@ const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 /* -------------------- 16. SYL (Silabe) -------------------- */
 const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const [words] = useState<string[][]>(() => {
-    const src = ctx.lv === 3 ? [...SYL[1], ...SYL[2]] : SYL[ctx.lv];
+    const src = ctx.lv === 3 ? [...SYL[1], ...SYL[2], ...SYL[3]] : SYL[ctx.lv];
     return shuf(src).slice(0, 5);
   });
 
