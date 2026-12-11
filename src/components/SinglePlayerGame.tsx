@@ -104,11 +104,11 @@ const ChoiceView: React.FC<{
   return (
     <div className="anim-fade-up">
       <div
-        className={`bg-white/95 rounded-3xl border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] text-center flex items-center justify-center mb-4 px-4 ${
+        className={`bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] text-center flex items-center justify-center mb-4 px-4 ${
           compactCard ? 'py-4 min-h-[210px]' : 'py-8 min-h-[146px]'
         }`}
       >
-        <div className="w-full text-[#253358]">{prompt}</div>
+        <div className="w-full text-[var(--h-253358)]">{prompt}</div>
       </div>
 
       <div className={`grid gap-3 ${cols === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
@@ -218,8 +218,8 @@ const CountMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   if (phase === 'show') {
     return (
-      <div className="bg-white/95 rounded-3xl border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] p-6 min-h-[240px] flex flex-col items-center justify-center text-center anim-fade-up">
-        <p className="font-body text-xs font-bold uppercase tracking-wide text-[#8397bb] mb-3">
+      <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-6 min-h-[240px] flex flex-col items-center justify-center text-center anim-fade-up">
+        <p className="font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-3">
           Numără repede! 👀
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2.5 text-4xl leading-none max-w-[340px]">
@@ -297,12 +297,12 @@ const ReactMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   return (
     <div>
-      <div className="relative h-[360px] bg-white/95 rounded-3xl border-[3px] border-dashed border-[#ffa8cc] shadow-[0_5px_0_#8ec5e8] overflow-hidden select-none">
+      <div className="relative h-[360px] bg-card/95 rounded-3xl border-[3px] border-dashed border-[var(--h-ffa8cc)] shadow-[0_5px_0_var(--h-8ec5e8)] overflow-hidden select-none">
         {pop && (
           <span
             key={`p-${pop.key}`}
             style={{ left: `${pop.x}%`, top: `${pop.y}%` }}
-            className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 text-lg font-extrabold text-[#19a352] anim-score-rise"
+            className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 text-lg font-extrabold text-[var(--h-19a352)] anim-score-rise"
           >
             +4
           </span>
@@ -318,13 +318,13 @@ const ReactMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
             height: sz,
             fontSize: sz * 0.64,
           }}
-          className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center cursor-pointer border-0 bg-[#fff8d6]/80 hover:bg-[#ffe899] active:scale-75 transition-transform shadow-md anim-target"
+          className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center cursor-pointer border-0 bg-[var(--h-fff8d6)]/80 hover:bg-[var(--h-ffe899)] active:scale-75 transition-transform shadow-md anim-target"
           aria-label="Prinde ținta"
         >
           {pos.em}
         </button>
       </div>
-      <p className="text-center font-body text-sm text-[#5b6a91] mt-2.5">
+      <p className="text-center font-body text-sm text-[var(--h-5b6a91)] mt-2.5">
         Atinge cât mai repede ce apare pe ecran! ⚡
       </p>
     </div>
@@ -399,7 +399,7 @@ const OddMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   return (
     <div>
-      <p className="text-center font-body text-sm font-bold text-[#5b6a91] mb-2.5">
+      <p className="text-center font-body text-sm font-bold text-[var(--h-5b6a91)] mb-2.5">
         Găsește-l pe cel diferit! 🔍
       </p>
       <div
@@ -451,7 +451,7 @@ const GreenMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
       return;
     }
     const good = Math.random() < pg;
-    const color = good ? '#26cc6b' : badColors[rnd(0, badColors.length - 1)];
+    const color = good ? 'var(--h-26cc6b)' : badColors[rnd(0, badColors.length - 1)];
     setDot({ on: true, good, color });
     const stay = Math.max(tm, t0 - ctx.getScore() * 4);
     timerRef.current = window.setTimeout(() => {
@@ -499,12 +499,12 @@ const GreenMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div>
       <div
-        className={`h-[330px] rounded-3xl border-[3px] border-dashed flex items-center justify-center transition-colors shadow-[0_5px_0_#8ec5e8] ${
+        className={`h-[330px] rounded-3xl border-[3px] border-dashed flex items-center justify-center transition-colors shadow-[0_5px_0_var(--h-8ec5e8)] ${
           feedback === 'ok'
-            ? 'bg-[#e3fce9] border-[#26cc6b]'
+            ? 'bg-[var(--h-e3fce9)] border-[var(--h-26cc6b)]'
             : feedback === 'bad'
-            ? 'bg-[#ffe4e7] border-[#ff5d6c]'
-            : 'bg-white/95 border-[#bfe2f5]'
+            ? 'bg-[var(--h-ffe4e7)] border-[var(--h-ff5d6c)]'
+            : 'bg-card/95 border-[var(--h-bfe2f5)]'
         }`}
       >
         <button
@@ -524,10 +524,10 @@ const GreenMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
           aria-label="Cerc colorat"
         />
       </div>
-      <p className="text-center font-bold text-base text-[#253358] mt-3">
-        Atinge <span className="text-[#19a352]">DOAR</span> cercul VERDE 🟢
+      <p className="text-center font-bold text-base text-[var(--h-253358)] mt-3">
+        Atinge <span className="text-[var(--h-19a352)]">DOAR</span> cercul VERDE 🟢
       </p>
-      <p className="text-center font-body text-xs text-[#5b6a91]">
+      <p className="text-center font-body text-xs text-[var(--h-5b6a91)]">
         Atenție: altă culoare scade 6 puncte!
       </p>
     </div>
@@ -564,10 +564,10 @@ const SizeMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   return (
     <div>
-      <p className="text-center font-extrabold text-lg text-[#253358] mb-3">
+      <p className="text-center font-extrabold text-lg text-[var(--h-253358)] mb-3">
         ⭕ Atinge cercul cel mai MARE!
       </p>
-      <div className="min-h-[310px] bg-white/95 rounded-3xl border-[3px] border-dashed border-[#ffa8cc] shadow-[0_5px_0_#8ec5e8] p-4 flex flex-wrap items-center justify-center gap-3.5">
+      <div className="min-h-[310px] bg-card/95 rounded-3xl border-[3px] border-dashed border-[var(--h-ffa8cc)] shadow-[0_5px_0_var(--h-8ec5e8)] p-4 flex flex-wrap items-center justify-center gap-3.5">
         {round.sizes.map((s) => {
           const isBad = badSizes.has(s);
           return (
@@ -578,9 +578,9 @@ const SizeMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
               style={{
                 width: s,
                 height: s,
-                backgroundColor: isBad ? '#ff5d6c' : round.color,
+                backgroundColor: isBad ? 'var(--h-ff5d6c)' : round.color,
                 boxShadow: isBad
-                  ? '0 2px 0 #c92a38'
+                  ? '0 2px 0 var(--h-c92a38)'
                   : '0 5px 0 rgba(43,34,80,0.18), inset 0 4px 0 rgba(255,255,255,0.45)',
               }}
               className={`rounded-full border-0 cursor-pointer transition-transform active:scale-90 ${
@@ -649,12 +649,12 @@ const HuntMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   return (
     <div>
-      <div className="flex items-center justify-center gap-3 mb-3 bg-white/95 rounded-2xl py-2 px-4 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8]">
-        <span className="font-body text-sm font-bold text-[#5b6a91]">Găsește toate:</span>
-        <span className="text-3xl font-extrabold text-[#e23b48] bg-[#fff0f6] px-3 py-0.5 rounded-xl border border-[#ffc2da]">
+      <div className="flex items-center justify-center gap-3 mb-3 bg-card/95 rounded-2xl py-2 px-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)]">
+        <span className="font-body text-sm font-bold text-[var(--h-5b6a91)]">Găsește toate:</span>
+        <span className="text-3xl font-extrabold text-[var(--h-e23b48)] bg-[var(--h-fff0f6)] px-3 py-0.5 rounded-xl border border-[var(--h-ffc2da)]">
           {board.tg}
         </span>
-        <span className="text-xs font-extrabold bg-[#fff4d6] text-[#253358] px-2.5 py-1 rounded-full">
+        <span className="text-xs font-extrabold bg-[var(--h-fff4d6)] text-[var(--h-253358)] px-2.5 py-1 rounded-full">
           {found.size} / {board.k}
         </span>
       </div>
@@ -762,21 +762,21 @@ const NBackMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div className="text-center">
       <div
-        className={`rounded-3xl border-[3px] min-h-[200px] flex flex-col items-center justify-center shadow-[0_5px_0_#8ec5e8] mb-4 transition-colors ${
+        className={`rounded-3xl border-[3px] min-h-[200px] flex flex-col items-center justify-center shadow-[0_5px_0_var(--h-8ec5e8)] mb-4 transition-colors ${
           flash === 'ok'
-            ? 'bg-[#dcfce7] border-[#26cc6b]'
+            ? 'bg-[var(--h-dcfce7)] border-[var(--h-26cc6b)]'
             : flash === 'bad'
-            ? 'bg-[#ffe4e7] border-[#ff5d6c]'
-            : 'bg-white/95 border-[#bfe2f5]'
+            ? 'bg-[var(--h-ffe4e7)] border-[var(--h-ff5d6c)]'
+            : 'bg-card/95 border-[var(--h-bfe2f5)]'
         }`}
       >
-        <span className="text-xs font-body font-bold text-[#8397bb] mb-1">Litera #{step}</span>
-        <span key={step} className="text-8xl font-extrabold text-[#253358] anim-target">
+        <span className="text-xs font-body font-bold text-[var(--h-8397bb)] mb-1">Litera #{step}</span>
+        <span key={step} className="text-8xl font-extrabold text-[var(--h-253358)] anim-target">
           {letter}
         </span>
       </div>
 
-      <p className="font-body text-sm text-[#4a5a82] mb-4">
+      <p className="font-body text-sm text-[var(--h-4a5a82)] mb-4">
         Atinge butonul când litera e la fel ca{' '}
         <b>{N === 1 ? 'cea de dinainte' : 'cea de acum două litere'}</b>.
       </p>
@@ -787,7 +787,7 @@ const NBackMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         disabled={step <= N}
         className={`toy-btn w-full min-h-[64px] rounded-2xl text-xl font-extrabold border-0 ${
           tapped
-            ? 'bg-[#26cc6b] text-white shadow-[0_5px_0_#19a352]'
+            ? 'bg-[var(--h-26cc6b)] text-white shadow-[0_5px_0_var(--h-19a352)]'
             : 'toy-pri'
         } ${step <= N ? 'opacity-45' : ''}`}
       >
@@ -875,7 +875,7 @@ const FlashSumMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         key={question.key}
         prompt={
           <div>
-            <small className="block text-xs font-body font-bold text-[#8397bb] mb-1">{info}</small>
+            <small className="block text-xs font-body font-bold text-[var(--h-8397bb)] mb-1">{info}</small>
             <span className="text-3xl font-extrabold">⚡ Care e suma?</span>
           </div>
         }
@@ -887,17 +887,17 @@ const FlashSumMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   }
 
   return (
-    <div className="bg-white/95 rounded-3xl border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] min-h-[240px] flex flex-col items-center justify-center p-6 text-center">
-      <small className="font-body text-xs font-bold uppercase tracking-wide text-[#8397bb] mb-2">
+    <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] min-h-[240px] flex flex-col items-center justify-center p-6 text-center">
+      <small className="font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-2">
         {info} · Adună în minte!
       </small>
       <div className="h-28 flex items-center justify-center">
         {display !== null ? (
-          <span key={flashKey} className="text-8xl font-extrabold text-[#e23b48] anim-target">
+          <span key={flashKey} className="text-8xl font-extrabold text-[var(--h-e23b48)] anim-target">
             {display}
           </span>
         ) : (
-          <span className="text-3xl text-[#b9c8da]">• • •</span>
+          <span className="text-3xl text-[var(--h-b9c8da)]">• • •</span>
         )}
       </div>
     </div>
@@ -977,7 +977,7 @@ const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         key={question.key}
         prompt={
           <div>
-            <small className="block text-xs font-body font-bold text-[#8397bb] mb-1">
+            <small className="block text-xs font-body font-bold text-[var(--h-8397bb)] mb-1">
               {roundLabel}
             </small>
             <span className="text-3xl font-extrabold">👀 Ce cuvânt ai văzut?</span>
@@ -991,11 +991,11 @@ const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   }
 
   return (
-    <div className="bg-white/95 rounded-3xl border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] min-h-[230px] flex flex-col items-center justify-center p-6 text-center">
-      <small className="font-body text-xs font-bold uppercase tracking-wide text-[#8397bb] mb-3">
+    <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] min-h-[230px] flex flex-col items-center justify-center p-6 text-center">
+      <small className="font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-3">
         {roundLabel} · Fii atent!
       </small>
-      <span className="text-4xl sm:text-5xl font-extrabold text-[#253358] tracking-wide">
+      <span className="text-4xl sm:text-5xl font-extrabold text-[var(--h-253358)] tracking-wide">
         {shown}
       </span>
     </div>
@@ -1060,12 +1060,12 @@ const PairsMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   return (
     <div>
-      <div className="flex items-center justify-between text-xs font-extrabold text-[#5b6a91] px-1 mb-2.5">
+      <div className="flex items-center justify-between text-xs font-extrabold text-[var(--h-5b6a91)] px-1 mb-2.5">
         <span>
-          Perechi găsite: <b className="text-[#253358]">{matched.size / 2} / {n}</b>
+          Perechi găsite: <b className="text-[var(--h-253358)]">{matched.size / 2} / {n}</b>
         </span>
         <span>
-          Mutări: <b className="text-[#253358]">{moves}</b>
+          Mutări: <b className="text-[var(--h-253358)]">{moves}</b>
         </span>
       </div>
       <div
@@ -1081,14 +1081,14 @@ const PairsMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
               type="button"
               onClick={() => flipCard(i)}
               className={`toy-btn tile-btn ${cols === 5 ? 'text-2xl sm:text-3xl' : 'text-4xl'} ${
-                isDone ? 'is-done' : isUp ? 'is-up' : 'bg-gradient-to-b from-white to-[#fff5e4]'
+                isDone ? 'is-done' : isUp ? 'is-up' : 'bg-gradient-to-b from-card to-[var(--h-fff5e4)]'
               }`}
               aria-label={isUp || isDone ? em : 'Carte ascunsă'}
             >
               {isUp || isDone ? (
                 em
               ) : (
-                <span className="text-[#e0a86a] text-2xl font-extrabold">?</span>
+                <span className="text-[var(--h-e0a86a)] text-2xl font-extrabold">?</span>
               )}
             </button>
           );
@@ -1217,17 +1217,17 @@ const DigitsMode: React.FC<{ reverse: boolean; ctx: EngineCtx }> = ({ reverse, c
 
   if (phase === 'show') {
     return (
-      <div className="bg-white/95 rounded-3xl border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] min-h-[240px] flex flex-col items-center justify-center p-6 text-center">
-        <small className="font-body text-xs font-bold uppercase tracking-wide text-[#8397bb] mb-2">
+      <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] min-h-[240px] flex flex-col items-center justify-center p-6 text-center">
+        <small className="font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-2">
           Memorează {len} cifre {reverse ? '(apoi pe dos!)' : ''}
         </small>
         <div className="h-28 flex items-center justify-center">
           {curDigit !== null ? (
-            <span key={digitKey} className="text-8xl font-extrabold text-[#253358] anim-target">
+            <span key={digitKey} className="text-8xl font-extrabold text-[var(--h-253358)] anim-target">
               {curDigit}
             </span>
           ) : (
-            <span className="text-3xl text-[#b9c8da]">• • •</span>
+            <span className="text-3xl text-[var(--h-b9c8da)]">• • •</span>
           )}
         </div>
       </div>
@@ -1237,15 +1237,15 @@ const DigitsMode: React.FC<{ reverse: boolean; ctx: EngineCtx }> = ({ reverse, c
   return (
     <div className="anim-fade-up">
       <div
-        className={`rounded-3xl border-2 shadow-[0_5px_0_#8ec5e8] p-5 text-center mb-4 transition-colors ${
+        className={`rounded-3xl border-2 shadow-[0_5px_0_var(--h-8ec5e8)] p-5 text-center mb-4 transition-colors ${
           feedback === 'ok'
-            ? 'bg-[#dcfce7] border-[#26cc6b]'
+            ? 'bg-[var(--h-dcfce7)] border-[var(--h-26cc6b)]'
             : feedback === 'bad'
-            ? 'bg-[#ffe4e7] border-[#ff5d6c]'
-            : 'bg-white/95 border-[#bfe2f5]'
+            ? 'bg-[var(--h-ffe4e7)] border-[var(--h-ff5d6c)]'
+            : 'bg-card/95 border-[var(--h-bfe2f5)]'
         }`}
       >
-        <small className="block font-body text-sm font-bold text-[#5b6a91] mb-3">
+        <small className="block font-body text-sm font-bold text-[var(--h-5b6a91)] mb-3">
           {reverse ? '🔙 Scrie cifrele în ordine INVERSĂ' : '🔢 Scrie șirul de cifre'}
         </small>
         <div className="flex items-center justify-center gap-2 flex-wrap">
@@ -1254,8 +1254,8 @@ const DigitsMode: React.FC<{ reverse: boolean; ctx: EngineCtx }> = ({ reverse, c
               key={i}
               className={`w-11 h-13 rounded-2xl border-2 inline-flex items-center justify-center text-3xl font-extrabold ${
                 typed[i] !== undefined
-                  ? 'bg-[#fff4d6] border-[#ff9f43] text-[#253358]'
-                  : 'bg-[#f2f7fc] border-dashed border-[#b9cfe2] text-[#b0bfd1]'
+                  ? 'bg-[var(--h-fff4d6)] border-[var(--h-ff9f43)] text-[var(--h-253358)]'
+                  : 'bg-[var(--h-f2f7fc)] border-dashed border-[var(--h-b9cfe2)] text-[var(--h-b0bfd1)]'
               }`}
             >
               {typed[i] ?? '_'}
@@ -1266,7 +1266,7 @@ const DigitsMode: React.FC<{ reverse: boolean; ctx: EngineCtx }> = ({ reverse, c
           <button
             type="button"
             onClick={backspace}
-            className="mt-3 text-xs font-extrabold text-[#5b6a91] hover:text-[#253358] bg-[#fff4d6] border border-[#bfe2f5] px-3 py-1 rounded-full cursor-pointer"
+            className="mt-3 text-xs font-extrabold text-[var(--h-5b6a91)] hover:text-[var(--h-253358)] bg-[var(--h-fff4d6)] border border-[var(--h-bfe2f5)] px-3 py-1 rounded-full cursor-pointer"
           >
             ⌫ Șterge ultima cifră
           </button>
@@ -1290,7 +1290,7 @@ const DigitsMode: React.FC<{ reverse: boolean; ctx: EngineCtx }> = ({ reverse, c
 };
 
 /* -------------------- 13. SIMON (Culori în ordine) -------------------- */
-const SIMON_COLORS = ['#ff6b6b', '#2ed573', '#54a0ff', '#ffd23f', '#a78bfa', '#ff9f43'];
+const SIMON_COLORS = ['#ff6b6b', '#2ed573', '#54a0ff', '#ffd23f', '#a78bfa', 'var(--h-ff9f43)'];
 
 const SimonMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const [fl, gp, s0, np] = [
@@ -1388,9 +1388,9 @@ const SimonMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   return (
     <div>
-      <div className="bg-white/95 rounded-2xl py-2.5 px-4 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] flex items-center justify-between mb-4">
-        <span className="font-extrabold text-[#253358]">{status}</span>
-        <span className="text-xs font-extrabold bg-[#fff4d6] px-2.5 py-1 rounded-full text-[#253358]">
+      <div className="bg-card/95 rounded-2xl py-2.5 px-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] flex items-center justify-between mb-4">
+        <span className="font-extrabold text-[var(--h-253358)]">{status}</span>
+        <span className="text-xs font-extrabold bg-[var(--h-fff4d6)] px-2.5 py-1 rounded-full text-[var(--h-253358)]">
           {progress.pos} / {progress.total}
         </span>
       </div>
@@ -1464,12 +1464,12 @@ const SequenceTapMode: React.FC<{ isAbc: boolean; ctx: EngineCtx }> = ({ isAbc, 
 
   return (
     <div>
-      <div className="flex items-center justify-center gap-2.5 mb-3 bg-white/95 rounded-2xl py-2 px-4 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8]">
-        <span className="font-body text-sm font-bold text-[#5b6a91]">
+      <div className="flex items-center justify-center gap-2.5 mb-3 bg-card/95 rounded-2xl py-2 px-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)]">
+        <span className="font-body text-sm font-bold text-[var(--h-5b6a91)]">
           {nextIdx < N ? 'Atinge acum:' : '🎉 Gata!'}
         </span>
         {nextIdx < N && (
-          <span className="text-2xl font-extrabold text-[#e23b48] bg-[#fff0f6] px-3 py-0.5 rounded-xl border border-[#ffc2da]">
+          <span className="text-2xl font-extrabold text-[var(--h-e23b48)] bg-[var(--h-fff0f6)] px-3 py-0.5 rounded-xl border border-[var(--h-ffc2da)]">
             {sorted[nextIdx]}
           </span>
         )}
@@ -1569,8 +1569,8 @@ const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   return (
     <div className="anim-fade-up">
-      <div className="bg-white/95 rounded-3xl border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] p-5 text-center mb-4">
-        <small className="block font-body text-xs font-bold text-[#8397bb] mb-1">
+      <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-5 text-center mb-4">
+        <small className="block font-body text-xs font-bold text-[var(--h-8397bb)] mb-1">
           Cuvânt {wIdx + 1} / {words.length} · Formează cuvântul
           {ctx.lv >= 3 ? ' (fără indiciu!)' : ''}
         </small>
@@ -1581,8 +1581,8 @@ const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
               key={idx}
               className={`min-w-[32px] h-11 px-1.5 rounded-xl border-2 inline-flex items-center justify-center text-2xl font-extrabold uppercase ${
                 idx < pos
-                  ? 'bg-[#dcfce7] border-[#26cc6b] text-[#145e32]'
-                  : 'bg-[#f2f9ff] border-dashed border-[#a9c6dd] text-[#b0bfd1]'
+                  ? 'bg-[var(--h-dcfce7)] border-[var(--h-26cc6b)] text-[var(--h-145e32)]'
+                  : 'bg-[var(--h-f2f9ff)] border-dashed border-[var(--h-a9c6dd)] text-[var(--h-b0bfd1)]'
               }`}
             >
               {idx < pos ? ch : '_'}
@@ -1686,20 +1686,20 @@ const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   return (
     <div className="anim-fade-up">
-      <div className="bg-white/95 rounded-3xl border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] p-6 text-center mb-4">
-        <small className="block font-body text-xs font-bold text-[#8397bb] mb-1">
+      <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-6 text-center mb-4">
+        <small className="block font-body text-xs font-bold text-[var(--h-8397bb)] mb-1">
           Cuvânt {wIdx + 1} / {words.length} · Pune silabele în ordine
           {ctx.lv === 3 ? ' (2 sunt capcane!)' : ''}
         </small>
         {hint && <div className="text-4xl leading-none mb-2">{hint}</div>}
-        <div className="text-3xl sm:text-4xl font-extrabold text-[#253358] min-h-[48px] flex items-center justify-center">
+        <div className="text-3xl sm:text-4xl font-extrabold text-[var(--h-253358)] min-h-[48px] flex items-center justify-center">
           {pos > 0 ? (
             <>
-              <span className="text-[#19a352]">{current.slice(0, pos).join('')}</span>
-              {pos < current.length && <span className="text-[#b0bfd1]">…</span>}
+              <span className="text-[var(--h-19a352)]">{current.slice(0, pos).join('')}</span>
+              {pos < current.length && <span className="text-[var(--h-b0bfd1)]">…</span>}
             </>
           ) : (
-            <span className="text-[#b0bfd1]">…</span>
+            <span className="text-[var(--h-b0bfd1)]">…</span>
           )}
         </div>
       </div>
@@ -1711,7 +1711,7 @@ const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
             type="button"
             onClick={() => tapTile(i)}
             className={`toy-btn opt-btn min-h-[60px] text-xl ${
-              used.has(i) ? 'opacity-45 bg-[#dcfce7] border-[#26cc6b]' : badIdx === i ? 'is-bad' : ''
+              used.has(i) ? 'opacity-45 bg-[var(--h-dcfce7)] border-[var(--h-26cc6b)]' : badIdx === i ? 'is-bad' : ''
             }`}
           >
             {syl}
@@ -1795,13 +1795,13 @@ const RecallMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         key={question.key}
         prompt={
           <div>
-            <small className="block text-xs font-body font-bold text-[#8397bb] mb-1">
+            <small className="block text-xs font-body font-bold text-[var(--h-8397bb)] mb-1">
               {rLabel}
             </small>
             <span className="text-2xl sm:text-3xl font-extrabold">
               {question.neg ? (
                 <>
-                  Care cuvânt <span className="text-[#ff5d6c] underline">NU</span> a fost în listă?
+                  Care cuvânt <span className="text-[var(--h-ff5d6c)] underline">NU</span> a fost în listă?
                 </>
               ) : (
                 'Care cuvânt a fost în listă?'
@@ -1817,15 +1817,15 @@ const RecallMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   }
 
   return (
-    <div className="bg-white/95 rounded-3xl border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] p-6 text-center anim-fade-up">
-      <small className="block font-body text-xs font-bold uppercase tracking-wide text-[#8397bb] mb-3">
+    <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-6 text-center anim-fade-up">
+      <small className="block font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-3">
         {rLabel} · Memorează lista! 📋
       </small>
       <div className="space-y-1.5">
         {shownList.map((w) => (
           <div
             key={w}
-            className="text-2xl font-extrabold text-[#253358] bg-[#f2f9ff] rounded-xl py-1.5 border border-[#ffe4bd]"
+            className="text-2xl font-extrabold text-[var(--h-253358)] bg-[var(--h-f2f9ff)] rounded-xl py-1.5 border border-[var(--h-ffe4bd)]"
           >
             {w}
           </div>
@@ -1907,8 +1907,8 @@ const WhereMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   return (
     <div>
-      <div className="bg-white/95 rounded-2xl py-2.5 px-4 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-center mb-3">
-        <span className="font-extrabold text-lg text-[#253358]">
+      <div className="bg-card/95 rounded-2xl py-2.5 px-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-center mb-3">
+        <span className="font-extrabold text-lg text-[var(--h-253358)]">
           {show ? `Runda ${rNum}/8 · Ține minte unde sunt! 👀` : `Unde era ${emojis[targetIdx]} ?`}
         </span>
       </div>
@@ -2033,11 +2033,11 @@ const PatternMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   return (
     <div>
-      <div className="bg-white/95 rounded-2xl py-2.5 px-4 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] flex items-center justify-between mb-3">
-        <span className="font-extrabold text-[#253358]">
+      <div className="bg-card/95 rounded-2xl py-2.5 px-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] flex items-center justify-between mb-3">
+        <span className="font-extrabold text-[var(--h-253358)]">
           {show ? `Runda ${rNum}/8 · Ține minte modelul!` : 'Atinge pătrățelele din model'}
         </span>
-        <span className="text-xs font-extrabold bg-[#fff4d6] px-2.5 py-1 rounded-full">
+        <span className="text-xs font-extrabold bg-[var(--h-fff4d6)] px-2.5 py-1 rounded-full">
           {show ? `${target.size}` : `${found.size} / ${target.size}`}
         </span>
       </div>
@@ -2141,7 +2141,7 @@ const GoneMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         key={question.key}
         prompt={
           <div>
-            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">
+            <small className="block text-sm font-body font-bold text-[var(--h-5b6a91)] mb-2">
               🕵️ Acum lipsește unul. Care a dispărut?
             </small>
             <div className="flex flex-wrap justify-center gap-2.5 text-4xl leading-none">
@@ -2159,8 +2159,8 @@ const GoneMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   }
 
   return (
-    <div className="bg-white/95 rounded-3xl border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] min-h-[230px] p-6 flex flex-col items-center justify-center text-center anim-fade-up">
-      <small className="font-body text-xs font-bold uppercase tracking-wide text-[#8397bb] mb-3">
+    <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] min-h-[230px] p-6 flex flex-col items-center justify-center text-center anim-fade-up">
+      <small className="font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-3">
         Runda {rNum} / 8 · Ține minte obiectele! 👀
       </small>
       <div className="flex flex-wrap justify-center gap-3 text-5xl leading-none max-w-[340px]">
@@ -2438,18 +2438,18 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
         </div>
 
         <div className="flex flex-col items-center min-w-0">
-          <div className="flex items-center gap-1.5 font-extrabold text-base sm:text-lg text-[#253358] truncate max-w-[230px]">
+          <div className="flex items-center gap-1.5 font-extrabold text-base sm:text-lg text-[var(--h-253358)] truncate max-w-[230px]">
             <span>{game.e}</span>
             <span className="truncate">{game.n}</span>
             <span className="text-sm">{LV[level].e}</span>
           </div>
           {isTimed && combo >= 3 ? (
-            <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold bg-[#ffe470] text-[#7a4b00] px-2 py-0.5 rounded-full -mt-0.5">
+            <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold bg-[var(--h-ffe470)] text-[var(--h-7a4b00)] px-2 py-0.5 rounded-full -mt-0.5">
               <Flame className="w-3 h-3 fill-orange-500 text-orange-500" />
               Serie x{combo} (+3 bonus)
             </span>
           ) : progressLabel ? (
-            <span className="text-[11px] font-body font-bold text-[#5b6a91] -mt-0.5">
+            <span className="text-[11px] font-body font-bold text-[var(--h-5b6a91)] -mt-0.5">
               {progressLabel}
             </span>
           ) : null}
@@ -2460,13 +2460,13 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
             <span
               key={burst.id}
               className={`pointer-events-none absolute -top-2 right-0 text-sm font-extrabold whitespace-nowrap anim-score-rise ${
-                burst.good ? 'text-[#19a352]' : 'text-[#d93c4b]'
+                burst.good ? 'text-[var(--h-19a352)]' : 'text-[var(--h-d93c4b)]'
               }`}
             >
               {burst.text}
             </span>
           )}
-          <div className="min-w-[54px] h-11 px-3 rounded-2xl bg-white border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] flex items-center justify-center font-extrabold text-xl text-[#253358]">
+          <div className="min-w-[54px] h-11 px-3 rounded-2xl bg-card border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] flex items-center justify-center font-extrabold text-xl text-[var(--h-253358)]">
             {score}
           </div>
         </div>
@@ -2474,23 +2474,23 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
 
       {/* Progress / Timer Bar */}
       <div className="flex items-center gap-2 mb-4">
-        <div className="flex-1 h-4 bg-white rounded-full border-2 border-[#bfe2f5] overflow-hidden p-0.5">
+        <div className="flex-1 h-4 bg-card rounded-full border-2 border-[var(--h-bfe2f5)] overflow-hidden p-0.5">
           <div
             className="h-full rounded-full transition-[width] duration-75"
             style={{
               width: `${barPct}%`,
               background: isTimed
                 ? secLeft <= 6
-                  ? 'linear-gradient(90deg,#ff5d6c,#ff8787)'
-                  : 'linear-gradient(90deg,#26cc6b,#ffd43b,#e23b48)'
-                : 'linear-gradient(90deg,#54a0ff,#a78bfa,#e23b48)',
+                  ? 'linear-gradient(90deg,var(--h-ff5d6c),var(--h-ff8787))'
+                  : 'linear-gradient(90deg,var(--h-26cc6b),var(--h-ffd43b),var(--h-e23b48))'
+                : 'linear-gradient(90deg,#54a0ff,#a78bfa,var(--h-e23b48))',
             }}
           />
         </div>
         {isTimed && (
           <span
             className={`min-w-[40px] text-right text-sm font-extrabold tabular-nums ${
-              secLeft <= 6 ? 'text-[#e03141] scale-110' : 'text-[#5b6a91]'
+              secLeft <= 6 ? 'text-[var(--h-e03141)] scale-110' : 'text-[var(--h-5b6a91)]'
             }`}
           >
             {secLeft}s
@@ -2500,15 +2500,15 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
 
       {/* Active Game Area or optional 3-2-1 countdown */}
       {countdown > 0 ? (
-        <div className="bg-white/95 rounded-3xl border-2 border-[#bfe2f5] shadow-[0_6px_0_#8ec5e8] p-10 text-center">
-          <p className="font-bold text-[#5b6a91] text-base mb-1">Pregătește-te!</p>
+        <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_6px_0_var(--h-8ec5e8)] p-10 text-center">
+          <p className="font-bold text-[var(--h-5b6a91)] text-base mb-1">Pregătește-te!</p>
           <div
             key={countdown}
-            className="text-8xl font-extrabold text-[#e23b48] my-3 anim-big-pop"
+            className="text-8xl font-extrabold text-[var(--h-e23b48)] my-3 anim-big-pop"
           >
             {countdown}
           </div>
-          <p className="font-body text-sm text-[#5b6a91]">{game.d}</p>
+          <p className="font-body text-sm text-[var(--h-5b6a91)]">{game.d}</p>
         </div>
       ) : (
         <div className={paused ? 'pointer-events-none blur-[3px] select-none transition' : ''}>
@@ -2518,12 +2518,12 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
 
       {/* Pause modal */}
       {paused && (
-        <div className="fixed inset-0 bg-[#1a1033]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50">
-          <div className="bg-white rounded-3xl p-6 w-full max-w-[340px] text-center border-2 border-[#bfe2f5] shadow-2xl anim-fade-up">
+        <div className="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50">
+          <div className="bg-card rounded-3xl p-6 w-full max-w-[340px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up">
             <div className="text-4xl mb-1">{game.e}</div>
-            <h3 className="text-2xl font-extrabold text-[#253358] mb-0.5">Pauză</h3>
-            <p className="font-body text-sm text-[#5b6a91] mb-4">
-              {game.n} · {LV[level].e} {LV[level].n} · Scor: <b className="text-[#253358]">{score}</b>
+            <h3 className="text-2xl font-extrabold text-[var(--h-253358)] mb-0.5">Pauză</h3>
+            <p className="font-body text-sm text-[var(--h-5b6a91)] mb-4">
+              {game.n} · {LV[level].e} {LV[level].n} · Scor: <b className="text-[var(--h-253358)]">{score}</b>
             </p>
             <div className="space-y-2.5">
               <button

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* ===== Runtime palette (light = default) ===== */
 :root {
   color-scheme: light;
   --bg-top: #e4f1fe;
@@ -7,15 +8,174 @@
   --bg-bot: #d5e7fa;
   --ink: #253358;
   --ink-soft: #5b6a91;
-  --card: #ffffff;
-  --accent: #e23b48;
+  --ink-2: #4a5a82;
+  --ink-3: #8397bb;
+  --ink-4: #93a3c4;
+  --card: var(--card);
+  --card-2: #f6fbff;
+  --card-3: #eaf4fd;
+  --accent: var(--pri-1);
+  --accent-2: #e2485c;
+  --accent-dark: #c92a38;
+  --accent-lip: var(--pri-lip);
   --accent-warm: #f0a12c;
+  --pri-1: var(--pri-1);
+  --pri-2: var(--pri-2);
+  --pri-lip: var(--pri-lip);
   --ok: #26cc6b;
   --ok-dark: #19a352;
-  --bad: #ff5d6c;
+  --ok-lip: var(--ok-lip);
+  --ok-soft: #dcfce7;
+  --ok-ink: #145e32;
+  --ok-bd: #65d191;
+  --bad: var(--bad);
   --bad-dark: #d93c4b;
-  --bd: #bfe2f5;
-  --bd-lip: #8ec5e8;
+  --bad-lip: #c9303f;
+  --bad-soft: #ffe4e7;
+  --bad-ink: #a61e2b;
+  --bad-bd: #ff9aa4;
+  --gold: var(--gold);
+  --gold-2: #ffe470;
+  --gold-bg: #fff4c2;
+  --gold-ink: #7a5200;
+  --gold-bd: #f5cf5b;
+  --gold-lip: #dfb930;
+  --flame: #f97316;
+  --flame-2: #ea580c;
+  --flame-bg: #ffedd5;
+  --flame-ink: #c2410c;
+  --flame-bd: #fdba74;
+  --blue-bg: #e3f4ff;
+  --blue-ink: #2b547e;
+  --blue-bd: #a8d8fc;
+  --blue-lip: #6aaee3;
+  --panel-pink: #ffe4f0;
+  --panel-blue: #e4f3ff;
+  --panel-gold: #fff3c4;
+  --panel-mint: #e5f9f6;
+  --input-bg: #f6fbff;
+  --bd: var(--bd);
+  --bd-2: #cfe8f8;
+  --bd-lip: var(--bd-lip);
+  --focus-ring: var(--focus-ring);
+  --shine: rgba(255, 255, 255, 0.55);
+  --glow-1: rgba(124, 77, 235, 0.16);
+  --glow-2: rgba(240, 77, 184, 0.12);
+}
+
+/* ===== Tema întunecată (după design-ul de referință) ===== */
+html.dark {
+  color-scheme: dark;
+  --bg-top: #171a28;
+  --bg-mid: #14161f;
+  --bg-bot: #1a1c29;
+  --ink: #eceaf4;
+  --ink-soft: #c4bfda;
+  --ink-2: #b3aecb;
+  --ink-3: #8b87a4;
+  --ink-4: #6b6880;
+  --card: #1e2130;
+  --card-2: #242736;
+  --card-3: #2a2d3f;
+  --accent: #f2496b;
+  --accent-2: #f68a65;
+  --accent-dark: #c22e56;
+  --accent-lip: #8e2038;
+  --accent-warm: #f68a65;
+  --pri-1: #6b44e0;
+  --pri-2: #8c4de1;
+  --pri-lip: #4a2bb0;
+  --ok: #2fd476;
+  --ok-dark: #1fa85c;
+  --ok-lip: #12804a;
+  --ok-soft: #123222;
+  --ok-ink: #7ce8a8;
+  --ok-bd: #2f7d52;
+  --bad: #ff6472;
+  --bad-dark: #e04252;
+  --bad-lip: #a82c3c;
+  --bad-soft: #3a1c26;
+  --bad-ink: #ffb0b8;
+  --bad-bd: #7a2f3c;
+  --gold: #ffd45e;
+  --gold-2: #ffe27a;
+  --gold-bg: #38300f;
+  --gold-ink: #ffe8a3;
+  --gold-bd: #6b5a1c;
+  --gold-lip: #a3842a;
+  --flame: #ff8c42;
+  --flame-2: #ff6b2c;
+  --flame-bg: #40240f;
+  --flame-ink: #ffb37a;
+  --flame-bd: #7a4520;
+  --blue-bg: #16293f;
+  --blue-ink: #9fd0f5;
+  --blue-bd: #2c4f70;
+  --blue-lip: #3a6890;
+  --panel-pink: #2e1c30;
+  --panel-blue: #17222f;
+  --panel-gold: #2e2812;
+  --panel-mint: #122b28;
+  --input-bg: #242736;
+  --bd: #2e3247;
+  --bd-2: #272a3c;
+  --bd-lip: #3b4058;
+  --focus-ring: #8b7cf0;
+  --shine: rgba(180, 165, 255, 0.12);
+  --glow-1: rgba(124, 77, 235, 0.22);
+  --glow-2: rgba(240, 77, 184, 0.14);
+}
+
+/* ===== Aliasuri utilitare Tailwind (tema-dependent) ===== */
+@theme {
+  --color-ink: var(--ink);
+  --color-inksoft: var(--ink-soft);
+  --color-ink2: var(--ink-2);
+  --color-ink3: var(--ink-3);
+  --color-ink4: var(--ink-4);
+  --color-card: var(--card);
+  --color-card2: var(--card-2);
+  --color-card3: var(--card-3);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent-2);
+  --color-accentdark: var(--accent-dark);
+  --color-accentlip: var(--accent-lip);
+  --color-accentwarm: var(--accent-warm);
+  --color-ok: var(--ok);
+  --color-okdark: var(--ok-dark);
+  --color-oklip: var(--ok-lip);
+  --color-oksoft: var(--ok-soft);
+  --color-okink: var(--ok-ink);
+  --color-okbd: var(--ok-bd);
+  --color-bad: var(--bad);
+  --color-baddark: var(--bad-dark);
+  --color-badlip: var(--bad-lip);
+  --color-badsoft: var(--bad-soft);
+  --color-badink: var(--bad-ink);
+  --color-badbd: var(--bad-bd);
+  --color-gold: var(--gold);
+  --color-gold2: var(--gold-2);
+  --color-goldbg: var(--gold-bg);
+  --color-goldink: var(--gold-ink);
+  --color-goldbd: var(--gold-bd);
+  --color-goldlip: var(--gold-lip);
+  --color-flame: var(--flame);
+  --color-flame2: var(--flame-2);
+  --color-flamebg: var(--flame-bg);
+  --color-flameink: var(--flame-ink);
+  --color-flamebd: var(--flame-bd);
+  --color-bluebg: var(--blue-bg);
+  --color-blueink: var(--blue-ink);
+  --color-bluebd: var(--blue-bd);
+  --color-bluelip: var(--blue-lip);
+  --color-panelpink: var(--panel-pink);
+  --color-panelblue: var(--panel-blue);
+  --color-panelgold: var(--panel-gold);
+  --color-panelmint: var(--panel-mint);
+  --color-inputbg: var(--input-bg);
+  --color-bd: var(--bd);
+  --color-bd2: var(--bd-2);
+  --color-bdlip: var(--bd-lip);
 }
 
 * {
@@ -69,7 +229,7 @@ body {
 }
 
 .toy-icon-btn {
-  background: #ffffff;
+  background: var(--card);
   border: 2px solid var(--bd);
   box-shadow: 0 3px 0 var(--bd-lip);
   border-radius: 14px;
@@ -85,21 +245,21 @@ body {
 }
 
 .toy-pri {
-  background: linear-gradient(95deg, #e23b48 0%, #f0912c 100%);
-  color: #ffffff;
+  background: linear-gradient(95deg, var(--pri-1) 0%, var(--pri-2) 100%);
+  color: var(--card);
   border: 0;
   border-radius: 18px;
-  box-shadow: 0 5px 0 #b32733;
+  box-shadow: 0 5px 0 var(--pri-lip);
   min-height: 54px;
   font-weight: 800;
   font-size: 18px;
 }
 .toy-pri:active:not(:disabled) {
-  box-shadow: 0 2px 0 #b32733;
+  box-shadow: 0 2px 0 var(--pri-lip);
 }
 
 .toy-sec {
-  background: #ffffff;
+  background: var(--card);
   color: var(--ink);
   border: 2px solid var(--bd);
   border-radius: 18px;
@@ -113,16 +273,16 @@ body {
 }
 
 .toy-wa {
-  background: linear-gradient(95deg, #22c962 0%, #17b355 100%);
-  color: #ffffff;
+  background: linear-gradient(95deg, var(--ok) 0%, var(--ok-dark) 100%);
+  color: var(--card);
   border: 0;
   border-radius: 18px;
-  box-shadow: 0 5px 0 #108a40;
+  box-shadow: 0 5px 0 var(--ok-lip);
   font-weight: 800;
   text-decoration: none;
 }
 .toy-wa:active {
-  box-shadow: 0 2px 0 #108a40;
+  box-shadow: 0 2px 0 var(--ok-lip);
   transform: translateY(3px);
 }
 
@@ -173,9 +333,9 @@ body {
 }
 
 .opt-btn {
-  background: #ffffff;
-  border: 3px solid #bfe2f5;
-  box-shadow: 0 5px 0 #8ec5e8;
+  background: var(--card);
+  border: 3px solid var(--bd);
+  box-shadow: 0 5px 0 var(--bd-lip);
   border-radius: 18px;
   min-height: 66px;
   padding: 10px 12px;
@@ -189,27 +349,27 @@ body {
   line-height: 1.15;
 }
 .opt-btn:active:not(:disabled) {
-  box-shadow: 0 1px 0 #8ec5e8;
+  box-shadow: 0 1px 0 var(--bd-lip);
 }
 .opt-btn.is-ok {
   background: var(--ok);
   border-color: var(--ok);
   box-shadow: 0 5px 0 var(--ok-dark);
-  color: #ffffff;
+  color: var(--card);
   animation: popOk 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .opt-btn.is-bad {
   background: var(--bad);
   border-color: var(--bad);
   box-shadow: 0 5px 0 var(--bad-dark);
-  color: #ffffff;
+  color: var(--card);
   animation: shakeX 320ms ease;
 }
 
 .tile-btn {
-  background: #ffffff;
-  border: 3px solid #bfe2f5;
-  box-shadow: 0 4px 0 #8ec5e8;
+  background: var(--card);
+  border: 3px solid var(--bd);
+  box-shadow: 0 4px 0 var(--bd-lip);
   border-radius: 16px;
   font-weight: 800;
   color: var(--ink);
@@ -221,19 +381,19 @@ body {
   aspect-ratio: 1;
 }
 .tile-btn:active:not(:disabled) {
-  box-shadow: 0 1px 0 #8ec5e8;
+  box-shadow: 0 1px 0 var(--bd-lip);
 }
 .tile-btn.is-up {
-  background: #fff3cf;
-  border-color: #ffbe5c;
-  box-shadow: 0 4px 0 #e6a03d;
+  background: var(--gold-bg);
+  border-color: var(--gold-bd);
+  box-shadow: 0 4px 0 var(--gold-lip);
   animation: cardFlip 200ms ease-out;
 }
 .tile-btn.is-done {
-  background: #5de090;
-  border-color: #2ecc71;
-  box-shadow: 0 2px 0 #21a659;
-  color: #134a2b;
+  background: var(--ok);
+  border-color: var(--ok-bd);
+  box-shadow: 0 2px 0 var(--ok-lip);
+  color: var(--ok-ink);
   opacity: 0.72;
   transform: translateY(2px);
 }
@@ -241,13 +401,13 @@ body {
   background: var(--bad);
   border-color: var(--bad);
   box-shadow: 0 4px 0 var(--bad-dark);
-  color: #ffffff;
+  color: var(--card);
   animation: shakeX 280ms ease;
 }
 .tile-btn.is-pat {
-  background: #ffd43b;
-  border-color: #f59f00;
-  box-shadow: 0 4px 0 #d98200;
+  background: var(--gold);
+  border-color: var(--gold-lip);
+  box-shadow: 0 4px 0 var(--gold-lip);
   animation: popOk 220ms ease;
 }
 
@@ -316,7 +476,7 @@ body {
   background: #b6ab5b;
 }
 .board-sq.sq-check {
-  background: radial-gradient(circle, #ff5d6c 20%, #e03141 100%) !important;
+  background: radial-gradient(circle, var(--bad) 20%, var(--bad-dark) 100%) !important;
   animation: checkPulse 1.1s ease-in-out infinite;
 }
 .board-sq.sq-hint {
@@ -509,7 +669,7 @@ html.mr-high-contrast body::after {
 
 /* Keyboard focus and optional accessibility preferences */
 :focus-visible {
-  outline: 3px solid #1f3a66 !important;
+  outline: 3px solid var(--focus-ring) !important;
   outline-offset: 3px;
 }
 
@@ -524,6 +684,9 @@ html.mr-high-contrast {
 
 html.mr-high-contrast main :is(h1, h2, h3, p, span, small, b, strong, label, button, li) {
   color: #111111 !important;
+}
+html.dark.mr-high-contrast main :is(h1, h2, h3, p, span, small, b, strong, label, button, li) {
+  color: #f5f5ff !important;
 }
 
 html.mr-high-contrast main :is(section, article, button, input, select) {
@@ -552,4 +715,549 @@ html.mr-reduced-motion *::after {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* ============ Polișare temă întunecată (stil „neon" din mockup) ============ */
+
+/* Blob-uri luminoase de fundal */
+html.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(560px 380px at 8% 4%, var(--glow-1), transparent 70%),
+    radial-gradient(680px 460px at 96% 18%, var(--glow-2), transparent 72%),
+    radial-gradient(520px 420px at 84% 96%, var(--glow-1), transparent 70%);
+}
+
+/* CTA principal: gradient violet cu glow, ca în referință */
+html.dark .toy-pri {
+  box-shadow: 0 5px 0 var(--pri-lip), 0 14px 34px rgba(124, 77, 235, 0.35);
+}
+html.dark .toy-pri:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--pri-lip), 0 8px 20px rgba(124, 77, 235, 0.28);
+}
+
+/* Titluri în degrade roz→portocaliu (doar în dark) */
+html.dark .grad-title {
+  background: linear-gradient(92deg, #f04db8 0%, #ef6a92 46%, #f68a65 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Carduri „toy": luciu mai discret pe fundal închis */
+html.dark .game-card {
+  background: var(--card-2);
+  box-shadow: 0 6px 0 var(--card-lip, rgba(8, 6, 20, 0.55)),
+    0 16px 34px -12px var(--card-lip, rgba(124, 77, 235, 0.35)), inset 0 2px 0 var(--shine);
+}
+html.dark .game-card:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--card-lip, rgba(8, 6, 20, 0.55)),
+    0 10px 22px -10px var(--card-lip, rgba(124, 77, 235, 0.3)), inset 0 2px 0 var(--shine);
+}
+html.dark .level-btn {
+  box-shadow: 0 5px 0 var(--lv-lip, rgba(8, 6, 20, 0.55)), inset 0 2px 0 var(--shine);
+}
+html.dark .level-btn:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--lv-lip, rgba(8, 6, 20, 0.55));
+}
+html.dark .simon-pad {
+  border-color: rgba(180, 165, 255, 0.22);
+  box-shadow: 0 7px 0 rgba(8, 6, 20, 0.5), inset 0 4px 0 rgba(180, 165, 255, 0.12);
+}
+html.dark .opt-btn,
+html.dark .tile-btn,
+html.dark .toy-sec,
+html.dark .toy-icon-btn {
+  box-shadow: 0 5px 0 var(--bd-lip);
+}
+html.dark .opt-btn:active:not(:disabled),
+html.dark .tile-btn:active:not(:disabled),
+html.dark .toy-sec:active:not(:disabled),
+html.dark .toy-icon-btn:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--bd-lip);
+}
+
+/* Zăpada iernii — puțin mai discretă pe fundal închis */
+html.dark body::after {
+  opacity: 0.55;
+}
+
+/* Text secundar mai moale în dark */
+html.dark .font-body {
+  color: inherit;
+}
+
+html.dark ::selection {
+  background: rgba(124, 77, 235, 0.45);
+}
+
+/* ===== Variabile per-culoare (generate pentru tema dark) ===== */
+:root {
+  --h-3fa9cd: #3fa9cd;
+  --h-3fb0a0: #3fb0a0;
+  --h-43ac67: #43ac67;
+  --h-4f96da: #4f96da;
+  --h-54bf8c: #54bf8c;
+  --h-5f9fd6: #5f9fd6;
+  --h-8577d0: #8577d0;
+  --h-8fe0f5: #8fe0f5;
+  --h-97e2ac: #97e2ac;
+  --h-9dbb3c: #9dbb3c;
+  --h-9fe4d7: #9fe4d7;
+  --h-a3d2f7: #a3d2f7;
+  --h-a9eec6: #a9eec6;
+  --h-b7e0fb: #b7e0fb;
+  --h-c7bdf3: #c7bdf3;
+  --h-d2649c: #d2649c;
+  --h-d3ea8f: #d3ea8f;
+  --h-d4af37: #d4af37;
+  --h-d96a6a: #d96a6a;
+  --h-d9708a: #d9708a;
+  --h-d98f42: #d98f42;
+  --h-dd9a3f: #dd9a3f;
+  --h-f6a8bb: #f6a8bb;
+  --h-f7a3a3: #f7a3a3;
+  --h-f7b3d2: #f7b3d2;
+  --h-ffc287: #ffc287;
+  --h-ffd08a: #ffd08a;
+  --h-ffe596: #ffe596;
+  --h-124a28: #124a28;
+  --h-125c31: #125c31;
+  --h-144728: #144728;
+  --h-145e32: #145e32;
+  --h-155930: #155930;
+  --h-16223d: #16223d;
+  --h-166534: #166534;
+  --h-19a352: #19a352;
+  --h-1a1033: #1a1033;
+  --h-1d9c53: #1d9c53;
+  --h-1f3a66: #1f3a66;
+  --h-245a9b: #245a9b;
+  --h-24b55c: #24b55c;
+  --h-253358: #253358;
+  --h-26cc6b: #26cc6b;
+  --h-2b547e: #2b547e;
+  --h-3478c9: #3478c9;
+  --h-392e5c: #392e5c;
+  --h-3c4c73: #3c4c73;
+  --h-3d3161: #3d3161;
+  --h-3fa9cd: #3fa9cd;
+  --h-433769: #433769;
+  --h-43ac67: #43ac67;
+  --h-46bc70: #46bc70;
+  --h-4a5a82: #4a5a82;
+  --h-4f96da: #4f96da;
+  --h-52cc7d: #52cc7d;
+  --h-5796de: #5796de;
+  --h-5b6a91: #5b6a91;
+  --h-5c4700: #5c4700;
+  --h-5c4a00: #5c4a00;
+  --h-5c9bd6: #5c9bd6;
+  --h-5ec9ba: #5ec9ba;
+  --h-65c470: #65c470;
+  --h-65d191: #65d191;
+  --h-6aaee3: #6aaee3;
+  --h-6e5200: #6e5200;
+  --h-704700: #704700;
+  --h-71819f: #71819f;
+  --h-78b5f0: #78b5f0;
+  --h-7a4b00: #7a4b00;
+  --h-7a5200: #7a5200;
+  --h-7c274c: #7c274c;
+  --h-7ce0a2: #7ce0a2;
+  --h-7fa1eb: #7fa1eb;
+  --h-8397bb: #8397bb;
+  --h-83eba6: #83eba6;
+  --h-854d0e: #854d0e;
+  --h-8577d0: #8577d0;
+  --h-86efac: #86efac;
+  --h-8a1e2a: #8a1e2a;
+  --h-8ec5e8: #8ec5e8;
+  --h-8fe0f5: #8fe0f5;
+  --h-90e8b0: #90e8b0;
+  --h-9282dc: #9282dc;
+  --h-93a3c4: #93a3c4;
+  --h-94a3b8: #94a3b8;
+  --h-94a4c2: #94a4c2;
+  --h-94c8ff: #94c8ff;
+  --h-97e2ac: #97e2ac;
+  --h-9a3412: #9a3412;
+  --h-9fd4ff: #9fd4ff;
+  --h-a16207: #a16207;
+  --h-a3d2f7: #a3d2f7;
+  --h-a61e2b: #a61e2b;
+  --h-a896f2: #a896f2;
+  --h-a8d8fc: #a8d8fc;
+  --h-a9c6dd: #a9c6dd;
+  --h-b0a6c7: #b0a6c7;
+  --h-b0bfd1: #b0bfd1;
+  --h-b32733: #b32733;
+  --h-b4f0ca: #b4f0ca;
+  --h-b59c7a: #b59c7a;
+  --h-b8c2d2: #b8c2d2;
+  --h-b8e0fa: #b8e0fa;
+  --h-b9aaf0: #b9aaf0;
+  --h-b9c8da: #b9c8da;
+  --h-b9cfe2: #b9cfe2;
+  --h-bfe2f5: #bfe2f5;
+  --h-c22e3f: #c22e3f;
+  --h-c2410c: #c2410c;
+  --h-c4d2e4: #c4d2e4;
+  --h-c7bdf3: #c7bdf3;
+  --h-c92a38: #c92a38;
+  --h-c9386b: #c9386b;
+  --h-c9d8e6: #c9d8e6;
+  --h-cbd5e1: #cbd5e1;
+  --h-cfdce9: #cfdce9;
+  --h-cfe8f8: #cfe8f8;
+  --h-d3eaf8: #d3eaf8;
+  --h-d4af37: #d4af37;
+  --h-d6e2ee: #d6e2ee;
+  --h-d8e3f0: #d8e3f0;
+  --h-d8fae6: #d8fae6;
+  --h-d93c4b: #d93c4b;
+  --h-d96a6a: #d96a6a;
+  --h-d98b16: #d98b16;
+  --h-d9a51e: #d9a51e;
+  --h-d9cbb3: #d9cbb3;
+  --h-d9edfb: #d9edfb;
+  --h-d9f7dc: #d9f7dc;
+  --h-dc6c6c: #dc6c6c;
+  --h-dcd5ec: #dcd5ec;
+  --h-dceeff: #dceeff;
+  --h-dcfce7: #dcfce7;
+  --h-ddd2c0: #ddd2c0;
+  --h-dfb930: #dfb930;
+  --h-dfbd28: #dfbd28;
+  --h-e03141: #e03141;
+  --h-e03e78: #e03e78;
+  --h-e04800: #e04800;
+  --h-e09142: #e09142;
+  --h-e09a45: #e09a45;
+  --h-e0a86a: #e0a86a;
+  --h-e173a1: #e173a1;
+  --h-e1fce9: #e1fce9;
+  --h-e23b48: #e23b48;
+  --h-e2485c: #e2485c;
+  --h-e2e8f0: #e2e8f0;
+  --h-e2ecff: #e2ecff;
+  --h-e3f4ff: #e3f4ff;
+  --h-e3fce9: #e3fce9;
+  --h-e4f3ff: #e4f3ff;
+  --h-e5be3c: #e5be3c;
+  --h-e5f9f6: #e5f9f6;
+  --h-e67c7c: #e67c7c;
+  --h-e69500: #e69500;
+  --h-e6b84c: #e6b84c;
+  --h-e6fced: #e6fced;
+  --h-e8e2ff: #e8e2ff;
+  --h-e8f0f9: #e8f0f9;
+  --h-ea580c: #ea580c;
+  --h-eaf4fd: #eaf4fd;
+  --h-eaf5ff: #eaf5ff;
+  --h-ebfdf2: #ebfdf2;
+  --h-ef86ae: #ef86ae;
+  --h-f09f51: #f09f51;
+  --h-f0a12c: #f0a12c;
+  --h-f0b653: #f0b653;
+  --h-f0dfc6: #f0dfc6;
+  --h-f1f5f9: #f1f5f9;
+  --h-f29ab8: #f29ab8;
+  --h-f2f7fc: #f2f7fc;
+  --h-f2f9ff: #f2f9ff;
+  --h-f3f8ff: #f3f8ff;
+  --h-f59f00: #f59f00;
+  --h-f5a623: #f5a623;
+  --h-f5c542: #f5c542;
+  --h-f5cf5b: #f5cf5b;
+  --h-f5d056: #f5d056;
+  --h-f6fbff: #f6fbff;
+  --h-f7a3a3: #f7a3a3;
+  --h-f97316: #f97316;
+  --h-fdba74: #fdba74;
+  --h-fef9c3: #fef9c3;
+  --h-ff5d6c: #ff5d6c;
+  --h-ff6b2b: #ff6b2b;
+  --h-ff8787: #ff8787;
+  --h-ff8b96: #ff8b96;
+  --h-ff9aa4: #ff9aa4;
+  --h-ff9aa8: #ff9aa8;
+  --h-ff9f43: #ff9f43;
+  --h-ffa4a4: #ffa4a4;
+  --h-ffa8cc: #ffa8cc;
+  --h-ffb8d7: #ffb8d7;
+  --h-ffc2da: #ffc2da;
+  --h-ffc882: #ffc882;
+  --h-ffc9cf: #ffc9cf;
+  --h-ffc9de: #ffc9de;
+  --h-ffd43b: #ffd43b;
+  --h-ffd98a: #ffd98a;
+  --h-ffdbe8: #ffdbe8;
+  --h-ffe099: #ffe099;
+  --h-ffe0e0: #ffe0e0;
+  --h-ffe3c4: #ffe3c4;
+  --h-ffe3e6: #ffe3e6;
+  --h-ffe470: #ffe470;
+  --h-ffe4b5: #ffe4b5;
+  --h-ffe4bd: #ffe4bd;
+  --h-ffe4e7: #ffe4e7;
+  --h-ffe4f0: #ffe4f0;
+  --h-ffe596: #ffe596;
+  --h-ffe6f0: #ffe6f0;
+  --h-ffe899: #ffe899;
+  --h-ffe8f2: #ffe8f2;
+  --h-ffedd5: #ffedd5;
+  --h-fff0c2: #fff0c2;
+  --h-fff0d6: #fff0d6;
+  --h-fff0f6: #fff0f6;
+  --h-fff1c9: #fff1c9;
+  --h-fff2b8: #fff2b8;
+  --h-fff3bf: #fff3bf;
+  --h-fff3c4: #fff3c4;
+  --h-fff4a8: #fff4a8;
+  --h-fff4c2: #fff4c2;
+  --h-fff4d6: #fff4d6;
+  --h-fff5e4: #fff5e4;
+  --h-fff5f9: #fff5f9;
+  --h-fff6df: #fff6df;
+  --h-fff6e3: #fff6e3;
+  --h-fff8d6: #fff8d6;
+  --h-ffffff: #ffffff;
+}
+html.dark {
+  --h-3fa9cd: #2fbeee;
+  --h-3fb0a0: #3ce2ca;
+  --h-43ac67: #40dd76;
+  --h-4f96da: #2f91ee;
+  --h-54bf8c: #3edf93;
+  --h-5f9fd6: #2f96ee;
+  --h-8577d0: #553ae4;
+  --h-8fe0f5: #2c5059;
+  --h-97e2ac: #30533a;
+  --h-9dbb3c: #bee836;
+  --h-9fe4d7: #31544d;
+  --h-a3d2f7: #2c465a;
+  --h-a9eec6: #2e5840;
+  --h-b7e0fb: #2d495c;
+  --h-c7bdf3: #372f5b;
+  --h-d2649c: #ed3191;
+  --h-d3ea8f: #4c572d;
+  --h-d4af37: #eec12f;
+  --h-d96a6a: #ee2f2f;
+  --h-d9708a: #ee2f5f;
+  --h-d98f42: #ee912f;
+  --h-dd9a3f: #ee9d2f;
+  --h-f6a8bb: #5b2d38;
+  --h-f7a3a3: #5a2c2c;
+  --h-f7b3d2: #5b2d42;
+  --h-ffc287: #59422c;
+  --h-ffd08a: #59472c;
+  --h-ffe596: #5a4f2c;
+  --h-124a28: #7ce8a8;
+  --h-125c31: #7ce8a8;
+  --h-144728: #7ce8a8;
+  --h-145e32: #7ce8a8;
+  --h-155930: #7ce8a8;
+  --h-16223d: #2a2d3f;
+  --h-166534: #7ce8a8;
+  --h-19a352: #1fa85c;
+  --h-1a1033: #0c0920;
+  --h-1d9c53: #12804a;
+  --h-1f3a66: #b3aecb;
+  --h-245a9b: #3a6890;
+  --h-24b55c: #2fd476;
+  --h-253358: #eceaf4;
+  --h-26cc6b: #2fd476;
+  --h-2b547e: #9fd0f5;
+  --h-3478c9: #4a7fd4;
+  --h-392e5c: #b3aecb;
+  --h-3c4c73: #b3aecb;
+  --h-3d3161: #b3aecb;
+  --h-3fa9cd: #27677d;
+  --h-433769: #b3aecb;
+  --h-43ac67: #317247;
+  --h-46bc70: #2c6b44;
+  --h-4a5a82: #b3aecb;
+  --h-4f96da: #25537e;
+  --h-52cc7d: #2f7d52;
+  --h-5796de: #3a6890;
+  --h-5b6a91: #c4bfda;
+  --h-5c4700: #ffe8a3;
+  --h-5c4a00: #ffe8a3;
+  --h-5c9bd6: #3a6890;
+  --h-5ec9ba: #257e72;
+  --h-65c470: #2a7a33;
+  --h-65d191: #2f7d52;
+  --h-6aaee3: #3a6890;
+  --h-6e5200: #ffe8a3;
+  --h-704700: #ffe8a3;
+  --h-71819f: #8b87a4;
+  --h-78b5f0: #3a6890;
+  --h-7a4b00: #ffe8a3;
+  --h-7a5200: #ffe8a3;
+  --h-7c274c: #ff9ec4;
+  --h-7ce0a2: #2f7d52;
+  --h-7fa1eb: #0c2356;
+  --h-8397bb: #8b87a4;
+  --h-83eba6: #14382a;
+  --h-854d0e: #ffe8a3;
+  --h-8577d0: #2d2557;
+  --h-86efac: #2f7d52;
+  --h-8a1e2a: #ffb0b8;
+  --h-8ec5e8: #3b4058;
+  --h-8fe0f5: #205664;
+  --h-90e8b0: #2f7d52;
+  --h-9282dc: #463a78;
+  --h-93a3c4: #6b6880;
+  --h-94a3b8: #3b4058;
+  --h-94a4c2: #6b6880;
+  --h-94c8ff: #1e3552;
+  --h-97e2ac: #236034;
+  --h-9a3412: #ffb37a;
+  --h-9fd4ff: #0e3b60;
+  --h-a16207: #ffe8a3;
+  --h-a3d2f7: #204866;
+  --h-a61e2b: #ffb0b8;
+  --h-a896f2: #1d0d5c;
+  --h-a8d8fc: #2c4f70;
+  --h-a9c6dd: #143855;
+  --h-b0a6c7: #2a1f43;
+  --h-b0bfd1: #1f3249;
+  --h-b32733: #8e2038;
+  --h-b4f0ca: #0e622d;
+  --h-b59c7a: #6b5638;
+  --h-b8c2d2: #223048;
+  --h-b8e0fa: #0e4365;
+  --h-b9aaf0: #463a78;
+  --h-b9c8da: #1d344f;
+  --h-b9cfe2: #163957;
+  --h-bfe2f5: #2e3247;
+  --h-c22e3f: #c22e56;
+  --h-c2410c: #ffb37a;
+  --h-c4d2e4: #1a3457;
+  --h-c7bdf3: #2e2169;
+  --h-c92a38: #c22e56;
+  --h-c9386b: #851e42;
+  --h-c9d8e6: #1a3a58;
+  --h-cbd5e1: #2e3247;
+  --h-cfdce9: #1a3a5a;
+  --h-cfe8f8: #272a3c;
+  --h-d3eaf8: #272a3c;
+  --h-d4af37: #7e6925;
+  --h-d6e2ee: #183c5f;
+  --h-d8e3f0: #163962;
+  --h-d8fae6: #123222;
+  --h-d93c4b: #e04252;
+  --h-d96a6a: #5c2020;
+  --h-d98b16: #875c1d;
+  --h-d9a51e: #87691d;
+  --h-d9cbb3: #4f3c1b;
+  --h-d9edfb: #272a3c;
+  --h-d9f7dc: #123222;
+  --h-dc6c6c: #6e3242;
+  --h-dcd5ec: #2e1b5c;
+  --h-dceeff: #16293f;
+  --h-dcfce7: #123222;
+  --h-ddd2c0: #503d1e;
+  --h-dfb930: #a3842a;
+  --h-dfbd28: #87731d;
+  --h-e03141: #871d26;
+  --h-e03e78: #871d43;
+  --h-e04800: #873f1d;
+  --h-e09142: #87521d;
+  --h-e09a45: #87571d;
+  --h-e0a86a: #87541d;
+  --h-e173a1: #871d49;
+  --h-e1fce9: #106d2b;
+  --h-e23b48: #f2496b;
+  --h-e2485c: #f2496b;
+  --h-e2e8f0: #2e3247;
+  --h-e2ecff: #16293f;
+  --h-e3f4ff: #16293f;
+  --h-e3fce9: #106e26;
+  --h-e4f3ff: #17222f;
+  --h-e5be3c: #876e1d;
+  --h-e5f9f6: #122b28;
+  --h-e67c7c: #871d1d;
+  --h-e69500: #ffd45e;
+  --h-e6b84c: #87671d;
+  --h-e6fced: #123222;
+  --h-e8e2ff: #2c2350;
+  --h-e8f0f9: #103c6e;
+  --h-ea580c: #ff6b2c;
+  --h-eaf4fd: #2a2d3f;
+  --h-eaf5ff: #104270;
+  --h-ebfdf2: #107035;
+  --h-ef86ae: #7a2f3c;
+  --h-f09f51: #87511d;
+  --h-f0a12c: #f68a65;
+  --h-f0b653: #a3842a;
+  --h-f0dfc6: #65420e;
+  --h-f1f5f9: #1b4065;
+  --h-f29ab8: #7a2f3c;
+  --h-f2f7fc: #242736;
+  --h-f2f9ff: #242736;
+  --h-f3f8ff: #242736;
+  --h-f59f00: #a3842a;
+  --h-f5a623: #a3842a;
+  --h-f5c542: #6b5a1c;
+  --h-f5cf5b: #6b5a1c;
+  --h-f5d056: #6b5a1c;
+  --h-f6fbff: #242736;
+  --h-f7a3a3: #662020;
+  --h-f97316: #ff8c42;
+  --h-fdba74: #7a4520;
+  --h-fef9c3: #38300f;
+  --h-ff5d6c: #ff6472;
+  --h-ff6b2b: #ff8c42;
+  --h-ff8787: #5c0d0d;
+  --h-ff8b96: #7a2f3c;
+  --h-ff9aa4: #7a2f3c;
+  --h-ff9aa8: #ff9aa8;
+  --h-ff9f43: #87501d;
+  --h-ffa4a4: #46202c;
+  --h-ffa8cc: #7a2f3c;
+  --h-ffb8d7: #7a2f3c;
+  --h-ffc2da: #7a2f3c;
+  --h-ffc882: #5b380d;
+  --h-ffc9cf: #7a2f3c;
+  --h-ffc9de: #7a2f3c;
+  --h-ffd43b: #ffd45e;
+  --h-ffd98a: #ffd98a;
+  --h-ffdbe8: #2e1c30;
+  --h-ffe099: #6b5a1c;
+  --h-ffe0e0: #3a1c26;
+  --h-ffe3c4: #40240f;
+  --h-ffe3e6: #3a1c26;
+  --h-ffe470: #40330f;
+  --h-ffe4b5: #7a4520;
+  --h-ffe4bd: #40240f;
+  --h-ffe4e7: #3a1c26;
+  --h-ffe4f0: #2e1c30;
+  --h-ffe596: #665520;
+  --h-ffe6f0: #6f1036;
+  --h-ffe899: #5f4d0e;
+  --h-ffe8f2: #2e1c30;
+  --h-ffedd5: #40240f;
+  --h-fff0c2: #38300f;
+  --h-fff0d6: #38300f;
+  --h-fff0f6: #2e1c30;
+  --h-fff1c9: #38300f;
+  --h-fff2b8: #38300f;
+  --h-fff3bf: #38300f;
+  --h-fff3c4: #2e2812;
+  --h-fff4a8: #38300f;
+  --h-fff4c2: #38300f;
+  --h-fff4d6: #6c530f;
+  --h-fff5e4: #2e2812;
+  --h-fff5f9: #2e1c30;
+  --h-fff6df: #38300f;
+  --h-fff6e3: #6e5010;
+  --h-fff8d6: #38300f;
+  --h-ffffff: #483d3d;
 }

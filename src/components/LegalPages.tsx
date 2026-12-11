@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowLeft, MessageCircle } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 import { WA_ACCESS_URL, WA_REPORT_URL } from '../lib/constants';
 import { sfx } from '../lib/sound';
 
@@ -13,14 +14,14 @@ export const FooterLinks: React.FC<{ onTerms: () => void; onReport: () => void }
   onTerms,
   onReport,
 }) => (
-  <footer className="text-center text-sm text-[#5b6a91] mt-7 mb-3 font-body">
+  <footer className="text-center text-sm text-[var(--h-5b6a91)] mt-7 mb-3 font-body">
     <button
       type="button"
       onClick={() => {
         sfx.tap();
         onTerms();
       }}
-      className="text-[#e23b48] underline underline-offset-2 hover:text-[#e03e78] cursor-pointer font-semibold"
+      className="text-[var(--h-e23b48)] underline underline-offset-2 hover:text-[var(--h-e03e78)] cursor-pointer font-semibold"
     >
       Termeni și condiții
     </button>
@@ -31,7 +32,7 @@ export const FooterLinks: React.FC<{ onTerms: () => void; onReport: () => void }
         sfx.tap();
         onReport();
       }}
-      className="text-[#e23b48] underline underline-offset-2 hover:text-[#e03e78] cursor-pointer font-semibold"
+      className="text-[var(--h-e23b48)] underline underline-offset-2 hover:text-[var(--h-e03e78)] cursor-pointer font-semibold"
     >
       Raportează o problemă
     </button>
@@ -52,11 +53,11 @@ export const ReportPage: React.FC<LegalNavProps> = ({ onBack, onTerms, onReport 
       >
         <ArrowLeft className="w-5 h-5" />
       </button>
-      <h1 className="text-xl font-extrabold text-[#253358] m-0">🐞 Raportează o problemă</h1>
-      <span className="w-11" />
+      <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">🐞 Raportează o problemă</h1>
+      <ThemeToggle />
     </header>
 
-    <div className="bg-white/95 rounded-3xl p-5 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] font-body text-[15px] leading-relaxed text-[#253358] space-y-4">
+    <div className="bg-card/95 rounded-3xl p-5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] font-body text-[15px] leading-relaxed text-[var(--h-253358)] space-y-4">
       <p>
         Ai găsit o eroare, o greșeală de scris sau un joc care nu merge bine? Scrie-mi pe WhatsApp
         și o rezolv cât mai repede.
@@ -72,9 +73,9 @@ export const ReportPage: React.FC<LegalNavProps> = ({ onBack, onTerms, onReport 
         Scrie-mi pe WhatsApp
       </a>
 
-      <div className="bg-[#f2f9ff] rounded-2xl p-4 border border-[#cfe8f8]">
-        <p className="font-bold text-[#253358] mb-2">Ca să pot repara mai repede, spune-mi:</p>
-        <ul className="list-disc pl-5 space-y-1.5 text-[#3c4c73]">
+      <div className="bg-[var(--h-f2f9ff)] rounded-2xl p-4 border border-[var(--h-cfe8f8)]">
+        <p className="font-bold text-[var(--h-253358)] mb-2">Ca să pot repara mai repede, spune-mi:</p>
+        <ul className="list-disc pl-5 space-y-1.5 text-[var(--h-3c4c73)]">
           <li>la ce joc și la ce nivel s-a întâmplat;</li>
           <li>ce ai făcut și ce s-a întâmplat;</li>
           <li>ce telefon folosești și ce browser (Chrome, Safari…);</li>
@@ -82,7 +83,7 @@ export const ReportPage: React.FC<LegalNavProps> = ({ onBack, onTerms, onReport 
         </ul>
       </div>
 
-      <p className="text-center font-semibold text-[#5b6a91]">
+      <p className="text-center font-semibold text-[var(--h-5b6a91)]">
         Mulțumesc că ajuți la îmbunătățirea platformei! 🙏
       </p>
     </div>
@@ -105,17 +106,17 @@ export const TermsPage: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       >
         <ArrowLeft className="w-5 h-5" />
       </button>
-      <h1 className="text-xl font-extrabold text-[#253358] m-0">📄 Termeni și condiții</h1>
-      <span className="w-11" />
+      <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">📄 Termeni și condiții</h1>
+      <ThemeToggle />
     </header>
 
-    <article className="bg-white/95 rounded-3xl p-5 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] font-body text-[14.5px] leading-relaxed text-[#392e5c] space-y-4">
-      <p className="text-xs font-bold uppercase tracking-wide text-[#8397bb]">
+    <article className="bg-card/95 rounded-3xl p-5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] font-body text-[14.5px] leading-relaxed text-[var(--h-392e5c)] space-y-4">
+      <p className="text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)]">
         Ultima actualizare: 1 decembrie 2026
       </p>
 
       <section>
-        <h2 className="text-base font-extrabold text-[#253358] mb-1">1. Despre platformă</h2>
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-1">1. Despre platformă</h2>
         <p>
           Mintea Rapidă este o platformă educativă cu jocuri de calcul mental, citire rapidă,
           memorie și atenție, adresată în principal copiilor. Administratorul platformei poate fi
@@ -124,7 +125,7 @@ export const TermsPage: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       </section>
 
       <section>
-        <h2 className="text-base font-extrabold text-[#253358] mb-1">2. Acces și conturi</h2>
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-1">2. Acces și conturi</h2>
         <p>
           Primele 4 jocuri pot fi jucate fără cont. Restul jocurilor sunt disponibile doar
           utilizatorilor cu cont. Conturile se creează exclusiv de către administrator, la cerere.
@@ -135,7 +136,7 @@ export const TermsPage: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       </section>
 
       <section>
-        <h2 className="text-base font-extrabold text-[#253358] mb-1">3. Copii și părinți</h2>
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-1">3. Copii și părinți</h2>
         <p>
           Platforma este făcută pentru copii. Un copil sub 18 ani trebuie să folosească un cont doar
           cu acordul părintelui sau al tutorelui, care răspunde pentru utilizare. Părintele poate
@@ -144,7 +145,7 @@ export const TermsPage: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       </section>
 
       <section>
-        <h2 className="text-base font-extrabold text-[#253358] mb-1">4. Ce date colectăm</h2>
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-1">4. Ce date colectăm</h2>
         <p>
           Pentru un cont păstrăm: numele de utilizator, numele afișat (o poreclă sau un prenume),
           avatarul, scorurile și recordurile. Pentru jocurile online (șah, dame, duelul minții)
@@ -155,7 +156,7 @@ export const TermsPage: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       </section>
 
       <section>
-        <h2 className="text-base font-extrabold text-[#253358] mb-1">5. Cum folosim datele</h2>
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-1">5. Cum folosim datele</h2>
         <p>
           Datele sunt folosite doar pentru funcționarea platformei: conectare, salvarea recordurilor
           și clasament. Clasamentul (nume afișat, avatar, scor) este vizibil doar utilizatorilor cu
@@ -164,7 +165,7 @@ export const TermsPage: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       </section>
 
       <section>
-        <h2 className="text-base font-extrabold text-[#253358] mb-1">6. Unde se păstrează datele</h2>
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-1">6. Unde se păstrează datele</h2>
         <p>
           Datele sunt stocate la furnizori de infrastructură (bază de date și găzduire), cu servere
           în Uniunea Europeană. Parolele sunt stocate criptat de furnizorul de autentificare, iar
@@ -173,7 +174,7 @@ export const TermsPage: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       </section>
 
       <section>
-        <h2 className="text-base font-extrabold text-[#253358] mb-1">7. Ștergerea datelor</h2>
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-1">7. Ștergerea datelor</h2>
         <p>
           Datele contului se păstrează cât timp contul este activ. Poți cere oricând, pe WhatsApp,
           ștergerea contului și a scorurilor. Recordurile salvate doar în browser se șterg din
@@ -182,7 +183,7 @@ export const TermsPage: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       </section>
 
       <section>
-        <h2 className="text-base font-extrabold text-[#253358] mb-1">8. Reguli de utilizare</h2>
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-1">8. Reguli de utilizare</h2>
         <ul className="list-disc pl-5 space-y-1">
           <li>
             Nu încerca să păcălești jocurile sau să trimiți scoruri false. În jocurile online joacă
@@ -195,7 +196,7 @@ export const TermsPage: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       </section>
 
       <section>
-        <h2 className="text-base font-extrabold text-[#253358] mb-1">
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-1">
           9. Scop educativ, fără garanții
         </h2>
         <p>
@@ -207,7 +208,7 @@ export const TermsPage: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       </section>
 
       <section>
-        <h2 className="text-base font-extrabold text-[#253358] mb-1">10. Răspundere</h2>
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-1">10. Răspundere</h2>
         <p>
           În limitele permise de lege, administratorul nu răspunde pentru pagube rezultate din
           folosirea platformei sau din imposibilitatea de a o folosi temporar.
@@ -215,7 +216,7 @@ export const TermsPage: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       </section>
 
       <section>
-        <h2 className="text-base font-extrabold text-[#253358] mb-1">11. Drepturi de autor</h2>
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-1">11. Drepturi de autor</h2>
         <p>
           Designul, textele și jocurile platformei aparțin administratorului. Poți folosi platforma
           doar în scop personal și educațional.
@@ -223,7 +224,7 @@ export const TermsPage: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       </section>
 
       <section>
-        <h2 className="text-base font-extrabold text-[#253358] mb-1">12. Modificări</h2>
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-1">12. Modificări</h2>
         <p>
           Termenii pot fi actualizați. Versiunea în vigoare este cea afișată aici, cu data ultimei
           actualizări. Dacă continui să folosești platforma, accepți versiunea nouă.
@@ -231,7 +232,7 @@ export const TermsPage: React.FC<{ onBack: () => void }> = ({ onBack }) => (
       </section>
 
       <section>
-        <h2 className="text-base font-extrabold text-[#253358] mb-1">
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-1">
           13. Legea aplicabilă și contact
         </h2>
         <p>

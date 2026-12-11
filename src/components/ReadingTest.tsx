@@ -17,6 +17,7 @@ import {
 } from '../lib/reading';
 import { sfx } from '../lib/sound';
 import { ArrowLeft, Check, Clock, Home, RefreshCw, X } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 
 type Stage = 'nivel' | 'pregatire' | 'citire' | 'intrebari' | 'rezultat';
 
@@ -162,34 +163,37 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
             sfx.tap();
             onBack();
           }}
-          className="toy-btn flex items-center gap-2 bg-white/95 rounded-2xl px-3 py-1.5 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-[#253358] font-extrabold text-sm"
+          className="toy-btn flex items-center gap-2 bg-card/95 rounded-2xl px-3 py-1.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[var(--h-253358)] font-extrabold text-sm"
         >
           <ArrowLeft className="w-4 h-4" />
           Acasă
         </button>
-        <div className="flex items-center gap-2 text-[#253358]">
+        <div className="flex items-center gap-2 text-[var(--h-253358)]">
           <span className="text-xl leading-none">📖</span>
           <b className="text-sm sm:text-base font-extrabold">Test de viteză de citire</b>
         </div>
-        <button
-          type="button"
-          onClick={changeLevel}
-          className="toy-btn flex items-center gap-1.5 bg-white/95 rounded-2xl px-3 py-1.5 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-[#253358] font-extrabold text-sm"
-          title="Alege alt nivel"
-        >
-          <RefreshCw className="w-4 h-4" />
-          <span className="hidden sm:inline">Nivel</span>
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={changeLevel}
+            className="toy-btn flex items-center gap-1.5 bg-card/95 rounded-2xl px-3 py-1.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[var(--h-253358)] font-extrabold text-sm"
+            title="Alege alt nivel"
+          >
+            <RefreshCw className="w-4 h-4" />
+            <span className="hidden sm:inline">Nivel</span>
+          </button>
+          <ThemeToggle />
+        </div>
       </header>
 
       {/* ————— ALEGEREA NIVELULUI ————— */}
       {stage === 'nivel' && (
         <section>
-          <div className="bg-white/95 rounded-[22px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-3.5">
-            <h2 className="text-[19px] font-extrabold text-[#253358] m-0 mb-1">
+          <div className="bg-card/95 rounded-[22px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-3.5">
+            <h2 className="text-[19px] font-extrabold text-[var(--h-253358)] m-0 mb-1">
               Alege nivelul de dificultate
             </h2>
-            <p className="font-body text-[13px] text-[#4a5a82] leading-snug m-0">
+            <p className="font-body text-[13px] text-[var(--h-4a5a82)] leading-snug m-0">
               Vei citi un text contracronometru, apoi vei răspunde la 10 întrebări. Formula
               este <b>v = (Q / T) × K</b>, iar rezultatul se exprimă în <b>cuvinte pe minut</b>.
             </p>
@@ -208,22 +212,22 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
                   }
                 >
                   <span
-                    className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-white/30 transition-transform group-hover:scale-110"
+                    className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-card/30 transition-transform group-hover:scale-110"
                     aria-hidden="true"
                   />
                   <div className="flex items-start justify-between w-full mb-1 relative">
                     <span className="text-[30px] leading-none">{lvl.emoji}</span>
-                    <span className="text-[11px] font-extrabold bg-white/70 text-[#253358] px-2 py-0.5 rounded-full">
+                    <span className="text-[11px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2 py-0.5 rounded-full">
                       Nivelul {lvl.n}
                     </span>
                   </div>
-                  <b className="text-[16px] font-extrabold leading-tight text-[#253358] relative">
+                  <b className="text-[16px] font-extrabold leading-tight text-[var(--h-253358)] relative">
                     {lvl.name}
                   </b>
-                  <small className="font-body text-[12px] text-[#253358]/80 relative mb-1">
+                  <small className="font-body text-[12px] text-[var(--h-253358)]/80 relative mb-1">
                     {lvl.wordsLabel}
                   </small>
-                  <span className="mt-auto inline-block self-start text-[11px] font-extrabold bg-white/70 text-[#253358] px-2.5 py-0.5 rounded-full relative">
+                  <span className="mt-auto inline-block self-start text-[11px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full relative">
                     {rec ? `Record: ${rec} cuv/min` : '15 texte'}
                   </span>
                 </button>
@@ -235,17 +239,17 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
 
       {/* ————— PREGĂTIRE ————— */}
       {stage === 'pregatire' && level && text && (
-        <section className="bg-white/95 rounded-[22px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8]">
+        <section className="bg-card/95 rounded-[22px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
           <div className="flex items-center gap-2 flex-wrap mb-2">
-            <span className="text-[13px] font-extrabold bg-white border-2 border-[#bfe2f5] text-[#253358] px-2.5 py-1 rounded-full">
+            <span className="text-[13px] font-extrabold bg-card border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] px-2.5 py-1 rounded-full">
               {level.emoji} Nivelul {level.n} · {level.name}
             </span>
-            <span className="text-[13px] font-extrabold bg-[#e4f3ff] text-[#253358] px-2.5 py-1 rounded-full">
+            <span className="text-[13px] font-extrabold bg-[var(--h-e4f3ff)] text-[var(--h-253358)] px-2.5 py-1 rounded-full">
               {words} cuvinte
             </span>
           </div>
-          <h2 className="text-[20px] font-extrabold text-[#253358] m-0 mb-2">{text.title}</h2>
-          <ul className="font-body text-[13.5px] text-[#4a5a82] leading-relaxed m-0 mb-3 pl-5 space-y-1">
+          <h2 className="text-[20px] font-extrabold text-[var(--h-253358)] m-0 mb-2">{text.title}</h2>
+          <ul className="font-body text-[13.5px] text-[var(--h-4a5a82)] leading-relaxed m-0 mb-3 pl-5 space-y-1">
             <li>
               Citește textul <b>atent și în ritmul tău</b> — cronometrul pornește când apeși
               butonul verde.
@@ -260,7 +264,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
             <button
               type="button"
               onClick={startReading}
-              className="toy-btn rounded-2xl bg-[#26cc6b] text-white font-extrabold px-5 h-12 shadow-[0_4px_0_#1d9c53] text-[15px] flex items-center gap-2"
+              className="toy-btn rounded-2xl bg-[var(--h-26cc6b)] text-white font-extrabold px-5 h-12 shadow-[0_4px_0_var(--h-1d9c53)] text-[15px] flex items-center gap-2"
             >
               <Clock className="w-5 h-5" />
               Pornește cronometrul
@@ -268,7 +272,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
             <button
               type="button"
               onClick={anotherText}
-              className="toy-btn rounded-2xl bg-white text-[#253358] font-extrabold px-4 h-12 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-[14px] flex items-center gap-2"
+              className="toy-btn rounded-2xl bg-card text-[var(--h-253358)] font-extrabold px-4 h-12 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[14px] flex items-center gap-2"
             >
               <RefreshCw className="w-4 h-4" />
               Alt text
@@ -276,7 +280,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
             <button
               type="button"
               onClick={changeLevel}
-              className="toy-btn rounded-2xl bg-white text-[#253358] font-extrabold px-4 h-12 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-[14px] flex items-center gap-2"
+              className="toy-btn rounded-2xl bg-card text-[var(--h-253358)] font-extrabold px-4 h-12 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[14px] flex items-center gap-2"
             >
               Schimbă nivelul
             </button>
@@ -287,7 +291,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
       {/* ————— CITIRE ————— */}
       {stage === 'citire' && level && text && (
         <section>
-          <div className="flex items-center justify-between gap-2 bg-[#253358] text-white rounded-2xl px-4 py-2.5 mb-3 shadow-[0_4px_0_#16223d]">
+          <div className="flex items-center justify-between gap-2 bg-[var(--h-253358)] text-white rounded-2xl px-4 py-2.5 mb-3 shadow-[0_4px_0_var(--h-16223d)]">
             <span className="text-[13px] font-extrabold">
               {level.emoji} Nivelul {level.n} · {text.title}
             </span>
@@ -296,15 +300,15 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
               {formatClock(liveMs)}
             </span>
           </div>
-          <div className="bg-white/95 rounded-[22px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-3">
-            <p className="font-body text-[16px] sm:text-[17px] leading-[1.8] text-[#253358] m-0 whitespace-pre-wrap">
+          <div className="bg-card/95 rounded-[22px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-3">
+            <p className="font-body text-[16px] sm:text-[17px] leading-[1.8] text-[var(--h-253358)] m-0 whitespace-pre-wrap">
               {text.text}
             </p>
           </div>
           <button
             type="button"
             onClick={finishReading}
-            className="toy-btn w-full rounded-2xl bg-[#26cc6b] text-white font-extrabold h-14 shadow-[0_4px_0_#1d9c53] text-[17px] flex items-center justify-center gap-2"
+            className="toy-btn w-full rounded-2xl bg-[var(--h-26cc6b)] text-white font-extrabold h-14 shadow-[0_4px_0_var(--h-1d9c53)] text-[17px] flex items-center justify-center gap-2"
           >
             <Check className="w-6 h-6" />
             Am terminat de citit!
@@ -316,25 +320,25 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
       {stage === 'intrebari' && text && question && (
         <section>
           <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="text-[13px] font-extrabold text-[#253358]">
+            <span className="text-[13px] font-extrabold text-[var(--h-253358)]">
               Întrebarea {qIndex + 1} din {text.questions.length}
             </span>
-            <span className="flex items-center gap-1 text-[13px] font-extrabold text-[#4a5a82]">
-              <Check className="w-4 h-4 text-[#26cc6b]" />
+            <span className="flex items-center gap-1 text-[13px] font-extrabold text-[var(--h-4a5a82)]">
+              <Check className="w-4 h-4 text-[var(--h-26cc6b)]" />
               {correctCount} corecte
             </span>
           </div>
-          <div className="h-2.5 rounded-full bg-[#eaf4fd] overflow-hidden border border-[#cfe8f8] mb-3">
+          <div className="h-2.5 rounded-full bg-[var(--h-eaf4fd)] overflow-hidden border border-[var(--h-cfe8f8)] mb-3">
             <div
               className="h-full rounded-full transition-all duration-300"
               style={{
                 width: `${((qIndex + (chosen !== null ? 1 : 0)) / text.questions.length) * 100}%`,
-                background: 'linear-gradient(90deg,#26cc6b,#ffd43b,#e23b48)',
+                background: 'linear-gradient(90deg,var(--h-26cc6b),var(--h-ffd43b),var(--h-e23b48))',
               }}
             />
           </div>
-          <div className="bg-white/95 rounded-[22px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-3">
-            <h2 className="text-[17px] font-extrabold text-[#253358] m-0 mb-3 leading-snug">
+          <div className="bg-card/95 rounded-[22px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-3">
+            <h2 className="text-[17px] font-extrabold text-[var(--h-253358)] m-0 mb-3 leading-snug">
               {question.q}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -342,17 +346,17 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
                 const isCorrect = idx === question.answer;
                 const isChosen = idx === chosen;
                 let cls =
-                  'toy-btn text-left bg-white border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-[#253358] font-bold text-[14.5px] px-3.5 py-3 rounded-2xl';
+                  'toy-btn text-left bg-card border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[var(--h-253358)] font-bold text-[14.5px] px-3.5 py-3 rounded-2xl';
                 if (chosen !== null) {
                   if (isCorrect) {
                     cls =
-                      'text-left bg-[#e6fced] border-2 border-[#26cc6b] shadow-[0_3px_0_#1d9c53] text-[#166534] font-bold text-[14.5px] px-3.5 py-3 rounded-2xl';
+                      'text-left bg-[var(--h-e6fced)] border-2 border-[var(--h-26cc6b)] shadow-[0_3px_0_var(--h-1d9c53)] text-[var(--h-166534)] font-bold text-[14.5px] px-3.5 py-3 rounded-2xl';
                   } else if (isChosen) {
                     cls =
-                      'text-left bg-[#ffe3e6] border-2 border-[#e23b48] shadow-[0_3px_0_#b32733] text-[#b32733] font-bold text-[14.5px] px-3.5 py-3 rounded-2xl';
+                      'text-left bg-[var(--h-ffe3e6)] border-2 border-[var(--h-e23b48)] shadow-[0_3px_0_var(--h-b32733)] text-[var(--h-b32733)] font-bold text-[14.5px] px-3.5 py-3 rounded-2xl';
                   } else {
                     cls =
-                      'text-left bg-white border-2 border-[#e2e8f0] text-[#93a3c4] font-bold text-[14.5px] px-3.5 py-3 rounded-2xl opacity-70';
+                      'text-left bg-card border-2 border-[var(--h-e2e8f0)] text-[var(--h-93a3c4)] font-bold text-[14.5px] px-3.5 py-3 rounded-2xl opacity-70';
                   }
                 }
                 return (
@@ -364,15 +368,15 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
                     className={cls}
                   >
                     <span className="inline-flex items-start gap-2">
-                      <span className="shrink-0 w-6 h-6 rounded-full bg-[#e4f3ff] text-[#253358] font-extrabold text-[12px] flex items-center justify-center mt-0.5">
+                      <span className="shrink-0 w-6 h-6 rounded-full bg-[var(--h-e4f3ff)] text-[var(--h-253358)] font-extrabold text-[12px] flex items-center justify-center mt-0.5">
                         {'ABCD'[idx]}
                       </span>
                       <span className="min-w-0">{opt}</span>
                       {chosen !== null && isCorrect && (
-                        <Check className="w-5 h-5 text-[#26cc6b] shrink-0 ml-auto" />
+                        <Check className="w-5 h-5 text-[var(--h-26cc6b)] shrink-0 ml-auto" />
                       )}
                       {chosen !== null && isChosen && !isCorrect && (
-                        <X className="w-5 h-5 text-[#e23b48] shrink-0 ml-auto" />
+                        <X className="w-5 h-5 text-[var(--h-e23b48)] shrink-0 ml-auto" />
                       )}
                     </span>
                   </button>
@@ -384,7 +388,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
             <button
               type="button"
               onClick={advanceQuestion}
-              className="toy-btn w-full rounded-2xl bg-[#253358] text-white font-extrabold h-13 py-3 shadow-[0_4px_0_#16223d] text-[16px]"
+              className="toy-btn w-full rounded-2xl bg-[var(--h-253358)] text-white font-extrabold h-13 py-3 shadow-[0_4px_0_var(--h-16223d)] text-[16px]"
             >
               {qIndex + 1 < text.questions.length ? 'Mai departe →' : 'Vezi rezultatul 🏁'}
             </button>
@@ -398,89 +402,89 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
           <div
             className="rounded-[26px] p-5 mb-3.5 border-2 text-center"
             style={{
-              background: `linear-gradient(160deg, ${level.color}, #ffffff)`,
+              background: `linear-gradient(160deg, ${level.color}, var(--h-ffffff))`,
               borderColor: level.lip,
               boxShadow: `0 6px 0 ${level.lip}`,
             }}
           >
-            <div className="text-[13px] font-extrabold text-[#253358] mb-1">
+            <div className="text-[13px] font-extrabold text-[var(--h-253358)] mb-1">
               {level.emoji} Nivelul {level.n} · {text.title}
             </div>
-            <div className="text-[52px] leading-none font-extrabold text-[#253358] tabular-nums">
+            <div className="text-[52px] leading-none font-extrabold text-[var(--h-253358)] tabular-nums">
               {result.speed}
             </div>
-            <div className="text-[16px] font-extrabold text-[#253358] mt-1">
+            <div className="text-[16px] font-extrabold text-[var(--h-253358)] mt-1">
               cuvinte pe minut
             </div>
             {isRecord && (
-              <div className="mt-2 inline-flex items-center gap-1.5 bg-[#fff4c2] border border-[#f5cf5b] text-[#7a5200] text-[12.5px] font-extrabold px-3 py-1 rounded-full">
+              <div className="mt-2 inline-flex items-center gap-1.5 bg-[var(--h-fff4c2)] border border-[var(--h-f5cf5b)] text-[var(--h-7a5200)] text-[12.5px] font-extrabold px-3 py-1 rounded-full">
                 ⭐ Record personal nou!
               </div>
             )}
-            <p className="font-body text-[13.5px] text-[#253358]/85 leading-snug mt-2 mb-0">
+            <p className="font-body text-[13.5px] text-[var(--h-253358)]/85 leading-snug mt-2 mb-0">
               {speedMessage(result.speed)}
             </p>
           </div>
 
-          <div className="bg-white/95 rounded-[22px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-3.5">
-            <h3 className="text-[15px] font-extrabold text-[#253358] m-0 mb-2.5">
+          <div className="bg-card/95 rounded-[22px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-3.5">
+            <h3 className="text-[15px] font-extrabold text-[var(--h-253358)] m-0 mb-2.5">
               Cum am calculat viteza
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
-              <div className="bg-[#e4f3ff] rounded-2xl px-3 py-2.5 text-center">
-                <div className="text-[11px] font-extrabold text-[#4a5a82] uppercase tracking-wide">
+              <div className="bg-[var(--h-e4f3ff)] rounded-2xl px-3 py-2.5 text-center">
+                <div className="text-[11px] font-extrabold text-[var(--h-4a5a82)] uppercase tracking-wide">
                   Q · cuvinte
                 </div>
-                <div className="text-[22px] font-extrabold text-[#253358] tabular-nums">
+                <div className="text-[22px] font-extrabold text-[var(--h-253358)] tabular-nums">
                   {result.words}
                 </div>
               </div>
-              <div className="bg-[#e4f3ff] rounded-2xl px-3 py-2.5 text-center">
-                <div className="text-[11px] font-extrabold text-[#4a5a82] uppercase tracking-wide">
+              <div className="bg-[var(--h-e4f3ff)] rounded-2xl px-3 py-2.5 text-center">
+                <div className="text-[11px] font-extrabold text-[var(--h-4a5a82)] uppercase tracking-wide">
                   T · timp
                 </div>
-                <div className="text-[22px] font-extrabold text-[#253358] tabular-nums">
+                <div className="text-[22px] font-extrabold text-[var(--h-253358)] tabular-nums">
                   {formatMinutes(result.minutes)}
                 </div>
-                <div className="text-[10.5px] font-bold text-[#4a5a82]">
+                <div className="text-[10.5px] font-bold text-[var(--h-4a5a82)]">
                   {formatDuration(result.elapsedMs)} (min)
                 </div>
               </div>
-              <div className="bg-[#e4f3ff] rounded-2xl px-3 py-2.5 text-center">
-                <div className="text-[11px] font-extrabold text-[#4a5a82] uppercase tracking-wide">
+              <div className="bg-[var(--h-e4f3ff)] rounded-2xl px-3 py-2.5 text-center">
+                <div className="text-[11px] font-extrabold text-[var(--h-4a5a82)] uppercase tracking-wide">
                   K · înțelegere
                 </div>
-                <div className="text-[22px] font-extrabold text-[#253358] tabular-nums">
+                <div className="text-[22px] font-extrabold text-[var(--h-253358)] tabular-nums">
                   {formatK(result.k)}
                 </div>
-                <div className="text-[10.5px] font-bold text-[#4a5a82]">
+                <div className="text-[10.5px] font-bold text-[var(--h-4a5a82)]">
                   {result.correct}/10 corecte
                 </div>
               </div>
-              <div className="bg-[#fff4c2] rounded-2xl px-3 py-2.5 text-center">
-                <div className="text-[11px] font-extrabold text-[#7a5200] uppercase tracking-wide">
+              <div className="bg-[var(--h-fff4c2)] rounded-2xl px-3 py-2.5 text-center">
+                <div className="text-[11px] font-extrabold text-[var(--h-7a5200)] uppercase tracking-wide">
                   v · viteza
                 </div>
-                <div className="text-[22px] font-extrabold text-[#7a5200] tabular-nums">
+                <div className="text-[22px] font-extrabold text-[var(--h-7a5200)] tabular-nums">
                   {result.speed}
                 </div>
-                <div className="text-[10.5px] font-bold text-[#7a5200]">cuv/min</div>
+                <div className="text-[10.5px] font-bold text-[var(--h-7a5200)]">cuv/min</div>
               </div>
             </div>
-            <div className="bg-[#f3f8ff] rounded-2xl px-3.5 py-2.5 text-center font-body text-[13px] text-[#253358]">
+            <div className="bg-[var(--h-f3f8ff)] rounded-2xl px-3.5 py-2.5 text-center font-body text-[13px] text-[var(--h-253358)]">
               <b>v</b> = (Q / T) × K = ({result.words} / {formatMinutes(result.minutes)}) ×{' '}
               {formatK(result.k)} = <b>{result.speed} cuvinte/min</b>
-              <div className="text-[11.5px] text-[#4a5a82] mt-0.5">
+              <div className="text-[11.5px] text-[var(--h-4a5a82)] mt-0.5">
                 viteza fără corecție: {result.rawSpeed} cuvinte/min
               </div>
             </div>
           </div>
 
-          <div className="bg-[#e6fced] rounded-[22px] p-3.5 border-2 border-[#65d191] shadow-[0_4px_0_#46bc70] mb-3.5">
-            <p className="font-body text-[12.5px] text-[#166534] leading-snug m-0">
+          <div className="bg-[var(--h-e6fced)] rounded-[22px] p-3.5 border-2 border-[var(--h-65d191)] shadow-[0_4px_0_var(--h-46bc70)] mb-3.5">
+            <p className="font-body text-[12.5px] text-[var(--h-166534)] leading-snug m-0">
               💡 {TIP_1}
             </p>
-            <p className="font-body text-[12.5px] text-[#166534] leading-snug m-0 mt-1.5">
+            <p className="font-body text-[12.5px] text-[var(--h-166534)] leading-snug m-0 mt-1.5">
               🌟 {TIP_2}
             </p>
           </div>
@@ -489,7 +493,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
             <button
               type="button"
               onClick={anotherText}
-              className="toy-btn flex-1 min-w-[160px] rounded-2xl bg-[#26cc6b] text-white font-extrabold h-12 shadow-[0_4px_0_#1d9c53] text-[15px] flex items-center justify-center gap-2"
+              className="toy-btn flex-1 min-w-[160px] rounded-2xl bg-[var(--h-26cc6b)] text-white font-extrabold h-12 shadow-[0_4px_0_var(--h-1d9c53)] text-[15px] flex items-center justify-center gap-2"
             >
               <RefreshCw className="w-5 h-5" />
               Alt text, același nivel
@@ -497,7 +501,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
             <button
               type="button"
               onClick={changeLevel}
-              className="toy-btn flex-1 min-w-[160px] rounded-2xl bg-white text-[#253358] font-extrabold h-12 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-[15px] flex items-center justify-center gap-2"
+              className="toy-btn flex-1 min-w-[160px] rounded-2xl bg-card text-[var(--h-253358)] font-extrabold h-12 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[15px] flex items-center justify-center gap-2"
             >
               Schimbă nivelul
             </button>
@@ -507,7 +511,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
                 sfx.tap();
                 onBack();
               }}
-              className="toy-btn flex-1 min-w-[160px] rounded-2xl bg-white text-[#253358] font-extrabold h-12 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-[15px] flex items-center justify-center gap-2"
+              className="toy-btn flex-1 min-w-[160px] rounded-2xl bg-card text-[var(--h-253358)] font-extrabold h-12 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[15px] flex items-center justify-center gap-2"
             >
               <Home className="w-5 h-5" />
               Acasă

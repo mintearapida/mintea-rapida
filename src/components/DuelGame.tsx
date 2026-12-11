@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Bot, Swords } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 import { nums, rnd } from '../lib/constants';
 import { net, sb } from '../lib/supabase';
 import { sfx } from '../lib/sound';
@@ -556,31 +557,31 @@ export const DuelGame: React.FC<DuelGameProps> = ({
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="text-2xl font-extrabold text-[#253358] m-0">⚔️ Duelul minții</h1>
-          <span className="w-11" />
+          <h1 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">⚔️ Duelul minții</h1>
+          <ThemeToggle />
         </header>
 
-        <div className="bg-white/95 rounded-3xl p-5 border-2 border-[#bfe2f5] shadow-[0_6px_0_#8ec5e8] mb-4">
+        <div className="bg-card/95 rounded-3xl p-5 border-2 border-[var(--h-bfe2f5)] shadow-[0_6px_0_var(--h-8ec5e8)] mb-4">
           <div className="flex justify-center mb-3">
-            <span className="w-16 h-16 rounded-2xl bg-[#ffe470] border-2 border-[#dfb930] flex items-center justify-center shadow-[0_4px_0_#dfb930]">
-              <Swords className="w-9 h-9 text-[#253358]" />
+            <span className="w-16 h-16 rounded-2xl bg-[var(--h-ffe470)] border-2 border-[var(--h-dfb930)] flex items-center justify-center shadow-[0_4px_0_var(--h-dfb930)]">
+              <Swords className="w-9 h-9 text-[var(--h-253358)]" />
             </span>
           </div>
-          <h2 className="text-center text-xl font-extrabold text-[#e23b48] mb-2">
+          <h2 className="text-center text-xl font-extrabold text-[var(--h-e23b48)] mb-2">
             Față în față, în timp real!
           </h2>
-          <p className="font-body text-[14.5px] text-[#433769] leading-relaxed text-center mb-4">
+          <p className="font-body text-[14.5px] text-[var(--h-433769)] leading-relaxed text-center mb-4">
             Doi jucători primesc aceleași <b>10 calcule</b>. <b>Primul care răspunde corect</b> ia
             punctul. Dacă greșești, aștepți următorul calcul. Ai 12 secunde per calcul.
           </p>
-          <div className="grid grid-cols-3 gap-2 text-center text-xs font-bold text-[#253358]">
-            <div className="bg-[#fff4d6] rounded-xl p-2.5 border border-[#cfe8f8]">
+          <div className="grid grid-cols-3 gap-2 text-center text-xs font-bold text-[var(--h-253358)]">
+            <div className="bg-[var(--h-fff4d6)] rounded-xl p-2.5 border border-[var(--h-cfe8f8)]">
               <div className="text-lg">🔟</div>10 calcule
             </div>
-            <div className="bg-[#ffe8f2] rounded-xl p-2.5 border border-[#ffc9de]">
+            <div className="bg-[var(--h-ffe8f2)] rounded-xl p-2.5 border border-[var(--h-ffc9de)]">
               <div className="text-lg">⏱️</div>12s / rundă
             </div>
-            <div className="bg-[#e3f4ff] rounded-xl p-2.5 border border-[#b8e0fa]">
+            <div className="bg-[var(--h-e3f4ff)] rounded-xl p-2.5 border border-[var(--h-b8e0fa)]">
               <div className="text-lg">⚡</div>Cel mai rapid
             </div>
           </div>
@@ -591,13 +592,13 @@ export const DuelGame: React.FC<DuelGameProps> = ({
         </button>
 
         {/* Local Practice vs Robot */}
-        <div className="bg-white/90 rounded-3xl p-4 border-2 border-[#bfe2f5] shadow-[0_4px_0_#8ec5e8]">
+        <div className="bg-card/90 rounded-3xl p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_4px_0_var(--h-8ec5e8)]">
           <div className="flex items-center justify-between mb-2.5">
-            <span className="font-extrabold text-sm text-[#253358] flex items-center gap-1.5">
-              <Bot className="w-4 h-4 text-[#19a352]" />
+            <span className="font-extrabold text-sm text-[var(--h-253358)] flex items-center gap-1.5">
+              <Bot className="w-4 h-4 text-[var(--h-19a352)]" />
               Antrenament vs Robot
             </span>
-            <span className="text-[11px] font-bold bg-[#dcfce7] text-[#145e32] px-2 py-0.5 rounded-full">
+            <span className="text-[11px] font-bold bg-[var(--h-dcfce7)] text-[var(--h-145e32)] px-2 py-0.5 rounded-full">
               fără așteptare
             </span>
           </div>
@@ -612,8 +613,8 @@ export const DuelGame: React.FC<DuelGameProps> = ({
                 }}
                 className={`toy-btn rounded-xl py-2 px-1 text-center border-2 text-xs font-extrabold ${
                   botSpeed === sp.id
-                    ? 'bg-[#83eba6] border-[#46bc70] text-[#144728] shadow-[0_3px_0_#46bc70]'
-                    : 'bg-[#f6fbff] border-[#bfe2f5] text-[#4a5a82] shadow-[0_2px_0_#8ec5e8]'
+                    ? 'bg-[var(--h-83eba6)] border-[var(--h-46bc70)] text-[var(--h-144728)] shadow-[0_3px_0_var(--h-46bc70)]'
+                    : 'bg-[var(--h-f6fbff)] border-[var(--h-bfe2f5)] text-[var(--h-4a5a82)] shadow-[0_2px_0_var(--h-8ec5e8)]'
                 }`}
               >
                 <span className="text-base block leading-none mb-0.5">{sp.e}</span>
@@ -645,14 +646,14 @@ export const DuelGame: React.FC<DuelGameProps> = ({
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="text-xl font-extrabold text-[#253358] m-0">⚔️ Duelul minții</h1>
-          <span className="w-11" />
+          <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">⚔️ Duelul minții</h1>
+          <ThemeToggle />
         </header>
 
-        <div className="bg-white/95 rounded-3xl p-7 text-center border-2 border-[#bfe2f5] shadow-[0_6px_0_#8ec5e8] mt-4">
+        <div className="bg-card/95 rounded-3xl p-7 text-center border-2 border-[var(--h-bfe2f5)] shadow-[0_6px_0_var(--h-8ec5e8)] mt-4">
           <div className="text-6xl mb-3 anim-float inline-block">🔎</div>
-          <h2 className="text-2xl font-extrabold text-[#e23b48] mb-2">Se caută un adversar…</h2>
-          <p className="font-body text-sm text-[#4a5a82] leading-relaxed mb-5">
+          <h2 className="text-2xl font-extrabold text-[var(--h-e23b48)] mb-2">Se caută un adversar…</h2>
+          <p className="font-body text-sm text-[var(--h-4a5a82)] leading-relaxed mb-5">
             Aștepți până se conectează alt jucător. Dacă este deja cineva în așteptare, duelul
             începe automat.
           </p>
@@ -695,28 +696,28 @@ export const DuelGame: React.FC<DuelGameProps> = ({
         </button>
 
         {/* Live VS Scoreboard */}
-        <div className="flex-1 flex items-center justify-center gap-2 bg-white rounded-2xl px-3 py-1.5 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] min-w-0">
-          <span className="text-xs font-extrabold text-[#253358] truncate max-w-[90px]">
+        <div className="flex-1 flex items-center justify-center gap-2 bg-card rounded-2xl px-3 py-1.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] min-w-0">
+          <span className="text-xs font-extrabold text-[var(--h-253358)] truncate max-w-[90px]">
             {myName}
           </span>
-          <span className="bg-[#ffe470] text-[#253358] font-extrabold text-base px-2.5 py-0.5 rounded-xl shrink-0">
+          <span className="bg-[var(--h-ffe470)] text-[var(--h-253358)] font-extrabold text-base px-2.5 py-0.5 rounded-xl shrink-0">
             {viewData.s_me} : {viewData.s_opp}
           </span>
-          <span className="text-xs font-extrabold text-[#5b6a91] truncate max-w-[110px]">
+          <span className="text-xs font-extrabold text-[var(--h-5b6a91)] truncate max-w-[110px]">
             {viewData.opp_name || '?'}
           </span>
         </div>
       </header>
 
       {isFinished ? (
-        <div className="bg-white/95 rounded-3xl p-7 text-center border-2 border-[#bfe2f5] shadow-[0_6px_0_#8ec5e8] mt-4">
+        <div className="bg-card/95 rounded-3xl p-7 text-center border-2 border-[var(--h-bfe2f5)] shadow-[0_6px_0_var(--h-8ec5e8)] mt-4">
           <div className="text-7xl anim-big-pop inline-block mb-2">
             {viewData.result === 'me' ? '🏆' : viewData.result === 'draw' ? '🤝' : '😔'}
           </div>
-          <h2 className="text-5xl font-extrabold text-[#e23b48] my-1">
+          <h2 className="text-5xl font-extrabold text-[var(--h-e23b48)] my-1">
             {viewData.s_me} : {viewData.s_opp}
           </h2>
-          <p className="text-lg font-extrabold text-[#253358] mb-5">
+          <p className="text-lg font-extrabold text-[var(--h-253358)] mb-5">
             {viewData.result === 'me'
               ? viewData.reason === 'forfeit'
                 ? 'Adversarul a renunțat. Ai câștigat!'
@@ -750,40 +751,40 @@ export const DuelGame: React.FC<DuelGameProps> = ({
           </div>
         </div>
       ) : isCountdown ? (
-        <div className="bg-white/95 rounded-3xl p-9 text-center border-2 border-[#bfe2f5] shadow-[0_6px_0_#8ec5e8] mt-4">
-          <p className="font-bold text-[#5b6a91] text-base mb-1">Pregătește-te!</p>
+        <div className="bg-card/95 rounded-3xl p-9 text-center border-2 border-[var(--h-bfe2f5)] shadow-[0_6px_0_var(--h-8ec5e8)] mt-4">
+          <p className="font-bold text-[var(--h-5b6a91)] text-base mb-1">Pregătește-te!</p>
           <div
             key={Math.ceil(startRemain / 1000)}
-            className="text-8xl font-extrabold text-[#e23b48] my-3 anim-big-pop"
+            className="text-8xl font-extrabold text-[var(--h-e23b48)] my-3 anim-big-pop"
           >
             {Math.max(1, Math.ceil(startRemain / 1000))}
           </div>
-          <p className="font-body text-sm text-[#5b6a91]">
+          <p className="font-body text-sm text-[var(--h-5b6a91)]">
             Primul care răspunde corect ia punctul.
           </p>
         </div>
       ) : (
         viewData.q && (
           <div>
-            <div className="flex items-center justify-between text-xs font-extrabold text-[#5b6a91] px-1 mb-1.5">
+            <div className="flex items-center justify-between text-xs font-extrabold text-[var(--h-5b6a91)] px-1 mb-1.5">
               <span>
                 Calculul {viewData.cur + 1} din {viewData.total}
               </span>
               <span>{Math.ceil(leftMs / 1000)} s</span>
             </div>
 
-            <div className="h-3.5 bg-white rounded-full border-2 border-[#bfe2f5] overflow-hidden mb-5">
+            <div className="h-3.5 bg-card rounded-full border-2 border-[var(--h-bfe2f5)] overflow-hidden mb-5">
               <div
                 className="h-full transition-[width] duration-75"
                 style={{
                   width: `${barPct}%`,
-                  background: 'linear-gradient(90deg,#26cc6b,#ffd43b,#e23b48)',
+                  background: 'linear-gradient(90deg,var(--h-26cc6b),var(--h-ffd43b),var(--h-e23b48))',
                 }}
               />
             </div>
 
-            <div className="bg-white/95 rounded-3xl py-8 px-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] text-center mb-4">
-              <div className="text-4xl sm:text-5xl font-extrabold text-[#253358] tracking-tight">
+            <div className="bg-card/95 rounded-3xl py-8 px-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] text-center mb-4">
+              <div className="text-4xl sm:text-5xl font-extrabold text-[var(--h-253358)] tracking-tight">
                 {viewData.q.t} = ?
               </div>
             </div>
@@ -829,7 +830,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
                   : '';
                 if (!msg) return null;
                 return (
-                  <p className="text-center font-extrabold text-sm sm:text-base text-[#253358] bg-white/90 px-4 py-1.5 rounded-full border border-[#bfe2f5] shadow-sm">
+                  <p className="text-center font-extrabold text-sm sm:text-base text-[var(--h-253358)] bg-card/90 px-4 py-1.5 rounded-full border border-[var(--h-bfe2f5)] shadow-sm">
                     {msg}
                   </p>
                 );
@@ -840,13 +841,13 @@ export const DuelGame: React.FC<DuelGameProps> = ({
       )}
 
       {showLeave && (
-        <div className="fixed inset-0 bg-[#1a1033]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50">
-          <div className="bg-white rounded-3xl p-5 w-full max-w-[340px] text-center border-2 border-[#bfe2f5] shadow-2xl anim-fade-up">
-            <h3 className="text-xl font-extrabold text-[#253358] mb-3">Ce vrei să faci?</h3>
+        <div className="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50">
+          <div className="bg-card rounded-3xl p-5 w-full max-w-[340px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up">
+            <h3 className="text-xl font-extrabold text-[var(--h-253358)] mb-3">Ce vrei să faci?</h3>
             <div className="space-y-2.5">
               <button
                 type="button"
-                className="toy-btn toy-sec w-full text-[#c92a38]"
+                className="toy-btn toy-sec w-full text-[var(--h-c92a38)]"
                 onClick={handleForfeit}
               >
                 🏳️ Ieși și pierzi
