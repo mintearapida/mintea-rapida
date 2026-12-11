@@ -48,7 +48,22 @@ await page.goto('file:///home/user/mintea-rapida/dist/index.html', {waitUntil:'d
 await sleep(1800);
 
 if (stage === 'grp') { await clickText('Jocuri cu cifre'); await sleep(700); }
-if (stage === 'readtest') { await clickText('Test de viteză de citire'); await sleep(700); }
+if (['readtest', 'citire', 'intrebare', 'feedback'].includes(stage)) { await clickText('Test de viteză de citire'); await sleep(700); }
+if (['citire', 'intrebare', 'feedback'].includes(stage)) {
+  await clickText('Începător'); await sleep(500);
+  await clickText('Pornește cronometrul'); await sleep(1000);
+  await page.evaluate(() => { const w = window; w.__f = Date.now() + 41000; Date.now = () => w.__f; });
+}
+if (['intrebare', 'feedback'].includes(stage)) { await clickText('Am terminat de citit'); await sleep(500); }
+if (stage === 'feedback') {
+  const ok = await page.evaluate(() => {
+    const el = [...document.querySelectorAll('button')].find((b) => b.className.includes('text-left') && !b.disabled);
+    if (el) { el.click(); return true; }
+    return false;
+  });
+  if (!ok) throw new Error('opțiune negăsită');
+  await sleep(400);
+}
 
 const out = `video/qa-theme-${theme}-${stage}.png`;
 await page.screenshot({path: out});

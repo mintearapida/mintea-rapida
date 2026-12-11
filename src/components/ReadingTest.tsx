@@ -291,7 +291,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
       {/* ————— CITIRE ————— */}
       {stage === 'citire' && level && text && (
         <section>
-          <div className="flex items-center justify-between gap-2 bg-[var(--h-253358)] text-white rounded-2xl px-4 py-2.5 mb-3 shadow-[0_4px_0_var(--h-16223d)]">
+          <div className="flex items-center justify-between gap-2 bg-deep text-white rounded-2xl px-4 py-2.5 mb-3 shadow-[0_4px_0_var(--deep-lip)]">
             <span className="text-[13px] font-extrabold">
               {level.emoji} Nivelul {level.n} · {text.title}
             </span>
@@ -388,7 +388,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
             <button
               type="button"
               onClick={advanceQuestion}
-              className="toy-btn w-full rounded-2xl bg-[var(--h-253358)] text-white font-extrabold h-13 py-3 shadow-[0_4px_0_var(--h-16223d)] text-[16px]"
+              className="toy-btn w-full rounded-2xl bg-deep text-white font-extrabold h-13 py-3 shadow-[0_4px_0_var(--deep-lip)] text-[16px]"
             >
               {qIndex + 1 < text.questions.length ? 'Mai departe →' : 'Vezi rezultatul 🏁'}
             </button>
