@@ -61,6 +61,7 @@ import { BoardGames } from './components/BoardGames';
 import { DuelGame } from './components/DuelGame';
 import { LeaderboardView, type UserProfile } from './components/LeaderboardView';
 import { ProgressView } from './components/ProgressView';
+import { ReadingTest } from './components/ReadingTest';
 import { FooterLinks, ReportPage, TermsPage } from './components/LegalPages';
 
 type ViewName =
@@ -77,7 +78,8 @@ type ViewName =
   | 'report'
   | 'chess'
   | 'dame'
-  | 'duel';
+  | 'duel'
+  | 'readtest';
 
 interface ResultState {
   game: GameDef;
@@ -811,6 +813,29 @@ export function App() {
               )}
             </section>
 
+            {/* Test de viteză de citire */}
+            <button
+              type="button"
+              onClick={() => {
+                sfx.tap();
+                setView('readtest');
+              }}
+              className="toy-btn w-full flex items-center gap-3 text-left bg-white/95 rounded-[22px] p-3.5 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-3.5"
+            >
+              <span className="text-[34px] leading-none shrink-0">📖</span>
+              <span className="min-w-0 flex-1">
+                <b className="block text-[16px] font-extrabold text-[#253358] leading-tight">
+                  Test de viteză de citire
+                </b>
+                <small className="block font-body text-[12px] text-[#4a5a82] leading-snug">
+                  Află cât de repede citești · 6 nivele · 90 de texte cu întrebări
+                </small>
+              </span>
+              <span className="text-[11px] font-extrabold bg-[#e23b48] text-white px-2.5 py-1 rounded-full shrink-0">
+                Nou
+              </span>
+            </button>
+
             {/* Compact Daily Challenge Card */}
             {featuredMission && (
               <section
@@ -1530,6 +1555,9 @@ export function App() {
             onBack={() => setView('home')}
           />
         )}
+
+        {/* ==================== TEST DE VITEZĂ DE CITIRE ==================== */}
+        {view === 'readtest' && <ReadingTest onBack={() => setView('home')} />}
 
         {/* ==================== LOGIN ==================== */}
         {view === 'login' && (
