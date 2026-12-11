@@ -1,0 +1,1607 @@
+[
+  {
+    "id": "L2-01",
+    "title": "Călătoria unei picături de apă",
+    "text": "Într-o dimineață de vară, o picătură mică de apă stătea pe o frunză de nufăr, într-un lac liniștit. O cheamă Alina, iar visul ei cel mare este să vadă marea. Soarele a început să strălucească tot mai tare și picătura a simțit că devine ușoară. S-a ridicat încet în aer, transformându-se în vapori, și a urcat până la nori. Sus, era frig și s-a întâlnit cu alte mii de picături. Împreună au format un nor greu și întunecat. Când norul nu a mai putut să le țină, a început ploaia. Alina a căzut pe un munte, într-un izvor rece. Izvorul s-a vărsat într-un pârâu, pârâul într-un râu, iar râul a curs voinicește până la mare. Alina era fericită: visul ei se împlinise! La mal, valurile o legănau ușor. Stând între milioane de alte picături, a înțeles un lucru important: apa nu pierde niciodată, ci doar călătorește. Peste ani, ea se va ridica din nou la cer și va reîncepe drumul. Așa funcționează circuitul apei în natură, unul dintre cele mai frumoase drumuri din lume, pe care îl poate face orice picătură curajoasă.",
+    "questions": [
+      {
+        "q": "Cum o cheamă pe picătură?",
+        "options": [
+          "Alina",
+          "Lia",
+          "Maria",
+          "Ana"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Unde stătea picătura la început?",
+        "options": [
+          "Într-un nor",
+          "Pe o frunză de nufăr",
+          "Pe o piatră",
+          "Într-un pahar"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Care era visul picăturii?",
+        "options": [
+          "Să zboare",
+          "Să vadă marea",
+          "Să cadă pe munte",
+          "Să devină gheață"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum s-a ridicat picătura în aer?",
+        "options": [
+          "Cu aripi",
+          "Transformându-se în vapori",
+          "Cu o scară",
+          "Cu un balon"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce s-a întâmplat cu picăturile sus, în nori?",
+        "options": [
+          "Au dispărut",
+          "S-au făcut foc",
+          "Au format un nor greu",
+          "S-au evaporat"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Unde a căzut Alina când a plouat?",
+        "options": [
+          "Pe un munte, într-un izvor",
+          "Într-o fântână",
+          "Pe acoperiș",
+          "În mare"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "În ce s-a vărsat izvorul?",
+        "options": [
+          "Într-un lac",
+          "Într-un pârâu",
+          "Într-un nor",
+          "Într-un copac"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum s-a numit drumul apei?",
+        "options": [
+          "Calea lactee",
+          "Drumul soarelui",
+          "Circuitul apei în natură",
+          "Poteca vântului"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce a înțeles Alina la final?",
+        "options": [
+          "Că apa pierde mereu",
+          "Că marea e mică",
+          "Că apa doar călătorește",
+          "Că norii sunt goi"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum era Alina când a ajuns la mare?",
+        "options": [
+          "Obosită rău",
+          "Speriată",
+          "Tristă",
+          "Fericită"
+        ],
+        "answer": 3
+      }
+    ]
+  },
+  {
+    "id": "L2-02",
+    "title": "Vulpea hoață",
+    "text": "Într-o pădure de la marginea satului trăia o vulpe roșcată, pe nume Veta. Veta era isteață, dar avea un obicei prost: fura găini de la oameni. Într-o noapte, s-a strecurat într-o curte și a luat o găină grasă. Pe drumul spre casă, însă, a auzit un guițat trist. Sub un copac, un pui de mistreț plângea, pentru că se rătăcise de mama lui. Veta a lăsat găina jos și s-a uitat în jur. A găsit urme de copite și l-a condus pe pui până la o poiană, unde mama mistreț îl căuta îngrijorată. Când s-a întors sub copac, găina dispăruse — o vulpe vecină o găsise între timp. Veta a rămas flămândă, dar cu inima ușoară. În noaptea aceea a hotărât să nu mai fure niciodată. A doua zi, a mers la pădurar și a cerut de lucru. De atunci, Veta păzește păsările pădurii, iar oamenii îi lasă câte o mâncare bună, pentru că îi ajută. Așa a învățat Veta că e mai bine să faci bine decât să furi și că bunătatea te face cu adevărat liber și fericit.",
+    "questions": [
+      {
+        "q": "Cum îl chema pe vulpe?",
+        "options": [
+          "Dana",
+          "Lina",
+          "Roxi",
+          "Veta"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce obicei prost avea Veta?",
+        "options": [
+          "Dormea mult",
+          "Mânca pietre",
+          "Striga tare",
+          "Fura găini"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce a auzit vulpea pe drum?",
+        "options": [
+          "Un guițat trist",
+          "Un lătrat",
+          "Tunetul",
+          "Un cântec"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cine plângea sub copac?",
+        "options": [
+          "O bufniță",
+          "Un copil",
+          "Un iepure",
+          "Un pui de mistreț"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "De ce plângea puiul?",
+        "options": [
+          "Îi era sete",
+          "Se rătăcise de mama lui",
+          "Îl durea piciorul",
+          "Îi era frig"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum l-a găsit Veta pe mama puiului?",
+        "options": [
+          "După miros",
+          "A găsit urme de copite",
+          "A întrebat un copac",
+          "A strigat tare"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce s-a întâmplat cu găina?",
+        "options": [
+          "A dat-o Veta înapoi",
+          "A luat-o o altă vulpe",
+          "A fugit singură",
+          "S-a pierdut în râu"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum a rămas Veta fără găină?",
+        "options": [
+          "Supărată pe toți",
+          "Flămândă, dar cu inima ușoară",
+          "Bogată",
+          "Bolnavă"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce a hotărât Veta?",
+        "options": [
+          "Să doarmă mai mult",
+          "Să nu mai fure",
+          "Să mute case",
+          "Să plece din pădure"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce face Veta acum?",
+        "options": [
+          "Păzește păsările pădurii",
+          "Doarme toată ziua",
+          "Cântă",
+          "Fură în continuare"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "L2-03",
+    "title": "Stația Spațială Internațională",
+    "text": "Sus, deasupra noastră, la aproximativ 400 de kilometri înălțime, zboară o casă specială: Stația Spațială Internațională. Ea se deplasează în jurul Pământului cu o viteză uriașă și face un ocol complet în doar 90 de minute. Asta înseamnă că astronauții de la bord văd răsăritul de Soare de șaisprezece ori pe zi! În stație trăiesc și lucrează astronauți din multe țări, care fac experimente importante pentru știință. Ei studiază, de exemplu, cum cresc plantele fără gravitație sau cum se comportă apa în stare de imponderabilitate. Viața la bord este interesantă, dar și grea: astronauții dorm legați de perete, ca să nu plutească, și fac zilnic exerciții fizice, pentru că mușchii lor s-ar slăbi fără mișcare. Mâncarea vine în plicuri speciale, iar apa se reciclează mereu. Stația este vizitată de nave de marfă care aduc provizii și echipamente. Construcția ei a început în anul 1998 și este cea mai mare construcție făcută de om în spațiu. Privind cerul înstelat seara, poți vedea uneori un punct luminos care trece repede: aceea este stația, cu oameni curajoși la bord. Cine știe, poate într-o zi vei fi chiar tu unul dintre ei!",
+    "questions": [
+      {
+        "q": "La ce înălțime zboară stația?",
+        "options": [
+          "Pe Lună",
+          "La 400 de kilometri",
+          "La 4000 de kilometri",
+          "La 40 de kilometri"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cât durează un ocol al Pământului?",
+        "options": [
+          "90 de minute",
+          "O oră",
+          "O săptămână",
+          "O zi"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "De câte ori văd astronauții răsăritul într-o zi?",
+        "options": [
+          "De opt ori",
+          "De două ori",
+          "O singură dată",
+          "De șaisprezece ori"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce fac astronauții la bord?",
+        "options": [
+          "Grădinăresc afară",
+          "Pescuiesc",
+          "Experimente științifice",
+          "Doar dorm"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum dorm astronauții?",
+        "options": [
+          "Legați de perete",
+          "În paturi obișnuite",
+          "Pe jos",
+          "În apă"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "De ce fac exerciții fizice zilnic?",
+        "options": [
+          "Ca să cânte mai bine",
+          "Ca să mănânce mai mult",
+          "Ca să nu li se slăbească mușchii",
+          "Ca să doarmă mai bine"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum este mâncarea la bord?",
+        "options": [
+          "În plicuri speciale",
+          "Proaspătă din grădină",
+          "La restaurant",
+          "Doar pâine"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce se întâmplă cu apa la bord?",
+        "options": [
+          "Se reciclează mereu",
+          "Se transformă în foc",
+          "Se aruncă",
+          "Se trimite pe Pământ"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Când a început construcția stației?",
+        "options": [
+          "În 2020",
+          "În 1998",
+          "În 1800",
+          "În 1500"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce este punctul luminos de pe cer?",
+        "options": [
+          "Un avion",
+          "O stea căzătoare",
+          "Stația spațială",
+          "Luna"
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "L2-04",
+    "title": "Cum comunică albinele",
+    "text": "Într-un stup, mii de albine lucrează împreună ca o echipă perfectă. Dar cum își spun ele unde sunt florile cu cel mai bun nectar? Răspunsul este uimitor: albinele dansează! Când o albină descoperă o poiană plină de flori, se întoarce în stup și execută un dans special, numit „dansul în opt”. Prin mișcările corpului, ea le arată celorlalte direcția și distanța până la flori. Dacă dansul este orizontal, florile sunt în direcția soarelui. Dacă albinele se mișcă mai repede, florile sunt mai aproape; dacă se mișcă mai încet, florile sunt departe. Ele pot chiar să simtă unghiul dintre direcția dansului și verticala fagurelui și să îl traducă în unghi față de soare. Este o geometrie perfectă, fără cuvinte! Pe lângă dans, albinele folosesc mirosuri speciale, numite feromoni, ca să se avertizeze asupra pericolelor. Dacă un urs se apropie de stup, albinele de pază eliberează un miros de alarmă și toată colonia se pregătește de apărare. Uimitor este că acest limbaj al dansului a fost descifrat de om abia în secolul trecut, de un cercetător care a observat albinele cu multă răbdare.",
+    "questions": [
+      {
+        "q": "Cum își spun albinele unde sunt florile?",
+        "options": [
+          "Prin dans",
+          "Prin culori",
+          "Prin sunete",
+          "Prin scrisori"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum se numește dansul albinelor?",
+        "options": [
+          "Dansul florilor",
+          "Dansul în opt",
+          "Dansul soarelui",
+          "Dansul aripii"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce arată albinele prin dans?",
+        "options": [
+          "Vârsta stupului",
+          "Direcția și distanța până la flori",
+          "Vremea",
+          "Culoarea florilor"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce înseamnă un dans mai rapid?",
+        "options": [
+          "Stupul e în pericol",
+          "Florile sunt aproape",
+          "Florile sunt departe",
+          "E noapte"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce este orizontal în dansul albinelor?",
+        "options": [
+          "Când florile sunt în direcția soarelui",
+          "Când e frig",
+          "Când plouă",
+          "Când stupul e plin"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce sunt feromonii?",
+        "options": [
+          "Dulciuri",
+          "Mirosuri speciale de avertizare",
+          "Aripi",
+          "Flori mici"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce fac albinele când se apropie un urs?",
+        "options": [
+          "Părăsesc stupul",
+          "Îl hrănesc",
+          "Eliberează miros de alarmă",
+          "Dorm"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Când a fost descifrat limbajul dansului?",
+        "options": [
+          "Niciodată",
+          "Acum 1000 de ani",
+          "Săptămâna trecută",
+          "În secolul trecut"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cum a fost descoperit acest limbaj?",
+        "options": [
+          "Întâmplător, într-o carte",
+          "Prin observație cu răbdare",
+          "Cu un computer",
+          "Prin magie"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum lucrează albinele în stup?",
+        "options": [
+          "Fără ordine",
+          "Doar noaptea",
+          "Fiecare pentru sine",
+          "Ca o echipă perfectă"
+        ],
+        "answer": 3
+      }
+    ]
+  },
+  {
+    "id": "L2-05",
+    "title": "Mihai Eminescu, poetul nostru",
+    "text": "Mihai Eminescu s-a născut la 15 ianuarie 1850, în orașul Botoșani, și a fost cel mai mare poet român. Copil fiind, îi plăcea mult să citească și să asculte poveștile spuse de mama sa. Familia îl alinta „Mihai al nostru”, iar el petrecea ore întregi cu nasul în cărți. La școală, profesorii au observat repede că avea un dar special pentru cuvinte. Mai târziu, Eminescu a scris poezii care au rămas în inimile oamenilor până astăzi, precum „Luceafărul”, „Somnoroase păsărele” sau „Revedere”. Poezia lui vorbește despre natură, despre iubire, despre stele și despre satul românesc. El a lucrat și ca jurnalist și a visat la o Românie mai frumoasă și mai cultă. Din păcate, poetul nu a trăit mult: a murit la doar 39 de ani. Astăzi, la 15 ianuarie, în fiecare an, copiii din toată țara îi citesc poeziile și îi aprind o lumânare la statuia lui. Eminescu a învățat că limba noastră este o comoară și că vorbele pot schimba lumea. De aceea, el este numit „Luceafărul poeziei românești” și rămâne un prieten drag al copiilor de pretutindeni.",
+    "questions": [
+      {
+        "q": "Când s-a născut Mihai Eminescu?",
+        "options": [
+          "La 1 iunie 1850",
+          "La 25 decembrie 1900",
+          "La 15 ianuarie 1850",
+          "La 1 mai 1870"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Unde s-a născut el?",
+        "options": [
+          "La București",
+          "La Cluj",
+          "La Botoșani",
+          "La Iași"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce îi plăcea lui Eminescu în copilărie?",
+        "options": [
+          "Să citească",
+          "Să joace fotbal",
+          "Să pescuiască",
+          "Să cânte la tobe"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum îl alinta familia?",
+        "options": [
+          "„Cel mic”",
+          "„Visătorul”",
+          "„Poetul”",
+          "„Mihai al nostru”"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Care este una dintre poeziile lui cunoscute?",
+        "options": [
+          "„Fotbalul”",
+          "„Iarna pe uliță”",
+          "„Pisica”",
+          "„Luceafărul”"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Despre ce vorbește poezia lui?",
+        "options": [
+          "Doar despre bani",
+          "Despre mâncare",
+          "Despre mașini",
+          "Natură, iubire și stele"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce altă meserie a avut Eminescu?",
+        "options": [
+          "Bucătar",
+          "Fotbalist",
+          "Pictor",
+          "Jurnalist"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Câți ani a trăit Eminescu?",
+        "options": [
+          "80 de ani",
+          "60 de ani",
+          "20 de ani",
+          "39 de ani"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce fac copiii la 15 ianuarie?",
+        "options": [
+          "Joacă fotbal",
+          "Merg la mare",
+          "Îi citesc poeziile și aprind o lumânare",
+          "Fac vacanță"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum este numit Eminescu?",
+        "options": [
+          "Regele mării",
+          "Zâna iernii",
+          "Prietenul copiilor",
+          "Luceafărul poeziei românești"
+        ],
+        "answer": 3
+      }
+    ]
+  },
+  {
+    "id": "L2-06",
+    "title": "Vulcanul care a înghețat un oraș",
+    "text": "Acum aproape două mii de ani, lângă Marea Mediterană, se afla un oraș vesel numit Pompei. Oamenii de aici mergeau la piață, se duceau la baie și se bucurau de viață. Deasupra lor, însă, se înălța un munte liniștit: Vezuviul. Nimeni nu știa că muntele era, de fapt, un vulcan adormit. Într-o zi de august, anul 79, Vezuviul s-a trezit. A scos un nor uriaș de cenușă și pietre, iar cerul s-a făcut negru în mijlocul zilei. Oamenii au început să fugă, dar cenușa cădea repede și acoperă totul. Casele, străzile și grădinile au fost îngropate sub un strat gros, în doar câteva ore. Orașul Pompei a dispărut de pe hartă și a rămas ascuns sute de ani. În secolul al optsprezecelea, arheologii au început să sape și au descoperit orașul aproape întreg: case cu picturi pe pereți, magazine, pâine rămasă în cuptoare și chiar urme de pași. Astăzi, Pompei este un muzeu în aer liber, unde vizitatorii pot vedea cum trăiau oamenii acum două mii de ani. Vulcanii par liniștiți, dar niciodată nu trebuie să subestimăm puterea lor. Pământul are forțe uriașe, ascunse sub picioarele noastre.",
+    "questions": [
+      {
+        "q": "Cum se numea orașul de lângă mare?",
+        "options": [
+          "Pompei",
+          "Roma",
+          "Atena",
+          "Cairo"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum era muntele de deasupra orașului?",
+        "options": [
+          "Un munte de gheață",
+          "Un munte zburător",
+          "Un vulcan adormit",
+          "Un deal de nisip"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum îl chema pe munte?",
+        "options": [
+          "Alpii",
+          "Vezuviul",
+          "Himalaia",
+          "Olimpul"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Când s-a trezit vulcanul?",
+        "options": [
+          "Acum 100 de ani",
+          "Iarna trecută",
+          "În 1900",
+          "În anul 79, în august"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce a scos vulcanul?",
+        "options": [
+          "Apă și pești",
+          "Un nor de cenușă și pietre",
+          "Foc de artificii",
+          "Zăpadă"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum s-a făcut cerul?",
+        "options": [
+          "Albastru strălucitor",
+          "Verde",
+          "Roșu",
+          "Negru în mijlocul zilei"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cu ce a fost acoperit orașul?",
+        "options": [
+          "Cu frunze",
+          "Cu zăpadă",
+          "Cu nisip de mare",
+          "Cu cenușă groasă"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cine a descoperit orașul mai târziu?",
+        "options": [
+          "Pescarii",
+          "Astronauții",
+          "Copiii",
+          "Arheologii"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce au găsit arheologii?",
+        "options": [
+          "Case pictate și urme de pași",
+          "Doar pietre",
+          "Dinozauri",
+          "Comori de aur"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Care este lecția poveștii?",
+        "options": [
+          "Cenușa e utilă",
+          "Marea e periculoasă",
+          "Vulcanii nu trebuie subestimați",
+          "Casele sunt trainice"
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "L2-07",
+    "title": "Jocurile Olimpice",
+    "text": "Cu aproape trei mii de ani în urmă, în Grecia antică, oamenii au organizat primele Jocuri Olimpice, în cinstea zeului Zeus. Ele aveau loc la Olympia, o dată la patru ani, și erau atât de importante încât chiar și războaiele se opreau în zilele de competiție. La început, exista o singură probă: alergarea pe distanțe scurte. Mai târziu, s-au adăugat luptele, aruncarea suliței, săriturile și cursele cu care. Sportivii se antrenau luni întregi, iar câștigătorii erau tratați ca adevărați eroi: primeau o cunună din ramuri de măslin și numele le era scris în istorie. Femeile nu aveau voie nici măcar să privească jocurile! Jocurile moderne au fost relansate în anul 1896, la Atena, de un francez pasionat de sport. De atunci, la fiecare patru ani, sportivi din toată lumea se întâlnesc la Jocurile Olimpice de vară sau de iarnă. Emblema jocurilor este formată din cinci cercuri încrucișate, care simbolizează continentele unite. România are și ea campioni olimpici de renume, precum gimnasta Nadia Comăneci, prima care a luat nota zece perfectă la Olimpiadă, în 1976. Sportul unește oamenii și ne învață să visăm mai departe.",
+    "questions": [
+      {
+        "q": "Unde au avut loc primele Jocuri Olimpice?",
+        "options": [
+          "La Roma",
+          "La București",
+          "La Paris",
+          "La Olympia, în Grecia"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "În cinstea cui erau organizate?",
+        "options": [
+          "A pădurii",
+          "A mării",
+          "A soarelui",
+          "A zeului Zeus"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cât de des aveau loc?",
+        "options": [
+          "În fiecare lună",
+          "O dată la patru ani",
+          "Zilnic",
+          "O dată pe an"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce se întâmpla cu războaiele în zilele de jocuri?",
+        "options": [
+          "Nu se schimba nimic",
+          "Se intensificau",
+          "Se opreau",
+          "Se mutau la Olympia"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Care era prima probă?",
+        "options": [
+          "Alergarea",
+          "Săritura în lungime",
+          "Înotul",
+          "Boxul"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce primeau câștigătorii?",
+        "options": [
+          "O casă",
+          "O cunună din ramuri de măslin",
+          "O mașină",
+          "Bani mulți"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cine nu avea voie să privească jocurile?",
+        "options": [
+          "Regii",
+          "Soldații",
+          "Copiii",
+          "Femeile"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Când s-au relansat Jocurile moderne?",
+        "options": [
+          "În 1896, la Atena",
+          "În 2000",
+          "În 100",
+          "În 1500"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce simbolizează cele cinci cercuri?",
+        "options": [
+          "Lunile anului",
+          "Zilele săptămânii",
+          "Continentele unite",
+          "Anotimpurile"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cine este gimnasta româncă celebră?",
+        "options": [
+          "Maria Popescu",
+          "Simona Halep",
+          "Nadia Comăneci",
+          "Irina Deleanu"
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "L2-08",
+    "title": "Povestea roții",
+    "text": "Astăzi, roata ni se pare cel mai obișnuit lucru din lume: o găsim la mașini, la biciclete, la cărucioare și la trenuri. Dar lucrurile nu au stat mereu așa. Acum aproximativ cinci mii de ani, oamenii nu știau să facă roți. Ei cărau greutățile pe sănii trase de animale sau pe umeri, iar drumurile lungi erau foarte obositoare. La început, roata a fost folosită la olărit: un disc de lemn care se învârtea și ajuta olarul să modeleze lutul. Abia mai târziu, cineva a avut ideea genială de a pune roți la un car. Astfel, transportul s-a schimbat complet: oamenii puteau duce mărfuri mai grele și mai departe. Roțile au făcut posibilă comerțul între sate și orașe, iar civilizațiile au crescut. În timp, roțile s-au perfecționat: au primit spițe, apoi cauciuc, pentru o mers mai lin. Fără roată, nu am fi avut mori de apă, ceasuri, mașini sau rachete. Unii istorici spun că roata este una dintre cele mai importante invenții ale omului, alături de foc și de scriere. O idee simplă, un disc care se învârte, a schimbat lumea pentru totdeauna.",
+    "questions": [
+      {
+        "q": "Cum cărau oamenii greutățile înainte de roată?",
+        "options": [
+          "Pe sănii și pe umeri",
+          "Cu bicicleta",
+          "Cu liftul",
+          "Cu avionul"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Unde a fost folosită roată mai întâi?",
+        "options": [
+          "La olărit",
+          "La ceasuri",
+          "La mașini",
+          "La biciclete"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cât de veche este roata?",
+        "options": [
+          "100 de ani",
+          "Un milion de ani",
+          "De ieri",
+          "Aproximativ 5000 de ani"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce a schimbat roata la car?",
+        "options": [
+          "Limbile",
+          "Vremea",
+          "Culorile",
+          "Transportul greutăților"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce a făcut posibilă roata?",
+        "options": [
+          "Ploaia",
+          "Comerțul între sate și orașe",
+          "Zăpada",
+          "Cântecul"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce s-a adăugat roților în timp?",
+        "options": [
+          "Spițe și cauciuc",
+          "Aripi",
+          "Cozi",
+          "Ochelari"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce NU am fi avut fără roată?",
+        "options": [
+          "Soare",
+          "Apă",
+          "Morți de apă și mașini",
+          "Copaci"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Alături de ce este considerată roata importantă?",
+        "options": [
+          "Luna și stelele",
+          "Apa și vântul",
+          "Foc și scriere",
+          "Nisipul și pietrele"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce făcea discul de lemn la olărit?",
+        "options": [
+          "Se învârtea și ajuta la modelat",
+          "Încălzea casa",
+          "Măsura timpul",
+          "Tăia lemne"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum este descrisă roata la final?",
+        "options": [
+          "O idee simplă care a schimbat lumea",
+          "Un obiect inutil",
+          "O jucărie",
+          "O unealtă de bucătărie"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "L2-09",
+    "title": "Păsările călătoare",
+    "text": "Toamna, când aerul se răcește și hrana devine rară, multe păsări pornesc într-o călătorie uimitoare spre țări calde. Acestea sunt păsările călătoare. Berzele și rândunelele pleacă din Europa spre Africa, parcurgând mii de kilometri. Cum reușesc ele să nu se rătăcească? Păsările se orientează după Soare, după stele și după câmpul magnetic al Pământului, ca și cum ar avea o busolă ascunsă în corp. Unele călătorii durează săptămâni întregi, iar păsările fac popasuri în locuri sigure, unde se hrănesc și se odihnesc. Puii născuți primăvara învață drumul de la părinții lor, iar traseul se păstrează din generație în generație. Primăvara, păsările se întorc acasă, la aceleași cuiburi, și umplu cerul cu ciripitul lor. Există și păsări care nu pleacă niciodată, precum vrăbiile, porumbeii sau cioara, care rezistă și iarna, aproape de casele oamenilor. Păsările călătoare sunt adevărate campioane: unele pot zbura fără oprire mii de kilometri, deasupra mărilor și a munților. Când le vezi primăvara, știi că iarna a trecut și că natura reînvie cu putere. Ele sunt vestitorii primăverii și prietenii cerului. Zborul lor lung este o lecție despre curaj și răbdare.",
+    "questions": [
+      {
+        "q": "Când pleacă păsările călătoare?",
+        "options": [
+          "Toamna",
+          "Primăvara",
+          "Vara",
+          "Iarna"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Spre ce țări pleacă ele?",
+        "options": [
+          "Spre țări calde",
+          "Spre Polul Nord",
+          "Spre peșteri",
+          "Spre deșert"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Unde merg berzele și rândunelele?",
+        "options": [
+          "Din Europa spre Africa",
+          "În munți doar",
+          "În jurul blocului",
+          "Spre Lună"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum se orientează păsările?",
+        "options": [
+          "După sunetul mării",
+          "După hărți",
+          "După Soare, stele și câmp magnetic",
+          "După mirosul florilor"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce fac păsările în popasuri?",
+        "options": [
+          "Își fac temele",
+          "Cântă concerte",
+          "Se hrănesc și se odihnesc",
+          "Construiesc case"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum învață puii drumul?",
+        "options": [
+          "De la oameni",
+          "Singuri, din prima zi",
+          "De la părinți",
+          "Din cărți"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Unde se întorc păsările primăvara?",
+        "options": [
+          "La aceleași cuiburi",
+          "La școală",
+          "Pe stadion",
+          "În piață"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce păsări nu pleacă niciodată?",
+        "options": [
+          "Rândunelele",
+          "Berzele",
+          "Flamingii",
+          "Vrăbiile și porumbeii"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce demonstrează întoarcerea păsărilor?",
+        "options": [
+          "Că e noapte",
+          "Că iarna a trecut",
+          "Că e frig",
+          "Că vine furtuna"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum sunt descrise păsările călătoare?",
+        "options": [
+          "Leneșe",
+          "Greoaie",
+          "Adevărate campioane",
+          "Speriate"
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "L2-10",
+    "title": "Cum se face hârtia",
+    "text": "Îți imaginezi o lume fără hârtie? Fără cărți, caiete, reviste sau desene? Acum două mii de ani, oamenii scriau pe tăblițe de lut, pe papirus sau chiar pe piele de animal. Hârtia, așa cum o cunoaștem, a fost inventată în China, dintr-un amestec de apă și fibre de plante. Procesul de fabricație este fascinant. Mai întâi, lemnele de esență moale, precum plopul sau bradul, sunt transformate într-o pastă fină, prin măcinare și fierbere. Pasta se amestecă cu apă, iar amestecul se întinde uniform pe site subțiri. Apa se scurge, iar fibrele rămân împreună, formând o foaie umedă. Foaia este presată, uscată și netezită, până devine hârtia pe care o știm. Astăzi, hârtia se face în fabrici uriașe, iar o tonă de hârtie cere aproximativ doi metri cubi de lemn. De aceea, este important să economisim hârtia și să colectăm hârtia folosită pentru reciclare. Din hârtia reciclată se pot face din nou caiete, cartoane și chiar cărți. Fiecare coală salvată înseamnă mai puțini copaci tăiați și o pădure mai fericită. Scrie pe ambele fețe ale hârtiei și lumea îți va mulțumi!",
+    "questions": [
+      {
+        "q": "Pe ce scriau oamenii înainte de hârtie?",
+        "options": [
+          "Pe tablete",
+          "Pe frunze de salată",
+          "Pe tăblițe de lut și papirus",
+          "Pe sticlă"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Unde a fost inventată hârtia?",
+        "options": [
+          "În România",
+          "În China",
+          "În Grecia",
+          "În Egipt"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Din ce este făcută hârtia la început?",
+        "options": [
+          "Din nisip",
+          "Din metal",
+          "Din pastă de lemn și apă",
+          "Din gheață"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce lemne se folosesc?",
+        "options": [
+          "Plop sau brad",
+          "Piatră",
+          "Stejar doar",
+          "Bambus de sticlă"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce se întâmplă cu amestecul pe site?",
+        "options": [
+          "Se colorează",
+          "Se scurge apa și rămân fibrele",
+          "Se îngheață",
+          "Se arde"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum devine foaia hârtie?",
+        "options": [
+          "E împăturită",
+          "E ruptă",
+          "E pictată",
+          "E presată, uscată și netezită"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cât lemn cere o tonă de hârtie?",
+        "options": [
+          "100 de metri cubi",
+          "Un copăcel",
+          "Zero",
+          "Aproximativ doi metri cubi"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "De ce să economisim hârtia?",
+        "options": [
+          "Ca să economisim apă caldă",
+          "Ca să cântăm mai bine",
+          "Ca să salvăm copacii",
+          "Nu contează"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce se poate face din hârtia reciclată?",
+        "options": [
+          "Mâncare",
+          "Pantofi",
+          "Caiete, cartoane și cărți",
+          "Mașini"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Care este mesajul textului?",
+        "options": [
+          "Hârtia e greu de făcut",
+          "Cărțile sunt grele",
+          "Lemnul e doar pentru foc",
+          "Hârtia merită economisită și reciclată"
+        ],
+        "answer": 3
+      }
+    ]
+  },
+  {
+    "id": "L2-11",
+    "title": "Peșterile din România",
+    "text": "România ascunde în munții ei comori neobișnuite: peșteri spectaculoase, formate în sute de mii de ani. Una dintre cele mai cunoscute este Peștera Urșilor, din Munții Apuseni. Numele ei vine de la urșii de cavernă, ale căror oase au fost găsite aici. Pe pereți se văd stâlpi de calcar, ghirlande și cascade de piatră, create picătură cu picătură de apa care curge încet. O altă peșteră faimoasă este Peștera Scărișoara, unde se află un ghețar subteran uriaș, vechi de mii de ani. Chiar și vara, înăuntru este ger, iar gheața strălucește în lumina lanternelor. La Movile, lângă Mangalia, cercetătorii au descoperit în anul 1986 o peșteră uimitoare: acolo trăiesc animale care nu au văzut niciodată soarele și care se hrănesc cu substanțe chimice, nu cu lumină! Peșterile sunt case pentru lilieci, broaște și insecte rare, de aceea trebuie protejate. Vizitarea unei peșteri se face mereu cu un ghid și cu o lanternă bună. Acolo, în întuneric și liniște, descoperi că pământul are povestea lui, scrisă în piatră de apă și de timp. Fiecare peșteră este o pagină vie a acestei povești uimitoare.",
+    "questions": [
+      {
+        "q": "Unde se găsesc peșterile din text?",
+        "options": [
+          "Pe litoral",
+          "În munții României",
+          "În Delta Dunării",
+          "În Bărăgan"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "De ce se numește Peștera Urșilor?",
+        "options": [
+          "De la oasele urșilor de cavernă",
+          "De la culoarea pietrei",
+          "De la un urs viu",
+          "De la un omor"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum s-au format cascadele de piatră?",
+        "options": [
+          "Picătură cu picătură de apă",
+          "De oameni",
+          "De vânt",
+          "De cutremure"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce este la Peștera Scărișoara?",
+        "options": [
+          "Un lac cald",
+          "Un ghețar subteran",
+          "O mină de aur",
+          "O pădure"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum este în Scărișoara chiar și vara?",
+        "options": [
+          "Foarte cald",
+          "Ploios",
+          "Cu flori",
+          "Ger"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce special are Peștera Movile?",
+        "options": [
+          "Aur ascuns",
+          "Animale care nu au văzut soarele",
+          "Un râu subteran cu vapori",
+          "Dinozauri"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cu ce se hrănesc animalele din Movile?",
+        "options": [
+          "Cu pește",
+          "Cu frunze",
+          "Cu substanțe chimice",
+          "Cu lumină"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce animale trăiesc în peșteri?",
+        "options": [
+          "Urși polari",
+          "Cai",
+          "Flamingi",
+          "Lilieci și broaște"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Cum se vizitează o peșteră?",
+        "options": [
+          "Cu ghid și lanternă",
+          "Cu barca",
+          "Singur, cu ochii închiși",
+          "Cu schiurile"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum este descrisă povestea pământului?",
+        "options": [
+          "În cărți de la școală",
+          "Pe frunze",
+          "Scrisă în piatră de apă și timp",
+          "Pe internet"
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "L2-12",
+    "title": "Un prieten adevărat",
+    "text": "Andrei și Vlad erau vecini și mergeau împreună la școală de la grădiniță. Într-o zi, la ora de sport, clasa avea de sărit la groapă. Vlad se temea tare de săritura aceea, pentru că mai căzuse o dată și își julise genunchiul. Când a venit rândul lui, toți copiii se uitau la el. Vlad a simțit că i se înmoaie picioarele. Atunci, Andrei a făcut un pas înainte și a spus: „Hai să sărim împreună! Eu numerot, tu sari.” Cu vocea lui liniștită, Andrei l-a ajutat pe Vlad să își înfrunte frica. Vlad a sărit și a aterizat în nisip, teafăr și zâmbitor. De atunci, ori de câte ori îi era greu cuiva, Andrei era primul care ajuta. Într-o zi, Andrei și-a pierdut caietul de matematică exact înaintea unui test important. Vlad l-a căutat peste tot, prin toate clasele, și l-a găsit până la urmă la bibliotecă. Atunci Andrei a înțeles că prietenia adevărată nu înseamnă doar să fii împreună la joacă, ci să fii alături și atunci când îți este greu. Un prieten adevărat este ca o lumină în zilele întunecate: te ajută să vezi drumul înainte.",
+    "questions": [
+      {
+        "q": "Cine erau Andrei și Vlad?",
+        "options": [
+          "Vecini și prieteni",
+          "Frate și soră",
+          "Străini",
+          "Profesori"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "De ce se temea Vlad?",
+        "options": [
+          "De întuneric",
+          "De câini",
+          "De săritura la groapă",
+          "De matematică"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce s-a întâmplat când Vlad mai sărise o dată?",
+        "options": [
+          "Luase premiu",
+          "Își julise genunchiul",
+          "Pierduse mingea",
+          "Adormise"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum l-a ajutat Andrei?",
+        "options": [
+          "A râs de el",
+          "A chemat un medic",
+          "A sărit împreună cu el și l-a încurajat",
+          "A fugit"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum a aterizat Vlad?",
+        "options": [
+          "Pe beton",
+          "Teafăr și zâmbitor",
+          "În copac",
+          "În apă"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce a pierdut Andrei?",
+        "options": [
+          "Mingea",
+          "Cheile",
+          "Pantofii",
+          "Caietul de matematică"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Unde a fost găsit caietul?",
+        "options": [
+          "La bibliotecă",
+          "În curte",
+          "În autobuz",
+          "La magazin"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cine a căutat caietul?",
+        "options": [
+          "Părinții",
+          "Învățătoarea",
+          "Vlad",
+          "Străjerul"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce a înțeles Andrei despre prietenie?",
+        "options": [
+          "Că înseamnă să fii alături când e greu",
+          "Că înseamnă doar joacă",
+          "Că e vorba de cadouri",
+          "Că nu contează"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cu ce este comparat un prieten adevărat?",
+        "options": [
+          "Cu o lumină în zilele întunecate",
+          "Cu o piatră",
+          "Cu o mașină",
+          "Cu un nor"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "L2-13",
+    "title": "Cum ne apără corpul de boală",
+    "text": "Corpul tău este ca o cetate bine păzită. În fiecare zi, mii de microbi încearcă să intre în el: prin aer, prin apă sau prin mâinile nespălate. Dar corpul are o armată proprie, formată din celule albe, care patrulează prin sânge. Când un microb reușește să intre, celulele de pază îl recunosc repede și pornesc atacul. Unele îl înghit și îl distrug, iar altele trimit mesaje chimice care cheamă întăriri. Acesta este motivul pentru care uneori te simți bolnav: temperatura crește, gâtul te doare sau curge nasul. Acestea sunt semnele că se dă o luptă în interiorul tău. Dacă microbul este puternic, medicul îți poate da medicamente care ajută armata corpului. Dar cea mai bună apărare este prevenirea: spală-te des pe mâini, mănâncă fructe și legume, dormi suficient și stai în aer curat. Vaccinurile sunt și ele ajutoare de nădejde: ele îi arată corpului tău un microb „de probă”, fără să îmbolnăvească, astfel încât armata să învețe cum să lupte. Un corp îngrijit este o cetate de neînvins. Ai grijă de el, și el va avea grijă de tine toată viața.",
+    "questions": [
+      {
+        "q": "Cu ce este comparat corpul?",
+        "options": [
+          "Cu o mașină",
+          "Cu un munte",
+          "Cu o cetate bine păzită",
+          "Cu o barcă"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum încearcă microbiile să intre în corp?",
+        "options": [
+          "Prin aer, apă și mâini nespălate",
+          "Prin urechi doar",
+          "Prin tavan",
+          "Nu intră"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce sunt celulele albe?",
+        "options": [
+          "Dinți",
+          "Păr",
+          "Armata corpului",
+          "Oase"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce fac celulele de pază cu microbul?",
+        "options": [
+          "Îl coloră",
+          "Îl înghit și îl distrug",
+          "Îl ascund",
+          "Îl hrănesc"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "De ce crește temperatura când ești bolnav?",
+        "options": [
+          "De la soare",
+          "Se dă o luptă în corp",
+          "De la alergare",
+          "De la mâncare"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cine poate da medicamente?",
+        "options": [
+          "Medicul",
+          "Vânzătorul",
+          "Câinele",
+          "Bunicul"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Care este cea mai bună apărare?",
+        "options": [
+          "Zahărul",
+          "Plânsul",
+          "Prevenirea",
+          "Somnul de zi"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce ajută armata corpului să învețe să lupte?",
+        "options": [
+          "Ploaia",
+          "Jocurile",
+          "Vaccinurile",
+          "Cărțile"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Cum este vaccinul?",
+        "options": [
+          "Un microb de probă, fără boală",
+          "Un plasture",
+          "O bombă",
+          "Un dulce"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum este un corp îngrijit?",
+        "options": [
+          "Slab și trist",
+          "O cetate de neînvins",
+          "Fără apărare",
+          "Mereu bolnav"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "L2-14",
+    "title": "De la sămânță la pâine",
+    "text": "Pâinea pe care o mănânci la micul dejun are o călătorie lungă în spate. Totul începe toamna, când fermierul pregătește pământul și seamănă grâul. Sămânța stă sub zăpadă toată iarna, iar primăvara iese la lumină un fir verde. Grâul crește repede în soarele cald și se face auriu până în vară. Când spicele sunt coapte, combinele mari culeg grâul de pe câmp. Boabele sunt curățate și duse la moară, unde sunt măcinate în făină albă. Făina ajunge la brutărie, unde brutarul o amestecă cu apă, drojdie și puțină sare. Drojdia este cea care face aluatul să crească, umplându-l cu bule mici de aer. Aluatul este frământat cu mâinile sau cu mașini puternice, apoi este lăsat la dospit, la cald. După aceea, pâinea se coace în cuptor, la temperatură mare, până când coaja devine rumenă și mirosul se răspândește în toată casa. O pâine bună cere munca multor oameni: fermier, morar, șofer și brutar. De aceea, se spune că pâinea nu trebuie risipită niciodată, ci prețuită la fiecare masă. O felie de pâine caldă este una dintre cele mai simple bucurii.",
+    "questions": [
+      {
+        "q": "Când se seamănă grâul?",
+        "options": [
+          "Toamna",
+          "Vara",
+          "Iarna",
+          "Primăvara"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce face sămânța iarna?",
+        "options": [
+          "Stă sub zăpadă",
+          "Zboară",
+          "Crește mare",
+          "Se usucă"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum devine grâul până în vară?",
+        "options": [
+          "Albastru",
+          "Negru",
+          "Verde mereu",
+          "Auriu și copt"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce culege grâul de pe câmp?",
+        "options": [
+          "Combinele",
+          "Păsările",
+          "Mâinile copiilor",
+          "Vântul"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce se face din boabe la moară?",
+        "options": [
+          "Ulei",
+          "Brânză",
+          "Zahăr",
+          "Făină"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce amestecă brutarul în făină?",
+        "options": [
+          "Lapte și ciocolată",
+          "Apă, drojdie și sare",
+          "Nisip și pietre",
+          "Frunze"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Ce face aluatul să crească?",
+        "options": [
+          "Drojdia",
+          "Vântul",
+          "Focul",
+          "Sarea"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Cum se coace pâinea?",
+        "options": [
+          "În cuptor, la temperatură mare",
+          "La soare",
+          "În frigider",
+          "În apă"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Câți oameni muncesc pentru o pâine?",
+        "options": [
+          "Niciunul",
+          "Doar unul",
+          "Doi",
+          "Mulți: fermier, morar, șofer, brutar"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce trebuie să facem cu pâinea?",
+        "options": [
+          "Să o prețuim, să nu o risipim",
+          "S-o păstrăm pe masă",
+          "S-o tăiem mărunt",
+          "S-o aruncăm"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "L2-15",
+    "title": "Bicicleta de-a lungul timpului",
+    "text": "Prima bicicletă din lume nu semăna deloc cu cea de astăzi. Inventată acum aproape două sute de ani, ea nu avea pedale și era făcută din lemn. Cel care o conducea se împingea cu picioarele în pământ, ca la o trotinetă. Oamenii au numit-o „calul de lemn” și râdeau de ea pe străzi. Mai târziu, cineva a adăugat pedalele la roata din față, dar bicicleta avea roți uriașe și era periculoasă: o căzătură putea fi serioasă. Inventatorii au pus apoi roți egale și lanț, iar bicicleta a devenit sigură și rapidă. În anii următori, bicicleta s-a răspândit în toată lumea și a devenit un mijloc de transport ieftin și sănătos. Astăzi, există biciclete de oraș, de munte, de curse, chiar și electrice. Mersul pe bicicletă întărește inima și mușchii, nu poluează aerul și îți dă senzația de libertate. Multe orașe au construit piste speciale pentru biciclete, ca plimbările să fie în siguranță. Fie că mergi la școală sau în parc, bicicleta rămâne cel mai vechi și cel mai bun prieten al roților. Pune-ți casca și pedalează cu încredere în fiecare zi!",
+    "questions": [
+      {
+        "q": "Din ce era făcută prima bicicletă?",
+        "options": [
+          "Din metal",
+          "Din plastic",
+          "Din lemn",
+          "Din sticlă"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce nu avea prima bicicletă?",
+        "options": [
+          "Șa",
+          "Pedale",
+          "Mâner",
+          "Roți"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum se împingea cel care o conducea?",
+        "options": [
+          "Cu mâinile",
+          "Cu picioarele în pământ",
+          "Cu un motor",
+          "Cu vâsle"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum i-au spus oamenii la început?",
+        "options": [
+          "Mașina mică",
+          "Roata veselă",
+          "Calul de lemn",
+          "Trotineta mare"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "De ce erau periculoase bicicletele cu roți uriașe?",
+        "options": [
+          "Erau prea lente",
+          "Făceau zgomot",
+          "Erau prea grele",
+          "Căzăturile puteau fi serioase"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Ce s-a adăugat pentru siguranță?",
+        "options": [
+          "Roți egale și lanț",
+          "Motor cu aburi",
+          "Acoperiș",
+          "Aripi"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "De ce este bicicleta un bun mijloc de transport?",
+        "options": [
+          "E ieftină și sănătoasă",
+          "E greu de parcat",
+          "E scumpă",
+          "Poluează"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Ce face mersul pe bicicletă?",
+        "options": [
+          "Obosește ochii",
+          "Slăbește vederea",
+          "Întărește inima și mușchii",
+          "Încălzește aerul"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Ce au construit orașele pentru biciclete?",
+        "options": [
+          "Tuneluri",
+          "Piste speciale",
+          "Lacuri",
+          "Poduri de aur"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Cum este descrisă bicicleta la final?",
+        "options": [
+          "O jucărie mică",
+          "Un vehicul de curse",
+          "Cel mai vechi și bun prieten al roților",
+          "Un obiect periculos"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+]

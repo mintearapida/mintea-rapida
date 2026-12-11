@@ -1,0 +1,517 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  READING_LEVELS,
+  computeReadingSpeed,
+  countWords,
+  formatClock,
+  formatDuration,
+  formatK,
+  formatMinutes,
+  loadReadRecords,
+  pickRandomText,
+  saveReadRecords,
+  speedMessage,
+  type ReadingLevelDef,
+  type ReadingResult,
+  type ReadingText,
+} from '../lib/reading';
+import { sfx } from '../lib/sound';
+import { ArrowLeft, Check, Clock, Home, RefreshCw, X } from 'lucide-react';
+
+type Stage = 'nivel' | 'pregatire' | 'citire' | 'intrebari' | 'rezultat';
+
+interface Props {
+  onBack: () => void;
+}
+
+const TIP_1 = 'Sfat: repetă testul de 3–5 ori pe săptămână pentru a-ți urmări progresul.';
+const TIP_2 = 'Ține minte: viteza este un indicator, nu un scop — înțelegerea textului contează cel mai mult.';
+
+export function ReadingTest({ onBack }: Props) {
+  const [stage, setStage] = useState<Stage>('nivel');
+  const [level, setLevel] = useState<ReadingLevelDef | null>(null);
+  const [text, setText] = useState<ReadingText | null>(null);
+  const [startMs, setStartMs] = useState<number>(0);
+  const [nowMs, setNowMs] = useState<number>(0);
+  const [elapsedMs, setElapsedMs] = useState<number>(0);
+  const [qIndex, setQIndex] = useState<number>(0);
+  const [chosen, setChosen] = useState<number | null>(null);
+  const [correctCount, setCorrectCount] = useState<number>(0);
+  const [result, setResult] = useState<ReadingResult | null>(null);
+  const [isRecord, setIsRecord] = useState<boolean>(false);
+  const [records, setRecords] = useState<Record<string, number>>(() => loadReadRecords());
+  const timerRef = useRef<number | null>(null);
+
+  /* Ceasul rulează doar în etapa de citire. */
+  useEffect(() => {
+    if (stage !== 'citire') {
+      if (timerRef.current !== null) {
+        window.clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+      return;
+    }
+    timerRef.current = window.setInterval(() => setNowMs(Date.now()), 250);
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, [stage]);
+
+  const liveMs = stage === 'citire' ? Math.max(0, nowMs - startMs) : elapsedMs;
+
+  const pickLevel = useCallback((lvl: ReadingLevelDef) => {
+    sfx.tap();
+    setLevel(lvl);
+    setText(pickRandomText(lvl));
+    setStage('pregatire');
+  }, []);
+
+  const startReading = useCallback(() => {
+    sfx.tap();
+    setStartMs(Date.now());
+    setNowMs(Date.now());
+    setQIndex(0);
+    setChosen(null);
+    setCorrectCount(0);
+    setStage('citire');
+  }, []);
+
+  const finishReading = useCallback(() => {
+    sfx.ok();
+    setElapsedMs(Math.max(0, Date.now() - startMs));
+    setQIndex(0);
+    setChosen(null);
+    setCorrectCount(0);
+    setStage('intrebari');
+  }, [startMs]);
+
+  const answerQuestion = useCallback(
+    (idx: number) => {
+      if (chosen !== null || !text) return;
+      setChosen(idx);
+      if (idx === text.questions[qIndex].answer) {
+        sfx.ok();
+        setCorrectCount((c) => c + 1);
+      } else {
+        sfx.bad();
+      }
+    },
+    [chosen, qIndex, text],
+  );
+
+  const advanceQuestion = useCallback(() => {
+    if (!text || !level) return;
+    sfx.tap();
+    if (qIndex + 1 < text.questions.length) {
+      setQIndex((i) => i + 1);
+      setChosen(null);
+      return;
+    }
+    // Ultima întrebare — calculează rezultatul.
+    const correctFinal =
+      correctCount; // corecte deja numărate incremental (ultimul răspuns inclus)
+    const words = countWords(text.text);
+    const res = computeReadingSpeed(words, elapsedMs, correctFinal);
+    setResult(res);
+    const key = `L${level.n}`;
+    const old = records[key] || 0;
+    if (res.speed > old) {
+      setIsRecord(true);
+      const next = { ...records, [key]: res.speed };
+      setRecords(next);
+      saveReadRecords(next);
+      sfx.streak();
+    } else {
+      setIsRecord(false);
+      sfx.match();
+    }
+    setStage('rezultat');
+  }, [chosen, correctCount, elapsedMs, level, qIndex, records, text]);
+
+  const anotherText = useCallback(() => {
+    if (!level) return;
+    sfx.tap();
+    setText(pickRandomText(level, text?.id));
+    setStage('pregatire');
+  }, [level, text]);
+
+  const changeLevel = useCallback(() => {
+    sfx.tap();
+    setLevel(null);
+    setText(null);
+    setResult(null);
+    setStage('nivel');
+  }, []);
+
+  const words = useMemo(() => (text ? countWords(text.text) : 0), [text]);
+  const question = text ? text.questions[qIndex] : null;
+
+  return (
+    <div className="anim-fade-up">
+      {/* Bară de navigare */}
+      <header className="flex items-center justify-between gap-2 mb-3.5">
+        <button
+          type="button"
+          onClick={() => {
+            sfx.tap();
+            onBack();
+          }}
+          className="toy-btn flex items-center gap-2 bg-white/95 rounded-2xl px-3 py-1.5 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-[#253358] font-extrabold text-sm"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Acasă
+        </button>
+        <div className="flex items-center gap-2 text-[#253358]">
+          <span className="text-xl leading-none">📖</span>
+          <b className="text-sm sm:text-base font-extrabold">Test de viteză de citire</b>
+        </div>
+        <button
+          type="button"
+          onClick={changeLevel}
+          className="toy-btn flex items-center gap-1.5 bg-white/95 rounded-2xl px-3 py-1.5 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-[#253358] font-extrabold text-sm"
+          title="Alege alt nivel"
+        >
+          <RefreshCw className="w-4 h-4" />
+          <span className="hidden sm:inline">Nivel</span>
+        </button>
+      </header>
+
+      {/* ————— ALEGEREA NIVELULUI ————— */}
+      {stage === 'nivel' && (
+        <section>
+          <div className="bg-white/95 rounded-[22px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-3.5">
+            <h2 className="text-[19px] font-extrabold text-[#253358] m-0 mb-1">
+              Alege nivelul de dificultate
+            </h2>
+            <p className="font-body text-[13px] text-[#4a5a82] leading-snug m-0">
+              Vei citi un text contracronometru, apoi vei răspunde la 10 întrebări. Formula
+              este <b>v = (Q / T) × K</b>, iar rezultatul se exprimă în <b>cuvinte pe minut</b>.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            {READING_LEVELS.map((lvl) => {
+              const rec = records[`L${lvl.n}`];
+              return (
+                <button
+                  key={lvl.n}
+                  type="button"
+                  onClick={() => pickLevel(lvl)}
+                  className="toy-btn game-card group min-h-[128px]"
+                  style={
+                    { '--card-bg': lvl.color, '--card-lip': lvl.lip } as React.CSSProperties
+                  }
+                >
+                  <span
+                    className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-white/30 transition-transform group-hover:scale-110"
+                    aria-hidden="true"
+                  />
+                  <div className="flex items-start justify-between w-full mb-1 relative">
+                    <span className="text-[30px] leading-none">{lvl.emoji}</span>
+                    <span className="text-[11px] font-extrabold bg-white/70 text-[#253358] px-2 py-0.5 rounded-full">
+                      Nivelul {lvl.n}
+                    </span>
+                  </div>
+                  <b className="text-[16px] font-extrabold leading-tight text-[#253358] relative">
+                    {lvl.name}
+                  </b>
+                  <small className="font-body text-[12px] text-[#253358]/80 relative mb-1">
+                    {lvl.wordsLabel}
+                  </small>
+                  <span className="mt-auto inline-block self-start text-[11px] font-extrabold bg-white/70 text-[#253358] px-2.5 py-0.5 rounded-full relative">
+                    {rec ? `Record: ${rec} cuv/min` : '15 texte'}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* ————— PREGĂTIRE ————— */}
+      {stage === 'pregatire' && level && text && (
+        <section className="bg-white/95 rounded-[22px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8]">
+          <div className="flex items-center gap-2 flex-wrap mb-2">
+            <span className="text-[13px] font-extrabold bg-white border-2 border-[#bfe2f5] text-[#253358] px-2.5 py-1 rounded-full">
+              {level.emoji} Nivelul {level.n} · {level.name}
+            </span>
+            <span className="text-[13px] font-extrabold bg-[#e4f3ff] text-[#253358] px-2.5 py-1 rounded-full">
+              {words} cuvinte
+            </span>
+          </div>
+          <h2 className="text-[20px] font-extrabold text-[#253358] m-0 mb-2">{text.title}</h2>
+          <ul className="font-body text-[13.5px] text-[#4a5a82] leading-relaxed m-0 mb-3 pl-5 space-y-1">
+            <li>
+              Citește textul <b>atent și în ritmul tău</b> — cronometrul pornește când apeși
+              butonul verde.
+            </li>
+            <li>Când ai terminat de citit, apasă „Am terminat!” — timpul se oprește.</li>
+            <li>
+              Urmează <b>10 întrebări</b> care verifică dacă ai înțeles textul. Fiecare
+              răspuns corect adaugă 0,1 la coeficientul K.
+            </li>
+          </ul>
+          <div className="flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              onClick={startReading}
+              className="toy-btn rounded-2xl bg-[#26cc6b] text-white font-extrabold px-5 h-12 shadow-[0_4px_0_#1d9c53] text-[15px] flex items-center gap-2"
+            >
+              <Clock className="w-5 h-5" />
+              Pornește cronometrul
+            </button>
+            <button
+              type="button"
+              onClick={anotherText}
+              className="toy-btn rounded-2xl bg-white text-[#253358] font-extrabold px-4 h-12 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-[14px] flex items-center gap-2"
+            >
+              <RefreshCw className="w-4 h-4" />
+              Alt text
+            </button>
+            <button
+              type="button"
+              onClick={changeLevel}
+              className="toy-btn rounded-2xl bg-white text-[#253358] font-extrabold px-4 h-12 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-[14px] flex items-center gap-2"
+            >
+              Schimbă nivelul
+            </button>
+          </div>
+        </section>
+      )}
+
+      {/* ————— CITIRE ————— */}
+      {stage === 'citire' && level && text && (
+        <section>
+          <div className="flex items-center justify-between gap-2 bg-[#253358] text-white rounded-2xl px-4 py-2.5 mb-3 shadow-[0_4px_0_#16223d]">
+            <span className="text-[13px] font-extrabold">
+              {level.emoji} Nivelul {level.n} · {text.title}
+            </span>
+            <span className="flex items-center gap-1.5 text-[20px] font-extrabold tabular-nums">
+              <Clock className="w-5 h-5" />
+              {formatClock(liveMs)}
+            </span>
+          </div>
+          <div className="bg-white/95 rounded-[22px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-3">
+            <p className="font-body text-[16px] sm:text-[17px] leading-[1.8] text-[#253358] m-0 whitespace-pre-wrap">
+              {text.text}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={finishReading}
+            className="toy-btn w-full rounded-2xl bg-[#26cc6b] text-white font-extrabold h-14 shadow-[0_4px_0_#1d9c53] text-[17px] flex items-center justify-center gap-2"
+          >
+            <Check className="w-6 h-6" />
+            Am terminat de citit!
+          </button>
+        </section>
+      )}
+
+      {/* ————— ÎNTREBĂRI ————— */}
+      {stage === 'intrebari' && text && question && (
+        <section>
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="text-[13px] font-extrabold text-[#253358]">
+              Întrebarea {qIndex + 1} din {text.questions.length}
+            </span>
+            <span className="flex items-center gap-1 text-[13px] font-extrabold text-[#4a5a82]">
+              <Check className="w-4 h-4 text-[#26cc6b]" />
+              {correctCount} corecte
+            </span>
+          </div>
+          <div className="h-2.5 rounded-full bg-[#eaf4fd] overflow-hidden border border-[#cfe8f8] mb-3">
+            <div
+              className="h-full rounded-full transition-all duration-300"
+              style={{
+                width: `${((qIndex + (chosen !== null ? 1 : 0)) / text.questions.length) * 100}%`,
+                background: 'linear-gradient(90deg,#26cc6b,#ffd43b,#e23b48)',
+              }}
+            />
+          </div>
+          <div className="bg-white/95 rounded-[22px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-3">
+            <h2 className="text-[17px] font-extrabold text-[#253358] m-0 mb-3 leading-snug">
+              {question.q}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {question.options.map((opt, idx) => {
+                const isCorrect = idx === question.answer;
+                const isChosen = idx === chosen;
+                let cls =
+                  'toy-btn text-left bg-white border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-[#253358] font-bold text-[14.5px] px-3.5 py-3 rounded-2xl';
+                if (chosen !== null) {
+                  if (isCorrect) {
+                    cls =
+                      'text-left bg-[#e6fced] border-2 border-[#26cc6b] shadow-[0_3px_0_#1d9c53] text-[#166534] font-bold text-[14.5px] px-3.5 py-3 rounded-2xl';
+                  } else if (isChosen) {
+                    cls =
+                      'text-left bg-[#ffe3e6] border-2 border-[#e23b48] shadow-[0_3px_0_#b32733] text-[#b32733] font-bold text-[14.5px] px-3.5 py-3 rounded-2xl';
+                  } else {
+                    cls =
+                      'text-left bg-white border-2 border-[#e2e8f0] text-[#93a3c4] font-bold text-[14.5px] px-3.5 py-3 rounded-2xl opacity-70';
+                  }
+                }
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => answerQuestion(idx)}
+                    disabled={chosen !== null}
+                    className={cls}
+                  >
+                    <span className="inline-flex items-start gap-2">
+                      <span className="shrink-0 w-6 h-6 rounded-full bg-[#e4f3ff] text-[#253358] font-extrabold text-[12px] flex items-center justify-center mt-0.5">
+                        {'ABCD'[idx]}
+                      </span>
+                      <span className="min-w-0">{opt}</span>
+                      {chosen !== null && isCorrect && (
+                        <Check className="w-5 h-5 text-[#26cc6b] shrink-0 ml-auto" />
+                      )}
+                      {chosen !== null && isChosen && !isCorrect && (
+                        <X className="w-5 h-5 text-[#e23b48] shrink-0 ml-auto" />
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          {chosen !== null && (
+            <button
+              type="button"
+              onClick={advanceQuestion}
+              className="toy-btn w-full rounded-2xl bg-[#253358] text-white font-extrabold h-13 py-3 shadow-[0_4px_0_#16223d] text-[16px]"
+            >
+              {qIndex + 1 < text.questions.length ? 'Mai departe →' : 'Vezi rezultatul 🏁'}
+            </button>
+          )}
+        </section>
+      )}
+
+      {/* ————— REZULTAT ————— */}
+      {stage === 'rezultat' && level && text && result && (
+        <section>
+          <div
+            className="rounded-[26px] p-5 mb-3.5 border-2 text-center"
+            style={{
+              background: `linear-gradient(160deg, ${level.color}, #ffffff)`,
+              borderColor: level.lip,
+              boxShadow: `0 6px 0 ${level.lip}`,
+            }}
+          >
+            <div className="text-[13px] font-extrabold text-[#253358] mb-1">
+              {level.emoji} Nivelul {level.n} · {text.title}
+            </div>
+            <div className="text-[52px] leading-none font-extrabold text-[#253358] tabular-nums">
+              {result.speed}
+            </div>
+            <div className="text-[16px] font-extrabold text-[#253358] mt-1">
+              cuvinte pe minut
+            </div>
+            {isRecord && (
+              <div className="mt-2 inline-flex items-center gap-1.5 bg-[#fff4c2] border border-[#f5cf5b] text-[#7a5200] text-[12.5px] font-extrabold px-3 py-1 rounded-full">
+                ⭐ Record personal nou!
+              </div>
+            )}
+            <p className="font-body text-[13.5px] text-[#253358]/85 leading-snug mt-2 mb-0">
+              {speedMessage(result.speed)}
+            </p>
+          </div>
+
+          <div className="bg-white/95 rounded-[22px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-3.5">
+            <h3 className="text-[15px] font-extrabold text-[#253358] m-0 mb-2.5">
+              Cum am calculat viteza
+            </h3>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
+              <div className="bg-[#e4f3ff] rounded-2xl px-3 py-2.5 text-center">
+                <div className="text-[11px] font-extrabold text-[#4a5a82] uppercase tracking-wide">
+                  Q · cuvinte
+                </div>
+                <div className="text-[22px] font-extrabold text-[#253358] tabular-nums">
+                  {result.words}
+                </div>
+              </div>
+              <div className="bg-[#e4f3ff] rounded-2xl px-3 py-2.5 text-center">
+                <div className="text-[11px] font-extrabold text-[#4a5a82] uppercase tracking-wide">
+                  T · timp
+                </div>
+                <div className="text-[22px] font-extrabold text-[#253358] tabular-nums">
+                  {formatMinutes(result.minutes)}
+                </div>
+                <div className="text-[10.5px] font-bold text-[#4a5a82]">
+                  {formatDuration(result.elapsedMs)} (min)
+                </div>
+              </div>
+              <div className="bg-[#e4f3ff] rounded-2xl px-3 py-2.5 text-center">
+                <div className="text-[11px] font-extrabold text-[#4a5a82] uppercase tracking-wide">
+                  K · înțelegere
+                </div>
+                <div className="text-[22px] font-extrabold text-[#253358] tabular-nums">
+                  {formatK(result.k)}
+                </div>
+                <div className="text-[10.5px] font-bold text-[#4a5a82]">
+                  {result.correct}/10 corecte
+                </div>
+              </div>
+              <div className="bg-[#fff4c2] rounded-2xl px-3 py-2.5 text-center">
+                <div className="text-[11px] font-extrabold text-[#7a5200] uppercase tracking-wide">
+                  v · viteza
+                </div>
+                <div className="text-[22px] font-extrabold text-[#7a5200] tabular-nums">
+                  {result.speed}
+                </div>
+                <div className="text-[10.5px] font-bold text-[#7a5200]">cuv/min</div>
+              </div>
+            </div>
+            <div className="bg-[#f3f8ff] rounded-2xl px-3.5 py-2.5 text-center font-body text-[13px] text-[#253358]">
+              <b>v</b> = (Q / T) × K = ({result.words} / {formatMinutes(result.minutes)}) ×{' '}
+              {formatK(result.k)} = <b>{result.speed} cuvinte/min</b>
+              <div className="text-[11.5px] text-[#4a5a82] mt-0.5">
+                viteza fără corecție: {result.rawSpeed} cuvinte/min
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-[#e6fced] rounded-[22px] p-3.5 border-2 border-[#65d191] shadow-[0_4px_0_#46bc70] mb-3.5">
+            <p className="font-body text-[12.5px] text-[#166534] leading-snug m-0">
+              💡 {TIP_1}
+            </p>
+            <p className="font-body text-[12.5px] text-[#166534] leading-snug m-0 mt-1.5">
+              🌟 {TIP_2}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              onClick={anotherText}
+              className="toy-btn flex-1 min-w-[160px] rounded-2xl bg-[#26cc6b] text-white font-extrabold h-12 shadow-[0_4px_0_#1d9c53] text-[15px] flex items-center justify-center gap-2"
+            >
+              <RefreshCw className="w-5 h-5" />
+              Alt text, același nivel
+            </button>
+            <button
+              type="button"
+              onClick={changeLevel}
+              className="toy-btn flex-1 min-w-[160px] rounded-2xl bg-white text-[#253358] font-extrabold h-12 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-[15px] flex items-center justify-center gap-2"
+            >
+              Schimbă nivelul
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sfx.tap();
+                onBack();
+              }}
+              className="toy-btn flex-1 min-w-[160px] rounded-2xl bg-white text-[#253358] font-extrabold h-12 border-2 border-[#bfe2f5] shadow-[0_3px_0_#8ec5e8] text-[15px] flex items-center justify-center gap-2"
+            >
+              <Home className="w-5 h-5" />
+              Acasă
+            </button>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
