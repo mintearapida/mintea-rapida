@@ -21,13 +21,15 @@ import { ArrowLeft, Check, Clock, Home, RefreshCw, X } from 'lucide-react';
 type Stage = 'nivel' | 'pregatire' | 'citire' | 'intrebari' | 'rezultat';
 
 interface Props {
+  userId: string;
   onBack: () => void;
+  onResult: (result: ReadingResult, level: number) => void;
 }
 
 const TIP_1 = 'Sfat: repetă testul de 3–5 ori pe săptămână pentru a-ți urmări progresul.';
 const TIP_2 = 'Ține minte: viteza este un indicator, nu un scop — înțelegerea textului contează cel mai mult.';
 
-export function ReadingTest({ onBack }: Props) {
+export function ReadingTest({ userId, onBack, onResult }: Props) {
   const [stage, setStage] = useState<Stage>('nivel');
   const [level, setLevel] = useState<ReadingLevelDef | null>(null);
   const [text, setText] = useState<ReadingText | null>(null);
@@ -39,7 +41,7 @@ export function ReadingTest({ onBack }: Props) {
   const [correctCount, setCorrectCount] = useState<number>(0);
   const [result, setResult] = useState<ReadingResult | null>(null);
   const [isRecord, setIsRecord] = useState<boolean>(false);
-  const [records, setRecords] = useState<Record<string, number>>(() => loadReadRecords());
+  const [records, setRecords] = useState<Record<string, number>>(() => loadReadRecords(userId));
   const timerRef = useRef<number | null>(null);
 
   /* Ceasul rulează doar în etapa de citire. */
@@ -122,14 +124,15 @@ export function ReadingTest({ onBack }: Props) {
       setIsRecord(true);
       const next = { ...records, [key]: res.speed };
       setRecords(next);
-      saveReadRecords(next);
+      saveReadRecords(userId, next);
       sfx.streak();
     } else {
       setIsRecord(false);
       sfx.match();
     }
+    onResult(res, level.n);
     setStage('rezultat');
-  }, [chosen, correctCount, elapsedMs, level, qIndex, records, text]);
+  }, [chosen, correctCount, elapsedMs, level, onResult, qIndex, records, text, userId]);
 
   const anotherText = useCallback(() => {
     if (!level) return;

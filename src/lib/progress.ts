@@ -39,6 +39,14 @@ export interface ProgressData {
   unlockedBadges: string[];
   recent: RecentPlay[];
   favorites: string[];
+  /** Teste de viteză de citire finalizate. */
+  readTests: number;
+  /** Suma vitezelor (cuv/min) — media = readSpeedSum / readTests. */
+  readSpeedSum: number;
+  /** Cea mai mare viteză obținută (cuv/min). */
+  readBest: number;
+  /** Nivelele (1-6) la care s-a dat cel puțin un test. */
+  readLevels: number[];
 }
 
 export interface AppPrefs {
@@ -94,6 +102,10 @@ function emptyProgress(): ProgressData {
     unlockedBadges: [],
     recent: [],
     favorites: [],
+    readTests: 0,
+    readSpeedSum: 0,
+    readBest: 0,
+    readLevels: [],
   };
 }
 
@@ -139,6 +151,21 @@ export function loadProgress(userId: string | null): ProgressData {
     recent: Array.isArray(raw.recent) ? raw.recent : [],
     favorites: Array.isArray(raw.favorites) ? raw.favorites : [],
     daily: raw.daily && typeof raw.daily === 'object' ? raw.daily : {},
+    readTests:
+      typeof raw.readTests === 'number' && Number.isFinite(raw.readTests)
+        ? Math.max(0, Math.floor(raw.readTests))
+        : 0,
+    readSpeedSum:
+      typeof raw.readSpeedSum === 'number' && Number.isFinite(raw.readSpeedSum)
+        ? Math.max(0, raw.readSpeedSum)
+        : 0,
+    readBest:
+      typeof raw.readBest === 'number' && Number.isFinite(raw.readBest)
+        ? Math.max(0, Math.floor(raw.readBest))
+        : 0,
+    readLevels: Array.isArray(raw.readLevels)
+      ? raw.readLevels.filter((n) => typeof n === 'number' && n >= 1 && n <= 6)
+      : [],
   };
 }
 
@@ -512,6 +539,56 @@ export const BADGES: BadgeDef[] = [
     check: (p) => p.boardWins + p.duelWins >= 1,
     progress: (p) => `${Math.min(p.boardWins + p.duelWins, 1)}/1`,
   },
+  {
+    id: 'read_first',
+    e: '📖',
+    n: 'Primul capitol',
+    d: 'Finalizează primul test de viteză de citire',
+    color: '#dceeff',
+    lip: '#78b5f0',
+    check: (p) => p.readTests >= 1,
+    progress: (p) => `${Math.min(p.readTests, 1)}/1`,
+  },
+  {
+    id: 'read_5',
+    e: '📚',
+    n: 'Cititor consecvent',
+    d: 'Finalizează 5 teste de viteză de citire',
+    color: '#e8e2ff',
+    lip: '#a896f2',
+    check: (p) => p.readTests >= 5,
+    progress: (p) => `${Math.min(p.readTests, 5)}/5`,
+  },
+  {
+    id: 'read_levels_3',
+    e: '🗺️',
+    n: 'Explorator de texte',
+    d: 'Citește texte de la cel puțin 3 nivele diferite',
+    color: '#d9f7dc',
+    lip: '#65c470',
+    check: (p) => p.readLevels.length >= 3,
+    progress: (p) => `${Math.min(p.readLevels.length, 3)}/3 nivele`,
+  },
+  {
+    id: 'read_fast_200',
+    e: '⚡',
+    n: 'Lectură fulger',
+    d: 'Depășește 200 de cuvinte pe minut la un test',
+    color: '#fff4a8',
+    lip: '#dfbd28',
+    check: (p) => p.readBest >= 200,
+    progress: (p) => `${Math.min(p.readBest, 200)}/200 cuv/min`,
+  },
+  {
+    id: 'streak_7',
+    e: '🔥',
+    n: 'De neclintit',
+    d: 'Antrenează-te 7 zile la rând',
+    color: '#ffe3c4',
+    lip: '#f09f51',
+    check: (_p, _b, streak) => streak >= 7,
+    progress: (_p, _b, streak) => `${Math.min(streak, 7)}/7 zile`,
+  },
 ];
 
 function pruneDaily(daily: Record<string, DailyBucket>): Record<string, DailyBucket> {
@@ -631,6 +708,46 @@ export function applySpecialWin(
     ...prev,
     boardWins: prev.boardWins + (kind === 'board' ? 1 : 0),
     duelWins: prev.duelWins + (kind === 'duel' ? 1 : 0),
+    activeDays: [...activeSet].sort().slice(-60),
+    bestStreak: prev.bestStreak,
+  };
+
+  const streak = getStreakInfo(next.activeDays, now, prev.bestStreak);
+  next.bestStreak = streak.best;
+  const unlockedSet = new Set(prev.unlockedBadges);
+  const newBadges: BadgeDef[] = [];
+  for (const b of BADGES) {
+    if (!unlockedSet.has(b.id) && b.check(next, best, Math.max(streak.current, streak.best))) {
+      unlockedSet.add(b.id);
+      newBadges.push(b);
+    }
+  }
+  next.unlockedBadges = [...unlockedSet];
+  return { next, newBadges };
+}
+
+/**
+ * Înregistrează un test de viteză de citire finalizat: actualizează media,
+ * recordul și nivelele, marchează ziua ca activă și acordă insignele noi.
+ */
+export function applyReadingResult(
+  prev: ProgressData,
+  best: Record<string, number>,
+  params: { speed: number; level: number }
+): { next: ProgressData; newBadges: BadgeDef[] } {
+  const now = new Date();
+  const key = todayKey(now);
+  const activeSet = new Set(prev.activeDays);
+  activeSet.add(key);
+
+  const speed = Math.max(0, Math.round(params.speed));
+  const level = Math.min(6, Math.max(1, Math.floor(params.level)));
+  const next: ProgressData = {
+    ...prev,
+    readTests: prev.readTests + 1,
+    readSpeedSum: prev.readSpeedSum + speed,
+    readBest: Math.max(prev.readBest, speed),
+    readLevels: prev.readLevels.includes(level) ? prev.readLevels : [...prev.readLevels, level].sort(),
     activeDays: [...activeSet].sort().slice(-60),
     bestStreak: prev.bestStreak,
   };

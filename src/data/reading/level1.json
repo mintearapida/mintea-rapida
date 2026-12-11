@@ -172,14 +172,14 @@
         "answer": 1
       },
       {
-        "q": "Câtă miere cer drumurile lungi ale albinelor pentru un kilogram?",
+        "q": "Cu ce este egal drumul albinelor pentru un kilogram de miere?",
         "options": [
-          "Puțină",
-          "Un gram",
-          "Deloc",
-          "Multă"
+          "Cu înconjurul Pământului de trei ori",
+          "Cu drumul până la mare",
+          "Cu un zbor de o zi",
+          "Cu o plimbare prin parc"
         ],
-        "answer": 3
+        "answer": 0
       },
       {
         "q": "Ce acoperă albinele cu capace subțiri?",

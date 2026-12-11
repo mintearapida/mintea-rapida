@@ -818,7 +818,7 @@
         "options": [
           "Soare",
           "Apă",
-          "Morți de apă și mașini",
+          "Mori de apă și mașini",
           "Copaci"
         ],
         "answer": 2
@@ -1075,14 +1075,14 @@
     "text": "România ascunde în munții ei comori neobișnuite: peșteri spectaculoase, formate în sute de mii de ani. Una dintre cele mai cunoscute este Peștera Urșilor, din Munții Apuseni. Numele ei vine de la urșii de cavernă, ale căror oase au fost găsite aici. Pe pereți se văd stâlpi de calcar, ghirlande și cascade de piatră, create picătură cu picătură de apa care curge încet. O altă peșteră faimoasă este Peștera Scărișoara, unde se află un ghețar subteran uriaș, vechi de mii de ani. Chiar și vara, înăuntru este ger, iar gheața strălucește în lumina lanternelor. La Movile, lângă Mangalia, cercetătorii au descoperit în anul 1986 o peșteră uimitoare: acolo trăiesc animale care nu au văzut niciodată soarele și care se hrănesc cu substanțe chimice, nu cu lumină! Peșterile sunt case pentru lilieci, broaște și insecte rare, de aceea trebuie protejate. Vizitarea unei peșteri se face mereu cu un ghid și cu o lanternă bună. Acolo, în întuneric și liniște, descoperi că pământul are povestea lui, scrisă în piatră de apă și de timp. Fiecare peșteră este o pagină vie a acestei povești uimitoare.",
     "questions": [
       {
-        "q": "Unde se găsesc peșterile din text?",
+        "q": "În ce munți se află Peștera Urșilor?",
         "options": [
-          "Pe litoral",
-          "În munții României",
-          "În Delta Dunării",
-          "În Bărăgan"
+          "În Munții Făgăraș",
+          "În Munții Rodnei",
+          "În Munții Apuseni",
+          "În Munții Bucegi"
         ],
-        "answer": 1
+        "answer": 2
       },
       {
         "q": "De ce se numește Peștera Urșilor?",

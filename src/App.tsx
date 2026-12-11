@@ -28,6 +28,7 @@ import {
   LOCKMSG,
   LV,
   MAIL_DOMAIN,
+  READING_LOCKMSG,
   WA_ACCESS_URL,
   isFreeGame,
   rnd,
@@ -36,6 +37,7 @@ import {
 } from './lib/constants';
 import { loadGuest, saveGuest } from './lib/storage';
 import {
+  applyReadingResult,
   applyRoundProgress,
   applySpecialWin,
   countAllStars,
@@ -53,6 +55,7 @@ import {
   type ProgressData,
   type RoundMeta,
 } from './lib/progress';
+import type { ReadingResult } from './lib/reading';
 import { sfx } from './lib/sound';
 import { net, sb, subscribeWake } from './lib/supabase';
 import { BrainMascot, ConfettiBurst, FestiveLights } from './components/Mascot';
@@ -519,6 +522,21 @@ export function App() {
     [best, me]
   );
 
+  const handleReadingResult = useCallback(
+    (res: ReadingResult, level: number) => {
+      setProgress((prev) => {
+        const { next, newBadges } = applyReadingResult(prev, best, { speed: res.speed, level });
+        saveProgress(me?.id ?? null, next);
+        if (newBadges.length > 0) {
+          sfx.badge();
+          setToastBadge(newBadges[0]);
+        }
+        return next;
+      });
+    },
+    [best, me]
+  );
+
   const handleGameEnd = useCallback(
     (score: number, meta: RoundMeta) => {
       const game = GAME_MAP[activeGameId];
@@ -818,6 +836,7 @@ export function App() {
               type="button"
               onClick={() => {
                 sfx.tap();
+                if (!me) return openLogin(READING_LOCKMSG);
                 setView('readtest');
               }}
               className="toy-btn w-full flex items-center gap-3 text-left bg-white/95 rounded-[22px] p-3.5 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-3.5"
@@ -831,9 +850,15 @@ export function App() {
                   Află cât de repede citești · 6 nivele · 90 de texte cu întrebări
                 </small>
               </span>
-              <span className="text-[11px] font-extrabold bg-[#e23b48] text-white px-2.5 py-1 rounded-full shrink-0">
-                Nou
-              </span>
+              {me ? (
+                <span className="text-[11px] font-extrabold bg-[#e23b48] text-white px-2.5 py-1 rounded-full shrink-0">
+                  Nou
+                </span>
+              ) : (
+                <span className="text-[11px] font-extrabold bg-[#fff0d6] text-[#7a5200] px-2.5 py-1 rounded-full border border-[#f0b653] shrink-0">
+                  🔒 Doar cu cont
+                </span>
+              )}
             </button>
 
             {/* Compact Daily Challenge Card */}
@@ -1557,7 +1582,13 @@ export function App() {
         )}
 
         {/* ==================== TEST DE VITEZĂ DE CITIRE ==================== */}
-        {view === 'readtest' && <ReadingTest onBack={() => setView('home')} />}
+        {view === 'readtest' && me && (
+          <ReadingTest
+            userId={me.id}
+            onBack={() => setView('home')}
+            onResult={handleReadingResult}
+          />
+        )}
 
         {/* ==================== LOGIN ==================== */}
         {view === 'login' && (

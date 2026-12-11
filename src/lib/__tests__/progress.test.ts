@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { applyRoundProgress, applySpecialWin, loadProgress, saveProgress, todayKey } from '../progress';
+import { applyReadingResult, applyRoundProgress, applySpecialWin, loadProgress, saveProgress, todayKey } from '../progress';
 
 function makeDay(offset: number): string {
   const date = new Date();
@@ -89,5 +89,91 @@ describe('progress streak history', () => {
     const { next } = applySpecialWin(previous, {}, 'board');
 
     expect(next.bestStreak).toBe(2);
+  });
+});
+
+describe('applyReadingResult (testele de viteză de citire)', () => {
+  let store: Map<string, string>;
+
+  beforeEach(() => {
+    store = new Map();
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => store.set(key, value),
+      removeItem: (key: string) => store.delete(key),
+      clear: () => store.clear(),
+    });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  const fresh = () => loadProgress(null);
+
+  it('actualizează media, recordul și nivelele', () => {
+    const first = applyReadingResult(fresh(), {}, { speed: 120, level: 2 });
+    expect(first.next.readTests).toBe(1);
+    expect(first.next.readSpeedSum).toBe(120);
+    expect(first.next.readBest).toBe(120);
+    expect(first.next.readLevels).toEqual([2]);
+
+    const second = applyReadingResult(first.next, {}, { speed: 180, level: 5 });
+    expect(second.next.readTests).toBe(2);
+    expect(second.next.readSpeedSum).toBe(300);
+    expect(Math.round(second.next.readSpeedSum / second.next.readTests)).toBe(150);
+    expect(second.next.readBest).toBe(180);
+    expect(second.next.readLevels).toEqual([2, 5]);
+  });
+
+  it('nu duplică același nivel și marchează ziua ca activă', () => {
+    const first = applyReadingResult(fresh(), {}, { speed: 100, level: 1 });
+    const second = applyReadingResult(first.next, {}, { speed: 140, level: 1 });
+    expect(second.next.readLevels).toEqual([1]);
+    expect(second.next.activeDays).toContain(todayKey(new Date()));
+  });
+
+  it('acordă insignile de citire la praguri', () => {
+    let p = fresh();
+    const ids = (res: { newBadges: { id: string }[] }) => res.newBadges.map((b) => b.id);
+
+    const r1 = applyReadingResult(p, {}, { speed: 90, level: 1 });
+    expect(ids(r1)).toContain('read_first');
+    p = r1.next;
+
+    let last = r1;
+    for (let i = 2; i <= 5; i++) {
+      last = applyReadingResult(p, {}, { speed: 90 + i, level: 1 });
+      p = last.next;
+    }
+    expect(ids(last)).toContain('read_5');
+
+    const r3 = applyReadingResult(p, {}, { speed: 210, level: 3 });
+    expect(ids(r3)).toContain('read_fast_200');
+    p = r3.next;
+
+    const r4 = applyReadingResult(p, {}, { speed: 150, level: 6 });
+    expect(ids(r4)).toContain('read_levels_3');
+  });
+
+  it('insigna „De neclintit” cere 7 zile de activitate', () => {
+    const days = Array.from({ length: 7 }, (_, index) => {
+      const date = new Date();
+      date.setDate(date.getDate() - (6 - index));
+      return todayKey(date);
+    });
+    const prev = { ...fresh(), activeDays: days };
+    const { next, newBadges } = applyReadingResult(prev, {}, { speed: 100, level: 1 });
+    expect(newBadges.map((b) => b.id)).toContain('streak_7');
+    expect(Math.max(next.bestStreak, 0)).toBeGreaterThanOrEqual(7);
+  });
+
+  it('loadProgress sanitizează valorile invalide pentru câmpurile de citire', () => {
+    store.set('mr_prog_guest', JSON.stringify({ readTests: -3, readSpeedSum: 'x', readBest: 2.7, readLevels: [0, 2, 9, 'a'] }));
+    const p = loadProgress(null);
+    expect(p.readTests).toBe(0);
+    expect(p.readSpeedSum).toBe(0);
+    expect(p.readBest).toBe(2);
+    expect(p.readLevels).toEqual([2]);
   });
 });

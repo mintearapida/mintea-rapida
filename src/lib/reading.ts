@@ -184,13 +184,13 @@ export function pickRandomText(level: ReadingLevelDef, excludeId?: string): Read
   return list[Math.floor(Math.random() * list.length)];
 }
 
-/* ---------- Recorduri personale (localStorage, separat de scorurile jocurilor) ---------- */
+/* ---------- Recorduri personale (localStorage per utilizator, separate de scorurile jocurilor) ---------- */
 
-const RECORDS_KEY = 'mr_read_best';
+const recordsKey = (userId: string) => `mr_read_best_${userId}`;
 
-export function loadReadRecords(): Record<string, number> {
+export function loadReadRecords(userId: string): Record<string, number> {
   try {
-    const raw = localStorage.getItem(RECORDS_KEY);
+    const raw = localStorage.getItem(recordsKey(userId));
     const parsed = raw ? (JSON.parse(raw) as Record<string, number>) : {};
     return parsed && typeof parsed === 'object' ? parsed : {};
   } catch {
@@ -198,9 +198,9 @@ export function loadReadRecords(): Record<string, number> {
   }
 }
 
-export function saveReadRecords(records: Record<string, number>): void {
+export function saveReadRecords(userId: string, records: Record<string, number>): void {
   try {
-    localStorage.setItem(RECORDS_KEY, JSON.stringify(records));
+    localStorage.setItem(recordsKey(userId), JSON.stringify(records));
   } catch {
     /* spațiu de stocare indisponibil — recordurile rămân doar pentru sesiune */
   }

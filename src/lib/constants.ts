@@ -292,6 +292,7 @@ export const SB_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhxcWRpanF1emFmb2Ridnh4bGJsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTE4OTYsImV4cCI6MjExMTk2Nzg5Nn0.Zhwd-1OY7S7_4dX5GPjUNJHtwdgsjYk1bzIuzBsozI8';
 export const MAIL_DOMAIN = '@mintea.example';
 export const LOCKMSG = 'Acest joc e doar pentru conturi. Conectează-te.';
+export const READING_LOCKMSG = 'Testul de viteză de citire e doar pentru conturi. Conectează-te.';
 
 export const WA_ACCESS_URL =
   'https://wa.me/37367385931?text=' +

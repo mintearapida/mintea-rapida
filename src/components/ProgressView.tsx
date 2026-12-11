@@ -208,6 +208,43 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         </div>
       </section>
 
+      {/* Viteza medie de citire */}
+      <section className="bg-white/95 rounded-[26px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="w-12 h-12 rounded-2xl bg-[#dceeff] border-2 border-[#78b5f0] flex items-center justify-center shadow-[0_3px_0_#5c9bd6] text-2xl leading-none">
+              📖
+            </span>
+            <div className="min-w-0">
+              <div className="text-[15px] font-extrabold text-[#253358] leading-tight">
+                Viteza medie de citire
+              </div>
+              <p className="font-body text-xs text-[#5b6a91] m-0">
+                {progress.readTests > 0
+                  ? `calculată din ${progress.readTests} ${progress.readTests === 1 ? 'test' : 'teste'} finalizate`
+                  : 'termină un test de citire ca să-ți afli viteza'}
+              </p>
+            </div>
+          </div>
+          <div className="text-right shrink-0">
+            <div className="text-2xl font-extrabold text-[#253358] leading-tight tabular-nums">
+              {progress.readTests > 0 ? Math.round(progress.readSpeedSum / progress.readTests) : '—'}
+            </div>
+            <div className="font-body text-[11px] font-bold text-[#2b547e]">cuvinte/min</div>
+          </div>
+        </div>
+        {progress.readTests > 0 && (
+          <div className="flex flex-wrap gap-2 mt-3">
+            <span className="text-[11px] font-extrabold bg-[#fff4c2] text-[#6e5200] px-2.5 py-1 rounded-full border border-[#f5d056]">
+              ⚡ Record: {progress.readBest} cuv/min
+            </span>
+            <span className="text-[11px] font-extrabold bg-[#e3f4ff] text-[#2b547e] px-2.5 py-1 rounded-full border border-[#a8d8fc]">
+              🗺️ Nivele încercate: {progress.readLevels.length}/6
+            </span>
+          </div>
+        )}
+      </section>
+
       {/* Daily Missions */}
       <section className="bg-white/95 rounded-[26px] p-4 border-2 border-[#bfe2f5] shadow-[0_5px_0_#8ec5e8] mb-4">
         <div className="flex items-center justify-between mb-3">
