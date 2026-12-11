@@ -182,7 +182,7 @@
         "answer": 1
       },
       {
-        "q": "Cum a rămas Veta fără găină?",
+        "q": "Cum a rămas Veta după toate acestea?",
         "options": [
           "Supărată pe toți",
           "Flămândă, dar cu inima ușoară",
@@ -323,7 +323,7 @@
   {
     "id": "L2-04",
     "title": "Cum comunică albinele",
-    "text": "Într-un stup, mii de albine lucrează împreună ca o echipă perfectă. Dar cum își spun ele unde sunt florile cu cel mai bun nectar? Răspunsul este uimitor: albinele dansează! Când o albină descoperă o poiană plină de flori, se întoarce în stup și execută un dans special, numit „dansul în opt”. Prin mișcările corpului, ea le arată celorlalte direcția și distanța până la flori. Dacă dansul este orizontal, florile sunt în direcția soarelui. Dacă albinele se mișcă mai repede, florile sunt mai aproape; dacă se mișcă mai încet, florile sunt departe. Ele pot chiar să simtă unghiul dintre direcția dansului și verticala fagurelui și să îl traducă în unghi față de soare. Este o geometrie perfectă, fără cuvinte! Pe lângă dans, albinele folosesc mirosuri speciale, numite feromoni, ca să se avertizeze asupra pericolelor. Dacă un urs se apropie de stup, albinele de pază eliberează un miros de alarmă și toată colonia se pregătește de apărare. Uimitor este că acest limbaj al dansului a fost descifrat de om abia în secolul trecut, de un cercetător care a observat albinele cu multă răbdare.",
+    "text": "Într-un stup, mii de albine lucrează împreună ca o echipă perfectă. Dar cum își spun ele unde sunt florile cu cel mai bun nectar? Răspunsul este uimitor: albinele dansează! Când o albină descoperă o poiană plină de flori, se întoarce în stup și execută un dans special, numit „dansul în opt”. Prin mișcările corpului, ea le arată celorlalte direcția și distanța până la flori. Unghiul dansului arată unde sunt florile față de soare. Dacă albinele se mișcă mai repede, florile sunt mai aproape; dacă se mișcă mai încet, florile sunt departe. Ele pot chiar să simtă unghiul dintre direcția dansului și verticala fagurelui și să îl traducă în unghi față de soare. Este o geometrie perfectă, fără cuvinte! Pe lângă dans, albinele folosesc mirosuri speciale, numite feromoni, ca să se avertizeze asupra pericolelor. Dacă un urs se apropie de stup, albinele de pază eliberează un miros de alarmă și toată colonia se pregătește de apărare. Uimitor este că acest limbaj al dansului a fost descifrat de om abia în secolul trecut, de un cercetător care a observat albinele cu multă răbdare.",
     "questions": [
       {
         "q": "Cum își spun albinele unde sunt florile?",
