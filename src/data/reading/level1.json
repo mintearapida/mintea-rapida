@@ -65,7 +65,7 @@
         "answer": 2
       },
       {
-        "q": "Ce strigă familia când se pierde ceva?",
+        "q": "Ce strigă toată lumea când se pierde ceva?",
         "options": [
           "„Unde ești?”",
           "„Mia, vino încoace!”",
@@ -109,7 +109,7 @@
   {
     "id": "L1-02",
     "title": "Cum se face mierea",
-    "text": "Albinele fac mierea din nectarul florilor. O albină lucrătoare vizitează sute de flori într-o singură zi. Ea adună nectarul cu trompa și îl duce în stup. Acolo, alte albine îl mestecă și îl transformă în miere aurie. Apoi îl depozitează în celule de ceară și le acoperă cu capace subțiri. Mierea este hrana lor pentru iarnă, când nu mai sunt flori pe câmp. Un kilogram de miere cere albinelor un drum lung, echivalent cu înconjurul Pământului de trei ori. De aceea trebuie să fim recunoscători acestor insecte harnice și să nu le deranjăm stupii niciodată. Gustul mierii ne amintește de florile verii.",
+    "text": "Albinele fac mierea din nectarul florilor. O albină lucrătoare vizitează sute de flori într-o singură zi. Ea adună nectarul cu trompa și îl duce în stup. Acolo, alte albine îl mestecă și îl transformă în miere aurie. Apoi îl depozitează în celule de ceară și le acoperă cu capace subțiri. Mierea este hrana lor pentru iarnă, când nu mai sunt flori pe câmp. Un kilogram de miere cere albinelor un drum lung, echivalent cu înconjurul Pământului de trei ori. De aceea trebuie să fim recunoscători acestor insecte harnice și de ajutor și să nu le deranjăm stupii niciodată. Gustul mierii ne amintește de florile verii.",
     "questions": [
       {
         "q": "Din ce fac albinele mierea?",
@@ -323,7 +323,7 @@
   {
     "id": "L1-04",
     "title": "Soarele și planetele",
-    "text": "Soarele este o stea uriașă și fierbinte, în jurul căreia se rotesc opt planete. Pământul este a treia planetă de la Soare și singura pe care există apă și viață. Mercur este cea mai apropiată planetă de Soare și este foarte caldă. Uranus și Neptun sunt cele mai depărtate și foarte reci. Jupiter este cea mai mare planetă din sistemul nostru, iar Saturn are inele frumoase din gheață și praf. Lumina Soarelui ajunge la noi în opt minute. Fără Soare, pe Pământ ar fi întuneric și frig veșnic. De aceea, Soarele este cel mai important vecin al nostru în spațiu.",
+    "text": "Soarele este o stea uriașă și fierbinte, în jurul căreia se rotesc opt planete. Pământul este a treia planetă de la Soare și singura pe care există apă și viață. Mercur este cea mai apropiată planetă de Soare și este foarte caldă. Uranus și Neptun sunt cele mai depărtate planete și sunt foarte reci. Jupiter este cea mai mare planetă din sistemul nostru, iar Saturn are inele frumoase din gheață și praf. Lumina Soarelui ajunge la noi în opt minute. Fără Soare, pe Pământ ar fi întuneric și frig veșnic. De aceea, Soarele este cel mai important vecin al nostru în spațiu.",
     "questions": [
       {
         "q": "Ce este Soarele?",
@@ -699,7 +699,7 @@
       {
         "q": "Ce se întâmplă dacă nu uzi planta?",
         "options": [
-          "Înflorște",
+          "Înflorește",
           "Se ofilește",
           "Crește mai repede",
           "Nimic"
@@ -1286,7 +1286,7 @@
   {
     "id": "L1-13",
     "title": "Apa din jurul nostru",
-    "text": "Apa este peste tot: în râuri, în mare, în nori și chiar în aerul pe care îl respirăm. Când Soarele încălzește marea, apa se ridică în cer și formează nori albi și pufoși. Apoi norii plouă pe munți, apa curge în râuri și se întoarce din nou în mare. Acesta este un drum fără sfârșit, numit circuitul apei în natură. Apa ne ajută să bem, să ne spălăm și să creștem plantele din grădină. Trebuie să o păstrăm curată, pentru că este cel mai de preț dar al Pământului. Fără apă, viața nu ar exista nicăieri, nici măcar a celor mai mici viețuitoare.",
+    "text": "Apa este peste tot: în râuri, în mare, în nori și chiar în aerul pe care îl respirăm. Când Soarele încălzește marea, apa se ridică în cer și formează nori albi și pufoși. Apoi norii plouă pe munți, apa curge în râuri și se întoarce din nou în mare. Acesta este un drum fără sfârșit, numit circuitul apei în natură. Apa ne ajută să bem, să ne spălăm și să creștem plantele din grădină. Trebuie să o păstrăm curată, pentru că este cel mai de preț dar al Pământului. Fără apă, viața nu ar exista nicăieri, nici măcar viața celor mai mici viețuitoare.",
     "questions": [
       {
         "q": "Unde găsim apă?",

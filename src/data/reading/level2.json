@@ -366,7 +366,7 @@
         "answer": 1
       },
       {
-        "q": "Ce este orizontal în dansul albinelor?",
+        "q": "Ce înseamnă când dansul albinelor este orizontal?",
         "options": [
           "Când florile sunt în direcția soarelui",
           "Când e frig",
@@ -751,7 +751,7 @@
   {
     "id": "L2-08",
     "title": "Povestea roții",
-    "text": "Astăzi, roata ni se pare cel mai obișnuit lucru din lume: o găsim la mașini, la biciclete, la cărucioare și la trenuri. Dar lucrurile nu au stat mereu așa. Acum aproximativ cinci mii de ani, oamenii nu știau să facă roți. Ei cărau greutățile pe sănii trase de animale sau pe umeri, iar drumurile lungi erau foarte obositoare. La început, roata a fost folosită la olărit: un disc de lemn care se învârtea și ajuta olarul să modeleze lutul. Abia mai târziu, cineva a avut ideea genială de a pune roți la un car. Astfel, transportul s-a schimbat complet: oamenii puteau duce mărfuri mai grele și mai departe. Roțile au făcut posibilă comerțul între sate și orașe, iar civilizațiile au crescut. În timp, roțile s-au perfecționat: au primit spițe, apoi cauciuc, pentru o mers mai lin. Fără roată, nu am fi avut mori de apă, ceasuri, mașini sau rachete. Unii istorici spun că roata este una dintre cele mai importante invenții ale omului, alături de foc și de scriere. O idee simplă, un disc care se învârte, a schimbat lumea pentru totdeauna.",
+    "text": "Astăzi, roata ni se pare cel mai obișnuit lucru din lume: o găsim la mașini, la biciclete, la cărucioare și la trenuri. Dar lucrurile nu au stat mereu așa. Acum aproximativ cinci mii de ani, oamenii nu știau să facă roți. Ei cărau greutățile pe sănii trase de animale sau pe umeri, iar drumurile lungi erau foarte obositoare. La început, roata a fost folosită la olărit: un disc de lemn care se învârtea și ajuta olarul să modeleze lutul. Abia mai târziu, cineva a avut ideea genială de a pune roți la un car. Astfel, transportul s-a schimbat complet: oamenii puteau duce mărfuri mai grele și mai departe. Roțile au făcut posibil comerțul între sate și orașe, iar civilizațiile au crescut. În timp, roțile s-au perfecționat: au primit spițe, apoi cauciuc, pentru un mers mai lin. Fără roată, nu am fi avut mori de apă, ceasuri, mașini sau rachete. Unii istorici spun că roata este una dintre cele mai importante invenții ale omului, alături de foc și de scriere. O idee simplă, un disc care se învârte, a schimbat lumea pentru totdeauna.",
     "questions": [
       {
         "q": "Cum cărau oamenii greutățile înainte de roată?",
@@ -1299,7 +1299,7 @@
         "answer": 2
       },
       {
-        "q": "Cum încearcă microbiile să intre în corp?",
+        "q": "Cum încearcă microbii să intre în corp?",
         "options": [
           "Prin aer, apă și mâini nespălate",
           "Prin urechi doar",
