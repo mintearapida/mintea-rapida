@@ -65,7 +65,7 @@ import { DuelGame } from './components/DuelGame';
 import { LeaderboardView, type UserProfile } from './components/LeaderboardView';
 import { ProgressView } from './components/ProgressView';
 import { ReadingTest } from './components/ReadingTest';
-import { FooterLinks, ReportPage, TermsPage } from './components/LegalPages';
+import { FooterLinks, PrivacyPage, ReportPage, TermsPage } from './components/LegalPages';
 import ThemeToggle from './components/ThemeToggle';
 
 type ViewName =
@@ -79,6 +79,7 @@ type ViewName =
   | 'prog'
   | 'login'
   | 'terms'
+  | 'privacy'
   | 'report'
   | 'chess'
   | 'dame'
@@ -1119,7 +1120,11 @@ export function App() {
               </>
             )}
 
-            <FooterLinks onTerms={() => setView('terms')} onReport={() => setView('report')} />
+            <FooterLinks
+              onTerms={() => setView('terms')}
+              onPrivacy={() => setView('privacy')}
+              onReport={() => setView('report')}
+            />
           </div>
         )}
 
@@ -1705,6 +1710,14 @@ export function App() {
                   className="text-[var(--h-e23b48)] underline font-bold cursor-pointer"
                 >
                   Termenii și condițiile
+                </button>{' '}
+                și{' '}
+                <button
+                  type="button"
+                  onClick={() => setView('privacy')}
+                  className="text-[var(--h-e23b48)] underline font-bold cursor-pointer"
+                >
+                  Politica de confidențialitate
                 </button>
                 .
               </p>
@@ -1720,7 +1733,11 @@ export function App() {
               <span>Nu ai cont? Contactează-mă pe WhatsApp</span>
             </a>
 
-            <FooterLinks onTerms={() => setView('terms')} onReport={() => setView('report')} />
+            <FooterLinks
+              onTerms={() => setView('terms')}
+              onPrivacy={() => setView('privacy')}
+              onReport={() => setView('report')}
+            />
           </div>
         )}
 
@@ -1762,12 +1779,26 @@ export function App() {
           />
         )}
 
-        {/* ==================== TERMS & REPORT ==================== */}
-        {view === 'terms' && <TermsPage onBack={() => setView('home')} />}
+        {/* ==================== TERMS, PRIVACY & REPORT ==================== */}
+        {view === 'terms' && (
+          <TermsPage
+            onBack={() => setView('home')}
+            onPrivacy={() => setView('privacy')}
+            onReport={() => setView('report')}
+          />
+        )}
+        {view === 'privacy' && (
+          <PrivacyPage
+            onBack={() => setView('home')}
+            onTerms={() => setView('terms')}
+            onReport={() => setView('report')}
+          />
+        )}
         {view === 'report' && (
           <ReportPage
             onBack={() => setView('home')}
             onTerms={() => setView('terms')}
+            onPrivacy={() => setView('privacy')}
             onReport={() => setView('report')}
           />
         )}

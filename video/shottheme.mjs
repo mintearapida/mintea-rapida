@@ -48,6 +48,8 @@ await page.goto('file:///home/user/mintea-rapida/dist/index.html', {waitUntil:'d
 await sleep(1800);
 
 if (stage === 'grp') { await clickText('Jocuri cu cifre'); await sleep(700); }
+if (stage === 'terms') { await clickText('Termeni și condiții'); await sleep(700); }
+if (stage === 'privacy') { await clickText('Confidențialitate'); await sleep(700); }
 if (['readtest', 'citire', 'intrebare', 'feedback'].includes(stage)) { await clickText('Test de viteză de citire'); await sleep(700); }
 if (['citire', 'intrebare', 'feedback'].includes(stage)) {
   await clickText('Începător'); await sleep(500);
