@@ -200,7 +200,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
                   {tr('Textele în rusă se traduc treptat. Deocamdată se afișează originalul în română.')}
                 </span>
               )}
-              {tr('Vei citi un text contracronometru, apoi vei răspunde la 10 întrebări. Formula\n              este')} <b>{tr('v = (Q / T) × K')}</b>, iar rezultatul se exprimă în <b>{tr('cuvinte pe minut')}</b>.
+              {tr('Vei citi un text contracronometru, apoi vei răspunde la 10 întrebări. Formula\n              este')} <b>{tr('v = (Q / T) × K')}</b>{tr(', iar rezultatul se exprimă în ')}<b>{tr('cuvinte pe minut')}</b>.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -227,10 +227,10 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
                     </span>
                   </div>
                   <b className="text-[16px] font-extrabold leading-tight text-[var(--h-253358)] relative">
-                    {lvl.name}
+                    {tr(lvl.name)}
                   </b>
                   <small className="font-body text-[12px] text-[var(--h-253358)]/80 relative mb-1">
-                    {lvl.wordsLabel}
+                    {tr(lvl.wordsLabel)}
                   </small>
                   <span className="mt-auto inline-block self-start text-[11px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full relative">
                     {rec ? `${tr('Record:')} ${rec} ${tr('cuv/min')}` : tr('15 texte')}
@@ -247,7 +247,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
         <section className="bg-card/95 rounded-[22px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
           <div className="flex items-center gap-2 flex-wrap mb-2">
             <span className="text-[13px] font-extrabold bg-card border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] px-2.5 py-1 rounded-full">
-              {level.emoji} Nivelul {level.n} · {level.name}
+              {level.emoji} {tr('Nivelul')} {level.n} · {tr(level.name)}
             </span>
             <span className="text-[13px] font-extrabold bg-[var(--h-e4f3ff)] text-[var(--h-253358)] px-2.5 py-1 rounded-full">
               {words} {tr('cuvinte')}
@@ -296,7 +296,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
         <section>
           <div className="flex items-center justify-between gap-2 bg-deep text-white rounded-2xl px-4 py-2.5 mb-3 shadow-[0_4px_0_var(--deep-lip)]">
             <span className="text-[13px] font-extrabold">
-              {level.emoji} Nivelul {level.n} · {tr(text.title)}
+              {level.emoji} {tr('Nivelul')} {level.n} · {tr(text.title)}
             </span>
             <span className="flex items-center gap-1.5 text-[20px] font-extrabold tabular-nums">
               <Clock className="w-5 h-5" />
@@ -393,7 +393,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
               onClick={advanceQuestion}
               className="toy-btn w-full rounded-2xl bg-deep text-white font-extrabold h-13 py-3 shadow-[0_4px_0_var(--deep-lip)] text-[16px]"
             >
-              {qIndex + 1 < text.questions.length ? 'Mai departe →' : 'Vezi rezultatul 🏁'}
+              {qIndex + 1 < text.questions.length ? tr('Mai departe →') : tr('Vezi rezultatul 🏁')}
             </button>
           )}
         </section>
@@ -411,7 +411,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
             }}
           >
             <div className="text-[13px] font-extrabold text-[var(--h-253358)] mb-1">
-              {level.emoji} Nivelul {level.n} · {tr(text.title)}
+              {level.emoji} {tr('Nivelul')} {level.n} · {tr(text.title)}
             </div>
             <div className="text-[52px] leading-none font-extrabold text-[var(--h-253358)] tabular-nums">
               {result.speed}

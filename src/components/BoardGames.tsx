@@ -192,7 +192,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
   onWin,
 }) => {
   const isChess = kind === 'chess';
-  const title = isChess ? 'Șah' : 'Dame';
+  const title = isChess ? tr('Șah') : tr('Dame');
   const emoji = isChess ? '♟️' : '🔴';
 
   const [screen, setScreen] = useState<SubScreen>('menu');
@@ -522,7 +522,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
   const startOnline = () => {
     sfx.tap();
     if (!sb) {
-      onRequireLogin('Platforma nu e conectată la baza de date.');
+      onRequireLogin(tr('Platforma nu e conectată la baza de date.'));
       return;
     }
     const sid = ++sessionIdRef.current;
@@ -864,8 +864,8 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           </div>
           <p className="font-body text-sm text-[var(--h-3c4c73)] m-0">
             {isChess
-              ? 'Învață mutările pieselor, antrenează-te contra calculatorului sau provoacă un prieten online!'
-              : 'Capturi obligatorii, capturi în lanț și dame zburătoare! Alege cum vrei să joci.'}
+              ? tr('Învață mutările pieselor, antrenează-te contra calculatorului sau provoacă un prieten online!')
+              : tr('Capturi obligatorii, capturi în lanț și dame zburătoare! Alege cum vrei să joci.')}
           </p>
         </div>
 
@@ -886,7 +886,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
               <span>
                 <b className="block text-xl leading-tight">{tr('Tutorial')}</b>
                 <small className="font-body text-xs opacity-80">
-                  {isChess ? '14 lecții ilustrate · reguli și piese' : '8 lecții ilustrate · reguli și capturi'}
+                  {isChess ? tr('14 lecții ilustrate · reguli și piese') : tr('8 lecții ilustrate · reguli și capturi')}
                 </small>
               </span>
             </span>
@@ -1093,13 +1093,13 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                   }`}
                 >
                   <span className="text-2xl leading-none block mb-1">{d.e}</span>
-                  <span className="text-xs font-extrabold block">{d.n}</span>
+                  <span className="text-xs font-extrabold block">{tr(d.n)}</span>
                 </button>
               );
             })}
           </div>
           <p className="font-body text-xs text-center text-[var(--h-5b6a91)] mt-2 mb-0">
-            {(BOT_DIFFS.find((d) => d.id === botDiff) || BOT_DIFFS[1]).desc}
+            {tr((BOT_DIFFS.find((d) => d.id === botDiff) || BOT_DIFFS[1]).desc)}
           </p>
         </div>
 
@@ -1289,7 +1289,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           <ArrowLeft className="w-5 h-5" />
         </button>
         <b className="text-base sm:text-lg text-[var(--h-253358)] truncate">
-          {mode === 'bot' ? `🤖 ${title} vs Robot` : `${emoji} vs ${oppName || '?'}`}
+          {mode === 'bot' ? `🤖 ${title} ${tr('vs Robot')}` : `${emoji} vs ${oppName || '?'}`}
         </b>
         {mode === 'on' && !gameOver ? (
           <span
@@ -1318,7 +1318,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           <div className="font-body text-xs font-semibold opacity-80">{reasonLabel(gameOver)}</div>
         )}
         {note && !gameOver && (
-          <div className="font-body text-xs font-semibold text-[var(--h-c92a38)] mt-0.5">{note}</div>
+          <div className="font-body text-xs font-semibold text-[var(--h-c92a38)] mt-0.5">{tr(note)}</div>
         )}
       </div>
 
@@ -1439,7 +1439,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
               else setScreen('menu');
             }}
           >
-            {mode === 'bot' ? 'Joc nou' : 'Înapoi la meniu'}
+            {mode === 'bot' ? tr('Joc nou') : tr('Înapoi la meniu')}
           </button>
         </div>
       )}
