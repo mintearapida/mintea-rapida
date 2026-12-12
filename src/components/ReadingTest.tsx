@@ -250,7 +250,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
               {level.emoji} Nivelul {level.n} · {level.name}
             </span>
             <span className="text-[13px] font-extrabold bg-[var(--h-e4f3ff)] text-[var(--h-253358)] px-2.5 py-1 rounded-full">
-              {words} cuvinte
+              {words} {tr('cuvinte')}
             </span>
           </div>
           <h2 className="text-[20px] font-extrabold text-[var(--h-253358)] m-0 mb-2">{tr(text.title)}</h2>
@@ -328,7 +328,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
             </span>
             <span className="flex items-center gap-1 text-[13px] font-extrabold text-[var(--h-4a5a82)]">
               <Check className="w-4 h-4 text-[var(--h-26cc6b)]" />
-              {correctCount} corecte
+              {correctCount} {tr('corecte')}
             </span>
           </div>
           <div className="h-2.5 rounded-full bg-[var(--h-eaf4fd)] overflow-hidden border border-[var(--h-cfe8f8)] mb-3">
@@ -461,7 +461,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
                   {formatK(result.k)}
                 </div>
                 <div className="text-[10.5px] font-bold text-[var(--h-4a5a82)]">
-                  {result.correct}/10 corecte
+                  {result.correct}/10 {tr('corecte')}
                 </div>
               </div>
               <div className="bg-[var(--h-fff4c2)] rounded-2xl px-3 py-2.5 text-center">
@@ -476,9 +476,9 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
             </div>
             <div className="bg-[var(--h-f3f8ff)] rounded-2xl px-3.5 py-2.5 text-center font-body text-[13px] text-[var(--h-253358)]">
               <b>{tr('v')}</b> = (Q / T) × K = ({result.words} / {formatMinutes(result.minutes)}) ×{' '}
-              {formatK(result.k)} = <b>{result.speed} cuvinte/min</b>
+              {formatK(result.k)} = <b>{result.speed} {tr('cuvinte/min')}</b>
               <div className="text-[11.5px] text-[var(--h-4a5a82)] mt-0.5">
-                {tr('viteza fără corecție:')} {result.rawSpeed} cuvinte/min
+                {tr('viteza fără corecție:')} {result.rawSpeed} {tr('cuvinte/min')}
               </div>
             </div>
           </div>

@@ -118,7 +118,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           <ArrowLeft className="w-5 h-5" />
         </button>
         <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">
-          {playerEmoji} Progres & Insigne
+          {playerEmoji} {tr('Progres & Insigne')}
         </h1>
         <ThemeToggle />
       </header>
@@ -138,7 +138,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             </span>
             <div>
               <div className="text-xl font-extrabold text-[var(--h-253358)] leading-tight">
-                {streak.current} {streak.current === 1 ? 'zi' : 'zile'} la rând
+                {streak.current} {plural(streak.current, ['zi', 'zile'], ['день', 'дня', 'дней'])} {tr('la rând')}
               </div>
               <p className="font-body text-xs text-[var(--h-5b6a91)] m-0">
                 {streak.playedToday
@@ -187,7 +187,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             ⭐ {totalStars}
           </div>
           <div className="font-body text-[11px] font-bold text-[var(--h-6e5200)]">
-            {tr('din')} {maxStars} stele
+            {tr('din')} {maxStars} {tr('stele')}
           </div>
         </div>
         <div className="bg-[var(--h-e3f4ff)] rounded-2xl p-3 text-center border-2 border-[var(--h-a8d8fc)] shadow-[0_4px_0_var(--h-6aaee3)]">
@@ -238,7 +238,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         {progress.readTests > 0 && (
           <div className="flex flex-wrap gap-2 mt-3">
             <span className="text-[11px] font-extrabold bg-[var(--h-fff4c2)] text-[var(--h-6e5200)] px-2.5 py-1 rounded-full border border-[var(--h-f5d056)]">
-              {tr('⚡ Record:')} {progress.readBest} cuv/min
+              {tr('⚡ Record:')} {progress.readBest} {tr('cuv/min')}
             </span>
             <span className="text-[11px] font-extrabold bg-[var(--h-e3f4ff)] text-[var(--h-2b547e)] px-2.5 py-1 rounded-full border border-[var(--h-a8d8fc)]">
               {tr('🗺️ Nivele încercate:')} {progress.readLevels.length}/6
@@ -258,7 +258,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 : 'bg-[var(--h-fff4d6)] text-[var(--h-7a5200)]'
             }`}
           >
-            {missionsDone}/{missions.length} gata
+            {missionsDone}/{missions.length} {tr('gata')}
           </span>
         </div>
 

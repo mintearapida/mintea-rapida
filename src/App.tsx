@@ -807,7 +807,7 @@ export function App() {
                     <div className="flex flex-wrap items-center gap-1.5 mt-1">
                       <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[var(--h-fff4c2)] text-[var(--h-7a5200)] border border-[var(--h-f5cf5b)] px-2.5 py-0.5 rounded-full">
                         <Sparkles className="w-3.5 h-3.5" />
-                        {weeklyPoints} pct săpt. asta
+                        {weeklyPoints} {tr('pct săpt. asta')}
                       </span>
                       <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-[var(--h-fef9c3)] text-[var(--h-854d0e)] px-2.5 py-0.5 rounded-full">
                         ⭐ {earnedStars}/{maxStars}
@@ -826,7 +826,7 @@ export function App() {
                   <div className="flex items-center justify-between text-xs font-bold text-[var(--h-5b6a91)]">
                     <span>{tr('Progres jocuri libere')}</span>
                     <span className="text-[var(--h-253358)] font-extrabold inline-flex items-center gap-2">
-                      <span>{freeLevelsDone}/16 niveluri</span>
+                      <span>{freeLevelsDone}/16 {tr('niveluri')}</span>
                       <span className="text-[var(--h-a16207)]">⭐ {earnedStars}/48</span>
                     </span>
                   </div>
@@ -861,7 +861,7 @@ export function App() {
                     {tr('Jocuri')}
                   </b>
                   <small className="block font-body text-[12px] text-[var(--h-4a5a82)] leading-snug">
-                    {GAMES.length} de jocuri de logică, memorie și atenție · clasamente și insigne
+                    {GAMES.length} {tr('de jocuri de logică, memorie și atenție · clasamente și insigne')}
                   </small>
                 </span>
                 <ChevronRight className="w-5 h-5 text-[var(--h-8397bb)] shrink-0" />
@@ -977,7 +977,7 @@ export function App() {
                         {tr('Provocarea zilei')}
                       </span>
                       <span className="text-[10.5px] font-extrabold bg-card/80 text-[var(--h-253358)] px-2 py-0.5 rounded-full">
-                        {dailyMissionsDone}/{dailyMissions.length} misiuni
+                        {dailyMissionsDone}/{dailyMissions.length} {tr('misiuni')}
                       </span>
                     </div>
                     <p className="text-sm font-extrabold text-[var(--h-253358)] truncate m-0 mt-0.5">
@@ -1161,7 +1161,7 @@ export function App() {
                     Jocuri cu cont
                   </h2>
                   <span className="text-xs font-bold text-[var(--h-5b6a91)]">
-                    {GAMES.length - FREE_IDS.length} jocuri · 6 categorii
+                    {GAMES.length - FREE_IDS.length} {tr('jocuri · 6 categorii')}
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-3">

@@ -259,10 +259,7 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
 
       <Sec n="3" title={tr('Descrierea serviciului')}>
         <p>
-          {SITE_NAME} este o platformă educativă pentru copii (și pentru adulții care îi însoțesc), cu jocuri
-          de calcul mental, citire rapidă, memorie, atenție, șah, dame, duel de cultură generală, teste de
-          viteză de citire cu niveluri și texte, clasamente, insigne și statistici de progres.
-        </p>
+          {SITE_NAME} {tr('este o platformă educativă pentru copii (și pentru adulții care îi însoțesc), cu jocuri\n          de calcul mental, citire rapidă, memorie, atenție, șah, dame, duel de cultură generală, teste de\n          viteză de citire cu niveluri și texte, clasamente, insigne și statistici de progres.\n        ')}</p>
         <p>
           {tr('O parte din funcții sunt gratuite (de regulă primele jocuri). Funcțiile premium (toate jocurile,\n          toate nivelurile de citire, statistici detaliate ș.a.) sunt disponibile pe bază de Cont și/sau\n          Abonament, conform descrierii afișate la momentul achiziției.')}
         </p>
@@ -376,8 +373,7 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
 
       <Sec n="9" title={tr('Rambursări')}>
         <p>
-          {tr('Rambursările se procesează în cel mult 14 zile calendaristice de la primirea cererii valide, prin\n          aceeași metodă prin care s-a făcut plata. Pentru a grăbi procesul, scrie-ne la')} {CONTACT_EMAIL} cu
-          data plății și adresa de email a contului.
+          {tr('Rambursările se procesează în cel mult 14 zile calendaristice de la primirea cererii valide, prin\n          aceeași metodă prin care s-a făcut plata. Pentru a grăbi procesul, scrie-ne la')} {CONTACT_EMAIL} {tr('cu\n          data plății și adresa de email a contului.')}
         </p>
       </Sec>
 
@@ -659,7 +655,7 @@ export const PrivacyPage: React.FC<{ onBack: () => void; onTerms: () => void; on
           <li>{tr('Nu cerem copiilor date pe care nu le avem nevoie (adresă, telefon, școală, poză reală).')}</li>
           <li>
             {tr('Părintele/tutorele poate cere oricând accesul, corectarea sau ștergerea datelor copilului la')}{' '}
-            {CONTACT_EMAIL} sau pe WhatsApp.
+            {CONTACT_EMAIL} {tr('sau pe WhatsApp.')}
           </li>
           <li>
             {tr('Dacă aflăm că am colectat date ale unui copil sub 14 ani fără acordul reprezentantului legal, le\n            ștergem imediat.')}

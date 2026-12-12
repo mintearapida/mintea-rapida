@@ -1171,7 +1171,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
             <ArrowLeft className="w-5 h-5" />
           </button>
           <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">
-            🌐 {title} online
+            🌐 {title} {tr('online')}
           </h1>
           <ThemeToggle />
         </header>
@@ -1325,7 +1325,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           <span className="truncate max-w-[140px]">{oppName || 'Adversar'}</span>
           {!isChess && counts && (
             <span className="bg-card/80 px-2 py-0.5 rounded-full border border-[var(--h-bfe2f5)]">
-              {oppColor === 'w' ? counts.white : counts.black} piese
+              {oppColor === 'w' ? counts.white : counts.black} {tr('piese')}
             </span>
           )}
         </span>
@@ -1360,7 +1360,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           <span>{tr('Tu (')}{myColor === 'w' ? 'albele' : 'negrele'})</span>
           {!isChess && counts && (
             <span className="bg-card/90 px-2 py-0.5 rounded-full border border-[var(--h-bfe2f5)]">
-              {myColor === 'w' ? counts.white : counts.black} piese
+              {myColor === 'w' ? counts.white : counts.black} {tr('piese')}
             </span>
           )}
         </span>
@@ -1562,7 +1562,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
             {dlg === 'offer' && (
               <>
                 <h3 className="text-xl font-extrabold text-[var(--h-253358)] mb-1">
-                  {oppName || 'Adversarul'} propune remiză
+                  {oppName || 'Adversarul'} {tr('propune remiză')}
                 </h3>
                 <p className="font-body text-sm text-[var(--h-5b6a91)] mb-4">{tr('Accepți?')}</p>
                 <div className="space-y-2.5">
