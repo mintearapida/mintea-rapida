@@ -1,4 +1,5 @@
 import { FREE_IDS, GAMES, GAME_MAP, isFreeGame } from './constants';
+import { tr } from './i18n';
 import { storage } from './storage';
 
 export interface RoundMeta {
@@ -361,7 +362,7 @@ export function getDailyMissions(
     {
       id: 'daily_game',
       e: g.e,
-      title: `Fă ${feat.targetScore} pct la ${g.n}`,
+      title: `Fă ${feat.targetScore} pct la ${tr(g.n)}`,
       cur: Math.min(featBest, feat.targetScore),
       target: feat.targetScore,
       done: featBest >= feat.targetScore,

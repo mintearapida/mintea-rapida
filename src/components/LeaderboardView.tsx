@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { tr } from '../lib/i18n';
 import { ArrowLeft, RefreshCw } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { GAMES, GROUPS, LV } from '../lib/constants';
@@ -93,11 +94,11 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
             sfx.tap();
             onBack();
           }}
-          aria-label="Înapoi"
+          aria-label={tr('Înapoi')}
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">🏆 Clasament săptămânal</h1>
+        <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">{tr('🏆 Clasament săptămânal')}</h1>
         <button
           type="button"
           className="toy-btn toy-icon-btn"
@@ -105,7 +106,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
             sfx.tap();
             load();
           }}
-          aria-label="Reîmprospătează"
+          aria-label={tr('Reîmprospătează')}
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
         </button>
@@ -121,12 +122,12 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
           }}
           className="w-full rounded-xl border-2 border-[var(--h-bfe2f5)] bg-[var(--h-f6fbff)] px-3.5 py-2.5 text-[var(--h-253358)] font-bold text-base focus:outline-none focus:border-[var(--h-e23b48)]"
         >
-          <option value="">✨ Total – toate jocurile</option>
+          <option value="">{tr('✨ Total – toate jocurile')}</option>
           {optGroups.map((og) => (
             <optgroup key={og.id} label={og.n}>
               {GAMES.filter((g) => g.grp === og.id && g.id !== 'chess').map((g) => (
                 <option key={g.id} value={g.id}>
-                  {g.e} {g.n}
+                  {g.e} {tr(g.n)}
                 </option>
               ))}
             </optgroup>
@@ -137,7 +138,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5">
             {LV.map((lv, i) => (
               <button
-                key={lv.n}
+                key={tr(lv.n)}
                 type="button"
                 onClick={() => {
                   sfx.tap();
@@ -149,7 +150,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                     : 'bg-card text-[var(--h-253358)] border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)]'
                 }`}
               >
-                {lv.e} {lv.n}
+                {lv.e} {tr(lv.n)}
               </button>
             ))}
           </div>
@@ -159,20 +160,20 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
       {loading ? (
         <div className="bg-card/80 rounded-3xl p-8 text-center border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
           <div className="text-3xl mb-2 animate-bounce">🏆</div>
-          <p className="font-bold">Se încarcă clasamentul…</p>
+          <p className="font-bold">{tr('Se încarcă clasamentul…')}</p>
         </div>
       ) : error ? (
         <div className="bg-card/90 rounded-3xl p-6 text-center border-2 border-[var(--h-ffc9cf)] text-[var(--h-5b6a91)]">
-          <p className="font-bold text-[var(--h-d93c4b)] mb-3">Nu s-a putut încărca clasamentul.</p>
+          <p className="font-bold text-[var(--h-d93c4b)] mb-3">{tr('Nu s-a putut încărca clasamentul.')}</p>
           <button type="button" className="toy-btn toy-sec px-5 py-2" onClick={load}>
-            Încearcă din nou
+            {tr('Încearcă din nou')}
           </button>
         </div>
       ) : rows.length === 0 ? (
         <div className="bg-card/90 rounded-3xl p-8 text-center border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
           <div className="text-4xl mb-2">🌟</div>
-          <p className="font-bold text-[var(--h-253358)]">Încă nimeni nu a jucat.</p>
-          <p className="text-sm font-body mt-1">Fii primul pe locul întâi în această săptămână!</p>
+          <p className="font-bold text-[var(--h-253358)]">{tr('Încă nimeni nu a jucat.')}</p>
+          <p className="text-sm font-body mt-1">{tr('Fii primul pe locul întâi în această săptămână!')}</p>
         </div>
       ) : (
         <>
@@ -228,7 +229,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                     {r.name}
                     {isMe && (
                       <span className="ml-1.5 text-[11px] bg-[var(--h-e23b48)] text-white px-2 py-0.5 rounded-full font-bold align-middle">
-                        tu
+                        {tr('tu')}
                       </span>
                     )}
                   </span>
@@ -243,9 +244,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
       )}
 
       <p className="font-body text-xs text-[var(--h-5b6a91)] leading-relaxed bg-card/60 rounded-2xl p-3.5 mt-4 border border-[var(--h-cfe8f8)]">
-        <b>Cum se calculează:</b> Totalul adună recordurile tale din săptămâna asta, înmulțite cu 1
-        (Ușor), 1,5 (Mediu), 2 (Greu) sau 3 (Avansat). Pe joc: cel mai bun scor la nivelul ales. Se
-        resetează în fiecare luni.
+        <b>{tr('Cum se calculează:')}</b> {tr('Totalul adună recordurile tale din săptămâna asta, înmulțite cu 1\n        (Ușor), 1,5 (Mediu), 2 (Greu) sau 3 (Avansat). Pe joc: cel mai bun scor la nivelul ales. Se\n        resetează în fiecare luni.')}
       </p>
     </div>
   );

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { tr } from './lib/i18n';
 import {
   ArrowLeft,
   ArrowRight,
@@ -69,6 +70,8 @@ import { ProgressView } from './components/ProgressView';
 import { ReadingTest } from './components/ReadingTest';
 import { FooterLinks, PrivacyPage, ReportPage, TermsPage } from './components/LegalPages';
 import ThemeToggle from './components/ThemeToggle';
+import LangToggle from './components/LangToggle';
+import { useLang } from './lib/i18n';
 
 type ViewName =
   | 'loading'
@@ -155,24 +158,24 @@ const GameCard: React.FC<{
       </div>
 
       <b className="text-[17.5px] font-extrabold leading-tight text-[var(--h-253358)] relative">
-        {game.n}
+        {tr(game.n)}
       </b>
       <small className="font-body text-[12.5px] leading-snug text-[var(--h-253358)]/80 relative mb-2">
-        {game.d}
+        {tr(game.d)}
       </small>
 
       <div className="mt-auto relative flex items-center justify-between gap-1 flex-wrap">
         {locked ? (
           <span className="inline-flex items-center gap-1 text-[11px] font-extrabold bg-card/65 text-[var(--h-3c4c73)] px-2.5 py-0.5 rounded-full">
-            🔒 Cu cont
+            {tr('🔒 Cu cont')}
           </span>
         ) : isBoard ? (
           <span className="inline-block text-[11px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full">
-            Online · Robot · Tutorial
+            {tr('Online · Robot · Tutorial')}
           </span>
         ) : isDuel ? (
           <span className="inline-block text-[11px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full">
-            Online · Robot
+            {tr('Online · Robot')}
           </span>
         ) : (
           <>
@@ -203,6 +206,7 @@ const GameCard: React.FC<{
 };
 
 export function App() {
+  const lang = useLang();
   const [waking, setWaking] = useState(false);
   const [soundOn, setSoundOn] = useState(() => sfx.isEnabled());
   const [vibrateOn, setVibrateOn] = useState(() => sfx.isVibrateEnabled());
@@ -428,7 +432,7 @@ export function App() {
     const p = password;
     if (!u || !p || loginBusy) return;
     if (!sb) {
-      setLoginMsg('Platforma nu e conectată la baza de date.');
+      setLoginMsg(tr('Platforma nu e conectată la baza de date.'));
       return;
     }
     sfx.tap();
@@ -444,15 +448,15 @@ export function App() {
       setView('home');
     } catch {
       sfx.bad();
-      setLoginMsg('Nume sau parolă greșite.');
+      setLoginMsg(tr('Nume sau parolă greșite.'));
       setLoginBusy(false);
     }
   };
 
   const openLeaderboard = () => {
     sfx.tap();
-    if (!me) return openLogin('Clasamentul e pentru conturi. Conectează-te.');
-    if (!sb) return openLogin('Platforma nu e conectată la baza de date.');
+    if (!me) return openLogin(tr('Clasamentul e pentru conturi. Conectează-te.'));
+    if (!sb) return openLogin(tr('Platforma nu e conectată la baza de date.'));
     setView('lb');
   };
 
@@ -645,7 +649,7 @@ export function App() {
   }, [result]);
 
   return (
-    <div className="min-h-screen relative">
+    <div data-lang={lang} className="min-h-screen relative">
       {/* Soft pastel decorative background blobs */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden -z-10" aria-hidden="true">
         <div className="absolute -top-20 -left-16 w-72 h-72 rounded-full bg-[var(--h-ffd98a)]/30 blur-3xl" />
@@ -666,7 +670,7 @@ export function App() {
             <span className="text-3xl leading-none">{toastBadge.e}</span>
             <div className="flex-1 min-w-0">
               <div className="text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-7a5200)]">
-                ✨ Insignă nouă deblocată!
+                {tr('✨ Insignă nouă deblocată!')}
               </div>
               <div className="text-base font-extrabold text-[var(--h-253358)] truncate">
                 {toastBadge.n}
@@ -676,7 +680,7 @@ export function App() {
               type="button"
               onClick={() => setToastBadge(null)}
               className="text-[var(--h-253358)]/60 hover:text-[var(--h-253358)] p-1 cursor-pointer"
-              aria-label="Închide"
+              aria-label={tr('Închide')}
             >
               <X className="w-4 h-4" />
             </button>
@@ -687,7 +691,7 @@ export function App() {
       {/* Slow server wake-up banner */}
       {waking && (
         <div className="sticky top-0 z-50 bg-[var(--h-fff3bf)] text-[var(--h-5c4a00)] border-b-2 border-[var(--h-f5c542)] text-center py-2.5 px-4 text-sm font-extrabold shadow-sm">
-          ⏳ Se pornește serverul… poate dura până la 30 de secunde. Te rugăm să aștepți.
+          {tr('⏳ Se pornește serverul… poate dura până la 30 de secunde. Te rugăm să aștepți.')}
         </div>
       )}
 
@@ -697,8 +701,8 @@ export function App() {
           <div className="flex flex-col items-center justify-center min-h-[65vh] text-center">
             <FestiveLights className="w-full h-5 max-w-[220px] mx-auto mb-7" />
             <BrainMascot size={78} className="anim-float mb-3" />
-            <p className="grad-title text-lg font-extrabold text-[var(--h-253358)]">Mintea Rapidă</p>
-            <p className="font-body text-sm text-[var(--h-5b6a91)] mt-1">Se încarcă jocurile… 🎄</p>
+            <p className="grad-title text-lg font-extrabold text-[var(--h-253358)]">{tr('Mintea Rapidă')}</p>
+            <p className="font-body text-sm text-[var(--h-5b6a91)] mt-1">{tr('Se încarcă jocurile… 🎄')}</p>
           </div>
         )}
 
@@ -714,7 +718,7 @@ export function App() {
                   setView('prog');
                 }}
                 className="toy-btn flex items-center gap-2 bg-card/95 rounded-2xl px-3 py-1.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] min-w-0"
-                title="Vezi progresul și insignele"
+                title={tr('Vezi progresul și insignele')}
               >
                 <span className="relative text-xl leading-none shrink-0">
                   {me ? me.e : '👤'}
@@ -753,19 +757,20 @@ export function App() {
                   type="button"
                   onClick={openLeaderboard}
                   className="toy-btn toy-icon-btn"
-                  aria-label="Clasament săptămânal"
-                  title="Clasament"
+                  aria-label={tr('Clasament săptămânal')}
+                  title={tr('Clasament')}
                 >
                   <Trophy className="w-5 h-5 text-[var(--h-e69500)]" />
                 </button>
+                <LangToggle />
                 <ThemeToggle />
                 {me ? (
                   <button
                     type="button"
                     onClick={handleSignOut}
                     className="toy-btn toy-icon-btn"
-                    aria-label="Deconectare"
-                    title="Ieși din cont"
+                    aria-label={tr('Deconectare')}
+                    title={tr('Ieși din cont')}
                   >
                     <LogOut className="w-5 h-5 text-[var(--h-c22e3f)]" />
                   </button>
@@ -778,7 +783,7 @@ export function App() {
                     }}
                     className="toy-btn rounded-2xl bg-[var(--h-e23b48)] text-white font-extrabold px-3.5 h-11 shadow-[0_3px_0_var(--h-b32733)] text-sm"
                   >
-                    Intră
+                    {tr('Intră')}
                   </button>
                 )}
               </div>
@@ -792,10 +797,10 @@ export function App() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
                     <h1 className="grad-title text-[26px] font-extrabold leading-tight text-[var(--h-e23b48)] m-0">
-                      Mintea Rapidă
+                      {tr('Mintea Rapidă')}
                     </h1>
                     <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wide bg-[var(--h-e23b48)] text-white px-2 py-0.5 rounded-full">
-                      ❄️ Sărbători fericite!
+                      {tr('❄️ Sărbători fericite!')}
                     </span>
                   </div>
                   {me ? (
@@ -810,8 +815,7 @@ export function App() {
                     </div>
                   ) : (
                     <p className="font-body text-[13px] text-[var(--h-4a5a82)] leading-snug mt-0.5 mb-0">
-                      Primele <b>4 jocuri</b> sunt libere. Celelalte <b>{GAMES.length - 4}</b> se
-                      deschid cu un cont.
+                      {tr('Primele')} <b>{tr('4 jocuri')}</b> {tr('sunt libere. Celelalte')} <b>{GAMES.length - 4}</b> {tr('se\n                      deschid cu un cont.')}
                     </p>
                   )}
                 </div>
@@ -820,7 +824,7 @@ export function App() {
               {!me && (
                 <div className="mt-3 pt-3 border-t border-[var(--h-d9edfb)] space-y-2">
                   <div className="flex items-center justify-between text-xs font-bold text-[var(--h-5b6a91)]">
-                    <span>Progres jocuri libere</span>
+                    <span>{tr('Progres jocuri libere')}</span>
                     <span className="text-[var(--h-253358)] font-extrabold inline-flex items-center gap-2">
                       <span>{freeLevelsDone}/16 niveluri</span>
                       <span className="text-[var(--h-a16207)]">⭐ {earnedStars}/48</span>
@@ -854,7 +858,7 @@ export function App() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <b className="block text-[17px] font-extrabold text-[var(--h-253358)] leading-tight">
-                    Jocuri
+                    {tr('Jocuri')}
                   </b>
                   <small className="block font-body text-[12px] text-[var(--h-4a5a82)] leading-snug">
                     {GAMES.length} de jocuri de logică, memorie și atenție · clasamente și insigne
@@ -876,19 +880,19 @@ export function App() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <b className="block text-[17px] font-extrabold text-[var(--h-253358)] leading-tight">
-                    Teste
+                    {tr('Teste')}
                   </b>
                   <small className="block font-body text-[12px] text-[var(--h-4a5a82)] leading-snug">
-                    Teste viteză de citire și alte surprize · răsfoiește gratuit
+                    {tr('Teste viteză de citire și alte surprize · răsfoiește gratuit')}
                   </small>
                 </span>
                 {me ? (
                   <span className="text-[11px] font-extrabold bg-[var(--h-e23b48)] text-white px-2.5 py-1 rounded-full shrink-0">
-                    Nou
+                    {tr('Nou')}
                   </span>
                 ) : (
                   <span className="text-[11px] font-extrabold bg-[var(--h-fff0d6)] text-[var(--h-7a5200)] px-2.5 py-1 rounded-full border border-[var(--h-f0b653)] shrink-0">
-                    👀 Previzualizare
+                    {tr('👀 Previzualizare')}
                   </span>
                 )}
               </button>
@@ -906,14 +910,14 @@ export function App() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <b className="block text-[17px] font-extrabold text-[var(--h-253358)] leading-tight">
-                    Cursuri
+                    {tr('Cursuri')}
                   </b>
                   <small className="block font-body text-[12px] text-[var(--h-4a5a82)] leading-snug">
-                    Lecții și exerciții captivante pentru copii
+                    {tr('Lecții și exerciții captivante pentru copii')}
                   </small>
                 </span>
                 <span className="text-[11px] font-extrabold bg-[var(--h-fff0d6)] text-[var(--h-7a5200)] px-2.5 py-1 rounded-full border border-[var(--h-f0b653)] shrink-0">
-                  În curând
+                  {tr('În curând')}
                 </span>
               </button>
             </div>
@@ -937,11 +941,11 @@ export function App() {
                   sfx.tap();
                   setView('home');
                 }}
-                aria-label="Înapoi"
+                aria-label={tr('Înapoi')}
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
-              <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">🎮 Jocuri</h1>
+              <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">{tr('🎮 Jocuri')}</h1>
               <span className="text-xs font-extrabold bg-card px-2.5 py-1.5 rounded-xl border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
                 {GAMES.length}
               </span>
@@ -970,7 +974,7 @@ export function App() {
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-e23b48)]">
-                        Provocarea zilei
+                        {tr('Provocarea zilei')}
                       </span>
                       <span className="text-[10.5px] font-extrabold bg-card/80 text-[var(--h-253358)] px-2 py-0.5 rounded-full">
                         {dailyMissionsDone}/{dailyMissions.length} misiuni
@@ -993,7 +997,7 @@ export function App() {
                     className="toy-btn shrink-0 inline-flex items-center gap-1 bg-[var(--h-e23b48)] text-white font-extrabold text-xs px-3.5 py-2.5 rounded-2xl shadow-[0_3px_0_var(--h-b32733)]"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
-                    Joacă
+                    {tr('Joacă')}
                   </button>
                 ) : (
                   <button
@@ -1005,7 +1009,7 @@ export function App() {
                     className="toy-btn shrink-0 inline-flex items-center gap-1 bg-card text-[var(--h-253358)] font-extrabold text-xs px-3 py-2 rounded-2xl border-2 border-[var(--h-bfe2f5)] shadow-[0_2px_0_var(--h-8ec5e8)]"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 text-[var(--h-19a352)]" />
-                    Trofee
+                    {tr('Trofee')}
                   </button>
                 )}
               </section>
@@ -1017,9 +1021,9 @@ export function App() {
                 🧩
               </span>
               <div className="min-w-0 flex-1">
-                <h2 className="text-base font-extrabold text-[var(--h-253358)] m-0">Antrenament rapid</h2>
+                <h2 className="text-base font-extrabold text-[var(--h-253358)] m-0">{tr('Antrenament rapid')}</h2>
                 <p className="font-body text-xs text-[var(--h-3c4c73)] m-0 leading-snug">
-                  3 jocuri, câte un nivel. Obiectivul: termină toate rundele — nu ai nevoie de record!
+                  {tr('3 jocuri, câte un nivel. Obiectivul: termină toate rundele — nu ai nevoie de record!')}
                 </p>
               </div>
               <button
@@ -1027,7 +1031,7 @@ export function App() {
                 onClick={startQuickWorkout}
                 className="toy-btn shrink-0 rounded-2xl bg-[var(--h-3478c9)] text-white font-extrabold text-xs px-3.5 py-2.5 shadow-[0_3px_0_var(--h-245a9b)]"
               >
-                Începe
+                {tr('Începe')}
               </button>
             </section>
 
@@ -1040,7 +1044,7 @@ export function App() {
                 className="toy-wa flex items-center justify-center gap-2 py-3.5 px-4 text-[15px] mb-5"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" />
-                <span>Vrei acces la toate jocurile? Scrie-mi pe WhatsApp</span>
+                <span>{tr('Vrei acces la toate jocurile? Scrie-mi pe WhatsApp')}</span>
               </a>
             )}
 
@@ -1052,7 +1056,7 @@ export function App() {
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Caută un joc (ex: șah, ceas, zaruri)…"
+                  placeholder={tr('Caută un joc (ex: șah, ceas, zaruri)…')}
                   className="w-full rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-card/95 pl-10 pr-10 py-2.5 text-sm font-bold text-[var(--h-253358)] placeholder:text-[var(--h-94a4c2)] focus:outline-none focus:border-[var(--h-e23b48)] shadow-[0_3px_0_var(--h-8ec5e8)]"
                 />
                 {search && (
@@ -1060,7 +1064,7 @@ export function App() {
                     type="button"
                     onClick={() => setSearch('')}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--h-8397bb)] hover:text-[var(--h-253358)] cursor-pointer"
-                    aria-label="Șterge căutarea"
+                    aria-label={tr('Șterge căutarea')}
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -1090,7 +1094,7 @@ export function App() {
                 ) : (
                   <div className="bg-card/90 rounded-3xl p-6 text-center border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
                     <div className="text-3xl mb-1">🔍</div>
-                    <p className="font-bold">Nu am găsit niciun joc cu „{search}”.</p>
+                    <p className="font-bold">{tr('Nu am găsit niciun joc cu „')}{search}”.</p>
                   </div>
                 )}
               </div>
@@ -1102,7 +1106,7 @@ export function App() {
                     <div className="flex items-center justify-between px-1 mb-2">
                       <h2 className="text-base font-extrabold text-[var(--h-253358)] m-0 flex items-center gap-1.5">
                         <Heart className="w-4 h-4 fill-[var(--h-e2485c)] text-[var(--h-e2485c)]" />
-                        Preferatele mele
+                        {tr('Preferatele mele')}
                       </h2>
                     </div>
                     <div className="flex gap-2 overflow-x-auto pb-1.5 -mx-1 px-1">
@@ -1118,7 +1122,7 @@ export function App() {
                           }}
                         >
                           <span className="text-xl leading-none">{g.e}</span>
-                          <span>{g.n}</span>
+                          <span>{tr(g.n)}</span>
                         </button>
                       ))}
                     </div>
@@ -1128,10 +1132,10 @@ export function App() {
                 {/* 4 Free Games */}
                 <div className="flex items-center justify-between px-1 mb-2">
                   <h2 className="text-lg font-extrabold text-[var(--h-253358)] m-0 flex items-center gap-1.5">
-                    <span>🌟</span> Jocuri libere
+                    <span>🌟</span> {tr('Jocuri libere')}
                   </h2>
                   <span className="text-xs font-extrabold bg-card/80 text-[var(--h-19a352)] border border-[var(--h-b4f0ca)] px-2.5 py-0.5 rounded-full">
-                    4 gratuite
+                    {tr('4 gratuite')}
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-3 mb-6">
@@ -1188,7 +1192,7 @@ export function App() {
                           )}
                         </div>
                         <b className="text-[17px] font-extrabold leading-tight text-[var(--h-253358)] relative">
-                          {grp.n}
+                          {tr(grp.n)}
                         </b>
                         <small className="font-body text-[12px] text-[var(--h-253358)]/80 relative mb-2">
                           {grp.desc}
@@ -1216,11 +1220,11 @@ export function App() {
                   sfx.tap();
                   setView('home');
                 }}
-                aria-label="Înapoi"
+                aria-label={tr('Înapoi')}
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
-              <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">📝 Teste</h1>
+              <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">{tr('📝 Teste')}</h1>
               <span className="text-xs font-extrabold bg-card px-2.5 py-1.5 rounded-xl border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
                 {TEST_CATEGORIES.length}
               </span>
@@ -1229,7 +1233,7 @@ export function App() {
             {!me && (
               <div className="bg-card/95 rounded-2xl p-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_4px_0_var(--h-8ec5e8)] mb-4 text-center">
                 <p className="font-body text-xs sm:text-sm text-[var(--h-3c4c73)] m-0">
-                  👀 Aici poți răsfoi toate testele. Ca să începi un test, ai nevoie de un cont.
+                  {tr('👀 Aici poți răsfoi toate testele. Ca să începi un test, ai nevoie de un cont.')}
                 </p>
               </div>
             )}
@@ -1260,7 +1264,7 @@ export function App() {
                     )}
                   </div>
                   <b className="text-[17px] font-extrabold leading-tight text-[var(--h-253358)] relative">
-                    {t.n}
+                    {tr(t.n)}
                   </b>
                   <small className="font-body text-[12px] text-[var(--h-253358)]/80 relative mb-2">
                     {t.desc}
@@ -1280,7 +1284,7 @@ export function App() {
                 className="toy-wa flex items-center justify-center gap-2 py-3.5 px-4 mt-4 text-[15px]"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" />
-                <span>Vrei acces la teste? Scrie-mi pe WhatsApp</span>
+                <span>{tr('Vrei acces la teste? Scrie-mi pe WhatsApp')}</span>
               </a>
             )}
           </div>
@@ -1297,20 +1301,20 @@ export function App() {
                   sfx.tap();
                   setView('home');
                 }}
-                aria-label="Înapoi"
+                aria-label={tr('Înapoi')}
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
-              <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">🎓 Cursuri</h1>
-              <ThemeToggle />
+              <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">{tr('🎓 Cursuri')}</h1>
+              <LangToggle />
+                <ThemeToggle />
             </header>
 
             <div className="bg-card/95 rounded-3xl p-7 pt-9 text-center border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
               <div className="text-[64px] leading-none mb-3 anim-float">🎓</div>
-              <h2 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">În curând!</h2>
+              <h2 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">{tr('În curând!')}</h2>
               <p className="font-body text-sm text-[var(--h-4a5a82)] leading-relaxed mt-2.5 mb-0">
-                Pregătim cursuri captivante pentru copii — lecții scurte, exerciții jucăușe și surprize.
-                Revenim foarte curând!
+                {tr('Pregătim cursuri captivante pentru copii — lecții scurte, exerciții jucăușe și surprize.\n                Revenim foarte curând!')}
               </p>
             </div>
 
@@ -1321,7 +1325,7 @@ export function App() {
               className="toy-wa flex items-center justify-center gap-2 py-3.5 px-4 mt-4 text-[15px]"
             >
               <MessageCircle className="w-5 h-5 shrink-0" />
-              <span>Vrei să afli primul când pornesc? Scrie-mi pe WhatsApp</span>
+              <span>{tr('Vrei să afli primul când pornesc? Scrie-mi pe WhatsApp')}</span>
             </a>
 
             <FooterLinks
@@ -1343,7 +1347,7 @@ export function App() {
                   sfx.tap();
                   setView('games');
                 }}
-                aria-label="Înapoi"
+                aria-label={tr('Înapoi')}
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
@@ -1358,8 +1362,7 @@ export function App() {
             {!me && (
               <div className="bg-card/95 rounded-2xl p-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_4px_0_var(--h-8ec5e8)] mb-4 flex flex-col gap-2.5">
                 <p className="font-body text-xs sm:text-sm text-[var(--h-3c4c73)] m-0 text-center">
-                  🔒 Aceste jocuri sunt disponibile doar cu cont. Conectează-te sau cere acces pe
-                  WhatsApp!
+                  {tr('🔒 Aceste jocuri sunt disponibile doar cu cont. Conectează-te sau cere acces pe\n                  WhatsApp!')}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -1370,7 +1373,7 @@ export function App() {
                     }}
                     className="toy-btn toy-pri min-h-[42px] text-sm rounded-xl"
                   >
-                    Intră în cont
+                    {tr('Intră în cont')}
                   </button>
                   <a
                     href={WA_ACCESS_URL}
@@ -1379,7 +1382,7 @@ export function App() {
                     className="toy-wa flex items-center justify-center gap-1.5 text-sm rounded-xl min-h-[42px] px-2"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    WhatsApp
+                    {tr('WhatsApp')}
                   </a>
                 </div>
               </div>
@@ -1416,7 +1419,7 @@ export function App() {
                     setView('grp');
                   }
                 }}
-                aria-label="Înapoi"
+                aria-label={tr('Înapoi')}
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
@@ -1427,7 +1430,7 @@ export function App() {
                 type="button"
                 className="toy-btn toy-icon-btn"
                 onClick={() => toggleFavorite(activeGame.id)}
-                aria-label="Adaugă la favorite"
+                aria-label={tr('Adaugă la favorite')}
                 title={
                   progress.favorites.includes(activeGame.id)
                     ? 'Scoate din favorite'
@@ -1454,7 +1457,7 @@ export function App() {
               <div>
                 <p className="font-extrabold text-base text-[var(--h-253358)] m-0">{activeGame.d}</p>
                 <p className="font-body text-xs text-[var(--h-253358)]/80 mt-0.5 m-0">
-                  Alege nivelul potrivit pentru tine:
+                  {tr('Alege nivelul potrivit pentru tine:')}
                 </p>
               </div>
             </div>
@@ -1465,7 +1468,7 @@ export function App() {
                 const st = getStars(activeGame.id, rec, i);
                 return (
                   <button
-                    key={lv.n}
+                    key={tr(lv.n)}
                     type="button"
                     onClick={() => startGame(activeGame.id, i)}
                     className="toy-btn level-btn"
@@ -1474,7 +1477,7 @@ export function App() {
                     <span className="flex items-center gap-3 text-left">
                       <span className="text-2xl leading-none">{lv.e}</span>
                       <span>
-                        <b className="block text-xl leading-tight">{lv.n}</b>
+                        <b className="block text-xl leading-tight">{tr(lv.n)}</b>
                         <small className="font-body text-xs opacity-80">{lv.sub}</small>
                       </span>
                     </span>
@@ -1493,7 +1496,7 @@ export function App() {
                         ))}
                       </span>
                       <span className="text-xs font-extrabold bg-card/75 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full">
-                        Record: {rec}
+                        {tr('Record:')} {rec}
                       </span>
                     </span>
                   </button>
@@ -1502,8 +1505,8 @@ export function App() {
             </div>
 
             <p className="hidden sm:block text-center font-body text-xs text-[var(--h-71819f)] mt-4">
-              💡 Sfat pe calculator: poți folosi tastele <b>1–6</b> pentru răspunsuri, <b>Space</b>{' '}
-              la reflexe și <b>Esc</b> pentru pauză.
+              {tr('💡 Sfat pe calculator: poți folosi tastele')} <b>1–6</b> {tr('pentru răspunsuri,')} <b>{tr('Space')}</b>{' '}
+              la reflexe și <b>{tr('Esc')}</b> {tr('pentru pauză.')}
             </p>
           </div>
         )}
@@ -1574,18 +1577,18 @@ export function App() {
               <div className="flex items-center justify-center flex-wrap gap-1.5 mt-1.5 mb-2">
                 {result.isRecord && (
                   <span className="inline-flex items-center gap-1 bg-[var(--h-ffe470)] text-[var(--h-704700)] text-xs font-extrabold px-3 py-1 rounded-full">
-                    ✨ Record nou!
+                    {tr('✨ Record nou!')}
                     {result.oldBest > 0 ? ` (+${result.score - result.oldBest})` : ''}
                   </span>
                 )}
                 {result.meta.correct > 0 && result.meta.mistakes === 0 && (
                   <span className="inline-flex items-center gap-1 bg-[var(--h-dcfce7)] text-[var(--h-145e32)] text-xs font-extrabold px-3 py-1 rounded-full">
-                    🎯 Fără greșeală!
+                    {tr('🎯 Fără greșeală!')}
                   </span>
                 )}
                 {result.meta.maxCombo >= 3 && (
                   <span className="inline-flex items-center gap-1 bg-[var(--h-ffedd5)] text-[var(--h-9a3412)] text-xs font-extrabold px-2.5 py-1 rounded-full">
-                    🔥 Serie max: {result.meta.maxCombo}
+                    {tr('🔥 Serie max:')} {result.meta.maxCombo}
                   </span>
                 )}
               </div>
@@ -1597,11 +1600,11 @@ export function App() {
               <div className="bg-[var(--h-f2f9ff)] rounded-2xl py-2.5 px-4 border border-[var(--h-cfe8f8)] inline-flex flex-col items-center gap-0.5 text-sm font-bold text-[var(--h-4a5a82)]">
                 <span className="inline-flex items-center gap-1.5">
                   <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
-                  Recordul tău la acest nivel: <b className="text-[var(--h-253358)]">{result.newBest}</b>
+                  {tr('Recordul tău la acest nivel:')} <b className="text-[var(--h-253358)]">{result.newBest}</b>
                 </span>
                 {nextStarHint && (
                   <span className="font-body text-xs text-[var(--h-8397bb)]">
-                    Încă <b>{nextStarHint.diff} pct</b> până la{' '}
+                    {tr('Încă')} <b>{nextStarHint.diff} pct</b> {tr('până la')}{' '}
                     {'⭐'.repeat(nextStarHint.nextCount)}!
                   </span>
                 )}
@@ -1609,7 +1612,7 @@ export function App() {
 
               {!me && (
                 <p className="font-body text-xs text-[var(--h-8397bb)] mt-3 mb-0">
-                  Ca oaspete: scorul rămâne doar pe acest telefon.
+                  {tr('Ca oaspete: scorul rămâne doar pe acest telefon.')}
                 </p>
               )}
             </div>
@@ -1635,12 +1638,12 @@ export function App() {
                     <span className="text-3xl leading-none">{b.e}</span>
                     <div className="min-w-0 flex-1">
                       <div className="text-[10.5px] font-extrabold uppercase tracking-wide text-[var(--h-7a5200)]">
-                        🏅 Insignă nouă deblocată!
+                        {tr('🏅 Insignă nouă deblocată!')}
                       </div>
                       <div className="text-base font-extrabold text-[var(--h-253358)] leading-tight">
-                        {b.n}
+                        {tr(b.n)}
                       </div>
-                      <div className="font-body text-xs text-[var(--h-1f3a66)]/85">{b.d}</div>
+                      <div className="font-body text-xs text-[var(--h-1f3a66)]/85">{tr(b.d)}</div>
                     </div>
                   </button>
                 ))}
@@ -1652,7 +1655,7 @@ export function App() {
               <div className="mt-3 bg-[var(--h-e6fced)] border-2 border-[var(--h-65d191)] rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 text-sm font-extrabold text-[var(--h-145e32)]">
                 <CheckCircle2 className="w-5 h-5 text-[var(--h-19a352)] shrink-0" />
                 <span>
-                  Misiune zilnică îndeplinită:{' '}
+                  {tr('Misiune zilnică îndeplinită:')}{' '}
                   {result.completedMissions.map((m) => m.title).join(' · ')}
                 </span>
               </div>
@@ -1662,7 +1665,7 @@ export function App() {
               <div className="mt-4 space-y-2.5">
                 <section className="rounded-2xl bg-[var(--h-eaf5ff)] border-2 border-[var(--h-a8d8fc)] p-3 text-center">
                   <p className="text-sm font-extrabold text-[var(--h-253358)] m-0">
-                    Antrenament · jocul {quickWorkout.index + 1} din {quickWorkout.gameIds.length}
+                    {tr('Antrenament · jocul')} {quickWorkout.index + 1} din {quickWorkout.gameIds.length}
                   </p>
                   <p className="font-body text-xs text-[var(--h-3c4c73)] m-0 mt-1">
                     {quickWorkout.index + 1 < quickWorkout.gameIds.length
@@ -1692,7 +1695,7 @@ export function App() {
                   onClick={() => startGame(result.game.id, result.level)}
                   className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
                 >
-                  🔄 Repetă acest joc
+                  {tr('🔄 Repetă acest joc')}
                 </button>
                 <button
                   type="button"
@@ -1703,7 +1706,7 @@ export function App() {
                   }}
                   className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
                 >
-                  Oprește antrenamentul
+                  {tr('Oprește antrenamentul')}
                 </button>
               </div>
             ) : (
@@ -1722,7 +1725,7 @@ export function App() {
                       aria-hidden="true"
                     />
                   )}
-                  <span className="relative">🔄 Din nou</span>
+                  <span className="relative">{tr('🔄 Din nou')}</span>
                 </button>
 
                 {result.stars >= 2 && result.level < 3 && (
@@ -1735,7 +1738,7 @@ export function App() {
                     }`}
                   >
                     <span>
-                      Încearcă {LV[result.level + 1].e} {LV[result.level + 1].n}
+                      {tr('Încearcă')} {LV[result.level + 1].e} {LV[result.level + 1].n}
                     </span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
@@ -1751,7 +1754,7 @@ export function App() {
                     }}
                     className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
                   >
-                    Alt nivel
+                    {tr('Alt nivel')}
                   </button>
                   <button
                     type="button"
@@ -1762,7 +1765,7 @@ export function App() {
                     }}
                     className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
                   >
-                    🏠 Acasă
+                    {tr('🏠 Acasă')}
                   </button>
                 </div>
               </div>
@@ -1812,26 +1815,27 @@ export function App() {
                   sfx.tap();
                   setView('home');
                 }}
-                aria-label="Înapoi"
+                aria-label={tr('Înapoi')}
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
-              <span className="font-extrabold text-[var(--h-253358)]">Conectare</span>
-              <ThemeToggle />
+              <span className="font-extrabold text-[var(--h-253358)]">{tr('Conectare')}</span>
+              <LangToggle />
+                <ThemeToggle />
             </header>
 
             <div className="bg-card/95 rounded-[28px] p-6 border-2 border-[var(--h-bfe2f5)] shadow-[0_6px_0_var(--h-8ec5e8)]">
               <div className="flex flex-col items-center text-center mb-4">
                 <BrainMascot size={66} className="mb-1" />
-                <h1 className="grad-title text-2xl font-extrabold text-[var(--h-e23b48)] m-0">Mintea Rapidă</h1>
+                <h1 className="grad-title text-2xl font-extrabold text-[var(--h-e23b48)] m-0">{tr('Mintea Rapidă')}</h1>
                 <p className="font-body text-sm text-[var(--h-5b6a91)] mt-1 mb-0">
-                  Conectează-te cu numele și parola primite.
+                  {tr('Conectează-te cu numele și parola primite.')}
                 </p>
               </div>
 
               {loginMsg && (
                 <div className="bg-[var(--h-ffe4e7)] border-2 border-[var(--h-ff9aa4)] text-[var(--h-a61e2b)] font-bold text-sm rounded-2xl px-3.5 py-2.5 mb-4 text-center">
-                  {loginMsg}
+                  {tr(loginMsg)}
                 </div>
               )}
 
@@ -1841,14 +1845,14 @@ export function App() {
                     htmlFor="mr-user"
                     className="block font-body text-xs font-bold text-[var(--h-5b6a91)] mb-1 pl-1"
                   >
-                    Nume utilizator
+                    {tr('Nume utilizator')}
                   </label>
                   <input
                     id="mr-user"
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    placeholder="ex: andrei"
+                    placeholder={tr('ex: andrei')}
                     autoComplete="username"
                     autoCapitalize="none"
                     autoCorrect="off"
@@ -1861,7 +1865,7 @@ export function App() {
                     htmlFor="mr-pw"
                     className="block font-body text-xs font-bold text-[var(--h-5b6a91)] mb-1 pl-1"
                   >
-                    Parola
+                    {tr('Parola')}
                   </label>
                   <div className="relative">
                     <input
@@ -1903,17 +1907,17 @@ export function App() {
                 }}
                 className="toy-btn toy-sec w-full mt-2.5"
               >
-                Înapoi
+                {tr('Înapoi')}
               </button>
 
               <p className="font-body text-xs text-center text-[var(--h-71819f)] mt-4 mb-0">
-                Prin conectare accepți{' '}
+                {tr('Prin conectare accepți')}{' '}
                 <button
                   type="button"
                   onClick={() => setView('terms')}
                   className="text-[var(--h-e23b48)] underline font-bold cursor-pointer"
                 >
-                  Termenii și condițiile
+                  {tr('Termenii și condițiile')}
                 </button>{' '}
                 și{' '}
                 <button
@@ -1921,7 +1925,7 @@ export function App() {
                   onClick={() => setView('privacy')}
                   className="text-[var(--h-e23b48)] underline font-bold cursor-pointer"
                 >
-                  Politica de confidențialitate
+                  {tr('Politica de confidențialitate')}
                 </button>
                 .
               </p>
@@ -1934,7 +1938,7 @@ export function App() {
               className="toy-wa flex items-center justify-center gap-2 py-3.5 px-4 mt-4 text-[15px]"
             >
               <MessageCircle className="w-5 h-5 shrink-0" />
-              <span>Nu ai cont? Contactează-mă pe WhatsApp</span>
+              <span>{tr('Nu ai cont? Contactează-mă pe WhatsApp')}</span>
             </a>
 
             <FooterLinks
