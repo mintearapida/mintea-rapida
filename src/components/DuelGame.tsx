@@ -335,7 +335,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
     sfx.tap();
     clearBotTimers();
     if (!sb) {
-      onRequireLogin('Platforma nu e conectată la baza de date.');
+      onRequireLogin(tr('Platforma nu e conectată la baza de date.'));
       return;
     }
     const sid = ++sessionRef.current;
@@ -618,7 +618,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
                 }`}
               >
                 <span className="text-base block leading-none mb-0.5">{sp.e}</span>
-                {sp.n}
+                {tr(sp.n)}
               </button>
             ))}
           </div>
@@ -719,13 +719,13 @@ export const DuelGame: React.FC<DuelGameProps> = ({
           <p className="text-lg font-extrabold text-[var(--h-253358)] mb-5">
             {viewData.result === 'me'
               ? viewData.reason === 'forfeit'
-                ? 'Adversarul a renunțat. Ai câștigat!'
-                : 'Ai câștigat duelul! 🎉'
+                ? tr('Adversarul a renunțat. Ai câștigat!')
+                : tr('Ai câștigat duelul! 🎉')
               : viewData.result === 'draw'
-              ? 'Egalitate!'
+              ? tr('Egalitate!')
               : viewData.reason === 'forfeit'
-              ? 'Ai renunțat.'
-              : 'Adversarul a câștigat. Revanșa?'}
+              ? tr('Ai renunțat.')
+              : tr('Adversarul a câștigat. Revanșa?')}
           </p>
           <div className="space-y-2.5">
             <button
@@ -733,7 +733,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
               className="toy-btn toy-pri w-full"
               onClick={mode === 'bot' ? startBotDuel : startSearch}
             >
-              {mode === 'bot' ? '🔄 Revanșă vs Robot' : '⚔️ Alt duel online'}
+              {mode === 'bot' ? tr('🔄 Revanșă vs Robot') : tr('⚔️ Alt duel online')}
             </button>
             <button
               type="button"
@@ -818,14 +818,14 @@ export const DuelGame: React.FC<DuelGameProps> = ({
               {(() => {
                 const msg = viewData.q_done
                   ? viewData.winner === 'me'
-                    ? '🎉 Ai luat punctul!'
+                    ? tr('🎉 Ai luat punctul!')
                     : viewData.winner === 'opp'
-                    ? '⚡ Adversarul a fost mai rapid'
-                    : '⏱️ Nimeni nu a răspuns corect'
+                    ? tr('⚡ Adversarul a fost mai rapid')
+                    : tr('⏱️ Nimeni nu a răspuns corect')
                   : viewData.my_wrong
-                  ? '❌ Greșit! Aștepți răspunsul adversarului…'
+                  ? tr('❌ Greșit! Aștepți răspunsul adversarului…')
                   : viewData.opp_wrong
-                  ? '🔥 Adversarul a greșit. Răspunde tu!'
+                  ? tr('🔥 Adversarul a greșit. Răspunde tu!')
                   : '';
                 if (!msg) return null;
                 return (
