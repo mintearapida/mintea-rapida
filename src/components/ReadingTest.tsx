@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { tr, getLang } from '../lib/i18n';
 import {
   READING_LEVELS,
   computeReadingSpeed,
@@ -166,21 +167,21 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
           className="toy-btn flex items-center gap-2 bg-card/95 rounded-2xl px-3 py-1.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[var(--h-253358)] font-extrabold text-sm"
         >
           <ArrowLeft className="w-4 h-4" />
-          Teste
+          {tr('Teste')}
         </button>
         <div className="flex items-center gap-2 text-[var(--h-253358)]">
           <span className="text-xl leading-none">📖</span>
-          <b className="text-sm sm:text-base font-extrabold">Test de viteză de citire</b>
+          <b className="text-sm sm:text-base font-extrabold">{tr('Test de viteză de citire')}</b>
         </div>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={changeLevel}
             className="toy-btn flex items-center gap-1.5 bg-card/95 rounded-2xl px-3 py-1.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[var(--h-253358)] font-extrabold text-sm"
-            title="Alege alt nivel"
+            title={tr('Alege alt nivel')}
           >
             <RefreshCw className="w-4 h-4" />
-            <span className="hidden sm:inline">Nivel</span>
+            <span className="hidden sm:inline">{tr('Nivel')}</span>
           </button>
           <ThemeToggle />
         </div>
@@ -191,11 +192,15 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
         <section>
           <div className="bg-card/95 rounded-[22px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-3.5">
             <h2 className="text-[19px] font-extrabold text-[var(--h-253358)] m-0 mb-1">
-              Alege nivelul de dificultate
+              {tr('Alege nivelul de dificultate')}
             </h2>
             <p className="font-body text-[13px] text-[var(--h-4a5a82)] leading-snug m-0">
-              Vei citi un text contracronometru, apoi vei răspunde la 10 întrebări. Formula
-              este <b>v = (Q / T) × K</b>, iar rezultatul se exprimă în <b>cuvinte pe minut</b>.
+              {getLang() === 'ru' && (
+                <span className="block mt-2 text-[11px] font-bold text-[var(--h-b45309)] bg-[var(--h-fff7ed)] rounded-[8px] px-2 py-1">
+                  {tr('Textele în rusă se traduc treptat. Deocamdată se afișează originalul în română.')}
+                </span>
+              )}
+              {tr('Vei citi un text contracronometru, apoi vei răspunde la 10 întrebări. Formula\n              este')} <b>{tr('v = (Q / T) × K')}</b>, iar rezultatul se exprimă în <b>{tr('cuvinte pe minut')}</b>.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -218,7 +223,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
                   <div className="flex items-start justify-between w-full mb-1 relative">
                     <span className="text-[30px] leading-none">{lvl.emoji}</span>
                     <span className="text-[11px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2 py-0.5 rounded-full">
-                      Nivelul {lvl.n}
+                      {tr('Nivelul')} {lvl.n}
                     </span>
                   </div>
                   <b className="text-[16px] font-extrabold leading-tight text-[var(--h-253358)] relative">
@@ -245,19 +250,17 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
               {level.emoji} Nivelul {level.n} · {level.name}
             </span>
             <span className="text-[13px] font-extrabold bg-[var(--h-e4f3ff)] text-[var(--h-253358)] px-2.5 py-1 rounded-full">
-              {words} cuvinte
+              {words} {tr('cuvinte')}
             </span>
           </div>
-          <h2 className="text-[20px] font-extrabold text-[var(--h-253358)] m-0 mb-2">{text.title}</h2>
+          <h2 className="text-[20px] font-extrabold text-[var(--h-253358)] m-0 mb-2">{tr(text.title)}</h2>
           <ul className="font-body text-[13.5px] text-[var(--h-4a5a82)] leading-relaxed m-0 mb-3 pl-5 space-y-1">
             <li>
-              Citește textul <b>atent și în ritmul tău</b> — cronometrul pornește când apeși
-              butonul verde.
+              {tr('Citește textul')} <b>{tr('atent și în ritmul tău')}</b> {tr('— cronometrul pornește când apeși\n              butonul verde.')}
             </li>
-            <li>Când ai terminat de citit, apasă „Am terminat!” — timpul se oprește.</li>
+            <li>{tr('Când ai terminat de citit, apasă „Am terminat!” — timpul se oprește.')}</li>
             <li>
-              Urmează <b>10 întrebări</b> care verifică dacă ai înțeles textul. Fiecare
-              răspuns corect adaugă 0,1 la coeficientul K.
+              {tr('Urmează')} <b>{tr('10 întrebări')}</b> {tr('care verifică dacă ai înțeles textul. Fiecare\n              răspuns corect adaugă 0,1 la coeficientul K.')}
             </li>
           </ul>
           <div className="flex flex-wrap gap-2.5">
@@ -267,7 +270,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
               className="toy-btn rounded-2xl bg-[var(--h-26cc6b)] text-white font-extrabold px-5 h-12 shadow-[0_4px_0_var(--h-1d9c53)] text-[15px] flex items-center gap-2"
             >
               <Clock className="w-5 h-5" />
-              Pornește cronometrul
+              {tr('Pornește cronometrul')}
             </button>
             <button
               type="button"
@@ -275,14 +278,14 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
               className="toy-btn rounded-2xl bg-card text-[var(--h-253358)] font-extrabold px-4 h-12 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[14px] flex items-center gap-2"
             >
               <RefreshCw className="w-4 h-4" />
-              Alt text
+              {tr('Alt text')}
             </button>
             <button
               type="button"
               onClick={changeLevel}
               className="toy-btn rounded-2xl bg-card text-[var(--h-253358)] font-extrabold px-4 h-12 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[14px] flex items-center gap-2"
             >
-              Schimbă nivelul
+              {tr('Schimbă nivelul')}
             </button>
           </div>
         </section>
@@ -293,7 +296,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
         <section>
           <div className="flex items-center justify-between gap-2 bg-deep text-white rounded-2xl px-4 py-2.5 mb-3 shadow-[0_4px_0_var(--deep-lip)]">
             <span className="text-[13px] font-extrabold">
-              {level.emoji} Nivelul {level.n} · {text.title}
+              {level.emoji} Nivelul {level.n} · {tr(text.title)}
             </span>
             <span className="flex items-center gap-1.5 text-[20px] font-extrabold tabular-nums">
               <Clock className="w-5 h-5" />
@@ -311,7 +314,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
             className="toy-btn w-full rounded-2xl bg-[var(--h-26cc6b)] text-white font-extrabold h-14 shadow-[0_4px_0_var(--h-1d9c53)] text-[17px] flex items-center justify-center gap-2"
           >
             <Check className="w-6 h-6" />
-            Am terminat de citit!
+            {tr('Am terminat de citit!')}
           </button>
         </section>
       )}
@@ -321,11 +324,11 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
         <section>
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="text-[13px] font-extrabold text-[var(--h-253358)]">
-              Întrebarea {qIndex + 1} din {text.questions.length}
+              {tr('Întrebarea')} {qIndex + 1} din {text.questions.length}
             </span>
             <span className="flex items-center gap-1 text-[13px] font-extrabold text-[var(--h-4a5a82)]">
               <Check className="w-4 h-4 text-[var(--h-26cc6b)]" />
-              {correctCount} corecte
+              {correctCount} {tr('corecte')}
             </span>
           </div>
           <div className="h-2.5 rounded-full bg-[var(--h-eaf4fd)] overflow-hidden border border-[var(--h-cfe8f8)] mb-3">
@@ -408,17 +411,17 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
             }}
           >
             <div className="text-[13px] font-extrabold text-[var(--h-253358)] mb-1">
-              {level.emoji} Nivelul {level.n} · {text.title}
+              {level.emoji} Nivelul {level.n} · {tr(text.title)}
             </div>
             <div className="text-[52px] leading-none font-extrabold text-[var(--h-253358)] tabular-nums">
               {result.speed}
             </div>
             <div className="text-[16px] font-extrabold text-[var(--h-253358)] mt-1">
-              cuvinte pe minut
+              {tr('cuvinte pe minut')}
             </div>
             {isRecord && (
               <div className="mt-2 inline-flex items-center gap-1.5 bg-[var(--h-fff4c2)] border border-[var(--h-f5cf5b)] text-[var(--h-7a5200)] text-[12.5px] font-extrabold px-3 py-1 rounded-full">
-                ⭐ Record personal nou!
+                {tr('⭐ Record personal nou!')}
               </div>
             )}
             <p className="font-body text-[13.5px] text-[var(--h-253358)]/85 leading-snug mt-2 mb-0">
@@ -428,12 +431,12 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
 
           <div className="bg-card/95 rounded-[22px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-3.5">
             <h3 className="text-[15px] font-extrabold text-[var(--h-253358)] m-0 mb-2.5">
-              Cum am calculat viteza
+              {tr('Cum am calculat viteza')}
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
               <div className="bg-[var(--h-e4f3ff)] rounded-2xl px-3 py-2.5 text-center">
                 <div className="text-[11px] font-extrabold text-[var(--h-4a5a82)] uppercase tracking-wide">
-                  Q · cuvinte
+                  {tr('Q · cuvinte')}
                 </div>
                 <div className="text-[22px] font-extrabold text-[var(--h-253358)] tabular-nums">
                   {result.words}
@@ -441,7 +444,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
               </div>
               <div className="bg-[var(--h-e4f3ff)] rounded-2xl px-3 py-2.5 text-center">
                 <div className="text-[11px] font-extrabold text-[var(--h-4a5a82)] uppercase tracking-wide">
-                  T · timp
+                  {tr('T · timp')}
                 </div>
                 <div className="text-[22px] font-extrabold text-[var(--h-253358)] tabular-nums">
                   {formatMinutes(result.minutes)}
@@ -452,30 +455,30 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
               </div>
               <div className="bg-[var(--h-e4f3ff)] rounded-2xl px-3 py-2.5 text-center">
                 <div className="text-[11px] font-extrabold text-[var(--h-4a5a82)] uppercase tracking-wide">
-                  K · înțelegere
+                  {tr('K · înțelegere')}
                 </div>
                 <div className="text-[22px] font-extrabold text-[var(--h-253358)] tabular-nums">
                   {formatK(result.k)}
                 </div>
                 <div className="text-[10.5px] font-bold text-[var(--h-4a5a82)]">
-                  {result.correct}/10 corecte
+                  {result.correct}/10 {tr('corecte')}
                 </div>
               </div>
               <div className="bg-[var(--h-fff4c2)] rounded-2xl px-3 py-2.5 text-center">
                 <div className="text-[11px] font-extrabold text-[var(--h-7a5200)] uppercase tracking-wide">
-                  v · viteza
+                  {tr('v · viteza')}
                 </div>
                 <div className="text-[22px] font-extrabold text-[var(--h-7a5200)] tabular-nums">
                   {result.speed}
                 </div>
-                <div className="text-[10.5px] font-bold text-[var(--h-7a5200)]">cuv/min</div>
+                <div className="text-[10.5px] font-bold text-[var(--h-7a5200)]">{tr('cuv/min')}</div>
               </div>
             </div>
             <div className="bg-[var(--h-f3f8ff)] rounded-2xl px-3.5 py-2.5 text-center font-body text-[13px] text-[var(--h-253358)]">
-              <b>v</b> = (Q / T) × K = ({result.words} / {formatMinutes(result.minutes)}) ×{' '}
-              {formatK(result.k)} = <b>{result.speed} cuvinte/min</b>
+              <b>{tr('v')}</b> = (Q / T) × K = ({result.words} / {formatMinutes(result.minutes)}) ×{' '}
+              {formatK(result.k)} = <b>{result.speed} {tr('cuvinte/min')}</b>
               <div className="text-[11.5px] text-[var(--h-4a5a82)] mt-0.5">
-                viteza fără corecție: {result.rawSpeed} cuvinte/min
+                {tr('viteza fără corecție:')} {result.rawSpeed} {tr('cuvinte/min')}
               </div>
             </div>
           </div>
@@ -496,14 +499,14 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
               className="toy-btn flex-1 min-w-[160px] rounded-2xl bg-[var(--h-26cc6b)] text-white font-extrabold h-12 shadow-[0_4px_0_var(--h-1d9c53)] text-[15px] flex items-center justify-center gap-2"
             >
               <RefreshCw className="w-5 h-5" />
-              Alt text, același nivel
+              {tr('Alt text, același nivel')}
             </button>
             <button
               type="button"
               onClick={changeLevel}
               className="toy-btn flex-1 min-w-[160px] rounded-2xl bg-card text-[var(--h-253358)] font-extrabold h-12 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[15px] flex items-center justify-center gap-2"
             >
-              Schimbă nivelul
+              {tr('Schimbă nivelul')}
             </button>
             <button
               type="button"
@@ -514,7 +517,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
               className="toy-btn flex-1 min-w-[160px] rounded-2xl bg-card text-[var(--h-253358)] font-extrabold h-12 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[15px] flex items-center justify-center gap-2"
             >
               <ArrowLeft className="w-5 h-5" />
-              Teste
+              {tr('Teste')}
             </button>
           </div>
         </section>

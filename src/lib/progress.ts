@@ -1,4 +1,5 @@
 import { FREE_IDS, GAMES, GAME_MAP, isFreeGame } from './constants';
+import { getLang, tr } from './i18n';
 import { storage } from './storage';
 
 export interface RoundMeta {
@@ -261,6 +262,7 @@ export interface StreakInfo {
 }
 
 const RO_DAY_LABELS = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+const RU_DAY_LABELS = ['В', 'П', 'В', 'С', 'Ч', 'П', 'С'];
 
 export function getStreakInfo(
   activeDays: string[],
@@ -307,7 +309,7 @@ export function getStreakInfo(
     const k = todayKey(dt);
     week.push({
       key: k,
-      label: RO_DAY_LABELS[dt.getDay()],
+      label: (getLang() === 'ru' ? RU_DAY_LABELS : RO_DAY_LABELS)[dt.getDay()],
       active: set.has(k),
       isToday: k === today,
     });
@@ -361,7 +363,7 @@ export function getDailyMissions(
     {
       id: 'daily_game',
       e: g.e,
-      title: `Fă ${feat.targetScore} pct la ${g.n}`,
+      title: tr('Fă {n} pct la {g}').replace('{n}', String(feat.targetScore)).replace('{g}', tr(g.n)),
       cur: Math.min(featBest, feat.targetScore),
       target: feat.targetScore,
       done: featBest >= feat.targetScore,

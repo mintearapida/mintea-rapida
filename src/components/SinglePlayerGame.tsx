@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { tr } from '../lib/i18n';
 import { ArrowLeft, Flame, Pause, Play, RotateCcw } from 'lucide-react';
 import {
   LV,
@@ -12,6 +13,8 @@ import {
   sl,
   type GameDef,
 } from '../lib/constants';
+import { PIC_RU, SYL_RU, WORDS_RU } from '../lib/contentRu';
+import { getLang } from '../lib/i18n';
 import {
   TIMED_QUIZ_IDS,
   generateQuizQuestion,
@@ -220,7 +223,7 @@ const CountMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     return (
       <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-6 min-h-[240px] flex flex-col items-center justify-center text-center anim-fade-up">
         <p className="font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-3">
-          Numără repede! 👀
+          {tr('Numără repede! 👀')}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2.5 text-4xl leading-none max-w-[340px]">
           {items.map((em, i) => (
@@ -239,7 +242,7 @@ const CountMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
       prompt={
         <div>
           <span className="text-4xl block mb-1">🤔</span>
-          <span className="text-3xl font-extrabold">Câte au fost?</span>
+          <span className="text-3xl font-extrabold">{tr('Câte au fost?')}</span>
         </div>
       }
       options={opts}
@@ -319,13 +322,13 @@ const ReactMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
             fontSize: sz * 0.64,
           }}
           className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center cursor-pointer border-0 bg-[var(--h-fff8d6)]/80 hover:bg-[var(--h-ffe899)] active:scale-75 transition-transform shadow-md anim-target"
-          aria-label="Prinde ținta"
+          aria-label={tr('Prinde ținta')}
         >
           {pos.em}
         </button>
       </div>
       <p className="text-center font-body text-sm text-[var(--h-5b6a91)] mt-2.5">
-        Atinge cât mai repede ce apare pe ecran! ⚡
+        {tr('Atinge cât mai repede ce apare pe ecran! ⚡')}
       </p>
     </div>
   );
@@ -400,7 +403,7 @@ const OddMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div>
       <p className="text-center font-body text-sm font-bold text-[var(--h-5b6a91)] mb-2.5">
-        Găsește-l pe cel diferit! 🔍
+        {tr('Găsește-l pe cel diferit! 🔍')}
       </p>
       <div
         className="grid"
@@ -521,14 +524,14 @@ const GreenMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
           className={`rounded-full border-4 border-white cursor-pointer transition-transform ${
             dot.on ? 'scale-100 active:scale-90' : 'scale-90'
           }`}
-          aria-label="Cerc colorat"
+          aria-label={tr('Cerc colorat')}
         />
       </div>
       <p className="text-center font-bold text-base text-[var(--h-253358)] mt-3">
-        Atinge <span className="text-[var(--h-19a352)]">DOAR</span> cercul VERDE 🟢
+        {tr('Atinge')} <span className="text-[var(--h-19a352)]">{tr('DOAR')}</span> {tr('cercul VERDE 🟢')}
       </p>
       <p className="text-center font-body text-xs text-[var(--h-5b6a91)]">
-        Atenție: altă culoare scade 6 puncte!
+        {tr('Atenție: altă culoare scade 6 puncte!')}
       </p>
     </div>
   );
@@ -565,7 +568,7 @@ const SizeMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div>
       <p className="text-center font-extrabold text-lg text-[var(--h-253358)] mb-3">
-        ⭕ Atinge cercul cel mai MARE!
+        {tr('⭕ Atinge cercul cel mai MARE!')}
       </p>
       <div className="min-h-[310px] bg-card/95 rounded-3xl border-[3px] border-dashed border-[var(--h-ffa8cc)] shadow-[0_5px_0_var(--h-8ec5e8)] p-4 flex flex-wrap items-center justify-center gap-3.5">
         {round.sizes.map((s) => {
@@ -586,7 +589,7 @@ const SizeMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
               className={`rounded-full border-0 cursor-pointer transition-transform active:scale-90 ${
                 isBad ? 'opacity-40' : ''
               }`}
-              aria-label="Cerc"
+              aria-label={tr('Cerc')}
             />
           );
         })}
@@ -597,6 +600,9 @@ const SizeMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
 /* -------------------- 7. HUNT (Vânătoare de litere) -------------------- */
 const SIMILAR_GROUPS = ['OQCG', 'EFLT', 'MNWH', 'PRBD', 'IJLT', 'UVWY'];
+const SIMILAR_GROUPS_RU = ['БВДЗ', 'ПТНМ', 'ИЙЫЦ', 'ШЩЖЧ', 'ЕЁЭА', 'СОГЛ'];
+const ALPHA_RO = 'ABCDEFGHIJLMNOPRSTUVZ';
+const ALPHA_RU = 'АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЫЭЮЯ';
 
 const HuntMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const [rows, cols] = [
@@ -607,9 +613,12 @@ const HuntMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   ][ctx.lv];
 
   const makeBoard = useCallback(() => {
+    const groups = getLang() === 'ru' ? SIMILAR_GROUPS_RU : SIMILAR_GROUPS;
     const gr = ctx.lv
-      ? SIMILAR_GROUPS[rnd(0, SIMILAR_GROUPS.length - 1)]
-      : 'ABCDEFGHIJLMNOPRSTUVZ';
+      ? groups[rnd(0, groups.length - 1)]
+      : getLang() === 'ru'
+        ? ALPHA_RU
+        : ALPHA_RO;
     const tg = gr[rnd(0, gr.length - 1)];
     const oth = [...gr].filter((x) => x !== tg);
     const total = rows * cols;
@@ -650,7 +659,7 @@ const HuntMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div>
       <div className="flex items-center justify-center gap-3 mb-3 bg-card/95 rounded-2xl py-2 px-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)]">
-        <span className="font-body text-sm font-bold text-[var(--h-5b6a91)]">Găsește toate:</span>
+        <span className="font-body text-sm font-bold text-[var(--h-5b6a91)]">{tr('Găsește toate:')}</span>
         <span className="text-3xl font-extrabold text-[var(--h-e23b48)] bg-[var(--h-fff0f6)] px-3 py-0.5 rounded-xl border border-[var(--h-ffc2da)]">
           {board.tg}
         </span>
@@ -685,7 +694,7 @@ const HuntMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 const NBackMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const ms = [2200, 1800, 1500, 1500][ctx.lv];
   const N = ctx.lv === 3 ? 2 : 1;
-  const AB = 'ABCDEFG'.slice(0, [3, 4, 6, 6][ctx.lv]);
+  const AB = (getLang() === 'ru' ? 'АБВГДЕ' : 'ABCDEFG').slice(0, [3, 4, 6, 6][ctx.lv]);
 
   const [letter, setLetter] = useState('·');
   const [step, setStep] = useState(0);
@@ -770,14 +779,14 @@ const NBackMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
             : 'bg-card/95 border-[var(--h-bfe2f5)]'
         }`}
       >
-        <span className="text-xs font-body font-bold text-[var(--h-8397bb)] mb-1">Litera #{step}</span>
+        <span className="text-xs font-body font-bold text-[var(--h-8397bb)] mb-1">{tr('Litera #')}{step}</span>
         <span key={step} className="text-8xl font-extrabold text-[var(--h-253358)] anim-target">
           {letter}
         </span>
       </div>
 
       <p className="font-body text-sm text-[var(--h-4a5a82)] mb-4">
-        Atinge butonul când litera e la fel ca{' '}
+        {tr('Atinge butonul când litera e la fel ca')}{' '}
         <b>{N === 1 ? 'cea de dinainte' : 'cea de acum două litere'}</b>.
       </p>
 
@@ -876,7 +885,7 @@ const FlashSumMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         prompt={
           <div>
             <small className="block text-xs font-body font-bold text-[var(--h-8397bb)] mb-1">{info}</small>
-            <span className="text-3xl font-extrabold">⚡ Care e suma?</span>
+            <span className="text-3xl font-extrabold">{tr('⚡ Care e suma?')}</span>
           </div>
         }
         options={question.opts}
@@ -914,7 +923,7 @@ const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   ][ctx.lv];
 
   const [shown, setShown] = useState<string>('…');
-  const [roundLabel, setRoundLabel] = useState('Cuvânt 1 / 10');
+  const [roundLabel, setRoundLabel] = useState(tr('Cuvânt {a} / {b}').replace('{a}', '1').replace('{b}', '10'));
   const [question, setQuestion] = useState<{ opts: string[]; ci: number; key: number } | null>(
     null
   );
@@ -922,10 +931,11 @@ const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   useEffect(() => {
     let alive = true;
-    const pool = WORDS.filter(
+    const W = getLang() === 'ru' ? WORDS_RU : WORDS;
+    const pool = W.filter(
       (w) => [w.length <= 6, true, w.length >= 7, w.length >= 8][ctx.lv]
     );
-    const list = shuf(pool.length >= 10 ? pool : WORDS).slice(0, 10);
+    const list = shuf(pool.length >= 10 ? pool : W).slice(0, 10);
     let score = 0;
 
     const run = async () => {
@@ -933,7 +943,7 @@ const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         if (!alive) return;
         const w = list[r];
         ctx.setProgress(((r + 1) / list.length) * 100, `${r + 1} / ${list.length}`);
-        setRoundLabel(`Cuvânt ${r + 1} / ${list.length}`);
+        setRoundLabel(tr('Cuvânt {a} / {b}').replace('{a}', String(r + 1)).replace('{b}', String(list.length)));
         setQuestion(null);
         setShown(w);
         await sl(Math.max(tm, t0 - r * 40));
@@ -980,7 +990,7 @@ const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
             <small className="block text-xs font-body font-bold text-[var(--h-8397bb)] mb-1">
               {roundLabel}
             </small>
-            <span className="text-3xl font-extrabold">👀 Ce cuvânt ai văzut?</span>
+            <span className="text-3xl font-extrabold">{tr('👀 Ce cuvânt ai văzut?')}</span>
           </div>
         }
         options={question.opts}
@@ -993,7 +1003,7 @@ const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] min-h-[230px] flex flex-col items-center justify-center p-6 text-center">
       <small className="font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-3">
-        {roundLabel} · Fii atent!
+        {roundLabel} · {tr('Fii atent!')}
       </small>
       <span className="text-4xl sm:text-5xl font-extrabold text-[var(--h-253358)] tracking-wide">
         {shown}
@@ -1062,10 +1072,10 @@ const PairsMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     <div>
       <div className="flex items-center justify-between text-xs font-extrabold text-[var(--h-5b6a91)] px-1 mb-2.5">
         <span>
-          Perechi găsite: <b className="text-[var(--h-253358)]">{matched.size / 2} / {n}</b>
+          {tr('Perechi găsite:')} <b className="text-[var(--h-253358)]">{matched.size / 2} / {n}</b>
         </span>
         <span>
-          Mutări: <b className="text-[var(--h-253358)]">{moves}</b>
+          {tr('Mutări:')} <b className="text-[var(--h-253358)]">{moves}</b>
         </span>
       </div>
       <div
@@ -1219,7 +1229,7 @@ const DigitsMode: React.FC<{ reverse: boolean; ctx: EngineCtx }> = ({ reverse, c
     return (
       <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] min-h-[240px] flex flex-col items-center justify-center p-6 text-center">
         <small className="font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-2">
-          Memorează {len} cifre {reverse ? '(apoi pe dos!)' : ''}
+          {tr('Memorează')} {len} cifre {reverse ? '(apoi pe dos!)' : ''}
         </small>
         <div className="h-28 flex items-center justify-center">
           {curDigit !== null ? (
@@ -1268,7 +1278,7 @@ const DigitsMode: React.FC<{ reverse: boolean; ctx: EngineCtx }> = ({ reverse, c
             onClick={backspace}
             className="mt-3 text-xs font-extrabold text-[var(--h-5b6a91)] hover:text-[var(--h-253358)] bg-[var(--h-fff4d6)] border border-[var(--h-bfe2f5)] px-3 py-1 rounded-full cursor-pointer"
           >
-            ⌫ Șterge ultima cifră
+            {tr('⌫ Șterge ultima cifră')}
           </button>
         )}
       </div>
@@ -1424,7 +1434,7 @@ const SequenceTapMode: React.FC<{ isAbc: boolean; ctx: EngineCtx }> = ({ isAbc, 
 
   const [{ tiles, sorted }] = useState(() => {
     if (isAbc) {
-      const picked = shuf([...'ABCDEFGHIJLMNOPRSTUVZ']).slice(0, N);
+      const picked = shuf([...(getLang() === 'ru' ? ALPHA_RU : ALPHA_RO)]).slice(0, N);
       return { tiles: picked, sorted: [...picked].sort() };
     }
     const arr = Array.from({ length: N }, (_, i) => String(i + 1));
@@ -1503,10 +1513,11 @@ const SequenceTapMode: React.FC<{ isAbc: boolean; ctx: EngineCtx }> = ({ isAbc, 
 const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   // Cuvintele vin din bancul cu imagini, ca să primească un indiciu vizual
   const [words] = useState<Array<[string, string]>>(() => {
-    const pool = PIC.filter(([, w]) =>
+    const PICx = getLang() === 'ru' ? PIC_RU : PIC;
+    const pool = PICx.filter(([, w]) =>
       [w.length <= 6, w.length <= 7, w.length >= 6, w.length >= 7][ctx.lv]
     );
-    return shuf(pool.length >= 6 ? pool : PIC).slice(0, 6);
+    return shuf(pool.length >= 6 ? pool : PICx).slice(0, 6);
   });
 
   const scramble = (w: string) => {
@@ -1529,7 +1540,7 @@ const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const currentChars = [...currentWord];
 
   useEffect(() => {
-    ctx.setProgress(((wIdx + 1) / words.length) * 100, `Cuvânt ${wIdx + 1} / ${words.length}`);
+    ctx.setProgress(((wIdx + 1) / words.length) * 100, tr('Cuvânt {a} / {b}').replace('{a}', String(wIdx + 1)).replace('{b}', String(words.length)));
   }, [ctx, wIdx, words.length]);
 
   const tapTile = (i: number) => {
@@ -1571,8 +1582,8 @@ const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     <div className="anim-fade-up">
       <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-5 text-center mb-4">
         <small className="block font-body text-xs font-bold text-[var(--h-8397bb)] mb-1">
-          Cuvânt {wIdx + 1} / {words.length} · Formează cuvântul
-          {ctx.lv >= 3 ? ' (fără indiciu!)' : ''}
+          {tr('Cuvânt')} {wIdx + 1} / {words.length} · {tr('Formează cuvântul')}
+          {ctx.lv >= 3 ? ` ${tr('(fără indiciu!)')}` : ''}
         </small>
         {ctx.lv < 3 && <div className="text-5xl leading-none mb-2.5">{hintEmoji}</div>}
         <div className="flex items-center justify-center flex-wrap gap-1.5">
@@ -1617,7 +1628,8 @@ const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 /* -------------------- 16. SYL (Silabe) -------------------- */
 const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const [words] = useState<string[][]>(() => {
-    const src = ctx.lv === 3 ? [...SYL[1], ...SYL[2], ...SYL[3]] : SYL[ctx.lv];
+    const SYLx = getLang() === 'ru' ? SYL_RU : SYL;
+    const src = ctx.lv === 3 ? [...SYLx[1], ...SYLx[2], ...SYLx[3]] : SYLx[ctx.lv];
     return shuf(src).slice(0, 5);
   });
 
@@ -1625,7 +1637,7 @@ const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     (w: string[]) => {
       let tl = w.slice();
       if (ctx.lv === 3) {
-        const allFlat = SYL.flat().flat();
+        const allFlat = (getLang() === 'ru' ? SYL_RU : SYL).flat().flat();
         const decoys = shuf(allFlat.filter((x) => !w.includes(x))).slice(0, 2);
         tl = [...w, ...decoys];
       }
@@ -1646,7 +1658,7 @@ const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const hint = ctx.lv < 3 ? PIC.find(([, w]) => w === current.join(''))?.[0] : undefined;
 
   useEffect(() => {
-    ctx.setProgress(((wIdx + 1) / words.length) * 100, `Cuvânt ${wIdx + 1} / ${words.length}`);
+    ctx.setProgress(((wIdx + 1) / words.length) * 100, tr('Cuvânt {a} / {b}').replace('{a}', String(wIdx + 1)).replace('{b}', String(words.length)));
   }, [ctx, wIdx, words.length]);
 
   const tapTile = (i: number) => {
@@ -1688,7 +1700,7 @@ const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     <div className="anim-fade-up">
       <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-6 text-center mb-4">
         <small className="block font-body text-xs font-bold text-[var(--h-8397bb)] mb-1">
-          Cuvânt {wIdx + 1} / {words.length} · Pune silabele în ordine
+          {tr('Cuvânt')} {wIdx + 1} / {words.length} · Pune silabele în ordine
           {ctx.lv === 3 ? ' (2 sunt capcane!)' : ''}
         </small>
         {hint && <div className="text-4xl leading-none mb-2">{hint}</div>}
@@ -1738,7 +1750,7 @@ const RecallMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     ci: number;
     key: number;
   } | null>(null);
-  const [rLabel, setRLabel] = useState('Runda 1 / 8');
+  const [rLabel, setRLabel] = useState(tr('Runda {a} / {b}').replace('{a}', '1').replace('{b}', '8'));
   const resolverRef = useRef<((ok: boolean) => void) | null>(null);
 
   useEffect(() => {
@@ -1748,13 +1760,13 @@ const RecallMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     const run = async () => {
       for (let r = 0; r < 8; r++) {
         if (!alive) return;
-        const ws = shuf(WORDS).slice(0, K + 3);
+        const ws = shuf(getLang() === 'ru' ? WORDS_RU : WORDS).slice(0, K + 3);
         const shown = ws.slice(0, K);
         const out = ws.slice(K);
         const neg = ctx.lv > 1 && r % 2 === 1;
 
         ctx.setProgress(((r + 1) / 8) * 100, `Runda ${r + 1} / 8`);
-        setRLabel(`Runda ${r + 1} / 8`);
+        setRLabel(tr('Runda {a} / {b}').replace('{a}', String(r + 1)).replace('{b}', '8'));
         setQuestion(null);
         setShownList(shown);
 
@@ -1801,7 +1813,7 @@ const RecallMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
             <span className="text-2xl sm:text-3xl font-extrabold">
               {question.neg ? (
                 <>
-                  Care cuvânt <span className="text-[var(--h-ff5d6c)] underline">NU</span> a fost în listă?
+                  {tr('Care cuvânt')} <span className="text-[var(--h-ff5d6c)] underline">{tr('NU')}</span> {tr('a fost în listă?')}
                 </>
               ) : (
                 'Care cuvânt a fost în listă?'
@@ -2142,7 +2154,7 @@ const GoneMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         prompt={
           <div>
             <small className="block text-sm font-body font-bold text-[var(--h-5b6a91)] mb-2">
-              🕵️ Acum lipsește unul. Care a dispărut?
+              {tr('🕵️ Acum lipsește unul. Care a dispărut?')}
             </small>
             <div className="flex flex-wrap justify-center gap-2.5 text-4xl leading-none">
               {question.rest.map((em, i) => (
@@ -2161,7 +2173,7 @@ const GoneMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] min-h-[230px] p-6 flex flex-col items-center justify-center text-center anim-fade-up">
       <small className="font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-3">
-        Runda {rNum} / 8 · Ține minte obiectele! 👀
+        {tr('Runda')} {rNum} / 8 · Ține minte obiectele! 👀
       </small>
       <div className="flex flex-wrap justify-center gap-3 text-5xl leading-none max-w-[340px]">
         {shown.map((em, i) => (
@@ -2417,7 +2429,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
               overRef.current = true;
               onBack();
             }}
-            aria-label="Înapoi"
+            aria-label={tr('Înapoi')}
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -2429,8 +2441,8 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
                 sfx.tap();
                 setPaused(true);
               }}
-              aria-label="Pauză"
-              title="Pauză (Esc)"
+              aria-label={tr('Pauză')}
+              title={tr('Pauză (Esc)')}
             >
               <Pause className="w-4 h-4" />
             </button>
@@ -2440,13 +2452,13 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
         <div className="flex flex-col items-center min-w-0">
           <div className="flex items-center gap-1.5 font-extrabold text-base sm:text-lg text-[var(--h-253358)] truncate max-w-[230px]">
             <span>{game.e}</span>
-            <span className="truncate">{game.n}</span>
+            <span className="truncate">{tr(game.n)}</span>
             <span className="text-sm">{LV[level].e}</span>
           </div>
           {isTimed && combo >= 3 ? (
             <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold bg-[var(--h-ffe470)] text-[var(--h-7a4b00)] px-2 py-0.5 rounded-full -mt-0.5">
               <Flame className="w-3 h-3 fill-orange-500 text-orange-500" />
-              Serie x{combo} (+3 bonus)
+              {tr('Serie x')}{combo} (+3 bonus)
             </span>
           ) : progressLabel ? (
             <span className="text-[11px] font-body font-bold text-[var(--h-5b6a91)] -mt-0.5">
@@ -2501,14 +2513,14 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
       {/* Active Game Area or optional 3-2-1 countdown */}
       {countdown > 0 ? (
         <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_6px_0_var(--h-8ec5e8)] p-10 text-center">
-          <p className="font-bold text-[var(--h-5b6a91)] text-base mb-1">Pregătește-te!</p>
+          <p className="font-bold text-[var(--h-5b6a91)] text-base mb-1">{tr('Pregătește-te!')}</p>
           <div
             key={countdown}
             className="text-8xl font-extrabold text-[var(--h-e23b48)] my-3 anim-big-pop"
           >
             {countdown}
           </div>
-          <p className="font-body text-sm text-[var(--h-5b6a91)]">{game.d}</p>
+          <p className="font-body text-sm text-[var(--h-5b6a91)]">{tr(game.d)}</p>
         </div>
       ) : (
         <div className={paused ? 'pointer-events-none blur-[3px] select-none transition' : ''}>
@@ -2521,9 +2533,9 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
         <div className="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50">
           <div className="bg-card rounded-3xl p-6 w-full max-w-[340px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up">
             <div className="text-4xl mb-1">{game.e}</div>
-            <h3 className="text-2xl font-extrabold text-[var(--h-253358)] mb-0.5">Pauză</h3>
+            <h3 className="text-2xl font-extrabold text-[var(--h-253358)] mb-0.5">{tr('Pauză')}</h3>
             <p className="font-body text-sm text-[var(--h-5b6a91)] mb-4">
-              {game.n} · {LV[level].e} {LV[level].n} · Scor: <b className="text-[var(--h-253358)]">{score}</b>
+              {tr(game.n)} · {LV[level].e} {LV[level].n} · Scor: <b className="text-[var(--h-253358)]">{score}</b>
             </p>
             <div className="space-y-2.5">
               <button
@@ -2535,7 +2547,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
                 }}
               >
                 <Play className="w-5 h-5 fill-current" />
-                Continuă
+                {tr('Continuă')}
               </button>
               {onRestart && (
                 <button
@@ -2549,7 +2561,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
                   }}
                 >
                   <RotateCcw className="w-4 h-4" />
-                  Reîncepe
+                  {tr('Reîncepe')}
                 </button>
               )}
               <button
@@ -2562,7 +2574,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
                   onBack();
                 }}
               >
-                Alt nivel
+                {tr('Alt nivel')}
               </button>
             </div>
           </div>

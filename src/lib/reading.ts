@@ -9,6 +9,13 @@ import level3 from '../data/reading/level3.json';
 import level4 from '../data/reading/level4.json';
 import level5 from '../data/reading/level5.json';
 import level6 from '../data/reading/level6.json';
+import level1Ru from '../data/reading/ru/level1.json';
+import level2Ru from '../data/reading/ru/level2.json';
+import level3Ru from '../data/reading/ru/level3.json';
+import level4Ru from '../data/reading/ru/level4.json';
+import level5Ru from '../data/reading/ru/level5.json';
+import level6Ru from '../data/reading/ru/level6.json';
+import { getLang } from './i18n';
 
 export interface ReadingQuestion {
   q: string;
@@ -111,6 +118,22 @@ const RAW: ReadingText[][] = [
   level6 as unknown as ReadingText[],
 ];
 
+const RU_RAW: ReadingText[][] = [
+  level1Ru as unknown as ReadingText[],
+  level2Ru as unknown as ReadingText[],
+  level3Ru as unknown as ReadingText[],
+  level4Ru as unknown as ReadingText[],
+  level5Ru as unknown as ReadingText[],
+  level6Ru as unknown as ReadingText[],
+];
+
+/** Textele în limba curentă; RU cade pe RO când traducerea lipsește. */
+export function langTexts(levelIndex: number): { texts: ReadingText[]; fallback: boolean } {
+  const ru = RU_RAW[levelIndex] || [];
+  if (getLang() === 'ru' && ru.length > 0) return { texts: ru, fallback: false };
+  return { texts: RAW[levelIndex], fallback: getLang() === 'ru' };
+}
+
 export const READING_LEVELS: ReadingLevelDef[] = META.map((m, i) => ({
   ...m,
   n: i + 1,
@@ -179,8 +202,9 @@ export function formatK(k: number): string {
 
 /** Alege un text aleatoriu din nivel (opțional, diferit de un text exclus). */
 export function pickRandomText(level: ReadingLevelDef, excludeId?: string): ReadingText {
-  const pool = excludeId ? level.texts.filter((t) => t.id !== excludeId) : level.texts;
-  const list = pool.length > 0 ? pool : level.texts;
+  const { texts: curTexts } = langTexts(level.n - 1);
+  const pool = excludeId ? curTexts.filter((t) => t.id !== excludeId) : curTexts;
+  const list = pool.length > 0 ? pool : curTexts;
   return list[Math.floor(Math.random() * list.length)];
 }
 

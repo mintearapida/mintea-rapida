@@ -1,5 +1,7 @@
 import React from 'react';
-import { PIC, SENT, SYN, WORDS, nums, rnd, shuf, sim } from './constants';
+import { CONS_RU, PIC, SENT, SYN, VOWELS_RU, WORDS, isCyr, nums, rnd, shuf, sim } from './constants';
+import { PIC_RU, SENT_RU, SYN_RU, WORDS_RU } from './contentRu';
+import { getLang, plural, tr } from './i18n';
 import { AnalogClock, DieFace } from '../components/Mascot';
 
 export interface QuizQuestion {
@@ -38,8 +40,9 @@ export const TIMED_QUIZ_IDS = new Set([
 ]);
 
 function filterWords(lv: number): string[] {
-  const pool = WORDS.filter((w) => [w.length <= 6, true, w.length >= 7, w.length >= 8][lv]);
-  return pool.length ? pool : WORDS;
+  const W = getLang() === 'ru' ? WORDS_RU : WORDS;
+  const pool = W.filter((w) => [w.length <= 6, true, w.length >= 7, w.length >= 8][lv]);
+  return pool.length ? pool : W;
 }
 
 /** Litere care se confundă frecvent în ortografia românească. */
@@ -53,13 +56,28 @@ const CONFUSABLE: Record<string, string[]> = {
   l: ['i', 'r', 'n'], j: ['g', 'i'], h: ['c', 'k'],
 };
 
+/** Litere care se confundă frecvent în ortografia rusă. */
+const CONFUSABLE_RU: Record<string, string[]> = {
+  а: ['о', 'я'], о: ['а', 'е'], е: ['ё', 'и'], ё: ['е', 'и'], и: ['й', 'ы'], й: ['и'],
+  ы: ['и', 'э'], э: ['е'], ю: ['у', 'я'], я: ['а', 'е'], у: ['ю'],
+  с: ['з', 'ц'], з: ['с', 'ж'], т: ['д', 'п'], д: ['т', 'з'], п: ['б', 'р'], б: ['п', 'в'],
+  в: ['ф', 'б'], ф: ['в', 'т'], к: ['г', 'х'], г: ['к', 'х'], х: ['к', 'г'],
+  м: ['н'], н: ['м', 'л'], л: ['р', 'н'], р: ['л', 'п'], ж: ['ш', 'з'],
+  ш: ['щ', 'с'], щ: ['ш', 'ч'], ч: ['щ', 'ц'], ц: ['ч', 'з'],
+};
+
+/** Perechea de litere confundabile după scriptul literei (RO sau RU). */
+function confusableFor(ch: string): string[] | undefined {
+  return isCyr(ch) ? CONFUSABLE_RU[ch] : CONFUSABLE[ch];
+}
+
 /** O greșeală plauzibilă de ortografie (nu litere aleatorii fără sens). */
 function misspellOnce(w: string): string {
   const a = [...w];
   const type = rnd(0, 3);
   if (type === 0) {
     for (const i of shuf(a.map((_, j) => j))) {
-      const reps = CONFUSABLE[a[i]];
+      const reps = confusableFor(a[i]);
       if (reps) {
         a[i] = reps[rnd(0, reps.length - 1)];
         return a.join('');
@@ -93,6 +111,10 @@ export function misspell(w: string, times = 1): string {
 }
 
 export function generateQuizQuestion(id: string, lv: number, score: number): QuizQuestion {
+  const ru = getLang() === 'ru';
+  const PICx = ru ? PIC_RU : PIC;
+  const SENTx = ru ? SENT_RU : SENT;
+  const SYNx = ru ? SYN_RU : SYN;
   switch (id) {
     case 'calc': {
       const cap = [20, 60, 99, 150][lv];
@@ -171,7 +193,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
           <div>
             <span className="text-3xl block mb-1">⚖️</span>
             <span className="text-2xl sm:text-3xl font-extrabold">
-              Care rezultat e mai {askBig ? 'mare' : 'MIC'}?
+              {tr('Care rezultat e mai ')}{askBig ? tr('mare') : tr('MIC')}?
             </span>
           </div>
         ),
@@ -233,8 +255,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">
-              Care e <u>culoarea literelor</u>?
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">{tr('Care e')}<u>{tr('culoarea literelor')}</u>?
             </small>
             <span
               className="text-4xl sm:text-5xl font-extrabold tracking-wide uppercase"
@@ -292,10 +313,10 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'pic': {
-      const p = PIC[rnd(0, PIC.length - 1)];
+      const p = PICx[rnd(0, PIC.length - 1)];
       const s = new Set<string>([p[1]]);
       // Distractori = cuvinte REALE din banc (test de vocabular, nu șiruri fără sens)
-      const others = PIC.filter((x) => x[1] !== p[1]);
+      const others = PICx.filter((x) => x[1] !== p[1]);
       let guard = 0;
       while (s.size < 4 && guard++ < 120) {
         const cand = others[rnd(0, others.length - 1)][1];
@@ -310,9 +331,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">
-              Ce este în imagine?
-            </small>
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">{tr('Ce este în imagine?')}</small>
             <span className="text-7xl leading-none block py-1">{p[0]}</span>
           </div>
         ),
@@ -324,18 +343,18 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     case 'lcount': {
       const pool = filterWords(lv);
       const w = pool[rnd(0, pool.length - 1)];
-      const V = 'aeiouăîâ';
+      const V = isCyr(w) ? VOWELS_RU : 'aeiouăîâ';
       const chars = [...w];
       let sub = '';
       let c = 0;
       if (lv < 2) {
         const letter = chars[rnd(0, chars.length - 1)];
         c = chars.filter((x) => x === letter).length;
-        sub = `Câte litere „${letter.toUpperCase()}” sunt în:`;
+        sub = tr('Câte litere „X” sunt în:').replace('X', letter.toUpperCase());
       } else {
         const isV = lv === 2;
         c = chars.filter((x) => V.includes(x) === isV).length;
-        sub = `Câte ${isV ? 'vocale' : 'consoane'} are cuvântul:`;
+        sub = tr(isV ? 'Câte vocale are cuvântul:' : 'Câte consoane are cuvântul:');
       }
       const [opts, ci] = nums(c);
       return {
@@ -364,9 +383,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1.5">
-              Citește de la coadă la cap:
-            </small>
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1.5">{tr('Citește de la coadă la cap:')}</small>
             <span className="text-3xl sm:text-4xl font-extrabold tracking-widest uppercase text-[#e23b48]">
               {[...w].reverse().join('')}
             </span>
@@ -425,13 +442,9 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
               )}
             </div>
             {lv > 1 && (
-              <small className="block text-[11px] font-body text-[#5b6a91] mt-1.5">
-                ☀️ = până la 12 · 🌙 = de la 12 la 00
-              </small>
+              <small className="block text-[11px] font-body text-[#5b6a91] mt-1.5">{tr('☀️ = până la 12 · 🌙 = de la 12 la 00')}</small>
             )}
-            <small className="block text-sm font-body font-bold text-[#253358] mt-1">
-              Cât arată ceasul?
-            </small>
+            <small className="block text-sm font-body font-bold text-[#253358] mt-1">{tr('Cât arată ceasul?')}</small>
           </div>
         ),
         options: opts,
@@ -470,9 +483,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">
-              Care număr urmează?
-            </small>
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">{tr('Care număr urmează?')}</small>
             <div className="flex items-center justify-center flex-wrap gap-2">
               {seq.map((n, idx) => (
                 <span
@@ -573,9 +584,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">
-              Este calculul corect?
-            </small>
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">{tr('Este calculul corect?')}</small>
             <span className="text-4xl sm:text-5xl font-extrabold">
               {a} {sym} {b} = {shown}
             </span>
@@ -627,11 +636,11 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       const chars = [...w];
       const idx = rnd(1, chars.length - 2);
       const c = chars[idx];
-      const al = [...'aeioulnrstmcdpbfgvzăîșțâ'];
+      const al = [...(ru ? 'аеёиоуыэюябвгджзклмнпрстфхцчшщ' : 'aeioulnrstmcdpbfgvzăîșțâ')];
       const L = new Set<string>([c]);
       const targetCount = lv > 1 ? 6 : 4;
       // Opțiuni plauzibile: litere confundabile + litere chiar din cuvânt
-      for (const x of shuf(CONFUSABLE[c] || [])) {
+      for (const x of shuf(confusableFor(c) || [])) {
         if (L.size < targetCount) L.add(x);
       }
       for (const x of shuf([...new Set(chars)])) {
@@ -645,9 +654,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1.5">
-              Completează litera lipsă:
-            </small>
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1.5">{tr('Completează litera lipsă:')}</small>
             <span className="text-4xl font-extrabold tracking-widest uppercase inline-flex items-center justify-center flex-wrap">
               <span>{chars.slice(0, idx).join('')}</span>
               <span className="mx-1 px-2.5 rounded-xl bg-[#ffe470] border-2 border-[#dfb930] text-[#e23b48]">
@@ -673,7 +680,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         prompt: (
           <div>
             <span className="text-3xl block mb-1">📝</span>
-            <span className="text-2xl sm:text-3xl font-extrabold">Care cuvânt e scris corect?</span>
+            <span className="text-2xl sm:text-3xl font-extrabold">{tr('Care cuvânt e scris corect?')}</span>
           </div>
         ),
         options: flip ? [wrong, w] : [w, wrong],
@@ -682,8 +689,8 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'vow': {
-      const V = 'aeiou' + (lv > 1 ? 'ăîâ' : '');
-      const C = 'bcdfglmnprstvz' + (lv > 1 ? 'șț' : '');
+      const V = ru ? VOWELS_RU : 'aeiou' + (lv > 1 ? 'ăîâ' : '');
+      const C = ru ? CONS_RU : 'bcdfglmnprstvz' + (lv > 1 ? 'șț' : '');
       if (lv === 3) {
         const vArr = [...V];
         const cArr = [...C];
@@ -695,9 +702,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         return {
           prompt: (
             <div>
-              <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">
-                Câte vocale sunt?
-              </small>
+              <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">{tr('Câte vocale sunt?')}</small>
               <div className="flex items-center justify-center gap-1.5 flex-wrap">
                 {letters.map((ch, idx) => (
                   <span
@@ -720,13 +725,11 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">
-              Vocală sau consoană?
-            </small>
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">{tr('Vocală sau consoană?')}</small>
             <span className="text-6xl font-extrabold uppercase text-[#253358]">{ch}</span>
           </div>
         ),
-        options: ['Vocală', 'Consoană'],
+        options: [tr('Vocală'), tr('Consoană')],
         correctIdx: isVowel ? 0 : 1,
       };
     }
@@ -763,17 +766,15 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     case 'sent': {
       // Fereastră de dificultate: nivelurile grele NU mai trag întrebări ușoare
       const [lo, hi] = ([[0, 0], [0, 1], [1, 2], [2, 3]] as Array<[number, number]>)[lv] ?? [2, 3];
-      let pool = SENT.filter((s) => s[3] >= lo && s[3] <= hi);
-      if (!pool.length) pool = SENT.filter((s) => s[3] <= hi);
+      let pool = SENTx.filter((s) => s[3] >= lo && s[3] <= hi);
+      if (!pool.length) pool = SENTx.filter((s) => s[3] <= hi);
       const [template, answer, wrongs] = pool[rnd(0, pool.length - 1)];
       const opts = shuf([answer, ...shuf(wrongs).slice(0, 3)]);
       const [left, right] = template.split('___');
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1.5">
-              Completează propoziția:
-            </small>
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1.5">{tr('Completează propoziția:')}</small>
             <span className="text-2xl sm:text-3xl font-extrabold inline-flex items-center justify-center flex-wrap gap-1.5">
               <span>{left}</span>
               <span className="inline-flex items-center justify-center px-3 py-0.5 rounded-2xl bg-[#ffe470] border-2 border-[#dfb930] text-[#253358]">
@@ -791,8 +792,8 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     case 'syn': {
       // Fereastră de dificultate: la nivel greu doar sinonime mai puțin evidente
       const [lo, hi] = ([[0, 0], [0, 1], [1, 2], [2, 3]] as Array<[number, number]>)[lv] ?? [2, 3];
-      let pool = SYN.filter((s) => s[3] >= lo && s[3] <= hi);
-      if (!pool.length) pool = SYN.filter((s) => s[3] <= hi);
+      let pool = SYNx.filter((s) => s[3] >= lo && s[3] <= hi);
+      if (!pool.length) pool = SYNx.filter((s) => s[3] <= hi);
       const [w1, w2, wrongs] = pool[rnd(0, pool.length - 1)];
       const askFirst = rnd(0, 1) === 1;
       const asked = askFirst ? w1 : w2;
@@ -801,8 +802,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1.5">
-              Care cuvânt înseamnă <u>la fel</u>?
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1.5">{tr('Care cuvânt înseamnă')}<u>{tr('la fel')}</u>?
             </small>
             <span className="text-4xl sm:text-5xl font-extrabold">{asked}</span>
           </div>
@@ -831,9 +831,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">
-              Ce formă urmează în șir?
-            </small>
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">{tr('Ce formă urmează în șir?')}</small>
             <div className="flex items-center justify-center flex-wrap gap-1.5">
               {seq.map((s, i) => (
                 <span
@@ -860,6 +858,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         ['🍦', 5], ['🍫', 7], ['🍪', 3], ['🎈', 8], ['📖', 15], ['✏️', 4],
         ['🧸', 25], ['🥤', 6], ['🍎', 2], ['🎁', 20], ['⚽', 18], ['🧢', 12],
       ];
+      const unit = (v: number) => plural(v, ['lei', 'lei'], ['лей', 'лея', 'лей']);
       const chips = (picks: Array<[string, number]>) => (
         <div className="flex items-center justify-center gap-2 flex-wrap">
           {picks.map(([em, price], i) => (
@@ -868,7 +867,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
               className="flex flex-col items-center bg-[#f2f9ff] rounded-2xl px-2.5 py-1.5 border-2 border-[#cfe8f8]"
             >
               <span className="text-2xl leading-none">{em}</span>
-              <span className="text-[11px] font-extrabold text-[#5b6a91] mt-1">{price} lei</span>
+              <span className="text-[11px] font-extrabold text-[#5b6a91] mt-1">{price} {unit(price)}</span>
             </div>
           ))}
         </div>
@@ -882,9 +881,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
           compactCard: true,
           prompt: (
             <div>
-              <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">
-                Cât costă împreună?
-              </small>
+              <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">{tr('Cât costă împreună?')}</small>
               {chips(picks)}
             </div>
           ),
@@ -901,7 +898,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
           prompt: (
             <div>
               <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">
-                Cât costă {n} bucăți?
+                {tr('Cât costă {n} bucăți?').replace('{n}', String(n))}
               </small>
               {chips(Array.from({ length: n }, () => [em, price] as [string, number]))}
             </div>
@@ -921,7 +918,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         prompt: (
           <div>
             <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">
-              Ai plătit {paid} lei. Cât primești <u>rest</u>?
+              {tr('Ai plătit')} {paid} {unit(paid)}. {tr('Cât primești')} <u>{tr('rest')}</u>?
             </small>
             {chips(picks)}
           </div>
@@ -932,11 +929,27 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'cal': {
-      const D = ['luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă', 'duminică'];
-      const M = [
+      const DRO = ['luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă', 'duminică'];
+      const MRO = [
         'ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie',
         'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie',
       ];
+      // RU: zile/luni în forme gramaticale potrivite (numită, genitiv, instrumental)
+      const Dnom = ru
+        ? ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье']
+        : DRO;
+      const Dgen = ru
+        ? ['понедельника', 'вторника', 'среды', 'четверга', 'пятницы', 'субботы', 'воскресенья']
+        : DRO;
+      const Dins = ru
+        ? ['понедельником', 'вторником', 'средой', 'четвергом', 'пятницей', 'субботой', 'воскресеньем']
+        : DRO;
+      const Mnom = ru
+        ? ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь']
+        : MRO;
+      const Mgen = ru
+        ? ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
+        : MRO;
       const pickStr = (correct: string, pool: string[]): [string[], number] => {
         const s = new Set<string>([correct]);
         let guard = 0;
@@ -956,38 +969,38 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
           tag: 0,
           make: () => {
             const i = rnd(0, 6);
-            const [opts, ci] = pickStr(D[(i + 1) % 7], D);
-            return { prompt: qText('📅', `După ${D[i]} vine…`), options: opts, correctIdx: ci };
+            const [opts, ci] = pickStr(Dgen[(i + 1) % 7], Dgen);
+            return { prompt: qText('📅', tr('După {d} vine…').replace('{d}', Dgen[i])), options: opts, correctIdx: ci };
           },
         },
         {
           tag: 0,
           make: () => {
             const i = rnd(0, 6);
-            const [opts, ci] = pickStr(D[(i + 6) % 7], D);
-            return { prompt: qText('📅', `Înainte de ${D[i]} e…`), options: opts, correctIdx: ci };
+            const [opts, ci] = pickStr(Dins[(i + 6) % 7], Dins);
+            return { prompt: qText('📅', tr('Înainte de {d} e…').replace('{d}', Dins[i])), options: opts, correctIdx: ci };
           },
         },
         {
           tag: 0,
           make: () => {
             const i = rnd(0, 11);
-            const [opts, ci] = pickStr(M[(i + 1) % 12], M);
-            return { prompt: qText('🗓️', `După ${M[i]} vine luna…`), options: opts, correctIdx: ci };
+            const [opts, ci] = pickStr(Mgen[(i + 1) % 12], Mgen);
+            return { prompt: qText('🗓️', tr('După {m} vine luna…').replace('{m}', Mgen[i])), options: opts, correctIdx: ci };
           },
         },
         {
           tag: 0,
           make: () => {
             const [opts, ci] = nums(7);
-            return { prompt: qText('📅', 'Câte zile are o săptămână?'), options: opts, correctIdx: ci };
+            return { prompt: qText('📅', tr('Câte zile are o săptămână?')), options: opts, correctIdx: ci };
           },
         },
         {
           tag: 0,
           make: () => {
             const [opts, ci] = nums(12);
-            return { prompt: qText('🗓️', 'Câte luni are un an?'), options: opts, correctIdx: ci };
+            return { prompt: qText('🗓️', tr('Câte luni are un an?')), options: opts, correctIdx: ci };
           },
         },
         {
@@ -996,7 +1009,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
             const i = rnd(0, 6);
             const [opts, ci] = nums(i + 1);
             return {
-              prompt: qText('📅', `A câta zi a săptămânii e ${D[i]}?`),
+              prompt: qText('📅', tr('A câta zi a săptămânii e {d}?').replace('{d}', Dnom[i])),
               options: opts,
               correctIdx: ci,
             };
@@ -1006,17 +1019,17 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
           tag: 1,
           make: () => {
             const i = rnd(0, 6);
-            const [opts, ci] = pickStr(D[(i + 5) % 7], D);
-            return { prompt: qText('📅', `Poimâine e ${D[i]}. Ce zi e azi?`), options: opts, correctIdx: ci };
+            const [opts, ci] = pickStr(Dnom[(i + 5) % 7], Dnom);
+            return { prompt: qText('📅', tr('Poimâine e {d}. Ce zi e azi?').replace('{d}', Dnom[i])), options: opts, correctIdx: ci };
           },
         },
         {
           tag: 1,
           make: () => {
             const i = rnd(0, 6);
-            const [opts, ci] = pickStr(D[(i + 2) % 7], D);
+            const [opts, ci] = pickStr(Dgen[(i + 2) % 7], Dgen);
             return {
-              prompt: qText('📅', `A doua zi după ${D[i]} este…`),
+              prompt: qText('📅', tr('A doua zi după {d} este…').replace('{d}', Dgen[i])),
               options: opts,
               correctIdx: ci,
             };
@@ -1025,8 +1038,8 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         {
           tag: 1,
           make: () => {
-            const [opts, ci] = pickStr('decembrie', M);
-            return { prompt: qText('🎄', 'Crăciunul este în luna…'), options: opts, correctIdx: ci };
+            const [opts, ci] = pickStr(Mnom[11], Mnom);
+            return { prompt: qText('🎄', tr('Crăciunul este în luna…')), options: opts, correctIdx: ci };
           },
         },
         {
@@ -1035,7 +1048,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
             const n = rnd(3, 24);
             const [opts, ci] = nums(n + 2);
             return {
-              prompt: qText('📅', `Azi e ${n}. Ce dată e poimâine?`),
+              prompt: qText('📅', tr('Azi e {n}. Ce dată e poimâine?').replace('{n}', String(n))),
               options: opts,
               correctIdx: ci,
             };
@@ -1046,7 +1059,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
           make: () => {
             const n = rnd(5, 27);
             const [opts, ci] = nums(n + 1);
-            return { prompt: qText('📅', `Ieri a fost ${n}. Ce dată e azi?`), options: opts, correctIdx: ci };
+            return { prompt: qText('📅', tr('Ieri a fost {n}. Ce dată e azi?').replace('{n}', String(n))), options: opts, correctIdx: ci };
           },
         },
         {
@@ -1054,9 +1067,9 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
           make: () => {
             const i = rnd(0, 6);
             const mid = (i + 1) % 7;
-            const [opts, ci] = pickStr(D[mid], D);
+            const [opts, ci] = pickStr(Dins[mid], Dins);
             return {
-              prompt: qText('📅', `Ziua dintre ${D[i]} și ${D[(i + 2) % 7]} e…`),
+              prompt: qText('📅', tr('Ziua dintre {a} și {b} e…').replace('{a}', Dins[i]).replace('{b}', Dins[(i + 2) % 7])),
               options: opts,
               correctIdx: ci,
             };
@@ -1066,9 +1079,9 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
           tag: 3,
           make: () => {
             const i = rnd(0, 6);
-            const [opts, ci] = pickStr(D[(i + 3) % 7], D);
+            const [opts, ci] = pickStr(Dgen[(i + 3) % 7], Dgen);
             return {
-              prompt: qText('📅', `A treia zi după ${D[i]} este…`),
+              prompt: qText('📅', tr('A treia zi după {d} este…').replace('{d}', Dgen[i])),
               options: opts,
               correctIdx: ci,
             };
@@ -1080,7 +1093,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
             const n = rnd(8, 25);
             const [opts, ci] = nums(n + 2);
             return {
-              prompt: qText('📅', `Alaltăieri a fost ${n}. Ce dată e azi?`),
+              prompt: qText('📅', tr('Alaltăieri a fost {n}. Ce dată e azi?').replace('{n}', String(n))),
               options: opts,
               correctIdx: ci,
             };
@@ -1120,7 +1133,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         prompt: (
           <div>
             <span className="text-3xl block mb-1">🧐</span>
-            <span className="text-2xl sm:text-3xl font-extrabold">Care nu se potrivește?</span>
+            <span className="text-2xl sm:text-3xl font-extrabold">{tr('Care nu se potrivește?')}</span>
           </div>
         ),
         options: opts.map((em) => <span className="text-4xl leading-none">{em}</span>),

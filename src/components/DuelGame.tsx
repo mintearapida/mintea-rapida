@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { tr } from '../lib/i18n';
 import { ArrowLeft, Bot, Swords } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { nums, rnd } from '../lib/constants';
@@ -191,7 +192,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
         : 'draw';
       sync(sid, {
         status: 'finished',
-        opp_name: `${st.speed.e} Robot ${st.speed.n}`,
+        opp_name: `${st.speed.e} Robot ${tr(st.speed.n)}`,
         cur: st.cur,
         total: botQsRef.current.length,
         s_me: st.sMe,
@@ -223,7 +224,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
       const pushView = (msLeft: number, msStart = 0, winner: 'me' | 'opp' | null = null) => {
         sync(sid, {
           status: 'active',
-          opp_name: `${st.speed.e} Robot ${st.speed.n}`,
+          opp_name: `${st.speed.e} Robot ${tr(st.speed.n)}`,
           cur: idx,
           total: qs.length,
           q: { t: q.t, o: q.o },
@@ -411,7 +412,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
           clearBotTimers();
           sync(sid, {
             status: 'active',
-            opp_name: `${st.speed.e} Robot ${st.speed.n}`,
+            opp_name: `${st.speed.e} Robot ${tr(st.speed.n)}`,
             cur: st.cur,
             total: botQsRef.current.length,
             q: { t: q.t, o: q.o },
@@ -440,7 +441,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
             clearBotTimers();
             sync(sid, {
               status: 'active',
-              opp_name: `${st.speed.e} Robot ${st.speed.n}`,
+              opp_name: `${st.speed.e} Robot ${tr(st.speed.n)}`,
               cur: st.cur,
               total: botQsRef.current.length,
               q: { t: q.t, o: q.o },
@@ -464,7 +465,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
           } else {
             sync(sid, {
               status: 'active',
-              opp_name: `${st.speed.e} Robot ${st.speed.n}`,
+              opp_name: `${st.speed.e} Robot ${tr(st.speed.n)}`,
               cur: st.cur,
               total: botQsRef.current.length,
               q: { t: q.t, o: q.o },
@@ -553,11 +554,11 @@ export const DuelGame: React.FC<DuelGameProps> = ({
               sfx.tap();
               onExitToOnline();
             }}
-            aria-label="Înapoi"
+            aria-label={tr('Înapoi')}
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">⚔️ Duelul minții</h1>
+          <h1 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">{tr('⚔️ Duelul minții')}</h1>
           <ThemeToggle />
         </header>
 
@@ -568,27 +569,26 @@ export const DuelGame: React.FC<DuelGameProps> = ({
             </span>
           </div>
           <h2 className="text-center text-xl font-extrabold text-[var(--h-e23b48)] mb-2">
-            Față în față, în timp real!
+            {tr('Față în față, în timp real!')}
           </h2>
           <p className="font-body text-[14.5px] text-[var(--h-433769)] leading-relaxed text-center mb-4">
-            Doi jucători primesc aceleași <b>10 calcule</b>. <b>Primul care răspunde corect</b> ia
-            punctul. Dacă greșești, aștepți următorul calcul. Ai 12 secunde per calcul.
+            {tr('Doi jucători primesc aceleași')} <b>{tr('10 calcule')}</b>. <b>{tr('Primul care răspunde corect')}</b> {tr('ia\n            punctul. Dacă greșești, aștepți următorul calcul. Ai 12 secunde per calcul.')}
           </p>
           <div className="grid grid-cols-3 gap-2 text-center text-xs font-bold text-[var(--h-253358)]">
             <div className="bg-[var(--h-fff4d6)] rounded-xl p-2.5 border border-[var(--h-cfe8f8)]">
-              <div className="text-lg">🔟</div>10 calcule
+              <div className="text-lg">🔟</div>{tr('10 calcule')}
             </div>
             <div className="bg-[var(--h-ffe8f2)] rounded-xl p-2.5 border border-[var(--h-ffc9de)]">
-              <div className="text-lg">⏱️</div>12s / rundă
+              <div className="text-lg">⏱️</div>{tr('12s / rundă')}
             </div>
             <div className="bg-[var(--h-e3f4ff)] rounded-xl p-2.5 border border-[var(--h-b8e0fa)]">
-              <div className="text-lg">⚡</div>Cel mai rapid
+              <div className="text-lg">⚡</div>{tr('Cel mai rapid')}
             </div>
           </div>
         </div>
 
         <button type="button" className="toy-btn toy-pri w-full text-lg mb-4" onClick={startSearch}>
-          🌐 Caută adversar online
+          {tr('🌐 Caută adversar online')}
         </button>
 
         {/* Local Practice vs Robot */}
@@ -596,10 +596,10 @@ export const DuelGame: React.FC<DuelGameProps> = ({
           <div className="flex items-center justify-between mb-2.5">
             <span className="font-extrabold text-sm text-[var(--h-253358)] flex items-center gap-1.5">
               <Bot className="w-4 h-4 text-[var(--h-19a352)]" />
-              Antrenament vs Robot
+              {tr('Antrenament vs Robot')}
             </span>
             <span className="text-[11px] font-bold bg-[var(--h-dcfce7)] text-[var(--h-145e32)] px-2 py-0.5 rounded-full">
-              fără așteptare
+              {tr('fără așteptare')}
             </span>
           </div>
           <div className="grid grid-cols-3 gap-2 mb-3">
@@ -627,7 +627,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
             className="toy-btn toy-sec w-full min-h-[46px] text-sm font-extrabold"
             onClick={startBotDuel}
           >
-            ⚔️ Pornește duelul de antrenament
+            {tr('⚔️ Pornește duelul de antrenament')}
           </button>
         </div>
       </div>
@@ -642,23 +642,22 @@ export const DuelGame: React.FC<DuelGameProps> = ({
             type="button"
             className="toy-btn toy-icon-btn"
             onClick={cancelSearch}
-            aria-label="Anulează"
+            aria-label={tr('Anulează')}
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">⚔️ Duelul minții</h1>
+          <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">{tr('⚔️ Duelul minții')}</h1>
           <ThemeToggle />
         </header>
 
         <div className="bg-card/95 rounded-3xl p-7 text-center border-2 border-[var(--h-bfe2f5)] shadow-[0_6px_0_var(--h-8ec5e8)] mt-4">
           <div className="text-6xl mb-3 anim-float inline-block">🔎</div>
-          <h2 className="text-2xl font-extrabold text-[var(--h-e23b48)] mb-2">Se caută un adversar…</h2>
+          <h2 className="text-2xl font-extrabold text-[var(--h-e23b48)] mb-2">{tr('Se caută un adversar…')}</h2>
           <p className="font-body text-sm text-[var(--h-4a5a82)] leading-relaxed mb-5">
-            Aștepți până se conectează alt jucător. Dacă este deja cineva în așteptare, duelul
-            începe automat.
+            {tr('Aștepți până se conectează alt jucător. Dacă este deja cineva în așteptare, duelul\n            începe automat.')}
           </p>
           <button type="button" className="toy-btn toy-sec w-full" onClick={cancelSearch}>
-            Anulează căutarea
+            {tr('Anulează căutarea')}
           </button>
         </div>
       </div>
@@ -690,7 +689,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
               setShowLeave(true);
             }
           }}
-          aria-label="Înapoi"
+          aria-label={tr('Înapoi')}
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
@@ -746,13 +745,13 @@ export const DuelGame: React.FC<DuelGameProps> = ({
                 setScreen('menu');
               }}
             >
-              Înapoi la meniu
+              {tr('Înapoi la meniu')}
             </button>
           </div>
         </div>
       ) : isCountdown ? (
         <div className="bg-card/95 rounded-3xl p-9 text-center border-2 border-[var(--h-bfe2f5)] shadow-[0_6px_0_var(--h-8ec5e8)] mt-4">
-          <p className="font-bold text-[var(--h-5b6a91)] text-base mb-1">Pregătește-te!</p>
+          <p className="font-bold text-[var(--h-5b6a91)] text-base mb-1">{tr('Pregătește-te!')}</p>
           <div
             key={Math.ceil(startRemain / 1000)}
             className="text-8xl font-extrabold text-[var(--h-e23b48)] my-3 anim-big-pop"
@@ -760,7 +759,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
             {Math.max(1, Math.ceil(startRemain / 1000))}
           </div>
           <p className="font-body text-sm text-[var(--h-5b6a91)]">
-            Primul care răspunde corect ia punctul.
+            {tr('Primul care răspunde corect ia punctul.')}
           </p>
         </div>
       ) : (
@@ -768,7 +767,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
           <div>
             <div className="flex items-center justify-between text-xs font-extrabold text-[var(--h-5b6a91)] px-1 mb-1.5">
               <span>
-                Calculul {viewData.cur + 1} din {viewData.total}
+                {tr('Calculul')} {viewData.cur + 1} din {viewData.total}
               </span>
               <span>{Math.ceil(leftMs / 1000)} s</span>
             </div>
@@ -831,7 +830,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
                 if (!msg) return null;
                 return (
                   <p className="text-center font-extrabold text-sm sm:text-base text-[var(--h-253358)] bg-card/90 px-4 py-1.5 rounded-full border border-[var(--h-bfe2f5)] shadow-sm">
-                    {msg}
+                    {tr(msg)}
                   </p>
                 );
               })()}
@@ -843,14 +842,14 @@ export const DuelGame: React.FC<DuelGameProps> = ({
       {showLeave && (
         <div className="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50">
           <div className="bg-card rounded-3xl p-5 w-full max-w-[340px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up">
-            <h3 className="text-xl font-extrabold text-[var(--h-253358)] mb-3">Ce vrei să faci?</h3>
+            <h3 className="text-xl font-extrabold text-[var(--h-253358)] mb-3">{tr('Ce vrei să faci?')}</h3>
             <div className="space-y-2.5">
               <button
                 type="button"
                 className="toy-btn toy-sec w-full text-[var(--h-c92a38)]"
                 onClick={handleForfeit}
               >
-                🏳️ Ieși și pierzi
+                {tr('🏳️ Ieși și pierzi')}
               </button>
               <button
                 type="button"
@@ -860,7 +859,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
                   setShowLeave(false);
                 }}
               >
-                ▶️ Continuă duelul
+                {tr('▶️ Continuă duelul')}
               </button>
             </div>
           </div>
