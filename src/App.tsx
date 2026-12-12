@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { tr } from './lib/i18n';
+import { plural, setLang, tr, useLang } from './lib/i18n';
 import {
   ArrowLeft,
   ArrowRight,
@@ -15,6 +15,9 @@ import {
   Search,
   Sparkles,
   Star,
+  Menu,
+  Moon,
+  Sun,
   Trophy,
   Unlock,
   Volume2,
@@ -70,8 +73,8 @@ import { ProgressView } from './components/ProgressView';
 import { ReadingTest } from './components/ReadingTest';
 import { FooterLinks, PrivacyPage, ReportPage, TermsPage } from './components/LegalPages';
 import ThemeToggle from './components/ThemeToggle';
+import { applyTheme, isDarkTheme } from './components/ThemeToggle';
 import LangToggle from './components/LangToggle';
-import { useLang } from './lib/i18n';
 
 type ViewName =
   | 'loading'
@@ -209,6 +212,8 @@ export function App() {
   const lang = useLang();
   const [waking, setWaking] = useState(false);
   const [soundOn, setSoundOn] = useState(() => sfx.isEnabled());
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [darkTheme, setDarkTheme] = useState(() => isDarkTheme());
   const [vibrateOn, setVibrateOn] = useState(() => sfx.isVibrateEnabled());
   const [prefs, setPrefs] = useState<AppPrefs>(() => loadPrefs());
   const [quickWorkout, setQuickWorkout] = useState<{ gameIds: string[]; index: number } | null>(null);
@@ -739,42 +744,8 @@ export function App() {
                 </span>
               </button>
 
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={toggleSound}
-                  className="toy-btn toy-icon-btn"
-                  aria-label={soundOn ? 'Oprește sunetul' : 'Pornește sunetul'}
-                  title={soundOn ? 'Sunet pornit' : 'Sunet oprit'}
-                >
-                  {soundOn ? (
-                    <Volume2 className="w-5 h-5 text-[var(--h-253358)]" />
-                  ) : (
-                    <VolumeX className="w-5 h-5 text-[var(--h-93a3c4)]" />
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={openLeaderboard}
-                  className="toy-btn toy-icon-btn"
-                  aria-label={tr('Clasament săptămânal')}
-                  title={tr('Clasament')}
-                >
-                  <Trophy className="w-5 h-5 text-[var(--h-e69500)]" />
-                </button>
-                <LangToggle />
-                <ThemeToggle />
-                {me ? (
-                  <button
-                    type="button"
-                    onClick={handleSignOut}
-                    className="toy-btn toy-icon-btn"
-                    aria-label={tr('Deconectare')}
-                    title={tr('Ieși din cont')}
-                  >
-                    <LogOut className="w-5 h-5 text-[var(--h-c22e3f)]" />
-                  </button>
-                ) : (
+              <div className="flex items-center gap-1.5 shrink-0">
+                {!me && (
                   <button
                     type="button"
                     onClick={() => {
@@ -786,8 +757,114 @@ export function App() {
                     {tr('Intră')}
                   </button>
                 )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.tap();
+                    setMenuOpen((v) => !v);
+                  }}
+                  className="toy-btn toy-icon-btn"
+                  aria-label={tr('Meniu')}
+                  aria-expanded={menuOpen}
+                >
+                  <Menu className="w-5 h-5 text-[var(--h-253358)]" />
+                </button>
               </div>
             </header>
+
+            {/* Meniu compact (☰): utilitare mutate din bara de sus */}
+            {menuOpen && (
+              <>
+                <button
+                  type="button"
+                  className="fixed inset-0 z-40 cursor-default"
+                  aria-label={tr('Închide')}
+                  onClick={() => setMenuOpen(false)}
+                />
+                <div className="relative z-50 -mt-1 mb-3.5 flex justify-end anim-fade-up">
+                  <div className="w-[262px] bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-2.5 space-y-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sfx.tap();
+                        setMenuOpen(false);
+                        openLeaderboard();
+                      }}
+                      className="w-full flex items-center gap-2.5 bg-[var(--h-f6fbff)] rounded-2xl px-3 py-2.5 border border-[var(--h-d3eaf8)] cursor-pointer text-left font-extrabold text-sm text-[var(--h-253358)]"
+                    >
+                      <Trophy className="w-4 h-4 shrink-0 text-[var(--h-e69500)]" />
+                      {tr('Clasament')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sfx.tap();
+                        toggleSound();
+                      }}
+                      className="w-full flex items-center gap-2.5 bg-[var(--h-f6fbff)] rounded-2xl px-3 py-2.5 border border-[var(--h-d3eaf8)] cursor-pointer text-left font-extrabold text-sm text-[var(--h-253358)]"
+                    >
+                      {soundOn ? (
+                        <Volume2 className="w-4 h-4 shrink-0 text-[var(--h-19a352)]" />
+                      ) : (
+                        <VolumeX className="w-4 h-4 shrink-0 text-[var(--h-93a3c4)]" />
+                      )}
+                      <span className="flex-1">{tr('Sunet')}</span>
+                      <span className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full ${soundOn ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'}`}>
+                        {soundOn ? tr('Pornit') : tr('Oprit')}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sfx.tap();
+                        setLang(lang === 'ro' ? 'ru' : 'ro');
+                      }}
+                      className="w-full flex items-center gap-2.5 bg-[var(--h-f6fbff)] rounded-2xl px-3 py-2.5 border border-[var(--h-d3eaf8)] cursor-pointer text-left font-extrabold text-sm text-[var(--h-253358)]"
+                    >
+                      <span className="w-4 text-center shrink-0">🌐</span>
+                      <span className="flex-1">{tr('Limba')}</span>
+                      <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[var(--h-e0e7ff)] text-[var(--h-253358)]">
+                        {lang === 'ro' ? 'RO' : 'RU'}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sfx.tap();
+                        const next = !isDarkTheme();
+                        applyTheme(next);
+                        setDarkTheme(next);
+                      }}
+                      className="w-full flex items-center gap-2.5 bg-[var(--h-f6fbff)] rounded-2xl px-3 py-2.5 border border-[var(--h-d3eaf8)] cursor-pointer text-left font-extrabold text-sm text-[var(--h-253358)]"
+                    >
+                      {darkTheme ? (
+                        <Moon className="w-4 h-4 shrink-0 text-[var(--h-8397bb)]" />
+                      ) : (
+                        <Sun className="w-4 h-4 shrink-0 text-[var(--h-e69500)]" />
+                      )}
+                      <span className="flex-1">{tr('Tema')}</span>
+                      <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]">
+                        {darkTheme ? '🌙' : '☀️'}
+                      </span>
+                    </button>
+                    {me && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sfx.tap();
+                          setMenuOpen(false);
+                          handleSignOut();
+                        }}
+                        className="w-full flex items-center gap-2.5 bg-[var(--h-f6fbff)] rounded-2xl px-3 py-2.5 border border-[var(--h-d3eaf8)] cursor-pointer text-left font-extrabold text-sm text-[var(--h-c22e3f)]"
+                      >
+                        <LogOut className="w-4 h-4 shrink-0" />
+                        {tr('Ieși din cont')}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </>
+            )}
 
             {/* Cheerful Hero Banner */}
             <section className="relative bg-card/95 rounded-[26px] p-4 pt-9 border-2 border-[var(--h-bfe2f5)] shadow-[0_6px_0_var(--h-8ec5e8)] mb-3.5 overflow-hidden">
@@ -1195,10 +1272,10 @@ export function App() {
                           {tr(grp.n)}
                         </b>
                         <small className="font-body text-[12px] text-[var(--h-253358)]/80 relative mb-2">
-                          {grp.desc}
+                          {tr(grp.desc)}
                         </small>
                         <span className="mt-auto inline-block self-start text-[11.5px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full relative">
-                          {count} jocuri {!me ? '· vezi lista' : ''}
+                          {count} {plural(count, ['joc', 'jocuri'], ['игра', 'игры', 'игр'])} {!me ? tr('· vezi lista') : ''}
                         </span>
                       </button>
                     );
@@ -1267,10 +1344,10 @@ export function App() {
                     {tr(t.n)}
                   </b>
                   <small className="font-body text-[12px] text-[var(--h-253358)]/80 relative mb-2">
-                    {t.desc}
+                    {tr(t.desc)}
                   </small>
                   <span className="mt-auto inline-block self-start text-[11.5px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full relative">
-                    {t.meta}
+                    {tr(t.meta)}
                   </span>
                 </button>
               ))}
@@ -1895,7 +1972,7 @@ export function App() {
                     loginBusy || !username.trim() || !password ? 'opacity-50' : ''
                   }`}
                 >
-                  {loginBusy ? 'Se conectează…' : 'Intră 🚀'}
+                  {loginBusy ? tr('Se conectează…') : tr('Intră 🚀')}
                 </button>
               </form>
 
@@ -1919,7 +1996,7 @@ export function App() {
                 >
                   {tr('Termenii și condițiile')}
                 </button>{' '}
-                și{' '}
+                {tr('și')}{' '}
                 <button
                   type="button"
                   onClick={() => setView('privacy')}
