@@ -16,7 +16,7 @@ import {
   type ReadingText,
 } from '../lib/reading';
 import { sfx } from '../lib/sound';
-import { ArrowLeft, Check, Clock, Home, RefreshCw, X } from 'lucide-react';
+import { ArrowLeft, Check, Clock, RefreshCw, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 type Stage = 'nivel' | 'pregatire' | 'citire' | 'intrebari' | 'rezultat';
@@ -166,7 +166,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
           className="toy-btn flex items-center gap-2 bg-card/95 rounded-2xl px-3 py-1.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[var(--h-253358)] font-extrabold text-sm"
         >
           <ArrowLeft className="w-4 h-4" />
-          Acasă
+          Teste
         </button>
         <div className="flex items-center gap-2 text-[var(--h-253358)]">
           <span className="text-xl leading-none">📖</span>
@@ -513,8 +513,8 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
               }}
               className="toy-btn flex-1 min-w-[160px] rounded-2xl bg-card text-[var(--h-253358)] font-extrabold h-12 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-[15px] flex items-center justify-center gap-2"
             >
-              <Home className="w-5 h-5" />
-              Acasă
+              <ArrowLeft className="w-5 h-5" />
+              Teste
             </button>
           </div>
         </section>

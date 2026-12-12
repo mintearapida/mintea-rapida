@@ -19,6 +19,7 @@ import {
   Volume2,
   VolumeX,
   X,
+  ChevronRight,
 } from 'lucide-react';
 import {
   FREE_IDS,
@@ -29,6 +30,7 @@ import {
   LV,
   MAIL_DOMAIN,
   READING_LOCKMSG,
+  TEST_CATEGORIES,
   WA_ACCESS_URL,
   isFreeGame,
   rnd,
@@ -65,7 +67,7 @@ import { DuelGame } from './components/DuelGame';
 import { LeaderboardView, type UserProfile } from './components/LeaderboardView';
 import { ProgressView } from './components/ProgressView';
 import { ReadingTest } from './components/ReadingTest';
-import { FooterLinks, ReportPage, TermsPage } from './components/LegalPages';
+import { FooterLinks, PrivacyPage, ReportPage, TermsPage } from './components/LegalPages';
 import ThemeToggle from './components/ThemeToggle';
 
 type ViewName =
@@ -79,11 +81,15 @@ type ViewName =
   | 'prog'
   | 'login'
   | 'terms'
+  | 'privacy'
   | 'report'
   | 'chess'
   | 'dame'
   | 'duel'
-  | 'readtest';
+  | 'readtest'
+  | 'tests'
+  | 'games'
+  | 'cursuri';
 
 interface ResultState {
   game: GameDef;
@@ -499,7 +505,7 @@ export function App() {
     const nextIndex = quickWorkout.index + 1;
     if (nextIndex >= quickWorkout.gameIds.length) {
       setQuickWorkout(null);
-      setView('home');
+      setView('games');
       sfx.record();
       return;
     }
@@ -833,35 +839,113 @@ export function App() {
               )}
             </section>
 
-            {/* Test de viteză de citire */}
-            <button
-              type="button"
-              onClick={() => {
-                sfx.tap();
-                if (!me) return openLogin(READING_LOCKMSG);
-                setView('readtest');
-              }}
-              className="toy-btn w-full flex items-center gap-3 text-left bg-card/95 rounded-[22px] p-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-3.5"
-            >
-              <span className="text-[34px] leading-none shrink-0">📖</span>
-              <span className="min-w-0 flex-1">
-                <b className="block text-[16px] font-extrabold text-[var(--h-253358)] leading-tight">
-                  Test de viteză de citire
-                </b>
-                <small className="block font-body text-[12px] text-[var(--h-4a5a82)] leading-snug">
-                  Află cât de repede citești · 6 nivele · 90 de texte cu întrebări
-                </small>
-              </span>
-              {me ? (
-                <span className="text-[11px] font-extrabold bg-[var(--h-e23b48)] text-white px-2.5 py-1 rounded-full shrink-0">
-                  Nou
+            {/* Categorii principale: Jocuri / Teste / Cursuri */}
+            <div className="grid gap-3.5 mb-2">
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.tap();
+                  setView('games');
+                }}
+                className="toy-btn w-full flex items-center gap-3 text-left bg-card/95 rounded-[22px] p-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]"
+              >
+                <span className="w-14 h-14 rounded-2xl bg-[var(--h-ffe6f0)] flex items-center justify-center text-[30px] leading-none shrink-0">
+                  🎮
                 </span>
-              ) : (
+                <span className="min-w-0 flex-1">
+                  <b className="block text-[17px] font-extrabold text-[var(--h-253358)] leading-tight">
+                    Jocuri
+                  </b>
+                  <small className="block font-body text-[12px] text-[var(--h-4a5a82)] leading-snug">
+                    {GAMES.length} de jocuri de logică, memorie și atenție · clasamente și insigne
+                  </small>
+                </span>
+                <ChevronRight className="w-5 h-5 text-[var(--h-8397bb)] shrink-0" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.tap();
+                  setView('tests');
+                }}
+                className="toy-btn w-full flex items-center gap-3 text-left bg-card/95 rounded-[22px] p-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]"
+              >
+                <span className="w-14 h-14 rounded-2xl bg-[var(--h-eaf5ff)] flex items-center justify-center text-[30px] leading-none shrink-0">
+                  📖
+                </span>
+                <span className="min-w-0 flex-1">
+                  <b className="block text-[17px] font-extrabold text-[var(--h-253358)] leading-tight">
+                    Teste
+                  </b>
+                  <small className="block font-body text-[12px] text-[var(--h-4a5a82)] leading-snug">
+                    Teste viteză de citire și alte surprize · răsfoiește gratuit
+                  </small>
+                </span>
+                {me ? (
+                  <span className="text-[11px] font-extrabold bg-[var(--h-e23b48)] text-white px-2.5 py-1 rounded-full shrink-0">
+                    Nou
+                  </span>
+                ) : (
+                  <span className="text-[11px] font-extrabold bg-[var(--h-fff0d6)] text-[var(--h-7a5200)] px-2.5 py-1 rounded-full border border-[var(--h-f0b653)] shrink-0">
+                    👀 Previzualizare
+                  </span>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.tap();
+                  setView('cursuri');
+                }}
+                className="toy-btn w-full flex items-center gap-3 text-left bg-card/95 rounded-[22px] p-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]"
+              >
+                <span className="w-14 h-14 rounded-2xl bg-[var(--h-fff4c2)] flex items-center justify-center text-[30px] leading-none shrink-0">
+                  🎓
+                </span>
+                <span className="min-w-0 flex-1">
+                  <b className="block text-[17px] font-extrabold text-[var(--h-253358)] leading-tight">
+                    Cursuri
+                  </b>
+                  <small className="block font-body text-[12px] text-[var(--h-4a5a82)] leading-snug">
+                    Lecții și exerciții captivante pentru copii
+                  </small>
+                </span>
                 <span className="text-[11px] font-extrabold bg-[var(--h-fff0d6)] text-[var(--h-7a5200)] px-2.5 py-1 rounded-full border border-[var(--h-f0b653)] shrink-0">
-                  🔒 Doar cu cont
+                  În curând
                 </span>
-              )}
-            </button>
+              </button>
+            </div>
+
+            <FooterLinks
+              onTerms={() => setView('terms')}
+              onPrivacy={() => setView('privacy')}
+              onReport={() => setView('report')}
+            />
+          </div>
+        )}
+
+        {/* ==================== GAMES HUB ==================== */}
+        {view === 'games' && (
+          <div className="anim-fade-up">
+            <header className="flex items-center justify-between gap-2 mb-3">
+              <button
+                type="button"
+                className="toy-btn toy-icon-btn"
+                onClick={() => {
+                  sfx.tap();
+                  setView('home');
+                }}
+                aria-label="Înapoi"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </button>
+              <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">🎮 Jocuri</h1>
+              <span className="text-xs font-extrabold bg-card px-2.5 py-1.5 rounded-xl border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
+                {GAMES.length}
+              </span>
+            </header>
 
             {/* Compact Daily Challenge Card */}
             {featuredMission && (
@@ -1118,8 +1202,133 @@ export function App() {
                 </div>
               </>
             )}
+          </div>
+        )}
 
-            <FooterLinks onTerms={() => setView('terms')} onReport={() => setView('report')} />
+        {/* ==================== TESTS HUB ==================== */}
+        {view === 'tests' && (
+          <div className="anim-fade-up">
+            <header className="flex items-center justify-between gap-2 mb-3">
+              <button
+                type="button"
+                className="toy-btn toy-icon-btn"
+                onClick={() => {
+                  sfx.tap();
+                  setView('home');
+                }}
+                aria-label="Înapoi"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </button>
+              <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">📝 Teste</h1>
+              <span className="text-xs font-extrabold bg-card px-2.5 py-1.5 rounded-xl border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
+                {TEST_CATEGORIES.length}
+              </span>
+            </header>
+
+            {!me && (
+              <div className="bg-card/95 rounded-2xl p-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_4px_0_var(--h-8ec5e8)] mb-4 text-center">
+                <p className="font-body text-xs sm:text-sm text-[var(--h-3c4c73)] m-0">
+                  👀 Aici poți răsfoi toate testele. Ca să începi un test, ai nevoie de un cont.
+                </p>
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 gap-3">
+              {TEST_CATEGORIES.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => {
+                    sfx.tap();
+                    if (!me) return openLogin(READING_LOCKMSG);
+                    if (t.id === 'read-speed') setView('readtest');
+                  }}
+                  className={`toy-btn game-card group min-h-[138px] ${me ? '' : 'game-card-locked'}`}
+                  style={{ '--card-bg': t.color, '--card-lip': t.lip } as React.CSSProperties}
+                >
+                  <span
+                    className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-card/30 transition-transform group-hover:scale-110"
+                    aria-hidden="true"
+                  />
+                  <div className="flex items-start justify-between w-full mb-1 relative">
+                    <span className="text-[32px] leading-none">{t.e}</span>
+                    {!me && (
+                      <span className="w-7 h-7 rounded-full bg-card/80 flex items-center justify-center text-[var(--h-4a5a82)] shadow-sm">
+                        <Lock className="w-3.5 h-3.5" />
+                      </span>
+                    )}
+                  </div>
+                  <b className="text-[17px] font-extrabold leading-tight text-[var(--h-253358)] relative">
+                    {t.n}
+                  </b>
+                  <small className="font-body text-[12px] text-[var(--h-253358)]/80 relative mb-2">
+                    {t.desc}
+                  </small>
+                  <span className="mt-auto inline-block self-start text-[11.5px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full relative">
+                    {t.meta}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {!me && (
+              <a
+                href={WA_ACCESS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="toy-wa flex items-center justify-center gap-2 py-3.5 px-4 mt-4 text-[15px]"
+              >
+                <MessageCircle className="w-5 h-5 shrink-0" />
+                <span>Vrei acces la teste? Scrie-mi pe WhatsApp</span>
+              </a>
+            )}
+          </div>
+        )}
+
+        {/* ==================== CURSURI ==================== */}
+        {view === 'cursuri' && (
+          <div className="anim-fade-up">
+            <header className="flex items-center justify-between gap-2 mb-4">
+              <button
+                type="button"
+                className="toy-btn toy-icon-btn"
+                onClick={() => {
+                  sfx.tap();
+                  setView('home');
+                }}
+                aria-label="Înapoi"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </button>
+              <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">🎓 Cursuri</h1>
+              <ThemeToggle />
+            </header>
+
+            <div className="bg-card/95 rounded-3xl p-7 pt-9 text-center border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
+              <div className="text-[64px] leading-none mb-3 anim-float">🎓</div>
+              <h2 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">În curând!</h2>
+              <p className="font-body text-sm text-[var(--h-4a5a82)] leading-relaxed mt-2.5 mb-0">
+                Pregătim cursuri captivante pentru copii — lecții scurte, exerciții jucăușe și surprize.
+                Revenim foarte curând!
+              </p>
+            </div>
+
+            <a
+              href={WA_ACCESS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="toy-wa flex items-center justify-center gap-2 py-3.5 px-4 mt-4 text-[15px]"
+            >
+              <MessageCircle className="w-5 h-5 shrink-0" />
+              <span>Vrei să afli primul când pornesc? Scrie-mi pe WhatsApp</span>
+            </a>
+
+            <FooterLinks
+              onTerms={() => setView('terms')}
+              onPrivacy={() => setView('privacy')}
+              onReport={() => setView('report')}
+            />
           </div>
         )}
 
@@ -1132,7 +1341,7 @@ export function App() {
                 className="toy-btn toy-icon-btn"
                 onClick={() => {
                   sfx.tap();
-                  setView('home');
+                  setView('games');
                 }}
                 aria-label="Înapoi"
               >
@@ -1201,7 +1410,7 @@ export function App() {
                 onClick={() => {
                   sfx.tap();
                   if (activeGame.grp === 'free') {
-                    setView('home');
+                    setView('games');
                   } else {
                     setActiveGroupId(activeGame.grp);
                     setView('grp');
@@ -1309,7 +1518,7 @@ export function App() {
             onBack={() => {
               if (quickWorkout) {
                 setQuickWorkout(null);
-                setView('home');
+                setView('games');
               } else {
                 setView('pick');
               }
@@ -1490,7 +1699,7 @@ export function App() {
                   disabled={resLocked}
                   onClick={() => {
                     setQuickWorkout(null);
-                    setView('home');
+                    setView('games');
                   }}
                   className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
                 >
@@ -1587,7 +1796,7 @@ export function App() {
         {view === 'readtest' && me && (
           <ReadingTest
             userId={me.id}
-            onBack={() => setView('home')}
+            onBack={() => setView('tests')}
             onResult={handleReadingResult}
           />
         )}
@@ -1705,6 +1914,14 @@ export function App() {
                   className="text-[var(--h-e23b48)] underline font-bold cursor-pointer"
                 >
                   Termenii și condițiile
+                </button>{' '}
+                și{' '}
+                <button
+                  type="button"
+                  onClick={() => setView('privacy')}
+                  className="text-[var(--h-e23b48)] underline font-bold cursor-pointer"
+                >
+                  Politica de confidențialitate
                 </button>
                 .
               </p>
@@ -1720,7 +1937,11 @@ export function App() {
               <span>Nu ai cont? Contactează-mă pe WhatsApp</span>
             </a>
 
-            <FooterLinks onTerms={() => setView('terms')} onReport={() => setView('report')} />
+            <FooterLinks
+              onTerms={() => setView('terms')}
+              onPrivacy={() => setView('privacy')}
+              onReport={() => setView('report')}
+            />
           </div>
         )}
 
@@ -1762,12 +1983,26 @@ export function App() {
           />
         )}
 
-        {/* ==================== TERMS & REPORT ==================== */}
-        {view === 'terms' && <TermsPage onBack={() => setView('home')} />}
+        {/* ==================== TERMS, PRIVACY & REPORT ==================== */}
+        {view === 'terms' && (
+          <TermsPage
+            onBack={() => setView('home')}
+            onPrivacy={() => setView('privacy')}
+            onReport={() => setView('report')}
+          />
+        )}
+        {view === 'privacy' && (
+          <PrivacyPage
+            onBack={() => setView('home')}
+            onTerms={() => setView('terms')}
+            onReport={() => setView('report')}
+          />
+        )}
         {view === 'report' && (
           <ReportPage
             onBack={() => setView('home')}
             onTerms={() => setView('terms')}
+            onPrivacy={() => setView('privacy')}
             onReport={() => setView('report')}
           />
         )}

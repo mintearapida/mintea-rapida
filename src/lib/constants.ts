@@ -113,6 +113,29 @@ export const GROUPS: GroupDef[] = [
   { id: 'spec', e: '✨', n: 'Jocuri deosebite', desc: 'Ceas, bani, calendar, zaruri', color: 'var(--h-8fe0f5)', lip: 'var(--h-3fa9cd)' },
 ];
 
+export interface TestCategoryDef {
+  id: string;
+  e: string;
+  n: string;
+  desc: string;
+  color: string;
+  lip: string;
+  meta: string;
+}
+
+// Categorii de teste (ca la jocuri). Adaugă aici viitoarele teste.
+export const TEST_CATEGORIES: TestCategoryDef[] = [
+  {
+    id: 'read-speed',
+    e: '📖',
+    n: 'Teste viteză de citire',
+    desc: 'Află cât de repede citești · 6 nivele · 90 de texte cu întrebări',
+    color: 'var(--h-8fe0f5)',
+    lip: 'var(--h-3fa9cd)',
+    meta: '6 nivele',
+  },
+];
+
 export const FREE_IDS = ['calc', 'flash', 'read', 'pairs'] as const;
 export const isFreeGame = (id: string) => (FREE_IDS as readonly string[]).includes(id);
 
