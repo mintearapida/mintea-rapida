@@ -255,17 +255,17 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">{tr('Care e')}<u>{tr('culoarea literelor')}</u>?
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">{tr('Care e')}{' '}<u>{tr('culoarea literelor')}</u>?
             </small>
             <span
               className="text-4xl sm:text-5xl font-extrabold tracking-wide uppercase"
               style={{ color: palette[inkIdx][1] }}
             >
-              {palette[wordIdx][0]}
+              {tr(palette[wordIdx][0])}
             </span>
           </div>
         ),
-        options: palette.map((x) => x[0]),
+        options: palette.map((x) => tr(x[0])),
         correctIdx: inkIdx,
       };
     }
@@ -590,7 +590,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
             </span>
           </div>
         ),
-        options: ['✅ Adevărat', '❌ Fals'],
+        options: [tr('✅ Adevărat'), tr('❌ Fals')],
         correctIdx: actualOk ? 0 : 1,
       };
     }
