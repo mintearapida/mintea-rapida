@@ -68,7 +68,7 @@ const AccessibilitySwitch: React.FC<{
         enabled ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
       }`}
     >
-      {enabled ? 'Pornit' : 'Oprit'}
+      {enabled ? tr('Pornit') : tr('Oprit')}
     </span>
   </button>
 );
@@ -429,14 +429,14 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
               ) : (
                 <VolumeX className="w-4 h-4 text-[var(--h-93a3c4)]" />
               )}
-              Efecte sonore
+              {tr('Efecte sonore')}
             </span>
             <span
               className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
                 soundOn ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
               }`}
             >
-              {soundOn ? 'Pornit' : 'Oprit'}
+              {soundOn ? tr('Pornit') : tr('Oprit')}
             </span>
           </button>
 
@@ -454,7 +454,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 vibrateOn ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
               }`}
             >
-              {vibrateOn ? 'Pornit' : 'Oprit'}
+              {vibrateOn ? tr('Pornit') : tr('Oprit')}
             </span>
           </button>
 
@@ -477,7 +477,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 prefs.countdown ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
               }`}
             >
-              {prefs.countdown ? 'Pornit' : 'Oprit'}
+              {prefs.countdown ? tr('Pornit') : tr('Oprit')}
             </span>
           </button>
         </div>
@@ -495,21 +495,21 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           <AccessibilitySwitch
             icon="🔎"
             label={tr('Text mai mare')}
-            description="Mărește elementele de text ale interfeței"
+            description={tr('Mărește elementele de text ale interfeței')}
             enabled={prefs.largeText}
             onToggle={onToggleLargeText}
           />
           <AccessibilitySwitch
             icon="◐"
             label={tr('Contrast accentuat')}
-            description="Întărește diferențele vizuale dintre elemente"
+            description={tr('Întărește diferențele vizuale dintre elemente')}
             enabled={prefs.highContrast}
             onToggle={onToggleHighContrast}
           />
           <AccessibilitySwitch
             icon="〰️"
             label={tr('Redu animațiile')}
-            description="Limitează mișcarea și tranzițiile decorative"
+            description={tr('Limitează mișcarea și tranzițiile decorative')}
             enabled={prefs.reducedMotion}
             onToggle={onToggleReducedMotion}
           />

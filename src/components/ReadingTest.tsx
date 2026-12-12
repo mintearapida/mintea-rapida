@@ -233,7 +233,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
                     {lvl.wordsLabel}
                   </small>
                   <span className="mt-auto inline-block self-start text-[11px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full relative">
-                    {rec ? `Record: ${rec} cuv/min` : '15 texte'}
+                    {rec ? `${tr('Record:')} ${rec} ${tr('cuv/min')}` : tr('15 texte')}
                   </span>
                 </button>
               );

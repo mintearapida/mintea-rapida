@@ -418,7 +418,7 @@ export const BADGES: BadgeDef[] = [
     color: 'var(--h-fff0d6)',
     lip: 'var(--h-f0b653)',
     check: (p) => p.effortRounds >= 3,
-    progress: (p) => `${Math.min(p.effortRounds, 3)}/3 runde`,
+    progress: (p) => tr('{n}/3 runde').replace('{n}', String(Math.min(p.effortRounds, 3))),
   },
   {
     id: 'marathon_30',
@@ -448,7 +448,7 @@ export const BADGES: BadgeDef[] = [
     color: 'var(--h-ffe3c4)',
     lip: 'var(--h-f09f51)',
     check: (_p, _b, streak) => streak >= 3,
-    progress: (_p, _b, streak) => `${Math.min(streak, 3)}/3 zile`,
+    progress: (_p, _b, streak) => tr('{n}/3 zile').replace('{n}', String(Math.min(streak, 3))),
   },
   {
     id: 'practice_5',
@@ -458,7 +458,7 @@ export const BADGES: BadgeDef[] = [
     color: 'var(--h-fff1c9)',
     lip: 'var(--h-e6b84c)',
     check: (_p, _b, streak) => streak >= 5,
-    progress: (_p, _b, streak) => `${Math.min(streak, 5)}/5 zile`,
+    progress: (_p, _b, streak) => tr('{n}/5 zile').replace('{n}', String(Math.min(streak, 5))),
   },
   {
     id: 'combo_5',
@@ -569,7 +569,7 @@ export const BADGES: BadgeDef[] = [
     color: 'var(--h-d9f7dc)',
     lip: 'var(--h-65c470)',
     check: (p) => p.readLevels.length >= 3,
-    progress: (p) => `${Math.min(p.readLevels.length, 3)}/3 nivele`,
+    progress: (p) => tr('{n}/3 nivele').replace('{n}', String(Math.min(p.readLevels.length, 3))),
   },
   {
     id: 'read_fast_200',
@@ -579,7 +579,7 @@ export const BADGES: BadgeDef[] = [
     color: 'var(--h-fff4a8)',
     lip: 'var(--h-dfbd28)',
     check: (p) => p.readBest >= 200,
-    progress: (p) => `${Math.min(p.readBest, 200)}/200 cuv/min`,
+    progress: (p) => tr('{n}/200 cuv/min').replace('{n}', String(Math.min(p.readBest, 200))),
   },
   {
     id: 'streak_7',
@@ -589,7 +589,7 @@ export const BADGES: BadgeDef[] = [
     color: 'var(--h-ffe3c4)',
     lip: 'var(--h-f09f51)',
     check: (_p, _b, streak) => streak >= 7,
-    progress: (_p, _b, streak) => `${Math.min(streak, 7)}/7 zile`,
+    progress: (_p, _b, streak) => tr('{n}/7 zile').replace('{n}', String(Math.min(streak, 7))),
   },
 ];
 
