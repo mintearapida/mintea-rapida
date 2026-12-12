@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { tr } from '../lib/i18n';
+import { getLang, tr } from '../lib/i18n';
 import { ArrowLeft, Bot, BookOpen, Clock, Globe, Lightbulb, Undo2 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import {
@@ -21,6 +21,7 @@ import {
   type ChessState,
   type Color,
 } from '../lib/chess';
+import { CHT_RU, DKT_RU } from '../lib/contentRu';
 import {
   DKS,
   DKT,
@@ -945,6 +946,9 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
 
   // ---------- TUTORIAL ----------
   if (screen === 'tut') {
+    const ru = getLang() === 'ru';
+    const chItems = ru ? CHT.map((it, i) => (CHT_RU[i] ? { ...it, ...CHT_RU[i] } : it)) : CHT;
+    const dkItems = ru ? DKT.map((it, i) => (DKT_RU[i] ? { ...it, ...DKT_RU[i] } : it)) : DKT;
     return (
       <div className="anim-fade-up pb-6">
         <header className="flex items-center justify-between gap-2 mb-4 sticky top-2 z-10 bg-[var(--h-fff6df)]/90 backdrop-blur rounded-2xl p-1.5 border border-[var(--h-bfe2f5)]">
@@ -965,7 +969,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
 
         <div className="space-y-4">
           {isChess
-            ? CHT.map((item, idx) => {
+            ? chItems.map((item, idx) => {
                 const parsed = item.f ? chParse(item.f) : null;
                 const sqIdx = item.s ? chIX(item.s) : -1;
                 const hlSet = parsed
@@ -1002,7 +1006,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                   </article>
                 );
               })
-            : DKT.map((item, idx) => {
+            : dkItems.map((item, idx) => {
                 const parsed = item.f ? dkParse(item.f) : null;
                 const sqIdx = item.s ? chIX(item.s) : -1;
                 const moves = parsed ? dkMoves(parsed).filter((m) => m.path[0] === sqIdx) : [];

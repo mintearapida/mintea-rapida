@@ -142,8 +142,8 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
               </div>
               <p className="font-body text-xs text-[var(--h-5b6a91)] m-0">
                 {streak.playedToday
-                  ? `Bravo, ${playerName}! Te-ai antrenat azi!`
-                  : 'Joacă o rundă azi ca să continui seria!'}
+                  ? tr('Bravo, {n}! Te-ai antrenat azi!').replace('{n}', playerName)
+                  : tr('Joacă o rundă azi ca să continui seria!')}
               </p>
             </div>
           </div>
@@ -353,7 +353,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   {tr(b.d)}
                 </small>
                 <span className="mt-1.5 text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-card/75 text-[var(--h-253358)]">
-                  {unlocked ? '✨ Deblocat' : prog || 'Blocat'}
+                  {unlocked ? tr('✨ Deblocat') : prog || tr('Blocat')}
                 </span>
               </div>
             );

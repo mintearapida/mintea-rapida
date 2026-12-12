@@ -13,7 +13,7 @@ import {
   sl,
   type GameDef,
 } from '../lib/constants';
-import { SYL_RU } from '../lib/contentRu';
+import { PIC_RU, SYL_RU, WORDS_RU } from '../lib/contentRu';
 import { getLang } from '../lib/i18n';
 import {
   TIMED_QUIZ_IDS,
@@ -600,6 +600,9 @@ const SizeMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
 /* -------------------- 7. HUNT (Vânătoare de litere) -------------------- */
 const SIMILAR_GROUPS = ['OQCG', 'EFLT', 'MNWH', 'PRBD', 'IJLT', 'UVWY'];
+const SIMILAR_GROUPS_RU = ['БВДЗ', 'ПТНМ', 'ИЙЫЦ', 'ШЩЖЧ', 'ЕЁЭА', 'СОГЛ'];
+const ALPHA_RO = 'ABCDEFGHIJLMNOPRSTUVZ';
+const ALPHA_RU = 'АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЫЭЮЯ';
 
 const HuntMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const [rows, cols] = [
@@ -610,9 +613,12 @@ const HuntMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   ][ctx.lv];
 
   const makeBoard = useCallback(() => {
+    const groups = getLang() === 'ru' ? SIMILAR_GROUPS_RU : SIMILAR_GROUPS;
     const gr = ctx.lv
-      ? SIMILAR_GROUPS[rnd(0, SIMILAR_GROUPS.length - 1)]
-      : 'ABCDEFGHIJLMNOPRSTUVZ';
+      ? groups[rnd(0, groups.length - 1)]
+      : getLang() === 'ru'
+        ? ALPHA_RU
+        : ALPHA_RO;
     const tg = gr[rnd(0, gr.length - 1)];
     const oth = [...gr].filter((x) => x !== tg);
     const total = rows * cols;
@@ -688,7 +694,7 @@ const HuntMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 const NBackMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const ms = [2200, 1800, 1500, 1500][ctx.lv];
   const N = ctx.lv === 3 ? 2 : 1;
-  const AB = 'ABCDEFG'.slice(0, [3, 4, 6, 6][ctx.lv]);
+  const AB = (getLang() === 'ru' ? 'АБВГДЕ' : 'ABCDEFG').slice(0, [3, 4, 6, 6][ctx.lv]);
 
   const [letter, setLetter] = useState('·');
   const [step, setStep] = useState(0);
@@ -917,7 +923,7 @@ const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   ][ctx.lv];
 
   const [shown, setShown] = useState<string>('…');
-  const [roundLabel, setRoundLabel] = useState('Cuvânt 1 / 10');
+  const [roundLabel, setRoundLabel] = useState(tr('Cuvânt {a} / {b}').replace('{a}', '1').replace('{b}', '10'));
   const [question, setQuestion] = useState<{ opts: string[]; ci: number; key: number } | null>(
     null
   );
@@ -925,10 +931,11 @@ const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   useEffect(() => {
     let alive = true;
-    const pool = WORDS.filter(
+    const W = getLang() === 'ru' ? WORDS_RU : WORDS;
+    const pool = W.filter(
       (w) => [w.length <= 6, true, w.length >= 7, w.length >= 8][ctx.lv]
     );
-    const list = shuf(pool.length >= 10 ? pool : WORDS).slice(0, 10);
+    const list = shuf(pool.length >= 10 ? pool : W).slice(0, 10);
     let score = 0;
 
     const run = async () => {
@@ -936,7 +943,7 @@ const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         if (!alive) return;
         const w = list[r];
         ctx.setProgress(((r + 1) / list.length) * 100, `${r + 1} / ${list.length}`);
-        setRoundLabel(`Cuvânt ${r + 1} / ${list.length}`);
+        setRoundLabel(tr('Cuvânt {a} / {b}').replace('{a}', String(r + 1)).replace('{b}', String(list.length)));
         setQuestion(null);
         setShown(w);
         await sl(Math.max(tm, t0 - r * 40));
@@ -996,7 +1003,7 @@ const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] min-h-[230px] flex flex-col items-center justify-center p-6 text-center">
       <small className="font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-3">
-        {roundLabel} · Fii atent!
+        {roundLabel} · {tr('Fii atent!')}
       </small>
       <span className="text-4xl sm:text-5xl font-extrabold text-[var(--h-253358)] tracking-wide">
         {shown}
@@ -1427,7 +1434,7 @@ const SequenceTapMode: React.FC<{ isAbc: boolean; ctx: EngineCtx }> = ({ isAbc, 
 
   const [{ tiles, sorted }] = useState(() => {
     if (isAbc) {
-      const picked = shuf([...'ABCDEFGHIJLMNOPRSTUVZ']).slice(0, N);
+      const picked = shuf([...(getLang() === 'ru' ? ALPHA_RU : ALPHA_RO)]).slice(0, N);
       return { tiles: picked, sorted: [...picked].sort() };
     }
     const arr = Array.from({ length: N }, (_, i) => String(i + 1));
@@ -1506,10 +1513,11 @@ const SequenceTapMode: React.FC<{ isAbc: boolean; ctx: EngineCtx }> = ({ isAbc, 
 const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   // Cuvintele vin din bancul cu imagini, ca să primească un indiciu vizual
   const [words] = useState<Array<[string, string]>>(() => {
-    const pool = PIC.filter(([, w]) =>
+    const PICx = getLang() === 'ru' ? PIC_RU : PIC;
+    const pool = PICx.filter(([, w]) =>
       [w.length <= 6, w.length <= 7, w.length >= 6, w.length >= 7][ctx.lv]
     );
-    return shuf(pool.length >= 6 ? pool : PIC).slice(0, 6);
+    return shuf(pool.length >= 6 ? pool : PICx).slice(0, 6);
   });
 
   const scramble = (w: string) => {
@@ -1532,7 +1540,7 @@ const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const currentChars = [...currentWord];
 
   useEffect(() => {
-    ctx.setProgress(((wIdx + 1) / words.length) * 100, `Cuvânt ${wIdx + 1} / ${words.length}`);
+    ctx.setProgress(((wIdx + 1) / words.length) * 100, tr('Cuvânt {a} / {b}').replace('{a}', String(wIdx + 1)).replace('{b}', String(words.length)));
   }, [ctx, wIdx, words.length]);
 
   const tapTile = (i: number) => {
@@ -1574,8 +1582,8 @@ const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     <div className="anim-fade-up">
       <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-5 text-center mb-4">
         <small className="block font-body text-xs font-bold text-[var(--h-8397bb)] mb-1">
-          {tr('Cuvânt')} {wIdx + 1} / {words.length} · Formează cuvântul
-          {ctx.lv >= 3 ? ' (fără indiciu!)' : ''}
+          {tr('Cuvânt')} {wIdx + 1} / {words.length} · {tr('Formează cuvântul')}
+          {ctx.lv >= 3 ? ` ${tr('(fără indiciu!)')}` : ''}
         </small>
         {ctx.lv < 3 && <div className="text-5xl leading-none mb-2.5">{hintEmoji}</div>}
         <div className="flex items-center justify-center flex-wrap gap-1.5">
@@ -1650,7 +1658,7 @@ const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const hint = ctx.lv < 3 ? PIC.find(([, w]) => w === current.join(''))?.[0] : undefined;
 
   useEffect(() => {
-    ctx.setProgress(((wIdx + 1) / words.length) * 100, `Cuvânt ${wIdx + 1} / ${words.length}`);
+    ctx.setProgress(((wIdx + 1) / words.length) * 100, tr('Cuvânt {a} / {b}').replace('{a}', String(wIdx + 1)).replace('{b}', String(words.length)));
   }, [ctx, wIdx, words.length]);
 
   const tapTile = (i: number) => {
@@ -1742,7 +1750,7 @@ const RecallMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     ci: number;
     key: number;
   } | null>(null);
-  const [rLabel, setRLabel] = useState('Runda 1 / 8');
+  const [rLabel, setRLabel] = useState(tr('Runda {a} / {b}').replace('{a}', '1').replace('{b}', '8'));
   const resolverRef = useRef<((ok: boolean) => void) | null>(null);
 
   useEffect(() => {
@@ -1752,13 +1760,13 @@ const RecallMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     const run = async () => {
       for (let r = 0; r < 8; r++) {
         if (!alive) return;
-        const ws = shuf(WORDS).slice(0, K + 3);
+        const ws = shuf(getLang() === 'ru' ? WORDS_RU : WORDS).slice(0, K + 3);
         const shown = ws.slice(0, K);
         const out = ws.slice(K);
         const neg = ctx.lv > 1 && r % 2 === 1;
 
         ctx.setProgress(((r + 1) / 8) * 100, `Runda ${r + 1} / 8`);
-        setRLabel(`Runda ${r + 1} / 8`);
+        setRLabel(tr('Runda {a} / {b}').replace('{a}', String(r + 1)).replace('{b}', '8'));
         setQuestion(null);
         setShownList(shown);
 

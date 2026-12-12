@@ -728,7 +728,7 @@ export function App() {
                 </span>
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
                   <span className="font-extrabold text-[var(--h-253358)] text-sm sm:text-base leading-tight break-words">
-                    {me ? me.name : 'Oaspete'}
+                    {me ? me.name : tr('Oaspete')}
                   </span>
                   {streak.current > 0 && (
                     <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold bg-[var(--h-ffedd5)] text-[var(--h-c2410c)] px-1.5 py-0.5 rounded-full shrink-0">
@@ -1424,7 +1424,7 @@ export function App() {
                 <ArrowLeft className="w-5 h-5" />
               </button>
               <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0 truncate">
-                {activeGame.e} {activeGame.n}
+                {activeGame.e} {tr(activeGame.n)}
               </h1>
               <button
                 type="button"
@@ -1433,8 +1433,8 @@ export function App() {
                 aria-label={tr('Adaugă la favorite')}
                 title={
                   progress.favorites.includes(activeGame.id)
-                    ? 'Scoate din favorite'
-                    : 'Adaugă la favorite'
+                    ? tr('Scoate din favorite')
+                    : tr('Adaugă la favorite')
                 }
               >
                 <Heart
@@ -1455,7 +1455,7 @@ export function App() {
                 {activeGame.e}
               </span>
               <div>
-                <p className="font-extrabold text-base text-[var(--h-253358)] m-0">{activeGame.d}</p>
+                <p className="font-extrabold text-base text-[var(--h-253358)] m-0">{tr(activeGame.d)}</p>
                 <p className="font-body text-xs text-[var(--h-253358)]/80 mt-0.5 m-0">
                   {tr('Alege nivelul potrivit pentru tine:')}
                 </p>
@@ -1478,12 +1478,12 @@ export function App() {
                       <span className="text-2xl leading-none">{lv.e}</span>
                       <span>
                         <b className="block text-xl leading-tight">{tr(lv.n)}</b>
-                        <small className="font-body text-xs opacity-80">{lv.sub}</small>
+                        <small className="font-body text-xs opacity-80">{tr(lv.sub)}</small>
                       </span>
                     </span>
 
                     <span className="flex flex-col items-end gap-1">
-                      <span className="inline-flex items-center gap-0.5" aria-label={`${st} din 3 stele`}>
+                      <span className="inline-flex items-center gap-0.5" aria-label={tr('{n} din 3 stele').replace('{n}', String(st))}>
                         {[1, 2, 3].map((n) => (
                           <Star
                             key={n}

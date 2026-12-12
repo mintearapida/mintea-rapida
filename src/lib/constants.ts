@@ -356,10 +356,22 @@ export function nums(correct: number): [number[], number] {
   return [a, a.indexOf(correct)];
 }
 
+/** Detectează text în alfabet chirilic (pentru conținut RU). */
+export const isCyr = (s: string): boolean => /[\u0400-\u04FF]/.test(s);
+
+/** Alfabete pentru jocuri pe litere. RU: fără Ё/Ъ/Ь — sortarea alfabetică rămâne corectă. */
+export const ALPHA_RO = 'ABCDEFGHIJLMNOPRSTUVZ';
+export const ALPHA_RU = 'АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЫЭЮЯ';
+export const SIMILAR_GROUPS_RO = ['OQCG', 'EFLT', 'MNWH', 'PRBD', 'IJLT', 'UVWY'];
+export const SIMILAR_GROUPS_RU = ['БВДЗ', 'ПТНМ', 'ИЙЫЦ', 'ШЩЖЧ', 'ЕЁЭА', 'СОГЛ'];
+export const VOWELS_RU = 'аеёиоуыэюя';
+export const CONS_RU = 'бвгджзйклмнпрстфхцчшщ';
+
 export function sim(word: string, k = 1): string {
+  const cyr = /[\u0400-\u04FF]/.test(word);
   const letters = [...word];
-  if (letters.length <= 2) return word + 'a';
-  const pool = 'aeioulnrstmcdpbfgv';
+  if (letters.length <= 2) return word + (cyr ? 'а' : 'a');
+  const pool = cyr ? 'аеёиоуыэюялнрсткмвпдгзб' : 'aeioulnrstmcdpbfgv';
   let guard = 0;
   let result = word;
   while (result === word && guard++ < 30) {
