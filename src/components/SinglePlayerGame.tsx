@@ -787,7 +787,7 @@ const NBackMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
       <p className="font-body text-sm text-[var(--h-4a5a82)] mb-4">
         {tr('Atinge butonul când litera e la fel ca')}{' '}
-        <b>{N === 1 ? 'cea de dinainte' : 'cea de acum două litere'}</b>.
+        <b>{N === 1 ? tr('cea de dinainte') : tr('cea de acum două litere')}</b>.
       </p>
 
       <button
@@ -800,7 +800,7 @@ const NBackMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
             : 'toy-pri'
         } ${step <= N ? 'opacity-45' : ''}`}
       >
-        {step <= N ? '👀 Memorează…' : tapped ? '✅ Înregistrat!' : '🔂 La fel!'}
+        {step <= N ? tr('👀 Memorează…') : tapped ? tr('✅ Înregistrat!') : tr('🔂 La fel!')}
       </button>
     </div>
   );
@@ -1093,7 +1093,7 @@ const PairsMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
               className={`toy-btn tile-btn ${cols === 5 ? 'text-2xl sm:text-3xl' : 'text-4xl'} ${
                 isDone ? 'is-done' : isUp ? 'is-up' : 'bg-gradient-to-b from-card to-[var(--h-fff5e4)]'
               }`}
-              aria-label={isUp || isDone ? em : 'Carte ascunsă'}
+              aria-label={isUp || isDone ? em : tr('Carte ascunsă')}
             >
               {isUp || isDone ? (
                 em
@@ -1256,7 +1256,7 @@ const DigitsMode: React.FC<{ reverse: boolean; ctx: EngineCtx }> = ({ reverse, c
         }`}
       >
         <small className="block font-body text-sm font-bold text-[var(--h-5b6a91)] mb-3">
-          {reverse ? '🔙 Scrie cifrele în ordine INVERSĂ' : '🔢 Scrie șirul de cifre'}
+          {reverse ? tr('🔙 Scrie cifrele în ordine INVERSĂ') : tr('🔢 Scrie șirul de cifre')}
         </small>
         <div className="flex items-center justify-center gap-2 flex-wrap">
           {Array.from({ length: len }, (_, i) => (
@@ -1312,7 +1312,7 @@ const SimonMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const colors = SIMON_COLORS.slice(0, np);
 
   const [litIdx, setLitIdx] = useState<number | null>(null);
-  const [status, setStatus] = useState('👀 Privește…');
+  const [status, setStatus] = useState(tr('👀 Privește…'));
   const [canTap, setCanTap] = useState(false);
   const [progress, setProg] = useState({ pos: 0, total: s0 });
 
@@ -1816,7 +1816,7 @@ const RecallMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
                   {tr('Care cuvânt')} <span className="text-[var(--h-ff5d6c)] underline">{tr('NU')}</span> {tr('a fost în listă?')}
                 </>
               ) : (
-                'Care cuvânt a fost în listă?'
+                tr('Care cuvânt a fost în listă?')
               )}
             </span>
           </div>
@@ -2173,7 +2173,7 @@ const GoneMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] min-h-[230px] p-6 flex flex-col items-center justify-center text-center anim-fade-up">
       <small className="font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-3">
-        {tr('Runda')} {rNum} / 8 · Ține minte obiectele! 👀
+        {tr('Runda')} {rNum} / 8{tr(' · Ține minte obiectele! 👀')}
       </small>
       <div className="flex flex-wrap justify-center gap-3 text-5xl leading-none max-w-[340px]">
         {shown.map((em, i) => (
