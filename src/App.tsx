@@ -678,7 +678,7 @@ export function App() {
                 {tr('✨ Insignă nouă deblocată!')}
               </div>
               <div className="text-base font-extrabold text-[var(--h-253358)] truncate">
-                {toastBadge.n}
+                {tr(toastBadge.n)}
               </div>
             </div>
             <button
@@ -1235,7 +1235,7 @@ export function App() {
                     ) : (
                       <Lock className="w-4 h-4 text-[var(--h-8397bb)]" />
                     )}
-                    Jocuri cu cont
+                    {tr('Jocuri cu cont')}
                   </h2>
                   <span className="text-xs font-bold text-[var(--h-5b6a91)]">
                     {GAMES.length - FREE_IDS.length} {tr('jocuri · 6 categorii')}
@@ -1429,7 +1429,7 @@ export function App() {
                 <ArrowLeft className="w-5 h-5" />
               </button>
               <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">
-                {activeGroup.e} {activeGroup.n}
+                {activeGroup.e} {tr(activeGroup.n)}
               </h1>
               <span className="text-xs font-extrabold bg-card px-2.5 py-1.5 rounded-xl border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
                 {GAMES.filter((g) => g.grp === activeGroup.id).length}
@@ -1639,11 +1639,11 @@ export function App() {
 
               <div className="flex items-center justify-center gap-1.5 text-xs font-extrabold text-[var(--h-5b6a91)] uppercase tracking-wide mt-1">
                 <span>
-                  {result.game.e} {result.game.n}
+                  {result.game.e} {tr(result.game.n)}
                 </span>
                 <span>·</span>
                 <span>
-                  {LV[result.level].e} {LV[result.level].n}
+                  {LV[result.level].e} {tr(LV[result.level].n)}
                 </span>
               </div>
 
@@ -1742,12 +1742,12 @@ export function App() {
               <div className="mt-4 space-y-2.5">
                 <section className="rounded-2xl bg-[var(--h-eaf5ff)] border-2 border-[var(--h-a8d8fc)] p-3 text-center">
                   <p className="text-sm font-extrabold text-[var(--h-253358)] m-0">
-                    {tr('Antrenament · jocul')} {quickWorkout.index + 1} din {quickWorkout.gameIds.length}
+                    {tr('Antrenament · jocul')} {quickWorkout.index + 1} {tr('din')} {quickWorkout.gameIds.length}
                   </p>
                   <p className="font-body text-xs text-[var(--h-3c4c73)] m-0 mt-1">
                     {quickWorkout.index + 1 < quickWorkout.gameIds.length
-                      ? `Urmează: ${GAME_MAP[quickWorkout.gameIds[quickWorkout.index + 1]].n}`
-                      : 'Ultimul joc! După acesta, antrenamentul este gata.'}
+                      ? `${tr('Urmează:')} ${tr(GAME_MAP[quickWorkout.gameIds[quickWorkout.index + 1]].n)}`
+                      : tr('Ultimul joc! După acesta, antrenamentul este gata.')}
                   </p>
                   <div className="h-2 rounded-full bg-card mt-2 overflow-hidden">
                     <div

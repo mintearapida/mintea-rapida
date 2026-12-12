@@ -50,8 +50,20 @@ export function useLang(): Lang {
 }
 
 /** Traduce un text literal: RU din dicționar, altfel originalul (RO). */
+let RU_NORM: Record<string, string> | null = null;
+const normKey = (x: string): string => x.replace(/\\n/g, '\n').replace(/\s+/g, ' ').trim();
+
 export function tr(s: string): string {
-  return lang === 'ru' ? (RU[s] ?? s) : s;
+  if (lang !== 'ru') return s;
+  const hit = RU[s];
+  if (hit !== undefined) return hit.replace(/\\n/g, '\n');
+  // cautare toleranta: cheile pot contine \n literal sau whitespace diferit de sursa
+  if (!RU_NORM) {
+    RU_NORM = {};
+    for (const k of Object.keys(RU)) RU_NORM[normKey(k)] = RU[k];
+  }
+  const nh = RU_NORM[normKey(s)];
+  return nh !== undefined ? nh.replace(/\\n/g, '\n') : s;
 }
 
 /** Componentă pentru text JSX: <Tx>Provocarea zilei</Tx> */

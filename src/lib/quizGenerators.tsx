@@ -300,7 +300,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         prompt: (
           <div>
             <small className="block text-sm font-body font-bold text-[#5b6a91] mb-1">
-              Cam cât e (rotunjit la {u === 10 ? 'zeci' : 'sute'})?
+              {tr('Cam cât e (rotunjit la {u})?').replace('{u}', u === 10 ? tr('zeci') : tr('sute'))}
             </small>
             <span className="text-4xl sm:text-5xl font-extrabold">
               {isSub ? `${Math.max(a, b)} − ${Math.min(a, b)}` : `${a} + ${b}`}
@@ -514,7 +514,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
           <div>
             <span className="text-5xl sm:text-6xl font-extrabold block mb-1">{n}</span>
             <small className="block text-base font-body font-bold text-[#5b6a91]">
-              {k === 2 ? 'Par sau impar?' : `Se împarte exact la ${k}?`}
+              {k === 2 ? tr('Par sau impar?') : tr('Se împarte exact la {k}?').replace('{k}', String(k))}
             </small>
           </div>
         ),
@@ -620,7 +620,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
           <div>
             <span className="text-3xl block mb-1">{findMin ? '⬇️' : '🏔️'}</span>
             <span className="text-2xl sm:text-3xl font-extrabold">
-              {findMin ? 'Care e cel mai MIC?' : 'Care e cel mai MARE?'}
+              {findMin ? tr('Care e cel mai MIC?') : tr('Care e cel mai MARE?')}
             </span>
           </div>
         ),
@@ -753,8 +753,8 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
             </div>
             <small className="block text-sm font-body font-bold text-[#5b6a91]">
               {diffQ
-                ? 'Care e diferența dintre cel mai mare și cel mai mic zar?'
-                : 'Câte puncte sunt în total?'}
+                ? tr('Care e diferența dintre cel mai mare și cel mai mic zar?')
+                : tr('Câte puncte sunt în total?')}
             </small>
           </div>
         ),
