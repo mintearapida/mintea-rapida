@@ -52,7 +52,8 @@ if (stage === 'cursuri') { await clickText('Cursuri'); await sleep(700); }
 if (stage === 'grp') { await clickText('Jocuri'); await sleep(700); await clickText('Jocuri cu cifre'); await sleep(700); }
 if (stage === 'terms') { await clickText('Termeni și condiții'); await sleep(700); }
 if (stage === 'privacy') { await clickText('Confidențialitate'); await sleep(700); }
-if (['readtest', 'citire', 'intrebare', 'feedback'].includes(stage)) { await clickText('Teste'); await sleep(700); }
+if (stage === 'tests') { await clickText('Teste'); await sleep(700); }
+if (['readtest', 'citire', 'intrebare', 'feedback'].includes(stage)) { await clickText('Teste'); await sleep(700); await clickText('Teste viteză de citire'); await sleep(700); }
 if (['citire', 'intrebare', 'feedback'].includes(stage)) {
   await clickText('Începător'); await sleep(500);
   await clickText('Pornește cronometrul'); await sleep(1000);
