@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n';
 import React from 'react';
 
 export const BrainMascot: React.FC<{ size?: number; className?: string }> = ({
@@ -177,7 +178,7 @@ export const DieFace: React.FC<{ value: number }> = ({ value }) => {
     <span
       className="inline-grid grid-cols-3 grid-rows-3 w-14 h-14 bg-white rounded-2xl p-2 gap-1 border-[3px] border-[#ff9f43]"
       style={{ boxShadow: '0 4px 0 #e0822a, inset 0 2px 0 #fff7ed' }}
-      aria-label={`Zar ${value}`}
+      aria-label={tr('Zar {n}').replace('{n}', String(value))}
     >
       {Array.from({ length: 9 }, (_, i) => (
         <i

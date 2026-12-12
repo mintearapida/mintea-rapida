@@ -1214,7 +1214,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
       resign: won ? 'adversarul a renunțat' : 'ai renunțat',
       agreement: 'prin acord',
     };
-    return map[o.reason] || '';
+    return map[o.reason] ? tr(map[o.reason]) : '';
   };
 
   // Status banner text
@@ -1223,10 +1223,10 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
   if (gameOver) {
     statusText =
       gameOver.result === 'draw'
-        ? '🤝 Remiză'
+        ? tr('🤝 Remiză')
         : didWin
-        ? '🎉 Ai câștigat!'
-        : '😔 Ai pierdut';
+        ? tr('🎉 Ai câștigat!')
+        : tr('😔 Ai pierdut');
     statusTone =
       gameOver.result === 'draw'
         ? 'bg-[var(--h-fff4c2)] text-[var(--h-5c4700)] border-[var(--h-f5c542)]'
@@ -1235,21 +1235,21 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
         : 'bg-[var(--h-ffe4e7)] text-[var(--h-8a1e2a)] border-[var(--h-ff8b96)]';
   } else if (isMyTurn) {
     if (isChess && chessSt === 'check') {
-      statusText = '⚠️ Șah! Rândul tău';
+      statusText = tr('⚠️ Șah! Rândul tău');
       statusTone = 'bg-[var(--h-ffe4e7)] text-[var(--h-a61e2b)] border-[var(--h-ff5d6c)]';
     } else if (!isChess && dkSt === 'cap') {
       statusText =
         pre.length > 1
-          ? '🔁 Continuă captura! Atinge următorul punct verde'
-          : '⚔️ Captură obligatorie! Rândul tău';
+          ? tr('🔁 Continuă captura! Atinge următorul punct verde')
+          : tr('⚔️ Captură obligatorie! Rândul tău');
       statusTone = 'bg-[var(--h-fff0c2)] text-[var(--h-704700)] border-[var(--h-f59f00)]';
     } else {
-      statusText = '✨ Rândul tău';
+      statusText = tr('✨ Rândul tău');
       statusTone = 'bg-[var(--h-e1fce9)] text-[var(--h-145e32)] border-[var(--h-52cc7d)]';
     }
   } else {
     statusText =
-      mode === 'bot' ? '🤖 Calculatorul se gândește…' : `⏳ Rândul adversarului (${oppName})`;
+      mode === 'bot' ? tr('🤖 Calculatorul se gândește…') : tr('⏳ Rândul adversarului ({n})').replace('{n}', oppName);
   }
 
   // Highlighted caps in active Checkers play when a piece is selected

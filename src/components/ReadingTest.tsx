@@ -485,10 +485,10 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
 
           <div className="bg-[var(--h-e6fced)] rounded-[22px] p-3.5 border-2 border-[var(--h-65d191)] shadow-[0_4px_0_var(--h-46bc70)] mb-3.5">
             <p className="font-body text-[12.5px] text-[var(--h-166534)] leading-snug m-0">
-              💡 {TIP_1}
+              💡 {tr(TIP_1)}
             </p>
             <p className="font-body text-[12.5px] text-[var(--h-166534)] leading-snug m-0 mt-1.5">
-              🌟 {TIP_2}
+              🌟 {tr(TIP_2)}
             </p>
           </div>
 

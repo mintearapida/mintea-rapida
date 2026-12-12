@@ -171,9 +171,9 @@ export const ReportPage: React.FC<LegalNavProps> = ({ onBack, onTerms, onPrivacy
       <div className="bg-[var(--h-f2f9ff)] rounded-2xl p-4 border border-[var(--h-cfe8f8)]">
         <p className="font-bold text-[var(--h-253358)] mb-2">{tr('Ca să pot repara mai repede, spune-mi:')}</p>
         <ul className="list-disc pl-5 space-y-1.5 text-[var(--h-3c4c73)]">
-          <li>la ce joc și la ce nivel s-a întâmplat;</li>
-          <li>ce ai făcut și ce s-a întâmplat;</li>
-          <li>ce telefon folosești și ce browser (Chrome, Safari…);</li>
+          <li>{tr('la ce joc și la ce nivel s-a întâmplat;')}</li>
+          <li>{tr('ce ai făcut și ce s-a întâmplat;')}</li>
+          <li>{tr('ce telefon folosești și ce browser (Chrome, Safari…);')}</li>
           <li>{tr('dacă poți, trimite o captură de ecran.')}</li>
         </ul>
       </div>
@@ -214,18 +214,18 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
       </div>
 
       <p className="text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)]">
-        {tr('Ultima actualizare:')} {LEGAL_UPDATED}
+        {tr('Ultima actualizare:')} {tr(LEGAL_UPDATED)}
       </p>
 
       <Sec n="1" title={tr('Definiții')}>
         <ul className="list-disc pl-5 space-y-1.5">
           <li>
-            <strong>{tr('Platforma')}</strong> {tr('— site-ul și aplicația')} {SITE_NAME} ({SITE_URL}), cu jocuri
-            educative, teste de viteză de citire, clasamente și alte funcții de învățare.
+            <strong>{tr('Platforma')}</strong> {tr('— site-ul și aplicația')} {SITE_NAME} ({SITE_URL}),{' '}
+            {tr('cu jocuri educative, teste de viteză de citire, clasamente și alte funcții de învățare.')}
           </li>
           <li>
-            <strong>{tr('Operatorul')}</strong> — {OPERATOR_NAME}, Antreprenor Independent cu IDNO {OPERATOR_IDNO},
-            care administrează Platforma.
+            <strong>{tr('Operatorul')}</strong>{' '}
+            {tr('— {n}, Antreprenor Independent cu IDNO {i}, care administrează Platforma.').replace('{n}', OPERATOR_NAME).replace('{i}', OPERATOR_IDNO)}
           </li>
           <li>
             <strong>{tr('Utilizatorul')}</strong> {tr('— orice persoană care accesează sau folosește Platforma.')}
@@ -253,7 +253,7 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
           {tr('Contractul la distanță se încheie electronic, în momentul acceptării acestor Termeni (prin bifarea\n          căsuței de acord și/sau prin continuarea folosirii Platformei), iar pentru serviciile plătite — la\n          confirmarea plății. Contractul se consideră încheiat în limba română.')}
         </p>
         <p>
-          {tr('Dacă nu ești de acord cu Termenii, te rog să nu folosești Platforma. Pentru întrebări înainte de\n          acceptare, scrie-ne la')} {CONTACT_EMAIL} sau pe WhatsApp la {CONTACT_PHONE}.
+          {tr('Dacă nu ești de acord cu Termenii, te rog să nu folosești Platforma. Pentru întrebări înainte de\n          acceptare, scrie-ne la')} {CONTACT_EMAIL}{' '}{tr('sau pe WhatsApp la')} {CONTACT_PHONE}.
         </p>
       </Sec>
 
@@ -290,9 +290,7 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
             <strong>{tr('Sub 14 ani:')}</strong> {tr('copilul folosește Platforma numai acordul și sub răspunderea\n            Reprezentantului legal. Contul se creează la cererea părintelui/tutorelui, iar orice act cu\n            plată se face de către acesta, în numele copilului.')}
           </li>
           <li>
-            <strong>{tr('Între 14 și 18 ani:')}</strong> copilul poate folosi Platforma și un Cont gratuit cu
-            acordul părintelui/tutorelui; orice contract plătit (Abonament) necesită încuviințarea expresă a
-            Reprezentantului legal, pe care Operatorul o poate solicita în orice moment.
+            <strong>{tr('Între 14 și 18 ani:')}</strong> {tr('copilul poate folosi Platforma și un Cont gratuit cu acordul părintelui/tutorelui; orice contract plătit (Abonament) necesită încuviințarea expresă a Reprezentantului legal, pe care Operatorul o poate solicita în orice moment.')}
           </li>
           <li>
             <strong>{tr('18 ani sau peste:')}</strong> {tr('capacitate deplină de a încheia contracte.')}
@@ -312,9 +310,7 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
             <strong>{tr('Prețuri:')}</strong> {tr('prețurile sunt afișate în lei moldovenești (MDL) sau în altă monedă\n            indicată explicit, și includ toate taxele aplicabile.')}
           </li>
           <li>
-            <strong>{tr('Plata:')}</strong> se face online, cu cardul bancar sau prin alte metode afișate la
-            achiziție, prin intermediul unui procesator de plăți autorizat. Datele cardului tău sunt
-            prelucrate exclusiv de procesatorul de plăți; Operatorul nu le primește și nu le păstrează.
+            <strong>{tr('Plata:')}</strong> {tr('se face online, cu cardul bancar sau prin alte metode afișate la achiziție, prin intermediul unui procesator de plăți autorizat. Datele cardului tău sunt prelucrate exclusiv de procesatorul de plăți; Operatorul nu le primește și nu le păstrează.')}
           </li>
           <li>
             <strong>{tr('Confirmare:')}</strong> {tr('după plată primești pe email confirmarea comenzii și a plății.\n            Documentele fiscale se eliberează conform legislației Republicii Moldova (pentru plățile\n            electronice, dovada plății este confirmarea tranzacției).')}
@@ -323,15 +319,10 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
             <strong>{tr('Începutul și durata:')}</strong> {tr('accesul premium începe la confirmarea plății și ține până\n            la sfârșitul perioadei plătite.')}
           </li>
           <li>
-            <strong>{tr('Reînnoirea:')}</strong> Abonamentul NU se reînnoiește automat, decât dacă reînnoirea
-            automată este expres menționată și acceptată de tine la achiziție. Dacă alegi reînnoirea
-            automată, poți anula oricând (din cont, pe email sau pe WhatsApp), iar anularea oprește
-            facturarea viitoare; accesul rămâne până la sfârșitul perioadei plătite.
+            <strong>{tr('Reînnoirea:')}</strong> {tr('Abonamentul NU se reînnoiește automat, decât dacă reînnoirea automată este expres menționată și acceptată de tine la achiziție. Dacă alegi reînnoirea automată, poți anula oricând (din cont, pe email sau pe WhatsApp), iar anularea oprește facturarea viitoare; accesul rămâne până la sfârșitul perioadei plătite.')}
           </li>
           <li>
-            <strong>{tr('Modificarea prețurilor:')}</strong> prețurile se pot modifica pentru viitoarele perioade de
-            abonament. Schimbările nu afectează perioada deja plătită; pentru reînnoirea automată vei fi
-            notificat(ă) în prealabil.
+            <strong>{tr('Modificarea prețurilor:')}</strong> {tr('prețurile se pot modifica pentru viitoarele perioade de abonament. Schimbările nu afectează perioada deja plătită; pentru reînnoirea automată vei fi notificat(ă) în prealabil.')}
           </li>
           <li>
             <strong>{tr('Întârzierea plății:')}</strong> {tr('dacă plata este refuzată sau anulată de bancă, accesul\n            premium poate fi suspendat până la clarificarea situației.')}
@@ -342,11 +333,11 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
       <Sec n="7" title={tr('Informații precontractuale')}>
         <p>{tr('Înainte de orice achiziție, ți se pune la dispoziție, în mod clar:')}</p>
         <ul className="list-disc pl-5 space-y-1.5">
-          <li>descrierea serviciului și a funcțiilor incluse;</li>
-          <li>prețul total, cu toate taxele incluse, și perioada de facturare;</li>
-          <li>modalitățile de plată și momentul plății;</li>
-          <li>existența dreptului de retragere, termenul și procedura (secțiunea 8);</li>
-          <li>durata contractului și condițiile de reînnoire sau încetare;</li>
+          <li>{tr('descrierea serviciului și a funcțiilor incluse;')}</li>
+          <li>{tr('prețul total, cu toate taxele incluse, și perioada de facturare;')}</li>
+          <li>{tr('modalitățile de plată și momentul plății;')}</li>
+          <li>{tr('existența dreptului de retragere, termenul și procedura (secțiunea 8);')}</li>
+          <li>{tr('durata contractului și condițiile de reînnoire sau încetare;')}</li>
           <li>{tr('datele de contact pentru suport și reclamații.')}</li>
         </ul>
       </Sec>
@@ -357,8 +348,8 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
           <strong>{tr('14 zile calendaristice')}</strong> {tr('de la încheierea contractului (art. 1059–1060 din Codul\n          civil al Republicii Moldova).')}
         </p>
         <p>
-          <strong>{tr('Cum se exercită:')}</strong> {tr('trimite o declarație neechivocă înainte de expirarea termenului,\n          pe email la')} {CONTACT_EMAIL} sau pe WhatsApp la {CONTACT_PHONE} (poți folosi formularul din Anexa de
-          mai jos). Termenul se consideră respectat dacă declarația este trimisă înainte de expirarea lui.
+          <strong>{tr('Cum se exercită:')}</strong> {tr('trimite o declarație neechivocă înainte de expirarea termenului,\n          pe email la')} {CONTACT_EMAIL}{' '}{tr('sau pe WhatsApp la')} {CONTACT_PHONE}{' '}
+          {tr('(poți folosi formularul din Anexa de mai jos). Termenul se consideră respectat dacă declarația este trimisă înainte de expirarea lui.')}
         </p>
         <p>
           <strong>{tr('Excepții legale:')}</strong> {tr('dreptul de retragere nu se aplică serviciilor deja executate\n          integral, cu acordul tău prealabil expres și după ce ai confirmat că înțelegi că pierzi dreptul de\n          retragere, și nici conținutului digital furnizat fără suport material, dacă furnizarea a început cu\n          acordul tău expres și cu confirmarea pierderii dreptului de retragere.')}
@@ -380,7 +371,7 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
       <Sec n="10" title={tr('Garanția noastră voluntară: 14 zile „banii înapoi”')}>
         <p>
           {tr('Dincolo de dreptul legal, dacă ai cumpărat un Abonament și nu ai folosit deloc funcțiile plătite,\n          îți rambursăm integral suma plătită, la cererea trimisă în primele 14 zile de la achiziție — chiar\n          și în situațiile în care excepțiile legale de la secțiunea 8 s-ar aplica. Vrem să încerci')} {SITE_NAME}{' '}
-          fără riscuri.
+          {tr('fără riscuri.')}
         </p>
       </Sec>
 
@@ -389,8 +380,8 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
           {tr('Drepturile tale ca și consumator nu sunt limitate de acești Termeni. Pentru orice nemulțumire:')}
         </p>
         <ul className="list-disc pl-5 space-y-1.5">
-          <li>{tr('scrie-ne la')} {CONTACT_EMAIL} sau pe WhatsApp la {CONTACT_PHONE};</li>
-          <li>vei primi un răspuns în cel mult 30 de zile calendaristice;</li>
+          <li>{tr('scrie-ne la')} {CONTACT_EMAIL}{' '}{tr('sau pe WhatsApp la')} {CONTACT_PHONE};</li>
+          <li>{tr('vei primi un răspuns în cel mult 30 de zile calendaristice;')}</li>
           <li>
             {tr('dacă răspunsul nostru nu te mulțumește, te poți adresa')}{' '}
             <strong>{tr('Agenției pentru Protecția Consumatorilor și Piața Produselor')}</strong> {tr('sau instanței de\n            judecată competente, conform legislației Republicii Moldova. Ca și consumator, poți introduce\n            cererea la instanța de la domiciliul tău.')}
@@ -411,7 +402,7 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
           >
             {tr('Politica de confidențialitate')}
           </button>
-          . Pentru cereri privind datele tale, scrie la {CONTACT_EMAIL}.
+          {tr('. Pentru cereri privind datele tale, scrie la')} {CONTACT_EMAIL}.
         </p>
       </Sec>
 
@@ -424,12 +415,12 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
       <Sec n="14" title={tr('Reguli de utilizare. Conduită interzisă')}>
         <p>{tr('Este interzis:')}</p>
         <ul className="list-disc pl-5 space-y-1.5">
-          <li>trimiterea de scoruri false sau folosirea de programe care păcălesc jocurile;</li>
-          <li>înșelarea, hărțuirea sau jignirea altor utilizatori, inclusiv prin nume afișate sau avatare;</li>
-          <li>folosirea de limbaj nepotrivit pentru copii;</li>
-          <li>încercarea de a ocoli securitatea, restricțiile de acces sau limitele Platformei;</li>
-          <li>copierea, revânzarea sau redistribuirea Platformei sau a conținutului ei fără acord scris;</li>
-          <li>folosirea de roboți, scripturi sau metode automate de acces;</li>
+          <li>{tr('trimiterea de scoruri false sau folosirea de programe care păcălesc jocurile;')}</li>
+          <li>{tr('înșelarea, hărțuirea sau jignirea altor utilizatori, inclusiv prin nume afișate sau avatare;')}</li>
+          <li>{tr('folosirea de limbaj nepotrivit pentru copii;')}</li>
+          <li>{tr('încercarea de a ocoli securitatea, restricțiile de acces sau limitele Platformei;')}</li>
+          <li>{tr('copierea, revânzarea sau redistribuirea Platformei sau a conținutului ei fără acord scris;')}</li>
+          <li>{tr('folosirea de roboți, scripturi sau metode automate de acces;')}</li>
           <li>{tr('orice activitate care afectează funcționarea Platformei sau a altor utilizatori.')}</li>
         </ul>
         <p>
@@ -457,9 +448,7 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
 
       <Sec n="18" title={tr('Disponibilitate și mentenanță')}>
         <p>
-          Depunem eforturi rezonabile ca Platforma să funcționeze constant, dar pot apărea întreruperi,
-          erori sau lucrări de întreținere. Funcțiile se pot modifica, adăuga sau retrage. Scorurile pot fi
-          resetate în caz de probleme tehnice grave sau de fraudă dovedită.
+          {tr('Depunem eforturi rezonabile ca Platforma să funcționeze constant, dar pot apărea întreruperi, erori sau lucrări de întreținere. Funcțiile se pot modifica, adăuga sau retrage. Scorurile pot fi resetate în caz de probleme tehnice grave sau de fraudă dovedită.')}
         </p>
       </Sec>
 
@@ -504,10 +493,7 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
 
       <Sec n="24" title={tr('Legea aplicabilă. Soluționarea litigiilor')}>
         <p>
-          {tr('Acești Termeni sunt guvernați de legislația Republicii Moldova. Încercăm întâi soluționarea\n          amiabilă (scrie-ne la')} {CONTACT_EMAIL}). Dacă nu reușim, litigiile se soluționează de instanța
-          judecătorească competentă conform legii; dacă ești consumator, poți alege instanța de la domiciliul
-          tău. Pentru consumatorii din Uniunea Europeană se aplică și protecțiile obligatorii ale statului lor
-          de reședință.
+          {tr('Acești Termeni sunt guvernați de legislația Republicii Moldova. Încercăm întâi soluționarea\n          amiabilă (scrie-ne la')} {CONTACT_EMAIL}{tr('). Dacă nu reușim, ')}{tr('litigiile se soluționează de instanța judecătorească competentă conform legii; dacă ești consumator, poți alege instanța de la domiciliul tău. Pentru consumatorii din Uniunea Europeană se aplică și protecțiile obligatorii ale statului lor de reședință.')}
         </p>
       </Sec>
 
@@ -520,8 +506,7 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
             {tr('Acești Termeni, împreună cu Politica de confidențialitate și cu detaliile achiziției tale,\n            formează întregul contract dintre părți.')}
           </li>
           <li>
-            Poți cesiona contractul numai cu acordul scris al Operatorului; Operatorul îl poate cesiona în
-            cazul transferului de activitate.
+            {tr('Poți cesiona contractul numai cu acordul scris al Operatorului; Operatorul îl poate cesiona în cazul transferului de activitate.')}
           </li>
           <li>
             {tr('Nepunerea în aplicare a unui drept nu înseamnă renunțarea la el.')}
@@ -531,7 +516,7 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
 
       <Sec n="26" title={tr('Contact')}>
         <p>
-          {OPERATOR_NAME} — Antreprenor Independent, IDNO {OPERATOR_IDNO}
+          {OPERATOR_NAME} {tr('— Antreprenor Independent, IDNO')} {OPERATOR_IDNO}
           <br />
           {tr('Adresa:')} {OPERATOR_ADDRESS}
           <br />
@@ -559,8 +544,8 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
             {tr('Semnătura (doar pentru formularul pe hârtie): __________')}
           </p>
           <p className="italic">
-            {tr('Trimite formularul completat pe email la')} {CONTACT_EMAIL} sau pe WhatsApp la {CONTACT_PHONE},
-            înainte de expirarea termenului de 14 zile.
+            {tr('Trimite formularul completat pe email la')} {CONTACT_EMAIL}{' '}{tr('sau pe WhatsApp la')} {CONTACT_PHONE},{' '}
+            {tr('înainte de expirarea termenului de 14 zile.')}
           </p>
         </div>
       </Sec>
@@ -601,7 +586,7 @@ export const PrivacyPage: React.FC<{ onBack: () => void; onTerms: () => void; on
       </div>
 
       <p className="text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)]">
-        {tr('Ultima actualizare:')} {LEGAL_UPDATED}
+        {tr('Ultima actualizare:')} {tr(LEGAL_UPDATED)}
       </p>
 
       <Sec n="1" title={tr('Ce date colectăm')}>
@@ -616,8 +601,7 @@ export const PrivacyPage: React.FC<{ onBack: () => void; onTerms: () => void; on
             <strong>{tr('Date tehnice:')}</strong> {tr('adresă IP, tipul dispozitivului și al browserului, jurnale de\n            accesare — necesare securității și funcționării.')}
           </li>
           <li>
-            <strong>{tr('Date de plată:')}</strong> pentru Abonamente, procesatorul de plăți ne confirmă starea
-            plății; nu primim și nu păstrăm numărul cardului tău.
+            <strong>{tr('Date de plată:')}</strong> {tr('pentru Abonamente, procesatorul de plăți ne confirmă starea plății; nu primim și nu păstrăm numărul cardului tău.')}
           </li>
           <li>
             <strong>{tr('Comunicări:')}</strong> {tr('mesajele pe care ni le trimiți pe email sau WhatsApp.')}
@@ -647,8 +631,7 @@ export const PrivacyPage: React.FC<{ onBack: () => void; onTerms: () => void; on
 
       <Sec n="3" title={tr('Copii și minori')}>
         <p>
-          {tr('Platforma este pentru copii, iar protecția lor este prioritară. Conform Legii nr. 133/2011,\n          prelucrarea datelor unui copil pentru servicii ale societății informaționale este legală de la\n          vârsta de')} <strong>{tr('14 ani')}</strong>; sub 14 ani, prelucrarea are loc numai cu consimțământul sau
-          autorizarea Reprezentantului legal (părinte, adoptator, tutore).
+          {tr('Platforma este pentru copii, iar protecția lor este prioritară. Conform Legii nr. 133/2011,\n          prelucrarea datelor unui copil pentru servicii ale societății informaționale este legală de la\n          vârsta de')} <strong>{tr('14 ani')}</strong>{tr('; sub 14 ani, prelucrarea are loc numai cu consimțământul sau autorizarea Reprezentantului legal (părinte, adoptator, tutore).')}
         </p>
         <ul className="list-disc pl-5 space-y-1.5">
           <li>{tr('Conturile copiilor sub 14 ani se creează la cererea părintelui/tutorelui.')}</li>
@@ -675,7 +658,7 @@ export const PrivacyPage: React.FC<{ onBack: () => void; onTerms: () => void; on
             <strong>{tr('WhatsApp')}</strong> {tr('(Meta), dacă alegi să comunici cu noi prin această aplicație — se\n            aplică și politica lor de confidențialitate.')}
           </li>
           <li>
-            <strong>{tr('Autoritățile')}</strong>, numai când legea ne obligă.
+            <strong>{tr('Autoritățile')}</strong>{tr(', numai când legea ne obligă.')}
           </li>
         </ul>
         <p>
@@ -705,25 +688,22 @@ export const PrivacyPage: React.FC<{ onBack: () => void; onTerms: () => void; on
       <Sec n="7" title={tr('Drepturile tale')}>
         <p>{tr('Conform Legii nr. 133/2011 (și GDPR, în măsura în care se aplică), ai dreptul la:')}</p>
         <ul className="list-disc pl-5 space-y-1.5">
-          <li>acces la datele tale și o copie a lor;</li>
-          <li>rectificarea datelor incorecte;</li>
-          <li>ștergerea datelor („dreptul de a fi uitat");</li>
-          <li>restricționarea prelucrării;</li>
-          <li>portabilitatea datelor;</li>
-          <li>opoziție la anumite prelucrări;</li>
+          <li>{tr('acces la datele tale și o copie a lor;')}</li>
+          <li>{tr('rectificarea datelor incorecte;')}</li>
+          <li>{tr('ștergerea datelor („dreptul de a fi uitat");')}</li>
+          <li>{tr('restricționarea prelucrării;')}</li>
+          <li>{tr('portabilitatea datelor;')}</li>
+          <li>{tr('opoziție la anumite prelucrări;')}</li>
           <li>{tr('retragerea consimțământului, oricând, fără a afecta prelucrarea anterioară.')}</li>
         </ul>
         <p>
-          {tr('Trimite cererea la')} {CONTACT_EMAIL} sau pe WhatsApp la {CONTACT_PHONE}; răspundem în cel mult 30 de
-          zile. Dacă ești nemulțumit(ă), te poți adresa <strong>{tr('Centrului Național pentru Protecția Datelor\n          cu Caracter Personal (CNPDCP)')}</strong>.
+          {tr('Trimite cererea la')} {CONTACT_EMAIL}{' '}{tr('sau pe WhatsApp la')} {CONTACT_PHONE}{tr('; răspundem în cel mult 30 de zile. Dacă ești nemulțumit(ă), te poți adresa ')}<strong>{tr('Centrului Național pentru Protecția Datelor\n          cu Caracter Personal (CNPDCP)')}</strong>.
         </p>
       </Sec>
 
       <Sec n="8" title={tr('Securitate')}>
         <p>
-          Folosim măsuri rezonabile: conexiune criptată (HTTPS), parole stocate criptat (hash), acces
-          limitat la date, copii de siguranță. Niciun sistem nu este 100% sigur; dacă apare un incident cu
-          risc pentru tine, te notificăm și notificăm autoritatea, conform legii.
+          {tr('Folosim măsuri rezonabile: conexiune criptată (HTTPS), parole stocate criptat (hash), acces limitat la date, copii de siguranță. Niciun sistem nu este 100% sigur; dacă apare un incident cu risc pentru tine, te notificăm și notificăm autoritatea, conform legii.')}
         </p>
       </Sec>
 
@@ -735,14 +715,13 @@ export const PrivacyPage: React.FC<{ onBack: () => void; onTerms: () => void; on
 
       <Sec n="10" title={tr('Modificări ale acestei politici')}>
         <p>
-          Politica se poate actualiza; versiunea curentă este cea afișată aici, cu data actualizării.
-          Modificările esențiale vor fi anunțate pe email sau în Platformă.
+          {tr('Politica se poate actualiza; versiunea curentă este cea afișată aici, cu data actualizării. Modificările esențiale vor fi anunțate pe email sau în Platformă.')}
         </p>
       </Sec>
 
       <Sec n="11" title={tr('Contact')}>
         <p>
-          {tr('Pentru orice întrebare despre datele tale:')} {CONTACT_EMAIL} sau WhatsApp {CONTACT_PHONE}.
+          {tr('Pentru orice întrebare despre datele tale:')} {CONTACT_EMAIL}{' '}{tr('sau WhatsApp')} {CONTACT_PHONE}.
           <br />
           {tr('Operator:')} {OPERATOR_NAME}, IDNO {OPERATOR_IDNO}, {OPERATOR_ADDRESS}.
         </p>

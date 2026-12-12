@@ -818,7 +818,7 @@ const FlashSumMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const [display, setDisplay] = useState<string | null>(null);
   const [flashKey, setFlashKey] = useState(0);
   const [question, setQuestion] = useState<{ opts: number[]; ci: number; key: number } | null>(null);
-  const [info, setInfo] = useState('Runda 1 / 8');
+  const [info, setInfo] = useState(tr('Runda {a} / {b}').replace('{a}', '1').replace('{b}', '8'));
   const resolverRef = useRef<((ok: boolean) => void) | null>(null);
 
   useEffect(() => {
@@ -832,8 +832,8 @@ const FlashSumMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         const k = Math.min(L, Lm);
         const seq = Array.from({ length: k }, () => rnd(1, nm));
         const sp = Math.max(spm, sp0 - r * 50);
-        ctx.setProgress(((r + 1) / 8) * 100, `Runda ${r + 1} / 8`);
-        setInfo(`Runda ${r + 1} / 8 · ${k} numere`);
+        ctx.setProgress(((r + 1) / 8) * 100, tr('Runda {a} / {b}').replace('{a}', String(r + 1)).replace('{b}', '8'));
+        setInfo(tr('Runda {a} / 8 · {n} numere').replace('{a}', String(r + 1)).replace('{n}', String(k)));
         setQuestion(null);
 
         await sl(280);
@@ -1029,7 +1029,7 @@ const PairsMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const t0Ref = useRef(Date.now());
 
   useEffect(() => {
-    ctx.setProgress((matched.size / (n * 2)) * 100, `Perechi: ${matched.size / 2} / ${n}`);
+    ctx.setProgress((matched.size / (n * 2)) * 100, tr('Perechi: {a} / {b}').replace('{a}', String(matched.size / 2)).replace('{b}', String(n)));
   }, [ctx, matched.size, n]);
 
   const flipCard = (i: number) => {
@@ -1337,7 +1337,7 @@ const SimonMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
       for (;;) {
         if (!alive) return;
         seq.push(rnd(0, np - 1));
-        ctx.setProgress(null, `Secvență: ${seq.length}`);
+        ctx.setProgress(null, tr('Secvență: {n}').replace('{n}', String(seq.length)));
         setCanTap(false);
         setStatus('👀 Privește cu atenție…');
         setProg({ pos: 0, total: seq.length });
@@ -1399,7 +1399,7 @@ const SimonMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div>
       <div className="bg-card/95 rounded-2xl py-2.5 px-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] flex items-center justify-between mb-4">
-        <span className="font-extrabold text-[var(--h-253358)]">{status}</span>
+        <span className="font-extrabold text-[var(--h-253358)]">{tr(status)}</span>
         <span className="text-xs font-extrabold bg-[var(--h-fff4d6)] px-2.5 py-1 rounded-full text-[var(--h-253358)]">
           {progress.pos} / {progress.total}
         </span>
@@ -1419,7 +1419,7 @@ const SimonMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
             className={`simon-pad cursor-pointer ${litIdx === i ? 'is-lit' : ''} ${
               !canTap ? 'cursor-default' : ''
             }`}
-            aria-label={`Culoare ${i + 1}`}
+            aria-label={tr('Culoare {n}').replace('{n}', String(i + 1))}
           />
         ))}
       </div>
@@ -1476,7 +1476,7 @@ const SequenceTapMode: React.FC<{ isAbc: boolean; ctx: EngineCtx }> = ({ isAbc, 
     <div>
       <div className="flex items-center justify-center gap-2.5 mb-3 bg-card/95 rounded-2xl py-2 px-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)]">
         <span className="font-body text-sm font-bold text-[var(--h-5b6a91)]">
-          {nextIdx < N ? 'Atinge acum:' : '🎉 Gata!'}
+          {nextIdx < N ? tr('Atinge acum:') : tr('🎉 Gata!')}
         </span>
         {nextIdx < N && (
           <span className="text-2xl font-extrabold text-[var(--h-e23b48)] bg-[var(--h-fff0f6)] px-3 py-0.5 rounded-xl border border-[var(--h-ffc2da)]">
@@ -1765,7 +1765,7 @@ const RecallMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         const out = ws.slice(K);
         const neg = ctx.lv > 1 && r % 2 === 1;
 
-        ctx.setProgress(((r + 1) / 8) * 100, `Runda ${r + 1} / 8`);
+        ctx.setProgress(((r + 1) / 8) * 100, tr('Runda {a} / {b}').replace('{a}', String(r + 1)).replace('{b}', '8'));
         setRLabel(tr('Runda {a} / {b}').replace('{a}', String(r + 1)).replace('{b}', '8'));
         setQuestion(null);
         setShownList(shown);
@@ -1876,7 +1876,7 @@ const WhereMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         const cs = shuf(Array.from({ length: n * n }, (_, i) => i)).slice(0, K);
         const tg = rnd(0, K - 1);
 
-        ctx.setProgress(((r + 1) / 8) * 100, `Runda ${r + 1} / 8`);
+        ctx.setProgress(((r + 1) / 8) * 100, tr('Runda {a} / {b}').replace('{a}', String(r + 1)).replace('{b}', '8'));
         setRNum(r + 1);
         setEmojis(em);
         setCells(cs);
@@ -1921,7 +1921,7 @@ const WhereMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     <div>
       <div className="bg-card/95 rounded-2xl py-2.5 px-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-center mb-3">
         <span className="font-extrabold text-lg text-[var(--h-253358)]">
-          {show ? `Runda ${rNum}/8 · Ține minte unde sunt! 👀` : `Unde era ${emojis[targetIdx]} ?`}
+          {show ? tr('Runda {n}/8 · Ține minte unde sunt! 👀').replace('{n}', String(rNum)) : tr('Unde era {e} ?').replace('{e}', emojis[targetIdx])}
         </span>
       </div>
 
@@ -1991,7 +1991,7 @@ const PatternMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         const K = K0 + Math.floor(r / 3);
         const cells = new Set(shuf(Array.from({ length: n * n }, (_, i) => i)).slice(0, K));
 
-        ctx.setProgress(((r + 1) / 8) * 100, `Runda ${r + 1} / 8`);
+        ctx.setProgress(((r + 1) / 8) * 100, tr('Runda {a} / {b}').replace('{a}', String(r + 1)).replace('{b}', '8'));
         setRNum(r + 1);
         setTarget(cells);
         setFound(new Set());
@@ -2047,7 +2047,7 @@ const PatternMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     <div>
       <div className="bg-card/95 rounded-2xl py-2.5 px-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] flex items-center justify-between mb-3">
         <span className="font-extrabold text-[var(--h-253358)]">
-          {show ? `Runda ${rNum}/8 · Ține minte modelul!` : 'Atinge pătrățelele din model'}
+          {show ? tr('Runda {n}/8 · Ține minte modelul!').replace('{n}', String(rNum)) : tr('Atinge pătrățelele din model')}
         </span>
         <span className="text-xs font-extrabold bg-[var(--h-fff4d6)] px-2.5 py-1 rounded-full">
           {show ? `${target.size}` : `${found.size} / ${target.size}`}
@@ -2073,7 +2073,7 @@ const PatternMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
               className={`toy-btn tile-btn ${
                 isBad ? 'is-bad' : isDone ? 'is-done' : isLit ? 'is-pat' : ''
               }`}
-              aria-label={`Celula ${i + 1}`}
+              aria-label={tr('Celula {n}').replace('{n}', String(i + 1))}
             />
           );
         })}
@@ -2113,7 +2113,7 @@ const GoneMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         const missing = a[0];
         const rest = shuf(a.slice(1));
 
-        ctx.setProgress(((r + 1) / 8) * 100, `Runda ${r + 1} / 8`);
+        ctx.setProgress(((r + 1) / 8) * 100, tr('Runda {a} / {b}').replace('{a}', String(r + 1)).replace('{b}', '8'));
         setRNum(r + 1);
         setQuestion(null);
         setShown(shuf(a));
@@ -2535,7 +2535,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
             <div className="text-4xl mb-1">{game.e}</div>
             <h3 className="text-2xl font-extrabold text-[var(--h-253358)] mb-0.5">{tr('Pauză')}</h3>
             <p className="font-body text-sm text-[var(--h-5b6a91)] mb-4">
-              {tr(game.n)} · {LV[level].e} {LV[level].n} · Scor: <b className="text-[var(--h-253358)]">{score}</b>
+              {tr(game.n)} · {LV[level].e} {tr(LV[level].n)} · {tr('Scor:')} <b className="text-[var(--h-253358)]">{score}</b>
             </p>
             <div className="space-y-2.5">
               <button
