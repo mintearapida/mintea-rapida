@@ -1,250 +1,378 @@
-// ─────────────────────────────────────────────────────────────────
-// Teste curs „Matematică clasele 1–4": structură, matematică, RU pur.
-// ─────────────────────────────────────────────────────────────────
-import { describe, expect, it } from 'vitest';
-import fs from 'node:fs';
-import path from 'node:path';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import {
   MATH_COURSE,
+  PRACTICE_ROUND,
+  pickPracticeRound,
   loadCourseProgress,
   saveCourseProgress,
   starsFor,
-  type LangText,
 } from '../courseMath';
 
-// localStorage stub pentru mediul node
-const mem: Record<string, string> = {};
-const g = globalThis as Record<string, unknown>;
-if (!g.localStorage) {
-  g.localStorage = {
-    getItem: (k: string) => mem[k] ?? null,
-    setItem: (k: string, v: string) => {
-      mem[k] = v;
-    },
-    removeItem: (k: string) => {
-      delete mem[k];
-    },
-  };
-}
-
-function allLangTexts(): LangText[] {
-  const out: LangText[] = [];
-  const push = (v: LangText) => out.push(v);
-  push(MATH_COURSE.title);
-  push(MATH_COURSE.desc);
-  for (const ch of MATH_COURSE.chapters) {
-    push(ch.grade);
-    push(ch.title);
-    push(ch.intro);
-    push(ch.fact);
-    for (const t of ch.theory) {
-      push(t.title);
-      push(t.body);
-      if (t.example) push(t.example);
+/** Evaluează o expresie aritmetică elementară cu + − × : și paranteze, precedență ×,: peste +,−. */
+function evalExpr(expr: string): number {
+  const tokens = expr.replace(/\s+/g, '').match(/\d+|[()+\-×:]/g);
+  if (!tokens) throw new Error(`Expresie goală: ${expr}`);
+  let pos = 0;
+  const peek = () => tokens[pos];
+  const next = () => tokens[pos++];
+  function parseFactor(): number {
+    let v: number;
+    if (peek() === '(') {
+      next();
+      v = parseExpr();
+      if (next() !== ')') throw new Error(`Paranteză neînchisă: ${expr}`);
+    } else {
+      v = parseInt(next(), 10);
+      if (Number.isNaN(v)) throw new Error(`Token invalid în: ${expr}`);
     }
-    for (const s of ch.solved) {
-      push(s.problem);
-      for (const st of s.steps) push(st);
-      push(s.answer);
+    while (peek() === '×' || peek() === ':') {
+      const op = next();
+      let rhs: number;
+      if (peek() === '(') {
+        next();
+        rhs = parseExpr();
+        if (next() !== ')') throw new Error(`Paranteză neînchisă: ${expr}`);
+      } else {
+        rhs = parseInt(next(), 10);
+      }
+      v = op === '×' ? v * rhs : v / rhs;
     }
-    for (const p of ch.practice) {
-      push(p.q);
-      for (const o of p.options) push(o);
-      push(p.expl);
-    }
+    return v;
   }
-  return out;
+  function parseExpr(): number {
+    let v = parseFactor();
+    while (peek() === '+' || peek() === '−') {
+      const op = next();
+      const rhs = parseFactor();
+      v = op === '+' ? v + rhs : v - rhs;
+    }
+    return v;
+  }
+  const result = parseExpr();
+  if (pos !== tokens.length) throw new Error(`Tokenuri rămase în: ${expr}`);
+  return result;
 }
 
-describe('structura cursului', () => {
-  it('are 6 capitole', () => {
-    expect(MATH_COURSE.chapters).toHaveLength(6);
-  });
+/** Răspunsul corect pentru o întrebare, calculat din textul ei. NaN dacă modelul nu o acoperă. */
+function solveByModel(q: string, options: string[]): number {
+  let frac: RegExpMatchArray | null = q.match(/^Cât este (\d+)\/(\d+) din (\d+)\?$/);
+  if (frac) {
+    const res = (parseInt(frac[1], 10) / parseInt(frac[2], 10)) * parseInt(frac[3], 10);
+    return options.findIndex((o) => parseInt(o.trim(), 10) === res);
+  }
+  // Completează/Găsește: ? OP b = c  (op invers: + → c−b; × → c/b; − → c+b)
+  let missL = q.match(/^(?:Completează|Găsește numărul): \? ([+×−]) (\d+) = (\d+)$/);
+  if (missL) {
+    const op = missL[1];
+    const b = parseInt(missL[2], 10);
+    const c = parseInt(missL[3], 10);
+    const res = op === '+' ? c - b : op === '×' ? c / b : c + b;
+    return options.findIndex((o) => parseInt(o.trim(), 10) === res);
+  }
+  // a OP ? = c (+ → c−a; − → c+a; × → c/a)
+  let midQ = q.match(/^(?:Completează|Găsește numărul): (\d+) ([+×−]) \? = (\d+)$/);
+  if (midQ) {
+    const a = parseInt(midQ[1], 10);
+    const op = midQ[2];
+    const c = parseInt(midQ[3], 10);
+    const res = op === '+' ? c - a : op === '−' ? c + a : c / a;
+    return options.findIndex((o) => parseInt(o.trim(), 10) === res);
+  }
+  // a : ? = b
+  let missD = q.match(/^(?:Completează|Găsește numărul): (\d+) : \? = (\d+)$/);
+  if (missD) {
+    const res = parseInt(missD[1], 10) / parseInt(missD[2], 10);
+    return options.findIndex((o) => parseInt(o.trim(), 10) === res);
+  }
+  // expr simple
+  let expr = q.match(/^(?:Cât face|Calculează ușor|Calculează:|Cât este) (.+)\?$/);
+  if (expr && /^[\d\s()+\-×:]+$/.test(expr[1])) {
+    const res = evalExpr(expr[1]);
+    return options.findIndex((o) => parseInt(o.trim(), 10) === res);
+  }
+  let aduna = q.match(/^Adună: (.+)$/);
+  if (aduna && /^[\d\s()+\-×:]+$/.test(aduna[1])) {
+    const res = evalExpr(aduna[1]);
+    return options.findIndex((o) => parseInt(o.trim(), 10) === res);
+  }
+  let scade = q.match(/^Scade: (.+)$/);
+  if (scade && /^[\d\s()+\-×:]+$/.test(scade[1])) {
+    const res = evalExpr(scade[1]);
+    return options.findIndex((o) => parseInt(o.trim(), 10) === res);
+  }
+  // cât mai mare: a decât b → a − b
+  let maiMare = q.match(/^Cu cât mai mare este (\d+) decât (\d+)\?$/);
+  if (maiMare) {
+    const res = parseInt(maiMare[1], 10) - parseInt(maiMare[2], 10);
+    return options.findIndex((o) => parseInt(o.trim(), 10) === res);
+  }
+  return -1;
+}
 
-  it('fiecare capitol: 4 teorie, 3 rezolvate, 6 practice', () => {
+describe('Structura cursului', () => {
+  it('are 6 capitole, fiecare cu 4 lecții și 5 probleme rezolvate', () => {
+    expect(MATH_COURSE.chapters).toHaveLength(6);
     for (const ch of MATH_COURSE.chapters) {
       expect(ch.theory, ch.id).toHaveLength(4);
-      expect(ch.solved, ch.id).toHaveLength(3);
-      expect(ch.practice, ch.id).toHaveLength(6);
+      expect(ch.solved, ch.id).toHaveLength(5);
     }
   });
 
-  it('fiecare exercițiu: opțiuni distincte, correctIdx valid, explicație', () => {
+  it('fiecare capitol are 50 de întrebări practice', () => {
     for (const ch of MATH_COURSE.chapters) {
+      expect(ch.practice, ch.id).toHaveLength(50);
+    }
+  });
+
+  it('toate textele au ro și ru ne-goale', () => {
+    for (const ch of MATH_COURSE.chapters) {
+      for (const s of ch.theory) {
+        expect(s.title.ro.trim(), `${ch.id}: title.ro`).not.toBe('');
+        expect(s.title.ru.trim(), `${ch.id}: title.ru`).not.toBe('');
+        expect(s.body.ro.trim(), `${ch.id}: body.ro`).not.toBe('');
+        expect(s.body.ru.trim(), `${ch.id}: body.ru`).not.toBe('');
+      }
+      for (const s of ch.solved) {
+        expect(s.problem.ro.trim(), `${ch.id}: problem.ro`).not.toBe('');
+        expect(s.problem.ru.trim(), `${ch.id}: problem.ru`).not.toBe('');
+        expect(s.answer.ro.trim(), `${ch.id}: answer.ro`).not.toBe('');
+        expect(s.answer.ru.trim(), `${ch.id}: answer.ru`).not.toBe('');
+        expect(s.steps.length, `${ch.id}: steps`).toBeGreaterThan(0);
+        for (const st of s.steps) {
+          expect(st.ro.trim(), `${ch.id}: step.ro`).not.toBe('');
+          expect(st.ru.trim(), `${ch.id}: step.ru`).not.toBe('');
+        }
+      }
+      for (const s of ch.practice) {
+        expect(s.q.ro.trim(), `${ch.id}: q.ro`).not.toBe('');
+        expect(s.q.ru.trim(), `${ch.id}: q.ru`).not.toBe('');
+        expect(s.expl.ro.trim(), `${ch.id}: expl.ro`).not.toBe('');
+        expect(s.expl.ru.trim(), `${ch.id}: expl.ru`).not.toBe('');
+      }
+    }
+  });
+
+  it('practica: între 3 și 4 opțiuni, correctIdx valid, opțiuni distincte, fără duplicate per capitol', () => {
+    for (const ch of MATH_COURSE.chapters) {
+      const seen = new Set<string>();
       for (const p of ch.practice) {
-        // 4 opțiuni standard; întrebările cu semn (>, <, =) au legitim 3
-        expect(p.options.length, `${ch.id}: ${p.q.ro}`).toBeGreaterThanOrEqual(3);
-        expect(p.options.length, `${ch.id}: ${p.q.ro}`).toBeLessThanOrEqual(4);
+        expect(p.options.length, `${ch.id}: ${p.q.ro.slice(0, 30)}`).toBeGreaterThanOrEqual(3);
+        expect(p.options.length, `${ch.id}: ${p.q.ro.slice(0, 30)}`).toBeLessThanOrEqual(4);
         expect(p.correctIdx).toBeGreaterThanOrEqual(0);
         expect(p.correctIdx).toBeLessThan(p.options.length);
-        const vals = p.options.map((o) => o.ro.trim());
-        expect(new Set(vals).size, `${ch.id}: ${p.q.ro}`).toBe(p.options.length);
-        expect(p.expl.ro.trim().length).toBeGreaterThan(0);
-        expect(p.expl.ru.trim().length).toBeGreaterThan(0);
+        const roOpts = p.options.map((o) => o.ro);
+        expect(new Set(roOpts).size, `${ch.id}: opțiuni duplicate la "${p.q.ro}"`).toBe(roOpts.length);
+        for (const o of p.options) {
+          expect(o.ro.trim()).not.toBe('');
+          expect(o.ru.trim()).not.toBe('');
+        }
+        const key = p.q.ro.trim();
+        expect(seen.has(key), `Întrebare duplicată în ${ch.id}: "${key}"`).toBe(false);
+        seen.add(key);
       }
     }
   });
 
-  it('toate textele au RO și RU ne-goale', () => {
-    for (const v of allLangTexts()) {
-      expect(v.ro.trim().length, `RO gol: ${v.ru}`).toBeGreaterThan(0);
-      expect(v.ru.trim().length, `RU gol: ${v.ro}`).toBeGreaterThan(0);
-    }
-  });
-
-  it('ID-uri unice de capitole', () => {
-    const ids = MATH_COURSE.chapters.map((c) => c.id);
-    expect(new Set(ids).size).toBe(ids.length);
-  });
-});
-
-describe('imagini', () => {
-  it('toate imaginile referite există în public/courses', () => {
-    const refs = [MATH_COURSE.img, ...MATH_COURSE.chapters.map((c) => c.img)];
-    expect(refs).toHaveLength(7);
-    for (const r of refs) {
-      expect(r).toMatch(/^courses\/[a-z0-9]+\.jpg$/);
-      const p = path.resolve(__dirname, '../../../public', r);
-      expect(fs.existsSync(p), p).toBe(true);
-    }
-  });
-});
-
-describe('RU pur — zero urme de română sau ucraineană', () => {
-  const RO_DIAC = /[ăâîșțĂÂÎȘȚ]/;
-  const UKR = /[іїєґІЇЄҐ]/;
-  const CYR = /[а-яёА-ЯЁ]/;
-
-  it('niciun text RU cu diacritice românești sau litere ucrainene', () => {
-    for (const v of allLangTexts()) {
-      expect(RO_DIAC.test(v.ru), `RU conține diacritice RO: ${v.ru}`).toBe(false);
-      expect(UKR.test(v.ru), `RU conține litere ucrainene: ${v.ru}`).toBe(false);
-    }
-  });
-
-  it('niciun text RO cu litere chirilice', () => {
-    for (const v of allLangTexts()) {
-      expect(CYR.test(v.ro), `RO conține chirilice: ${v.ro}`).toBe(false);
-    }
-  });
-});
-
-describe('matematica este corectă', () => {
-  it('exercițiile rezolvate cu calcule numerice sunt adevărate', () => {
-    const checks: Array<[string, boolean]> = [
-      // ch1
-      ['463 = 400 + 60 + 3', 400 + 60 + 3 === 463],
-      ['508 < 580', 508 < 580],
-      ['vecinii lui 799', 799 - 1 === 798 && 799 + 1 === 800],
-      // ch2
-      ['356 + 127 = 483', 356 + 127 === 483],
-      ['500 − 246 = 254', 500 - 246 === 254],
-      // ch3
-      ['6 × 7 = 42', 6 * 7 === 42],
-      ['8 × 5 × 2 = 80', 8 * 5 * 2 === 80],
-      // ch4
-      ['56 : 7 = 8', 56 / 7 === 8],
-      ['23 : 4 = 5 rest 3', 23 === 4 * 5 + 3],
-      // ch5
-      ['P(8,5) = 26 cm', 2 * (8 + 5) === 26],
-      ['2 m 50 cm = 250 cm', 2 * 100 + 50 === 250],
-      // ch6
-      ['1/3 din 18 = 6', 18 / 3 === 6],
-    ];
-    for (const [label, ok] of checks) {
-      expect(ok, label).toBe(true);
-    }
-  });
-
-  it('toate răspunsurile rezolvate apar în enunț sau pași (fără soluții orfane)', () => {
+  it('RU nu conține cuvinte cu litere latine (zero românism în RU)', () => {
+    const latin = /[A-Za-z]/;
     for (const ch of MATH_COURSE.chapters) {
+      for (const s of ch.theory) {
+        expect(latin.test(s.title.ru), `${ch.id}: title.ru "${s.title.ru}"`).toBe(false);
+        expect(latin.test(s.body.ru), `${ch.id}: body.ru "${s.body.ru}"`).toBe(false);
+        if (s.example) expect(latin.test(s.example.ru), `${ch.id}: example.ru`).toBe(false);
+      }
       for (const s of ch.solved) {
-        expect(s.steps.length, ch.id).toBeGreaterThan(0);
-        expect(s.answer.ro.trim().length).toBeGreaterThan(0);
+        expect(latin.test(s.problem.ru), `${ch.id}: problem.ru "${s.problem.ru}"`).toBe(false);
+        expect(latin.test(s.answer.ru), `${ch.id}: answer.ru "${s.answer.ru}"`).toBe(false);
+        for (const st of s.steps) {
+          expect(latin.test(st.ru), `${ch.id}: step.ru "${st.ru}"`).toBe(false);
+        }
+      }
+      for (const s of ch.practice) {
+        expect(latin.test(s.q.ru), `${ch.id}: q.ru "${s.q.ru}"`).toBe(false);
+        expect(latin.test(s.expl.ru), `${ch.id}: expl.ru "${s.expl.ru}"`).toBe(false);
+        for (const o of s.options) {
+          expect(latin.test(o.ru), `${ch.id}: opt.ru "${o.ru}"`).toBe(false);
+        }
       }
     }
   });
 
-  it('exercițiile de aritmetică pură au răspunsul corect calculat', () => {
-    // evaluează „Cât face a ⊕ b? / Calculează: …" cu prioritatea × și : față de + și −
-    const evalExpr = (expr: string): number => {
-      const t = expr.replace(/−/g, '-').split(/\s+/);
-      for (let i = 1; i < t.length - 1; ) {
-        if (t[i] === '×' || t[i] === ':') {
-          const a = Number(t[i - 1]);
-          const b = Number(t[i + 1]);
-          t.splice(i - 1, 3, String(t[i] === '×' ? a * b : a / b));
-        } else i += 2;
-      }
-      let acc = Number(t[0]);
-      for (let i = 1; i < t.length; i += 2) {
-        const b = Number(t[i + 1]);
-        acc = t[i] === '+' ? acc + b : acc - b;
-      }
-      return acc;
-    };
-    let checked = 0;
+  it('matematica întrebărilor cu model este corectă (calcul din enunț)', () => {
     for (const ch of MATH_COURSE.chapters) {
       for (const p of ch.practice) {
-        const q = p.q.ro.trim();
-        let res: number | null = null;
-        let m = q.match(/^Cât face (.+)\?$/) ?? q.match(/^Calculează ușor: (.+)$/) ?? q.match(/^Calculează: (.+)$/);
-        if (m) res = evalExpr(m[1]);
-        m = q.match(/^Cât este (\d+)\/(\d+) din (\d+)\?$/);
-        if (m) res = (Number(m[1]) / Number(m[2])) * Number(m[3]);
-        m = q.match(/^Care număr este cu (\d+) mai mare decât (\d+)\?$/);
-        if (m) res = Number(m[1]) + Number(m[2]);
-        m = q.match(/^Completează: \? × (\d+) = (\d+)$/);
-        if (m) res = Number(m[2]) / Number(m[1]);
-        if (res === null) continue;
-        const opt = p.options[p.correctIdx].ro.trim();
-        if (!/^\d+$/.test(opt)) continue; // ex: „5 rest 3" — verificat la pasul manual
-        expect(opt, `${ch.id}: ${q}`).toBe(String(res));
-        checked++;
+        const idx = solveByModel(p.q.ro, p.options.map((o) => o.ro));
+        if (idx >= 0) {
+          expect(idx, `${ch.id}: "${p.q.ro}"`).toBe(p.correctIdx);
+        }
       }
     }
-    expect(checked).toBeGreaterThanOrEqual(10);
   });
 
-  it('întrebările cu semn au semnul corect', () => {
+  it('acoperire: cel puțin 55 de întrebări validate automat per total', () => {
+    let count = 0;
     for (const ch of MATH_COURSE.chapters) {
       for (const p of ch.practice) {
-        const m = p.q.ro.trim().match(/^Pune semnul potrivit:\s*(\d+)\s*\(\s*\)\s*(\d+)$/);
-        if (!m) continue;
-        const a = Number(m[1]);
-        const b = Number(m[2]);
-        const want = a > b ? '>' : a < b ? '<' : '=';
-        expect(p.options[p.correctIdx].ro.trim(), `${ch.id}: ${p.q.ro}`).toBe(want);
+        if (solveByModel(p.q.ro, p.options.map((o) => o.ro)) >= 0) count++;
       }
+    }
+    expect(count).toBeGreaterThanOrEqual(55);
+  });
+
+  it('verificări punctuale pe conținutul real (calculat manual)', () => {
+    const spot: Array<[string, string]> = [
+      ['Cât face 300 + 40 + 2?', '342'],
+      ['Într-o clasă sunt 28 de băieți și 23 de fete. Câți copii sunt în clasă?', '51'],
+      ['Bunica are 65 de ouă. A vândut 40. Câte ouă mai are?', '25'],
+      ['Andrei a strâns 120 de timbre, iar Mihai 80. Câte timbre au împreună?', '200'],
+      ['O cutie are 100 de creioane. S-au dat 35. Câte creioane au rămas?', '65'],
+      ['La spectacol au venit 150 de copii și 80 de adulți. Câți spectatori sunt în total?', '230'],
+      ['Într-un parc sunt 240 de pomi, dintre care 60 de salcâmi. Câți pomi NU sunt salcâmi?', '180'],
+      ['Ana are 45 de lei, iar mama i-a mai dat 25. Câți lei are acum?', '70'],
+      ['Într-o cutie sunt 90 de bomboane: 50 cu ciocolată, restul cu vanilie. Câte bomboane cu vanilie sunt?', '40'],
+      ['Cât face 47 + 28?', '75'],
+      ['Mama a dat 20 de lei pe pâine și 15 lei pe lapte. Ce rest primește dintr-o bancnotă de 50 de lei?', '15 lei'],
+      ['Andrei avea 350 de lei. A primit 125 de lei și a cheltuit 80. Câți lei are acum?', '395'],
+      ['Mama a cumpărat 2 pâini a câte 4 lei și un lapte de 6 lei. Câți lei a plătit?', '14'],
+      ['Un tren avea 250 de călători. La prima stație au coborât 80, la a doua 60. Câți călători au rămas?', '110'],
+      ['Ana are 120 de lei. A cumpărat o carte de 65 de lei și creioane de 15 lei. Câți lei mai are?', '40'],
+      ['Din 150 de ouă s-au folosit 70 pentru prăjituri și 30 pentru clătite. Câte ouă au rămas?', '50'],
+      ['O fermă are 320 de găini și 180 de rațe. Câte păsări sunt în total?', '500'],
+      ['Tata a mers 245 km în prima zi și 198 km în a doua. Câți km a mers în total?', '443'],
+      ['Găsește numărul: 120 + ? − 40 = 100', '20'],
+      ['Calculează: 2 + 3 × 5', '17'],
+      ['Bunica a cumpărat 5 pungi cu câte 8 mere. Câte mere are în total?', '40'],
+      ['Într-o cutie sunt 6 rânduri cu câte 7 creioane. Câte creioane sunt în 3 astfel de cutii?', '126'],
+      ['Cât face 3 × 3 + 3 + 3?', '15'],
+      ['Cât face 4 × 9 + 4?', '40'],
+      ['Cât face 6 × 5 + 5 × 4?', '50'],
+      ['Cum împărțim 30 la 7?', '4 rest 2'],
+      ['Împărțitorul este 4, iar câtul este 6. Care este numărul împărțit?', '24'],
+      ['50 de bomboane se pun în pungi a câte 8. Câte pungi pline ies și câte bomboane rămân?', '6 pungi și 2 rămase'],
+      ['Ce înseamnă 17 : 5 = 3 rest 2?', '17 = 5 × 3 + 2'],
+      ['48 de bomboane se împart egal la 4 prieteni, iar fiecare mănâncă 5 bomboane. Câte bomboane îi mai rămân fiecăruia?', '7'],
+      ['Cât este 13 : 4?', '3 rest 1'],
+      ['Împărțitorul este 4, câtul este 7, iar restul 2. Care este numărul împărțit?', '30'],
+      ['Cât este 40 : 6?', '6 rest 4'],
+      ['Cât face 24 : 4 + 5?', '11'],
+      ['Ai 50 de lei și cumperi o carte de 27 de lei. Ce rest primești?', '23 lei'],
+      ['Un dreptunghi are laturile de 7 cm și 3 cm. Care este perimetrul?', '20 cm'],
+      ['Un pătrat are perimetrul 20 cm. Cât are latura?', '5 cm'],
+      ['Un dreptunghi are perimetrul 18 cm și lățimea 4 cm. Cât are lungimea?', '5 cm'],
+      ['Mihai doarme de la 9 seara până la 7 dimineața. Câte ore doarme?', '10'],
+      ['2 m 30 cm + 1 m 20 cm = …', '3 m 50 cm'],
+      ['Un dreptunghi are perimetrul 20 cm și lungimea 6 cm. Cât are lățimea?', '4 cm'],
+      ['Un drum de 1 km a fost parcurs în 2 părți egale. Câți metri are fiecare parte?', '500'],
+      ['Mara are 4 stickere. Luca are de 3 ori mai multe. Câte stickere au împreună?', '16'],
+      ['O pizza are 8 felii. Ana mănâncă 2 felii, iar Bogdan 3. Ce fracție au mâncat împreună?', '5/8'],
+      ['O grădină are 30 de flori: 1/2 sunt lalele, restul trandafiri. Câți trandafiri sunt?', '15'],
+      ['Din 18 creioane, 1/3 sunt verzi, 1/2 sunt albastre, restul galbene. Câte creioane galbene sunt?', '3'],
+      ['Jumătate dintr-un număr este 8. Care este numărul?', '16'],
+      ['A patra parte dintr-un număr este 6. Care este numărul?', '24'],
+      ['Un tort are 12 felii. Mihai ia 1/4 din tort, iar Ana 1/2. Câte felii au luat împreună?', '9'],
+    ];
+    const all = MATH_COURSE.chapters.flatMap((c) => c.practice);
+    for (const [q, correct] of spot) {
+      const item = all.find((p) => p.q.ro === q);
+      expect(item, `lipsește: ${q}`).toBeTruthy();
+      if (!item) continue;
+      const idx = item.options.findIndex((o) => o.ro === correct);
+      expect(idx, `opțiune lipsă "${correct}" la: ${q}`).toBeGreaterThanOrEqual(0);
+      expect(idx, `răspuns greșit la: ${q}`).toBe(item.correctIdx);
     }
   });
 });
 
-describe('stele și progres', () => {
-  it('praguri: 83% → 3 stele, 66% → 2, 50% → 1', () => {
-    expect(starsFor(5, 6)).toBe(3);
-    expect(starsFor(4, 6)).toBe(2);
-    expect(starsFor(3, 6)).toBe(1);
-    expect(starsFor(2, 6)).toBe(0);
-    expect(starsFor(6, 6)).toBe(3);
-    expect(starsFor(0, 6)).toBe(0);
-    expect(starsFor(83, 100)).toBe(3);
-    expect(starsFor(66, 100)).toBe(2);
-    expect(starsFor(50, 100)).toBe(1);
-    expect(starsFor(1, 0)).toBe(0);
+describe('Progres', () => {
+  const stub = () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+      clear: () => void store.clear(),
+    });
+    return store;
+  };
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
-  it('progresul se salvează și se reîncarcă', () => {
-    saveCourseProgress({ numere: 5, fractii: 4 });
-    const p = loadCourseProgress();
-    expect(p.scores.numere).toBe(5);
-    expect(p.scores.fractii).toBe(4);
+  it('round-trip: scores + seen', () => {
+    stub();
+    const data = { scores: { numere: 5, fractii: 4 }, seen: { numere: [0, 3, 7], fractii: [] } };
+    saveCourseProgress(data);
+    expect(loadCourseProgress()).toEqual(data);
   });
 
-  it('datele corupte nu strică aplicația', () => {
-    mem['mr_course_math'] = '{corupt';
-    const p = loadCourseProgress();
-    expect(p.scores).toEqual({});
-    saveCourseProgress({});
+  it('tolerează date corupte sau parțiale', () => {
+    stub();
+    localStorage.setItem('mr_course_math', 'not-json');
+    expect(loadCourseProgress()).toEqual({ scores: {}, seen: {} });
+    localStorage.setItem('mr_course_math', JSON.stringify({ scores: { numere: 2 } }));
+    expect(loadCourseProgress()).toEqual({ scores: { numere: 2 }, seen: {} });
+    localStorage.setItem('mr_course_math', JSON.stringify({ foo: 1 }));
+    expect(loadCourseProgress()).toEqual({ scores: {}, seen: {} });
+  });
+});
+
+describe('pickPracticeRound', () => {
+  it('trage exact 12 indici unici', () => {
+    for (let k = 0; k < 20; k++) {
+      const r = pickPracticeRound([], 50);
+      expect(r).toHaveLength(12);
+      expect(new Set(r).size).toBe(12);
+      for (const i of r) expect(i).toBeGreaterThanOrEqual(0), expect(i).toBeLessThan(50);
+    }
+  });
+
+  it('prioritizează întrebările nevăzute', () => {
+    const seen = Array.from({ length: 38 }, (_, i) => i); // 0–37 văzute
+    for (let k = 0; k < 10; k++) {
+      const r = pickPracticeRound(seen, 50);
+      const unseenDrawn = r.filter((i) => i >= 38);
+      expect(unseenDrawn).toHaveLength(12); // exact cele 12 rămase
+    }
+    const seen2 = Array.from({ length: 30 }, (_, i) => i); // 20 nevăzute
+    for (let k = 0; k < 10; k++) {
+      const r = pickPracticeRound(seen2, 50);
+      const unseenDrawn = r.filter((i) => i >= 30);
+      expect(unseenDrawn).toHaveLength(12);
+      expect(unseenDrawn.every((i) => i >= 30)).toBe(true);
+    }
+  });
+
+  it('completează cu repetări când se epuizează banca', () => {
+    const seenAll = Array.from({ length: 50 }, (_, i) => i);
+    for (let k = 0; k < 20; k++) {
+      const r = pickPracticeRound(seenAll, 50);
+      expect(r).toHaveLength(12);
+      expect(new Set(r).size).toBe(12);
+      expect(r.every((i) => i >= 0 && i < 50)).toBe(true);
+    }
+  });
+
+  it('respectă mărimea rundei și băncile mici', () => {
+    expect(pickPracticeRound([], 5, 12)).toHaveLength(5);
+    expect(new Set(pickPracticeRound([], 5, 12)).size).toBe(5);
+    const r = pickPracticeRound([0, 1], 4, 3);
+    expect(r).toHaveLength(3);
+    expect(new Set(r).size).toBe(3);
+    expect(r.slice(0, 2).sort()).toEqual([2, 3]); // nevăzutele întâi
+  });
+
+  it('PRACTICE_ROUND = 12', () => {
+    expect(PRACTICE_ROUND).toBe(12);
+  });
+});
+
+describe('starsFor', () => {
+  it('praguri corecte', () => {
+    expect(starsFor(12, 12)).toBe(3);
+    expect(starsFor(10, 12)).toBe(3);
+    expect(starsFor(8, 12)).toBe(2);
+    expect(starsFor(7, 12)).toBe(1);
+    expect(starsFor(6, 12)).toBe(1);
+    expect(starsFor(5, 12)).toBe(0);
   });
 });

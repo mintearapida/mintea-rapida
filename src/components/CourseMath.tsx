@@ -18,7 +18,9 @@ import { tr, useLang } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import {
   MATH_COURSE,
+  PRACTICE_ROUND,
   loadCourseProgress,
+  pickPracticeRound,
   saveCourseProgress,
   starsFor,
   type LangText,
@@ -44,12 +46,14 @@ export function CourseMath({ onHome }: CourseMathProps) {
   const [prIdx, setPrIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
+  const [round, setRound] = useState<number[]>([]);
   const [progress, setProgress] = useState(() => loadCourseProgress());
 
   const course = MATH_COURSE;
   const ch = course.chapters[chIdx];
   const practice = ch.practice;
-  const total = practice.length;
+  const total = Math.min(PRACTICE_ROUND, practice.length);
+  const cur = practice[round[prIdx]] ?? practice[0];
 
   const openChapter = (i: number) => {
     sfx.tap();
@@ -71,9 +75,15 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
   const goPractice = () => {
     sfx.tap();
+    const r = pickPracticeRound(progress.seen[ch.id], practice.length);
+    setRound(r);
     setPrIdx(0);
     setPicked(null);
     setScore(0);
+    // marchează întrebările trase ca „văzute" — runda următoare aduce altele
+    const seen = { ...progress.seen, [ch.id]: [...(progress.seen[ch.id] ?? []), ...r] };
+    saveCourseProgress({ scores: progress.scores, seen });
+    setProgress({ scores: progress.scores, seen });
     setScreen('practice');
   };
 
@@ -92,7 +102,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
   const pickOption = (i: number) => {
     if (picked !== null) return;
     setPicked(i);
-    if (i === practice[prIdx].correctIdx) {
+    if (i === cur.correctIdx) {
       sfx.ok();
       setScore(score + 1);
     } else {
@@ -106,8 +116,8 @@ export function CourseMath({ onHome }: CourseMathProps) {
     else if (stars >= 1) sfx.finish();
     const scores = { ...progress.scores };
     scores[ch.id] = Math.max(scores[ch.id] ?? 0, score);
-    saveCourseProgress(scores);
-    setProgress({ scores });
+    saveCourseProgress({ scores, seen: progress.seen });
+    setProgress({ scores, seen: progress.seen });
     setScreen('done');
   };
 
@@ -290,7 +300,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
               <span className="flex-1 text-left">
                 <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">{tr('Încearcă tu!')}</span>
                 <span className="block text-xs font-body text-[var(--h-4a5a82)]">
-                  {ch.practice.length} × 🎯 {tr('pentru stele')}
+                  🎯 {ch.practice.length} {tr('întrebări')} · {total} {tr('per rundă')}
                 </span>
               </span>
               <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
@@ -477,12 +487,12 @@ export function CourseMath({ onHome }: CourseMathProps) {
               🎯 {tr('Întrebarea')} {prIdx + 1}/{total}
             </div>
             <p className="font-extrabold text-[17px] text-[var(--h-253358)] leading-snug m-0">
-              {pick(practice[prIdx].q)}
+              {pick(cur.q)}
             </p>
 
             <div className="grid grid-cols-2 gap-2.5 mt-4">
-              {practice[prIdx].options.map((o, i) => {
-                const isCorrect = i === practice[prIdx].correctIdx;
+              {cur.options.map((o, i) => {
+                const isCorrect = i === cur.correctIdx;
                 const isPicked = i === picked;
                 let cls = 'border-[var(--h-bfe2f5)] bg-card/60';
                 if (picked !== null) {
@@ -508,16 +518,16 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
             {picked !== null && (
               <div className="mt-4">
-                {picked === practice[prIdx].correctIdx ? (
+                {picked === cur.correctIdx ? (
                   <div className="font-extrabold text-[var(--h-253358)] text-[15px]">✅ {tr('Corect!')}</div>
                 ) : (
                   <div className="font-extrabold text-[var(--h-253358)] text-[15px]">
-                    ❌ {tr('Răspunsul corect este:')} {pick(practice[prIdx].options[practice[prIdx].correctIdx])}
+                    ❌ {tr('Răspunsul corect este:')} {pick(cur.options[cur.correctIdx])}
                   </div>
                 )}
                 <div className="mt-2 rounded-2xl border-2 border-dashed border-[var(--h-8ec5e8)] p-3.5 bg-[var(--h-bfe2f5)]/30 font-body text-sm text-[var(--h-253358)] leading-relaxed">
                   <Lightbulb className="w-4 h-4 inline-block mr-1 -mt-0.5 text-[var(--h-ffc882)]" />
-                  {pick(practice[prIdx].expl)}
+                  {pick(cur.expl)}
                 </div>
               </div>
             )}
