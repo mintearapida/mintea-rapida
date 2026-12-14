@@ -1,0 +1,607 @@
+// ─────────────────────────────────────────────────────────────────
+// Curs: Matematică pentru clasele 1–4.
+// Flux: capitole → teorie → exerciții rezolvate → încearcă tu! → stele.
+// Conținutul (RO+RU) vine din courseMath.ts; UI-ul are tr() + dicționar.
+// ─────────────────────────────────────────────────────────────────
+import { useCallback, useState } from 'react';
+import {
+  ArrowLeft,
+  BookOpen,
+  ChevronRight,
+  Lightbulb,
+  PencilLine,
+  RotateCcw,
+  Star,
+  Target,
+} from 'lucide-react';
+import { tr, useLang } from '../lib/i18n';
+import { sfx } from '../lib/sound';
+import {
+  MATH_COURSE,
+  loadCourseProgress,
+  saveCourseProgress,
+  starsFor,
+  type LangText,
+} from '../lib/courseMath';
+
+interface CourseMathProps {
+  onHome?: () => void;
+}
+
+type Screen = 'home' | 'chapter' | 'theory' | 'solved' | 'practice' | 'done';
+
+const BTN =
+  'toy-btn bg-card/95 rounded-2xl border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] font-extrabold text-[var(--h-253358)]';
+
+export function CourseMath({ onHome }: CourseMathProps) {
+  const lang = useLang();
+  const pick = useCallback((v: LangText): string => (lang === 'ru' ? v.ru : v.ro), [lang]);
+
+  const [screen, setScreen] = useState<Screen>('home');
+  const [chIdx, setChIdx] = useState(0);
+  const [thIdx, setThIdx] = useState(0);
+  const [svIdx, setSvIdx] = useState(0);
+  const [prIdx, setPrIdx] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const [progress, setProgress] = useState(() => loadCourseProgress());
+
+  const course = MATH_COURSE;
+  const ch = course.chapters[chIdx];
+  const practice = ch.practice;
+  const total = practice.length;
+
+  const openChapter = (i: number) => {
+    sfx.tap();
+    setChIdx(i);
+    setScreen('chapter');
+  };
+
+  const goTheory = () => {
+    sfx.tap();
+    setThIdx(0);
+    setScreen('theory');
+  };
+
+  const goSolved = () => {
+    sfx.tap();
+    setSvIdx(0);
+    setScreen('solved');
+  };
+
+  const goPractice = () => {
+    sfx.tap();
+    setPrIdx(0);
+    setPicked(null);
+    setScore(0);
+    setScreen('practice');
+  };
+
+  const nextTheory = () => {
+    sfx.tap();
+    if (thIdx < ch.theory.length - 1) setThIdx(thIdx + 1);
+    else goSolved();
+  };
+
+  const nextSolved = () => {
+    sfx.tap();
+    if (svIdx < ch.solved.length - 1) setSvIdx(svIdx + 1);
+    else goPractice();
+  };
+
+  const pickOption = (i: number) => {
+    if (picked !== null) return;
+    setPicked(i);
+    if (i === practice[prIdx].correctIdx) {
+      sfx.ok();
+      setScore(score + 1);
+    } else {
+      sfx.bad();
+    }
+  };
+
+  const finishPractice = () => {
+    const stars = starsFor(score, total);
+    if (stars >= 3) sfx.record();
+    else if (stars >= 1) sfx.finish();
+    const scores = { ...progress.scores };
+    scores[ch.id] = Math.max(scores[ch.id] ?? 0, score);
+    saveCourseProgress(scores);
+    setProgress({ scores });
+    setScreen('done');
+  };
+
+  const nextPractice = () => {
+    sfx.tap();
+    if (prIdx < total - 1) {
+      setPrIdx(prIdx + 1);
+      setPicked(null);
+    } else {
+      finishPractice();
+    }
+  };
+
+  const backToChapter = () => {
+    sfx.tap();
+    setScreen('chapter');
+  };
+
+  const backToHome = () => {
+    sfx.tap();
+    setScreen('home');
+  };
+
+  const best = progress.scores[ch.id];
+  const doneStars = starsFor(score, total);
+
+  return (
+    <div className="anim-fade-up">
+      {/* ==================== HOME: copertă + capitole ==================== */}
+      {screen === 'home' && (
+        <>
+          <div
+            className="bg-card/95 rounded-3xl overflow-hidden border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]"
+          >
+            <img src={course.img} alt="" className="w-full h-44 sm:h-52 object-cover" />
+            <div className="p-6 pt-5 text-center">
+              <h2 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">
+                {course.icon} {pick(course.title)}
+              </h2>
+              <p className="font-body text-sm text-[var(--h-4a5a82)] leading-relaxed mt-2.5 mb-0">
+                {pick(course.desc)}
+              </p>
+            </div>
+          </div>
+
+          <h3 className="text-lg font-extrabold text-[var(--h-253358)] mt-6 mb-3">
+            {tr('Toate capitolele')}
+          </h3>
+
+          <div className="grid grid-cols-1 gap-3">
+            {course.chapters.map((c, i) => {
+              const st = starsFor(progress.scores[c.id] ?? 0, total);
+              const hasScore = progress.scores[c.id] !== undefined;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => openChapter(i)}
+                  className="text-left rounded-3xl p-4 flex items-center gap-3.5 border-2 transition-transform active:scale-[0.98]"
+                  style={{
+                    background: c.color,
+                    borderColor: c.lip,
+                    boxShadow: `0 5px 0 ${c.lip}`,
+                  }}
+                >
+                  <span className="text-4xl leading-none shrink-0">{c.icon}</span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">
+                      {pick(c.title)}
+                    </span>
+                    <span className="inline-block mt-1 text-[11px] font-extrabold bg-card/70 text-[var(--h-4a5a82)] px-2.5 py-0.5 rounded-full">
+                      🎒 {pick(c.grade)}
+                    </span>
+                    {hasScore && (
+                      <span className="ml-1.5 inline-flex items-center gap-0.5 text-[11px] font-extrabold text-[var(--h-253358)]">
+                        {Array.from({ length: 3 }, (_, k) => (
+                          <Star
+                            key={k}
+                            className={`w-3.5 h-3.5 ${k < st ? 'fill-[var(--h-ffe470)] text-[var(--h-ffc882)]' : 'text-[var(--h-4a5a82)]/40'}`}
+                          />
+                        ))}
+                      </span>
+                    )}
+                  </span>
+                  <ChevronRight className="w-5 h-5 shrink-0 text-[var(--h-4a5a82)]" />
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
+
+      {/* ==================== CHAPTER: meniul capitolului ==================== */}
+      {screen === 'chapter' && (
+        <>
+          <div className="flex items-center gap-2 mb-4">
+            <button type="button" className="toy-btn toy-icon-btn" onClick={backToHome} aria-label={tr('Înapoi')}>
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+            <span className="font-extrabold text-[var(--h-253358)]">{tr('Toate capitolele')}</span>
+          </div>
+
+          <div
+            className="rounded-3xl overflow-hidden border-2"
+            style={{ borderColor: ch.lip, boxShadow: `0 5px 0 ${ch.lip}` }}
+          >
+            <img src={ch.img} alt="" className="w-full h-36 object-cover" />
+            <div className="p-5" style={{ background: ch.color }}>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-3xl">{ch.icon}</span>
+                <h2 className="text-xl font-extrabold text-[var(--h-253358)] m-0">{pick(ch.title)}</h2>
+                <span className="text-[11px] font-extrabold bg-card/70 text-[var(--h-4a5a82)] px-2.5 py-0.5 rounded-full">
+                  🎒 {pick(ch.grade)}
+                </span>
+              </div>
+              <p className="font-body text-sm text-[var(--h-253358)] leading-relaxed mt-2 mb-0">
+                {pick(ch.intro)}
+              </p>
+              {best !== undefined && (
+                <p className="text-xs font-extrabold text-[var(--h-253358)] mt-2.5 mb-0 flex items-center gap-1">
+                  {tr('Cel mai bun scor:')} {best}/{total}
+                  <span className="inline-flex items-center gap-0.5 ml-1">
+                    {Array.from({ length: 3 }, (_, k) => (
+                      <Star
+                        key={k}
+                        className={`w-3.5 h-3.5 ${k < starsFor(best, total) ? 'fill-[var(--h-ffe470)] text-[var(--h-ffc882)]' : 'text-[var(--h-4a5a82)]/40'}`}
+                      />
+                    ))}
+                  </span>
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 mt-4">
+            <button
+              type="button"
+              onClick={goTheory}
+              className="bg-card/95 rounded-3xl p-4 flex items-center gap-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform active:scale-[0.98]"
+            >
+              <span className="w-11 h-11 rounded-2xl bg-[var(--h-a3d2f7)] flex items-center justify-center shrink-0">
+                <BookOpen className="w-6 h-6 text-[var(--h-253358)]" />
+              </span>
+              <span className="flex-1 text-left">
+                <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">{tr('Teorie')}</span>
+                <span className="block text-xs font-body text-[var(--h-4a5a82)]">
+                  {ch.theory.length} × 📖 {tr('lecții scurte')}
+                </span>
+              </span>
+              <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={goSolved}
+              className="bg-card/95 rounded-3xl p-4 flex items-center gap-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform active:scale-[0.98]"
+            >
+              <span className="w-11 h-11 rounded-2xl bg-[var(--h-83eba6)] flex items-center justify-center shrink-0">
+                <PencilLine className="w-6 h-6 text-[var(--h-253358)]" />
+              </span>
+              <span className="flex-1 text-left">
+                <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">
+                  {tr('Exerciții rezolvate')}
+                </span>
+                <span className="block text-xs font-body text-[var(--h-4a5a82)]">
+                  {ch.solved.length} × ✏️ {tr('cu pași explicați')}
+                </span>
+              </span>
+              <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={goPractice}
+              className="bg-card/95 rounded-3xl p-4 flex items-center gap-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform active:scale-[0.98]"
+            >
+              <span className="w-11 h-11 rounded-2xl bg-[var(--h-ffe470)] flex items-center justify-center shrink-0">
+                <Target className="w-6 h-6 text-[var(--h-253358)]" />
+              </span>
+              <span className="flex-1 text-left">
+                <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">{tr('Încearcă tu!')}</span>
+                <span className="block text-xs font-body text-[var(--h-4a5a82)]">
+                  {ch.practice.length} × 🎯 {tr('pentru stele')}
+                </span>
+              </span>
+              <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
+            </button>
+          </div>
+        </>
+      )}
+
+      {/* ==================== THEORY ==================== */}
+      {screen === 'theory' && (
+        <>
+          <div className="flex items-center gap-2 mb-3">
+            <button type="button" className="toy-btn toy-icon-btn" onClick={backToChapter} aria-label={tr('Înapoi')}>
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+            <span className="font-extrabold text-[var(--h-253358)] flex-1">
+              {ch.icon} {pick(ch.title)} · {tr('Teorie')}
+            </span>
+            <span className="text-xs font-extrabold text-[var(--h-4a5a82)]">
+              {thIdx + 1}/{ch.theory.length}
+            </span>
+          </div>
+
+          <div className="h-2 rounded-full bg-[var(--h-bfe2f5)] overflow-hidden mb-4">
+            <div
+              className="h-full rounded-full transition-all duration-300"
+              style={{ width: `${((thIdx + 1) / ch.theory.length) * 100}%`, background: ch.color }}
+            />
+          </div>
+
+          <div className="bg-card/95 rounded-3xl p-6 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
+            <div className="flex items-start gap-3">
+              <span
+                className="w-9 h-9 rounded-full flex items-center justify-center font-extrabold text-[var(--h-253358)] shrink-0"
+                style={{ background: ch.color }}
+              >
+                {thIdx + 1}
+              </span>
+              <h2 className="text-lg font-extrabold text-[var(--h-253358)] m-0 leading-snug">
+                {pick(ch.theory[thIdx].title)}
+              </h2>
+            </div>
+            <p className="font-body text-[15px] text-[var(--h-253358)] leading-relaxed mt-3 mb-0 whitespace-pre-line">
+              {pick(ch.theory[thIdx].body)}
+            </p>
+            {ch.theory[thIdx].example && (
+              <div className="mt-4 rounded-2xl border-2 border-dashed border-[var(--h-8ec5e8)] p-3.5 bg-[var(--h-bfe2f5)]/30">
+                <div className="text-xs font-extrabold text-[var(--h-4a5a82)] mb-1">
+                  📝 {tr('Exemplu')}
+                </div>
+                <div className="font-body text-[15px] text-[var(--h-253358)] leading-relaxed whitespace-pre-line">
+                  {pick(ch.theory[thIdx].example!)}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {thIdx === ch.theory.length - 1 && (
+            <div className="rounded-3xl p-5 mt-3 border-2 border-[var(--h-ffc882)] bg-[var(--h-ffe470)]/40">
+              <div className="font-extrabold text-[var(--h-253358)] mb-1.5">🌟 {tr('Știai că?')}</div>
+              <p className="font-body text-sm text-[var(--h-253358)] leading-relaxed m-0">{pick(ch.fact)}</p>
+            </div>
+          )}
+
+          <div className="flex gap-2.5 mt-4">
+            <button
+              type="button"
+              className={`${BTN} flex-1 py-3 text-sm`}
+              onClick={backToChapter}
+            >
+              {tr('Înapoi la capitol')}
+            </button>
+            <button
+              type="button"
+              className={`${BTN} flex-[2] py-3 text-sm flex items-center justify-center gap-1.5`}
+              onClick={nextTheory}
+            >
+              {thIdx < ch.theory.length - 1 ? tr('Următorul') : tr('Continuă')}{' '}
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </>
+      )}
+
+      {/* ==================== SOLVED ==================== */}
+      {screen === 'solved' && (
+        <>
+          <div className="flex items-center gap-2 mb-3">
+            <button type="button" className="toy-btn toy-icon-btn" onClick={backToChapter} aria-label={tr('Înapoi')}>
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+            <span className="font-extrabold text-[var(--h-253358)] flex-1">
+              {ch.icon} {pick(ch.title)} · {tr('Exerciții rezolvate')}
+            </span>
+            <span className="text-xs font-extrabold text-[var(--h-4a5a82)]">
+              {svIdx + 1}/{ch.solved.length}
+            </span>
+          </div>
+
+          <div className="h-2 rounded-full bg-[var(--h-bfe2f5)] overflow-hidden mb-4">
+            <div
+              className="h-full rounded-full transition-all duration-300"
+              style={{ width: `${((svIdx + 1) / ch.solved.length) * 100}%`, background: ch.color }}
+            />
+          </div>
+
+          <div className="bg-card/95 rounded-3xl p-6 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
+            <div className="text-xs font-extrabold text-[var(--h-4a5a82)] mb-1.5">
+              ✏️ {tr('Exercițiul')} {svIdx + 1}
+            </div>
+            <p className="font-extrabold text-[17px] text-[var(--h-253358)] leading-snug m-0">
+              {pick(ch.solved[svIdx].problem)}
+            </p>
+            <ul className="list-none p-0 m-0 mt-4 space-y-2.5">
+              {ch.solved[svIdx].steps.map((s, i) => (
+                <li key={i} className="flex items-start gap-2.5">
+                  <span
+                    className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold text-[var(--h-253358)] shrink-0"
+                    style={{ background: ch.color }}
+                  >
+                    {i + 1}
+                  </span>
+                  <span className="font-body text-[15px] text-[var(--h-253358)] leading-relaxed pt-0.5">
+                    {pick(s)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 rounded-2xl border-2 border-[var(--h-83eba6)] p-3.5 flex items-center gap-2.5">
+              <span className="text-2xl">✅</span>
+              <span>
+                <span className="block text-xs font-extrabold text-[var(--h-4a5a82)]">{tr('Răspuns')}</span>
+                <span className="block font-extrabold text-[17px] text-[var(--h-253358)]">
+                  {pick(ch.solved[svIdx].answer)}
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <div className="flex gap-2.5 mt-4">
+            <button
+              type="button"
+              className={`${BTN} flex-1 py-3 text-sm`}
+              onClick={backToChapter}
+            >
+              {tr('Înapoi la capitol')}
+            </button>
+            <button
+              type="button"
+              className={`${BTN} flex-[2] py-3 text-sm flex items-center justify-center gap-1.5`}
+              onClick={nextSolved}
+            >
+              {svIdx < ch.solved.length - 1 ? tr('Următorul') : tr('Încearcă tu!')}{' '}
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </>
+      )}
+
+      {/* ==================== PRACTICE ==================== */}
+      {screen === 'practice' && (
+        <>
+          <div className="flex items-center gap-2 mb-3">
+            <button type="button" className="toy-btn toy-icon-btn" onClick={backToChapter} aria-label={tr('Înapoi')}>
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+            <span className="font-extrabold text-[var(--h-253358)] flex-1">
+              {ch.icon} {pick(ch.title)} · {tr('Încearcă tu!')}
+            </span>
+            <span className="text-xs font-extrabold text-[var(--h-4a5a82)]">
+              ⭐ {score}/{total}
+            </span>
+          </div>
+
+          <div className="h-2 rounded-full bg-[var(--h-bfe2f5)] overflow-hidden mb-4">
+            <div
+              className="h-full rounded-full transition-all duration-300"
+              style={{ width: `${((prIdx + 1) / total) * 100}%`, background: ch.color }}
+            />
+          </div>
+
+          <div className="bg-card/95 rounded-3xl p-6 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
+            <div className="text-xs font-extrabold text-[var(--h-4a5a82)] mb-1.5">
+              🎯 {tr('Întrebarea')} {prIdx + 1}/{total}
+            </div>
+            <p className="font-extrabold text-[17px] text-[var(--h-253358)] leading-snug m-0">
+              {pick(practice[prIdx].q)}
+            </p>
+
+            <div className="grid grid-cols-2 gap-2.5 mt-4">
+              {practice[prIdx].options.map((o, i) => {
+                const isCorrect = i === practice[prIdx].correctIdx;
+                const isPicked = i === picked;
+                let cls = 'border-[var(--h-bfe2f5)] bg-card/60';
+                if (picked !== null) {
+                  if (isCorrect) cls = 'border-[var(--h-83eba6)] bg-[var(--h-83eba6)]/30';
+                  else if (isPicked) cls = 'border-[var(--h-ffa4a4)] bg-[var(--h-ffa4a4)]/25';
+                  else cls = 'border-[var(--h-bfe2f5)] bg-card/60 opacity-50';
+                }
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    disabled={picked !== null}
+                    onClick={() => pickOption(i)}
+                    className={`rounded-2xl border-2 px-3 py-3.5 font-extrabold text-[16px] text-[var(--h-253358)] transition-all ${cls} ${picked === null ? 'active:scale-[0.97]' : ''}`}
+                  >
+                    {picked !== null && isCorrect && '✅ '}
+                    {picked !== null && isPicked && !isCorrect && '❌ '}
+                    {pick(o)}
+                  </button>
+                );
+              })}
+            </div>
+
+            {picked !== null && (
+              <div className="mt-4">
+                {picked === practice[prIdx].correctIdx ? (
+                  <div className="font-extrabold text-[var(--h-253358)] text-[15px]">✅ {tr('Corect!')}</div>
+                ) : (
+                  <div className="font-extrabold text-[var(--h-253358)] text-[15px]">
+                    ❌ {tr('Răspunsul corect este:')} {pick(practice[prIdx].options[practice[prIdx].correctIdx])}
+                  </div>
+                )}
+                <div className="mt-2 rounded-2xl border-2 border-dashed border-[var(--h-8ec5e8)] p-3.5 bg-[var(--h-bfe2f5)]/30 font-body text-sm text-[var(--h-253358)] leading-relaxed">
+                  <Lightbulb className="w-4 h-4 inline-block mr-1 -mt-0.5 text-[var(--h-ffc882)]" />
+                  {pick(practice[prIdx].expl)}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {picked !== null && (
+            <button
+              type="button"
+              className={`${BTN} w-full py-3.5 text-[15px] flex items-center justify-center gap-1.5 mt-4`}
+              onClick={nextPractice}
+            >
+              {prIdx < total - 1 ? tr('Următorul') : tr('Vezi rezultatul')}{' '}
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          )}
+        </>
+      )}
+
+      {/* ==================== DONE: stele ==================== */}
+      {screen === 'done' && (
+        <>
+          <div className="bg-card/95 rounded-3xl p-7 pt-9 text-center border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
+            <div className="flex justify-center gap-2 mb-4">
+              {Array.from({ length: 3 }, (_, k) => (
+                <Star
+                  key={k}
+                  className={`w-12 h-12 anim-float ${k < doneStars ? 'fill-[var(--h-ffe470)] text-[var(--h-ffc882)]' : 'text-[var(--h-4a5a82)]/30'}`}
+                  style={{ animationDelay: `${k * 0.15}s` }}
+                />
+              ))}
+            </div>
+            <h2 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">
+              {doneStars >= 3
+                ? tr('Felicitări! Ești campion la capitolul acesta! 🏆')
+                : doneStars === 2
+                  ? tr('Bravo! Mai exersează puțin și vei lua 3 stele! 🌟')
+                  : doneStars === 1
+                    ? tr('Bun început! Rezolvă din nou și vei progresa! 💪')
+                    : tr('Nu-i nimic! Încearcă din nou — vei reuși! 🤗')}
+            </h2>
+            <p className="font-body text-lg text-[var(--h-4a5a82)] mt-2.5 mb-0">
+              {tr('Scorul tău:')} {score} {tr('din')} {total}
+            </p>
+          </div>
+
+          <div className="flex gap-2.5 mt-4">
+            <button
+              type="button"
+              className={`${BTN} flex-1 py-3 text-sm flex items-center justify-center gap-1.5`}
+              onClick={goPractice}
+            >
+              <RotateCcw className="w-4 h-4" /> {tr('Rezolvă din nou')}
+            </button>
+            <button
+              type="button"
+              className={`${BTN} flex-1 py-3 text-sm`}
+              onClick={backToChapter}
+            >
+              {tr('Înapoi la capitol')}
+            </button>
+          </div>
+          <button
+            type="button"
+            className={`${BTN} w-full py-3 text-sm mt-2.5`}
+            onClick={backToHome}
+          >
+            🧮 {tr('Toate capitolele')}
+          </button>
+          {onHome && (
+            <button
+              type="button"
+              className={`${BTN} w-full py-3 text-sm mt-2.5`}
+              onClick={() => {
+                sfx.tap();
+                onHome();
+              }}
+            >
+              🏠 {tr('Înapoi acasă')}
+            </button>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+export default CourseMath;

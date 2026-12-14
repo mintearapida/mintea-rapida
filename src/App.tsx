@@ -66,6 +66,7 @@ import { sfx } from './lib/sound';
 import { net, sb, subscribeWake } from './lib/supabase';
 import { BrainMascot, ConfettiBurst, FestiveLights } from './components/Mascot';
 import { SinglePlayerGame } from './components/SinglePlayerGame';
+import { CourseMath } from './components/CourseMath';
 import { BoardGames } from './components/BoardGames';
 import { DuelGame } from './components/DuelGame';
 import { LeaderboardView, type UserProfile } from './components/LeaderboardView';
@@ -994,7 +995,7 @@ export function App() {
                   </small>
                 </span>
                 <span className="text-[11px] font-extrabold bg-[var(--h-fff0d6)] text-[var(--h-7a5200)] px-2.5 py-1 rounded-full border border-[var(--h-f0b653)] shrink-0">
-                  {tr('În curând')}
+                  {tr('NOU')}
                 </span>
               </button>
             </div>
@@ -1387,13 +1388,7 @@ export function App() {
                 <ThemeToggle />
             </header>
 
-            <div className="bg-card/95 rounded-3xl p-7 pt-9 text-center border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
-              <div className="text-[64px] leading-none mb-3 anim-float">🎓</div>
-              <h2 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">{tr('În curând!')}</h2>
-              <p className="font-body text-sm text-[var(--h-4a5a82)] leading-relaxed mt-2.5 mb-0">
-                {tr('Pregătim cursuri captivante pentru copii — lecții scurte, exerciții jucăușe și surprize.\n                Revenim foarte curând!')}
-              </p>
-            </div>
+            <CourseMath onHome={() => setView('home')} />
 
             <a
               href={WA_ACCESS_URL}
@@ -1402,7 +1397,7 @@ export function App() {
               className="toy-wa flex items-center justify-center gap-2 py-3.5 px-4 mt-4 text-[15px]"
             >
               <MessageCircle className="w-5 h-5 shrink-0" />
-              <span>{tr('Vrei să afli primul când pornesc? Scrie-mi pe WhatsApp')}</span>
+              <span>{tr('Ai o idee pentru un curs nou? Scrie-mi pe WhatsApp')}</span>
             </a>
 
             <FooterLinks
