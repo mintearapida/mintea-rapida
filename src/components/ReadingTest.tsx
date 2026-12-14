@@ -134,7 +134,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
     }
     onResult(res, level.n);
     setStage('rezultat');
-  }, [chosen, correctCount, elapsedMs, level, onResult, qIndex, records, text, userId]);
+  }, [correctCount, elapsedMs, level, onResult, qIndex, records, text, userId]);
 
   const anotherText = useCallback(() => {
     if (!level) return;
@@ -155,7 +155,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
   const question = text ? text.questions[qIndex] : null;
 
   return (
-    <div className="anim-fade-up">
+    <div className="anim-fade-up max-w-[880px] mx-auto">
       {/* Bară de navigare */}
       <header className="flex items-center justify-between gap-2 mb-3.5">
         <button

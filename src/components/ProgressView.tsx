@@ -104,7 +104,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
   ).length;
 
   return (
-    <div className="anim-fade-up pb-6">
+    <div className="anim-fade-up max-w-[920px] mx-auto pb-6">
       <header className="flex items-center justify-between gap-2 mb-4">
         <button
           type="button"

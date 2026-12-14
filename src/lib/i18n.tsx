@@ -6,12 +6,14 @@
 import React, { useSyncExternalStore } from 'react';
 import { RU } from './translations';
 
+import { storage } from './storage';
+
 export type Lang = 'ro' | 'ru';
 const KEY = 'mr_lang';
 
 function load(): Lang {
   try {
-    const v = localStorage.getItem(KEY);
+    const v = storage.getRaw(KEY);
     if (v === 'ro' || v === 'ru') return v;
     if (typeof navigator !== 'undefined' && (navigator.language || '').toLowerCase().startsWith('ru')) return 'ru';
   } catch {
@@ -31,7 +33,7 @@ export function setLang(l: Lang): void {
   if (l === lang) return;
   lang = l;
   try {
-    localStorage.setItem(KEY, l);
+    storage.setRaw(KEY, l);
   } catch {
     /* ignore */
   }

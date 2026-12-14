@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { getLang, tr } from '../lib/i18n';
 import { ArrowLeft, Bot, BookOpen, Clock, Globe, Lightbulb, Undo2 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import { RichText } from './RichText';
 import {
   CHS,
   CHT,
@@ -261,10 +262,11 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
     gameIdRef.current = null;
   }, [kind]);
 
-  // Cleanup on unmount
+  // Cleanup on unmount (obiectul ref e stabil — evităm citirea ref.current în cleanup)
   useEffect(() => {
+    const ref = sessionIdRef;
     return () => {
-      sessionIdRef.current++;
+      ref.current++;
     };
   }, []);
 
@@ -835,7 +837,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
   // ---------- MENU ----------
   if (screen === 'menu') {
     return (
-      <div className="anim-fade-up">
+      <div className="anim-fade-up max-w-[960px] mx-auto">
         <header className="flex items-center justify-between gap-2 mb-4">
           <button
             type="button"
@@ -987,10 +989,9 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                     className="bg-card/95 rounded-3xl p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_4px_0_var(--h-8ec5e8)]"
                   >
                     <h2 className="text-lg font-extrabold text-[var(--h-253358)] mb-1.5">{item.h}</h2>
-                    <p
-                      className="font-body text-[14.5px] leading-relaxed text-[var(--h-433769)] m-0"
-                      dangerouslySetInnerHTML={{ __html: item.t }}
-                    />
+                    <p className="font-body text-[14.5px] leading-relaxed text-[var(--h-433769)] m-0">
+                      <RichText text={item.t} />
+                    </p>
                     {parsed && (
                       <div className="mt-3">
                         <BoardGrid
@@ -1016,10 +1017,9 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                     className="bg-card/95 rounded-3xl p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_4px_0_var(--h-8ec5e8)]"
                   >
                     <h2 className="text-lg font-extrabold text-[var(--h-253358)] mb-1.5">{item.h}</h2>
-                    <p
-                      className="font-body text-[14.5px] leading-relaxed text-[var(--h-433769)] m-0"
-                      dangerouslySetInnerHTML={{ __html: item.t }}
-                    />
+                    <p className="font-body text-[14.5px] leading-relaxed text-[var(--h-433769)] m-0">
+                      <RichText text={item.t} />
+                    </p>
                     {parsed && (
                       <div className="mt-3">
                         <BoardGrid
@@ -1054,7 +1054,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
   // ---------- BOT COLOR MENU ----------
   if (screen === 'botmenu') {
     return (
-      <div className="anim-fade-up">
+      <div className="anim-fade-up max-w-[960px] mx-auto">
         <header className="flex items-center justify-between gap-2 mb-4">
           <button
             type="button"
@@ -1164,7 +1164,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
   // ---------- ONLINE WAITING ----------
   if (mode === 'on' && phase === 'wait') {
     return (
-      <div className="anim-fade-up">
+      <div className="anim-fade-up max-w-[960px] mx-auto">
         <header className="flex items-center justify-between gap-2 mb-4">
           <button
             type="button"

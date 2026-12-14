@@ -1,0 +1,262 @@
+import { ConfettiBurst } from '../components/Mascot';
+import { GAME_MAP, LV } from '../lib/constants';
+import { tr } from '../lib/i18n';
+import { sfx } from '../lib/sound';
+import { ArrowRight, CheckCircle2, Star } from 'lucide-react';
+
+import type { AppApi } from '../useApp';
+
+export function ResultView({ api }: { api: AppApi }) {
+  const {
+    continueQuickWorkout,
+    me,
+    nextStarHint,
+    quickWorkout,
+    resLocked,
+    result,
+    setQuickWorkout,
+    setView,
+    startGame,
+  } = api;
+  if (!result) return null;
+  return (
+          <div className="anim-fade-up relative pt-3 pb-6 max-w-[640px] mx-auto">
+            {(result.isRecord || result.stars === 3 || result.newBadges.length > 0) && (
+              <ConfettiBurst />
+            )}
+
+            <div className="bg-card/95 rounded-[28px] p-6 sm:p-7 text-center border-2 border-[var(--h-bfe2f5)] shadow-[0_7px_0_var(--h-8ec5e8)] relative overflow-hidden">
+              <div className="text-[74px] leading-none anim-big-pop inline-block mb-1.5">
+                {result.isRecord ? '🏆' : result.stars === 3 ? '🌟' : '👏'}
+              </div>
+
+              {/* Staggered 1-3 Stars Row */}
+              <div className="flex items-center justify-center gap-2 my-2">
+                {[1, 2, 3].map((s) => {
+                  const lit = s <= result.stars;
+                  return (
+                    <Star
+                      key={s}
+                      className={`w-10 h-10 ${
+                        lit
+                          ? `fill-amber-400 text-amber-500 drop-shadow-sm anim-star-${s}`
+                          : 'fill-[var(--h-e8f0f9)] text-[var(--h-c4d2e4)]'
+                      } ${s === 2 ? '-mt-2 w-12 h-12' : ''}`}
+                    />
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center justify-center gap-1.5 text-xs font-extrabold text-[var(--h-5b6a91)] uppercase tracking-wide mt-1">
+                <span>
+                  {result.game.e} {tr(result.game.n)}
+                </span>
+                <span>·</span>
+                <span>
+                  {LV[result.level].e} {tr(LV[result.level].n)}
+                </span>
+              </div>
+
+              <h2 className="text-6xl font-extrabold text-[var(--h-e23b48)] my-1 leading-none">
+                {result.score}
+              </h2>
+
+              <div className="flex items-center justify-center flex-wrap gap-1.5 mt-1.5 mb-2">
+                {result.isRecord && (
+                  <span className="inline-flex items-center gap-1 bg-[var(--h-ffe470)] text-[var(--h-704700)] text-xs font-extrabold px-3 py-1 rounded-full">
+                    {tr('✨ Record nou!')}
+                    {result.oldBest > 0 ? ` (+${result.score - result.oldBest})` : ''}
+                  </span>
+                )}
+                {result.meta.correct > 0 && result.meta.mistakes === 0 && (
+                  <span className="inline-flex items-center gap-1 bg-[var(--h-dcfce7)] text-[var(--h-145e32)] text-xs font-extrabold px-3 py-1 rounded-full">
+                    {tr('🎯 Fără greșeală!')}
+                  </span>
+                )}
+                {result.meta.maxCombo >= 3 && (
+                  <span className="inline-flex items-center gap-1 bg-[var(--h-ffedd5)] text-[var(--h-9a3412)] text-xs font-extrabold px-2.5 py-1 rounded-full">
+                    {tr('🔥 Serie max:')} {result.meta.maxCombo}
+                  </span>
+                )}
+              </div>
+
+              <p className="text-lg font-extrabold text-[var(--h-253358)] mt-2 mb-3 leading-snug">
+                {result.message}
+              </p>
+
+              <div className="bg-[var(--h-f2f9ff)] rounded-2xl py-2.5 px-4 border border-[var(--h-cfe8f8)] inline-flex flex-col items-center gap-0.5 text-sm font-bold text-[var(--h-4a5a82)]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
+                  {tr('Recordul tău la acest nivel:')} <b className="text-[var(--h-253358)]">{result.newBest}</b>
+                </span>
+                {nextStarHint && (
+                  <span className="font-body text-xs text-[var(--h-8397bb)]">
+                    {tr('Încă')} <b>{nextStarHint.diff} pct</b> {tr('până la')}{' '}
+                    {'⭐'.repeat(nextStarHint.nextCount)}!
+                  </span>
+                )}
+              </div>
+
+              {!me && (
+                <p className="font-body text-xs text-[var(--h-8397bb)] mt-3 mb-0">
+                  {tr('Ca oaspete: scorul rămâne doar pe acest telefon.')}
+                </p>
+              )}
+            </div>
+
+            {/* Newly unlocked badges celebration */}
+            {result.newBadges.length > 0 && (
+              <div className="mt-3 space-y-2">
+                {result.newBadges.map((b) => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => {
+                      sfx.tap();
+                      setView('prog');
+                    }}
+                    className="toy-btn w-full rounded-2xl p-3 border-2 flex items-center gap-3 text-left"
+                    style={{
+                      backgroundColor: b.color,
+                      borderColor: b.lip,
+                      boxShadow: `0 4px 0 ${b.lip}`,
+                    }}
+                  >
+                    <span className="text-3xl leading-none">{b.e}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[10.5px] font-extrabold uppercase tracking-wide text-[var(--h-7a5200)]">
+                        {tr('🏅 Insignă nouă deblocată!')}
+                      </div>
+                      <div className="text-base font-extrabold text-[var(--h-253358)] leading-tight">
+                        {tr(b.n)}
+                      </div>
+                      <div className="font-body text-xs text-[var(--h-1f3a66)]/85">{tr(b.d)}</div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Newly completed daily missions */}
+            {result.completedMissions.length > 0 && (
+              <div className="mt-3 bg-[var(--h-e6fced)] border-2 border-[var(--h-65d191)] rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 text-sm font-extrabold text-[var(--h-145e32)]">
+                <CheckCircle2 className="w-5 h-5 text-[var(--h-19a352)] shrink-0" />
+                <span>
+                  {tr('Misiune zilnică îndeplinită:')}{' '}
+                  {result.completedMissions.map((m) => m.title).join(' · ')}
+                </span>
+              </div>
+            )}
+
+            {quickWorkout ? (
+              <div className="mt-4 space-y-2.5">
+                <section className="rounded-2xl bg-[var(--h-eaf5ff)] border-2 border-[var(--h-a8d8fc)] p-3 text-center">
+                  <p className="text-sm font-extrabold text-[var(--h-253358)] m-0">
+                    {tr('Antrenament · jocul')} {quickWorkout.index + 1} {tr('din')} {quickWorkout.gameIds.length}
+                  </p>
+                  <p className="font-body text-xs text-[var(--h-3c4c73)] m-0 mt-1">
+                    {quickWorkout.index + 1 < quickWorkout.gameIds.length
+                      ? `${tr('Urmează:')} ${tr(GAME_MAP[quickWorkout.gameIds[quickWorkout.index + 1]].n)}`
+                      : tr('Ultimul joc! După acesta, antrenamentul este gata.')}
+                  </p>
+                  <div className="h-2 rounded-full bg-card mt-2 overflow-hidden">
+                    <div
+                      className="h-full bg-[var(--h-3478c9)] transition-all"
+                      style={{ width: `${((quickWorkout.index + 1) / quickWorkout.gameIds.length) * 100}%` }}
+                    />
+                  </div>
+                </section>
+                <button
+                  type="button"
+                  disabled={resLocked}
+                  onClick={continueQuickWorkout}
+                  className={`toy-btn toy-pri w-full ${resLocked ? 'opacity-50' : ''}`}
+                >
+                  {quickWorkout.index + 1 < quickWorkout.gameIds.length
+                    ? '➡️ Următorul joc'
+                    : '🎉 Încheie antrenamentul'}
+                </button>
+                <button
+                  type="button"
+                  disabled={resLocked}
+                  onClick={() => startGame(result.game.id, result.level)}
+                  className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
+                >
+                  {tr('🔄 Repetă acest joc')}
+                </button>
+                <button
+                  type="button"
+                  disabled={resLocked}
+                  onClick={() => {
+                    setQuickWorkout(null);
+                    setView('games');
+                  }}
+                  className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
+                >
+                  {tr('Oprește antrenamentul')}
+                </button>
+              </div>
+            ) : (
+              <div className="mt-4 space-y-2.5">
+                <button
+                  type="button"
+                  disabled={resLocked}
+                  onClick={() => startGame(result.game.id, result.level)}
+                  className={`toy-btn toy-pri w-full relative overflow-hidden ${
+                    resLocked ? 'opacity-65' : ''
+                  }`}
+                >
+                  {resLocked && (
+                    <span
+                      className="pointer-events-none absolute inset-0 bg-card/25 anim-unlock-fill"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative">{tr('🔄 Din nou')}</span>
+                </button>
+
+                {result.stars >= 2 && result.level < 3 && (
+                  <button
+                    type="button"
+                    disabled={resLocked}
+                    onClick={() => startGame(result.game.id, result.level + 1)}
+                    className={`toy-btn w-full min-h-[50px] rounded-[18px] font-extrabold text-base flex items-center justify-center gap-2 bg-[var(--h-83eba6)] text-[var(--h-124a28)] border-0 shadow-[0_4px_0_var(--h-46bc70)] ${
+                      resLocked ? 'opacity-50' : ''
+                    }`}
+                  >
+                    <span>
+                      {tr('Încearcă')} {LV[result.level + 1].e} {LV[result.level + 1].n}
+                    </span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    disabled={resLocked}
+                    onClick={() => {
+                      sfx.tap();
+                      setView('pick');
+                    }}
+                    className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
+                  >
+                    {tr('Alt nivel')}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={resLocked}
+                    onClick={() => {
+                      sfx.tap();
+                      setView('home');
+                    }}
+                    className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
+                  >
+                    {tr('🏠 Acasă')}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+  );
+}

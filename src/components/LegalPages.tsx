@@ -150,7 +150,7 @@ export const FooterLinks: React.FC<{
 );
 
 export const ReportPage: React.FC<LegalNavProps> = ({ onBack, onTerms, onPrivacy, onReport }) => (
-  <div className="anim-fade-up">
+  <div className="anim-fade-up max-w-[780px] mx-auto">
     <LegalHeader title={tr('🐞 Raportează o problemă')} onBack={onBack} />
 
     <div className="bg-card/95 rounded-3xl p-5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] font-body text-[15px] leading-relaxed text-[var(--h-253358)] space-y-4">
@@ -192,7 +192,7 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
   onPrivacy,
   onReport,
 }) => (
-  <div className="anim-fade-up">
+  <div className="anim-fade-up max-w-[780px] mx-auto">
     <LegalHeader title={tr('📄 Termeni și condiții')} onBack={onBack} />
 
     <LegalCard>
@@ -570,7 +570,7 @@ export const PrivacyPage: React.FC<{ onBack: () => void; onTerms: () => void; on
   onTerms,
   onReport,
 }) => (
-  <div className="anim-fade-up">
+  <div className="anim-fade-up max-w-[780px] mx-auto">
     <LegalHeader title={tr('🔒 Politica de confidențialitate')} onBack={onBack} />
 
     <LegalCard>
