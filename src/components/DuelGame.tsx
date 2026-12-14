@@ -122,15 +122,16 @@ export const DuelGame: React.FC<DuelGameProps> = ({
   }, []);
 
   useEffect(() => {
+    const ref = sessionRef;
     return () => {
-      sessionRef.current++;
+      ref.current++;
       clearBotTimers();
     };
   }, [clearBotTimers]);
 
   useEffect(() => {
     if (screen !== 'play') return;
-    const iv = setInterval(() => setNow(Date.now()), 80);
+    const iv = setInterval(() => setNow(Date.now()), 250);
     return () => clearInterval(iv);
   }, [screen]);
 
@@ -672,7 +673,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
   const barPct = Math.max(0, Math.min(100, leftMs / 120));
 
   return (
-    <div className="anim-fade-up relative">
+    <div className="anim-fade-up relative max-w-[780px] mx-auto">
       {isFinished && viewData.result === 'me' && <ConfettiBurst />}
 
       <header className="flex items-center justify-between gap-2 mb-3">
@@ -774,7 +775,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
 
             <div className="h-3.5 bg-card rounded-full border-2 border-[var(--h-bfe2f5)] overflow-hidden mb-5">
               <div
-                className="h-full transition-[width] duration-75"
+                className="h-full transition-[width] duration-200 ease-linear"
                 style={{
                   width: `${barPct}%`,
                   background: 'linear-gradient(90deg,var(--h-26cc6b),var(--h-ffd43b),var(--h-e23b48))',

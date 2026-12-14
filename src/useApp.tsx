@@ -1,0 +1,579 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { tr, useLang } from './lib/i18n';
+import {
+  FREE_IDS,
+  GAMES,
+  GAME_MAP,
+  GROUPS,
+  LOCKMSG,
+  LV,
+  MAIL_DOMAIN,
+  isFreeGame,
+  rnd,
+  type GameDef,
+  type GroupDef,
+} from './lib/constants';
+import { loadGuest, saveGuest } from './lib/storage';
+import { isDarkTheme } from './components/ThemeToggle';
+import {
+  applyReadingResult,
+  applyRoundProgress,
+  applySpecialWin,
+  countAllStars,
+  getDailyMissions,
+  getStarThresholds,
+  getStreakInfo,
+  loadPrefs,
+  loadProgress,
+  savePrefs,
+  saveProgress,
+  type AppPrefs,
+  type BadgeDef,
+  type ProgressData,
+  type RoundMeta,
+} from './lib/progress';
+import type { ReadingResult } from './lib/reading';
+import { sfx } from './lib/sound';
+import { net, sb, subscribeWake } from './lib/supabase';
+import type { UserProfile } from './components/LeaderboardView';
+
+/** Ecrane grele — încărcate lazy (code-splitting). Bundle-ul inițial scade substanțial. */
+import type { ViewName, ResultState, ScoreRow } from './appTypes';
+
+export function useApp() {
+  const lang = useLang();
+  const [waking, setWaking] = useState(false);
+  const [soundOn, setSoundOn] = useState(() => sfx.isEnabled());
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [darkTheme, setDarkTheme] = useState(() => isDarkTheme());
+  const [vibrateOn, setVibrateOn] = useState(() => sfx.isVibrateEnabled());
+  const [prefs, setPrefs] = useState<AppPrefs>(() => loadPrefs());
+  const [quickWorkout, setQuickWorkout] = useState<{ gameIds: string[]; index: number } | null>(null);
+
+  const [view, setView] = useState<ViewName>('loading');
+  const [me, setMe] = useState<UserProfile | null>(null);
+  const [best, setBest] = useState<Record<string, number>>(() => loadGuest().best);
+  const [wk, setWk] = useState<Record<string, number>>({});
+  const [progress, setProgress] = useState<ProgressData>(() => loadProgress(null));
+  const [toastBadge, setToastBadge] = useState<BadgeDef | null>(null);
+
+  const [activeGroupId, setActiveGroupId] = useState<GroupDef['id']>('num');
+  const [activeGameId, setActiveGameId] = useState<string>('calc');
+  const [activeLevel, setActiveLevel] = useState<number>(0);
+  const [playNonce, setPlayNonce] = useState<number>(0);
+  const [result, setResult] = useState<ResultState | null>(null);
+  const [resLocked, setResLocked] = useState<boolean>(false);
+
+  const [lbGame, setLbGame] = useState<string>('');
+  const [lbLevel, setLbLevel] = useState<number>(0);
+
+  const [loginMsg, setLoginMsg] = useState<string>('');
+  const [username, setUsername] = useState<string>('');
+  const [password, setPassword] = useState<string>('');
+  const [showPw, setShowPw] = useState<boolean>(false);
+  const [loginBusy, setLoginBusy] = useState<boolean>(false);
+
+  const [search, setSearch] = useState<string>('');
+
+  // Slow-server wake banner subscription
+  useEffect(() => subscribeWake(setWaking), []);
+
+  // Apply persisted accessibility preferences globally.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('mr-large-text', prefs.largeText);
+    root.classList.toggle('mr-high-contrast', prefs.highContrast);
+    root.classList.toggle('mr-reduced-motion', prefs.reducedMotion);
+  }, [prefs.largeText, prefs.highContrast, prefs.reducedMotion]);
+
+  // Scroll to top on major view change
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [view, activeGroupId, activeGameId]);
+
+  // Safety unlock timer on result screen (1.5s like original)
+  useEffect(() => {
+    if (view !== 'res') return;
+    setResLocked(true);
+    const t = window.setTimeout(() => setResLocked(false), 1500);
+    return () => window.clearTimeout(t);
+  }, [view, result]);
+
+  // Auto-hide floating badge toast
+  useEffect(() => {
+    if (!toastBadge) return;
+    const t = window.setTimeout(() => setToastBadge(null), 4000);
+    return () => window.clearTimeout(t);
+  }, [toastBadge]);
+
+  const loadUserProfile = useCallback(async (userId: string) => {
+    if (!sb) return;
+    let p: { name?: string; avatar?: string } | null = null;
+    try {
+      const res = await sb.from('profiles').select('name,avatar').eq('id', userId).single();
+      p = res.data as { name?: string; avatar?: string } | null;
+    } catch {
+      p = null;
+    }
+    const nextBest: Record<string, number> = {};
+    const nextWk: Record<string, number> = {};
+    try {
+      const { data } = await sb.rpc('my_scores');
+      ((data as ScoreRow[]) || []).forEach((r) => {
+        const key = `${r.game}_${r.level}`;
+        if (r.weekly) nextWk[key] = r.score;
+        else nextBest[key] = r.score;
+      });
+    } catch {
+      // ignore fetch error
+    }
+    setMe({ id: userId, name: p?.name || 'Elev', e: p?.avatar || '🦊' });
+    setBest(nextBest);
+    setWk(nextWk);
+    setProgress(loadProgress(userId));
+  }, []);
+
+  // Restore existing Supabase session on boot
+  useEffect(() => {
+    let active = true;
+    const init = async () => {
+      try {
+        if (sb) {
+          const { data } = await sb.auth.getSession();
+          if (data.session && active) {
+            await net(loadUserProfile(data.session.user.id));
+          }
+        }
+      } catch {
+        // continue as guest
+      } finally {
+        if (active) setView('home');
+      }
+    };
+    init();
+    return () => {
+      active = false;
+    };
+  }, [loadUserProfile]);
+
+  const weeklyPoints = useMemo(
+    () =>
+      Math.round(
+        Object.entries(wk).reduce(
+          (acc, [k, v]) => acc + v * (LV[+k.split('_')[1]] || LV[1]).m,
+          0
+        )
+      ),
+    [wk]
+  );
+
+  const freeLevelsDone = useMemo(
+    () =>
+      FREE_IDS.reduce(
+        (acc, id) => acc + [0, 1, 2, 3].filter((l) => (best[`${id}_${l}`] || 0) > 0).length,
+        0
+      ),
+    [best]
+  );
+
+  const earnedStars = useMemo(() => countAllStars(best, !me), [best, me]);
+  const maxStars = (me ? GAMES.filter((g) => g.grp !== 'online').length : FREE_IDS.length) * 12;
+
+  const streak = useMemo(
+    () => getStreakInfo(progress.activeDays, new Date(), progress.bestStreak),
+    [progress.activeDays, progress.bestStreak]
+  );
+  const dailyMissions = useMemo(
+    () => getDailyMissions(progress, Boolean(me)),
+    [progress, me]
+  );
+  const dailyMissionsDone = dailyMissions.filter((m) => m.done).length;
+  const featuredMission = dailyMissions[0];
+
+  const favoriteGames = useMemo(
+    () =>
+      progress.favorites
+        .map((id) => GAME_MAP[id])
+        .filter((g): g is GameDef => Boolean(g && (me || isFreeGame(g.id)))),
+    [progress.favorites, me]
+  );
+
+  const toggleSound = () => {
+    const next = !soundOn;
+    sfx.setEnabled(next);
+    setSoundOn(next);
+  };
+
+  const toggleVibrate = () => {
+    const next = !vibrateOn;
+    sfx.setVibrateEnabled(next);
+    setVibrateOn(next);
+  };
+
+  const toggleCountdown = () => {
+    sfx.tap();
+    setPrefs((prev) => {
+      const next = { ...prev, countdown: !prev.countdown };
+      savePrefs(next);
+      return next;
+    });
+  };
+
+  const toggleAccessibilityPref = (key: 'largeText' | 'highContrast' | 'reducedMotion') => {
+    sfx.tap();
+    setPrefs((prev) => {
+      const next = { ...prev, [key]: !prev[key] };
+      savePrefs(next);
+      return next;
+    });
+  };
+
+  const toggleFavorite = (gameId: string) => {
+    sfx.tap();
+    setProgress((prev) => {
+      const exists = prev.favorites.includes(gameId);
+      const favorites = exists
+        ? prev.favorites.filter((id) => id !== gameId)
+        : [gameId, ...prev.favorites].slice(0, 6);
+      const next = { ...prev, favorites };
+      saveProgress(me?.id ?? null, next);
+      return next;
+    });
+  };
+
+  const openLogin = useCallback((msg = '') => {
+    setLoginMsg(msg);
+    setLoginBusy(false);
+    setView('login');
+  }, []);
+
+  const handleSignOut = async () => {
+    sfx.tap();
+    try {
+      if (sb) await sb.auth.signOut();
+    } catch {
+      // ignore
+    }
+    setMe(null);
+    setBest(loadGuest().best);
+    setWk({});
+    setProgress(loadProgress(null));
+    setQuickWorkout(null);
+    setSearch('');
+    setView('home');
+  };
+
+  const handleLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const u = username.trim();
+    const p = password;
+    if (!u || !p || loginBusy) return;
+    if (!sb) {
+      setLoginMsg(tr('Platforma nu e conectată la baza de date.'));
+      return;
+    }
+    sfx.tap();
+    setLoginBusy(true);
+    setLoginMsg('');
+    try {
+      const email = u.includes('@') ? u : u.toLowerCase() + MAIL_DOMAIN;
+      const { data, error } = await net(sb.auth.signInWithPassword({ email, password: p }));
+      if (error || !data.user) throw error || new Error('Invalid credentials');
+      await net(loadUserProfile(data.user.id));
+      setPassword('');
+      sfx.record();
+      setView('home');
+    } catch {
+      sfx.bad();
+      setLoginMsg(tr('Nume sau parolă greșite.'));
+      setLoginBusy(false);
+    }
+  };
+
+  const openLeaderboard = () => {
+    sfx.tap();
+    if (!me) return openLogin(tr('Clasamentul e pentru conturi. Conectează-te.'));
+    if (!sb) return openLogin(tr('Platforma nu e conectată la baza de date.'));
+    setView('lb');
+  };
+
+  const openGroup = (id: GroupDef['id']) => {
+    sfx.tap();
+    setActiveGroupId(id);
+    setView('grp');
+  };
+
+  const openPick = (id: string) => {
+    sfx.tap();
+    if (!me && !isFreeGame(id)) {
+      return openLogin(LOCKMSG);
+    }
+    if (id === 'chess') {
+      setView('chess');
+      return;
+    }
+    if (id === 'dame') {
+      setView('dame');
+      return;
+    }
+    if (id === 'duel') {
+      setView('duel');
+      return;
+    }
+    setActiveGameId(id);
+    setView('pick');
+  };
+
+  const startGame = (id: string, lv: number) => {
+    sfx.tap();
+    if (!me && !isFreeGame(id)) {
+      return openLogin(LOCKMSG);
+    }
+    setActiveGameId(id);
+    setActiveLevel(lv);
+    setPlayNonce((n) => n + 1);
+    setView('game');
+  };
+
+  const startQuickWorkout = () => {
+    const gameIds = me ? ['calc', 'odd', 'green'] : ['calc', 'flash', 'read'];
+    setQuickWorkout({ gameIds, index: 0 });
+    startGame(gameIds[0], 0);
+  };
+
+  const continueQuickWorkout = () => {
+    if (!quickWorkout) return;
+    const nextIndex = quickWorkout.index + 1;
+    if (nextIndex >= quickWorkout.gameIds.length) {
+      setQuickWorkout(null);
+      setView('games');
+      sfx.record();
+      return;
+    }
+    const nextGameId = quickWorkout.gameIds[nextIndex];
+    setQuickWorkout({ ...quickWorkout, index: nextIndex });
+    startGame(nextGameId, 0);
+  };
+
+  const handleSpecialWin = useCallback(
+    (kind: 'board' | 'duel') => {
+      setProgress((prev) => {
+        const { next, newBadges } = applySpecialWin(prev, best, kind);
+        saveProgress(me?.id ?? null, next);
+        if (newBadges.length > 0) {
+          sfx.badge();
+          setToastBadge(newBadges[0]);
+        }
+        return next;
+      });
+    },
+    [best, me]
+  );
+
+  const handleReadingResult = useCallback(
+    (res: ReadingResult, level: number) => {
+      setProgress((prev) => {
+        const { next, newBadges } = applyReadingResult(prev, best, { speed: res.speed, level });
+        saveProgress(me?.id ?? null, next);
+        if (newBadges.length > 0) {
+          sfx.badge();
+          setToastBadge(newBadges[0]);
+        }
+        return next;
+      });
+    },
+    [best, me]
+  );
+
+  const handleGameEnd = useCallback(
+    (score: number, meta: RoundMeta) => {
+      const game = GAME_MAP[activeGameId];
+      if (!game) return;
+      const key = `${game.id}_${activeLevel}`;
+      const oldBest = best[key] || 0;
+      const isRec = score > oldBest && score > 0;
+      const newBest = Math.max(oldBest, score);
+
+      const updatedBest = score > oldBest ? { ...best, [key]: score } : best;
+      if (score > oldBest) {
+        setBest(updatedBest);
+        if (!me) saveGuest(updatedBest);
+      }
+
+      if (score > (wk[key] || 0)) {
+        setWk((prev) => ({ ...prev, [key]: score }));
+      }
+
+      if (me && sb) {
+        sb.rpc('submit_score', {
+          g: game.id,
+          lv: activeLevel,
+          sc: Math.min(score, 2000),
+        }).then(
+          (r) => {
+            if (r.error) console.error(r.error);
+          },
+          () => {}
+        );
+      }
+
+      const progRes = applyRoundProgress(progress, updatedBest, {
+        gameId: game.id,
+        level: activeLevel,
+        score,
+        isRecord: isRec,
+        meta,
+        hasAccount: Boolean(me),
+      });
+      setProgress(progRes.next);
+      saveProgress(me?.id ?? null, progRes.next);
+
+      const messages =
+        isRec && !oldBest
+          ? ['Un început grozav! Primul tău rezultat la acest nivel e salvat. 🌟']
+          : isRec
+          ? ['Bravo, campionule! Ai doborât recordul! 🎉', 'Uimitor! Devii tot mai rapid! 🚀']
+          : score === 0
+          ? ['Nicio problemă, prima încercare e de încălzire. Mai încearcă! 🌈']
+          : score >= oldBest * 0.8
+          ? ['Aproape! Încă puțin și bați recordul! 💪']
+          : ['Bine jucat! Cu exercițiu devii tot mai rapid! ⭐', 'Ești pe drumul cel bun, continuă! 😊'];
+
+      if (progRes.newBadges.length > 0) sfx.badge();
+      else if (isRec) sfx.record();
+      else sfx.finish();
+
+      setResult({
+        game,
+        level: activeLevel,
+        score,
+        oldBest,
+        newBest,
+        stars: progRes.stars,
+        isRecord: isRec,
+        message: messages[rnd(0, messages.length - 1)],
+        meta,
+        newBadges: progRes.newBadges,
+        completedMissions: progRes.completedMissionsNow,
+      });
+      setView('res');
+    },
+    [activeGameId, activeLevel, best, me, progress, wk]
+  );
+
+  const searchResults = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return [];
+    const norm = (s: string) =>
+      s
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    const nq = norm(q);
+    return GAMES.filter((g) => norm(g.n).includes(nq) || norm(g.d).includes(nq));
+  }, [search]);
+
+  const activeGame = GAME_MAP[activeGameId] || GAMES[0];
+  const activeGroup = GROUPS.find((g) => g.id === activeGroupId) || GROUPS[0];
+
+  const nextStarHint = useMemo(() => {
+    if (!result || result.stars >= 3) return null;
+    const [s1, s2, s3] = getStarThresholds(result.game.id, result.level);
+    const needed = result.stars === 0 ? s1 : result.stars === 1 ? s2 : s3;
+    const diff = needed - result.score;
+    if (diff <= 0) return null;
+    return { diff, nextCount: result.stars + 1 };
+  }, [result]);
+
+  // Obiectul comun pentru ecrane (tip derivat automat — fără tipuri duplicate).
+  return {
+    lang,
+    waking,
+    setWaking,
+    soundOn,
+    setSoundOn,
+    menuOpen,
+    setMenuOpen,
+    darkTheme,
+    setDarkTheme,
+    vibrateOn,
+    setVibrateOn,
+    prefs,
+    setPrefs,
+    quickWorkout,
+    setQuickWorkout,
+    view,
+    setView,
+    me,
+    setMe,
+    best,
+    setBest,
+    wk,
+    setWk,
+    progress,
+    setProgress,
+    toastBadge,
+    setToastBadge,
+    activeGroupId,
+    setActiveGroupId,
+    activeGameId,
+    setActiveGameId,
+    activeLevel,
+    setActiveLevel,
+    playNonce,
+    setPlayNonce,
+    result,
+    setResult,
+    resLocked,
+    setResLocked,
+    lbGame,
+    setLbGame,
+    lbLevel,
+    setLbLevel,
+    loginMsg,
+    setLoginMsg,
+    username,
+    setUsername,
+    password,
+    setPassword,
+    showPw,
+    setShowPw,
+    loginBusy,
+    setLoginBusy,
+    search,
+    setSearch,
+    loadUserProfile,
+    weeklyPoints,
+    freeLevelsDone,
+    earnedStars,
+    maxStars,
+    streak,
+    dailyMissions,
+    dailyMissionsDone,
+    featuredMission,
+    favoriteGames,
+    toggleSound,
+    toggleVibrate,
+    toggleCountdown,
+    toggleAccessibilityPref,
+    toggleFavorite,
+    openLogin,
+    handleSignOut,
+    handleLoginSubmit,
+    openLeaderboard,
+    openGroup,
+    openPick,
+    startGame,
+    startQuickWorkout,
+    continueQuickWorkout,
+    handleSpecialWin,
+    handleReadingResult,
+    handleGameEnd,
+    searchResults,
+    activeGame,
+    activeGroup,
+    nextStarHint,
+  };
+}
+
+export type AppApi = ReturnType<typeof useApp>;

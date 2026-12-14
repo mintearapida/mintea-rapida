@@ -1,2 +1,14 @@
 node_modules/
 dist/
+
+# QA / scratch (niciodată commit-uite)
+SESSION_MEMORY.md
+video/
+qa_*.mjs
+qa_*.ts
+qa-*.png
+qa-fix-*.png
+dk*.png
+dk*.jpg
+fix-*.png
+*.mp4

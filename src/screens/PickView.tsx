@@ -1,0 +1,126 @@
+import { LV } from '../lib/constants';
+import { tr } from '../lib/i18n';
+import { getStars } from '../lib/progress';
+import { sfx } from '../lib/sound';
+import { ArrowLeft, Heart, Star } from 'lucide-react';
+import React from 'react';
+
+import type { AppApi } from '../useApp';
+
+export function PickView({ api }: { api: AppApi }) {
+  const {
+    activeGame,
+    best,
+    progress,
+    setActiveGroupId,
+    setView,
+    startGame,
+    toggleFavorite,
+  } = api;
+  return (
+          <div className="anim-fade-up">
+            <header className="flex items-center justify-between gap-2 mb-4">
+              <button
+                type="button"
+                className="toy-btn toy-icon-btn"
+                onClick={() => {
+                  sfx.tap();
+                  if (activeGame.grp === 'free') {
+                    setView('games');
+                  } else {
+                    setActiveGroupId(activeGame.grp);
+                    setView('grp');
+                  }
+                }}
+                aria-label={tr('Înapoi')}
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </button>
+              <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0 truncate">
+                {activeGame.e} {tr(activeGame.n)}
+              </h1>
+              <button
+                type="button"
+                className="toy-btn toy-icon-btn"
+                onClick={() => toggleFavorite(activeGame.id)}
+                aria-label={tr('Adaugă la favorite')}
+                title={
+                  progress.favorites.includes(activeGame.id)
+                    ? tr('Scoate din favorite')
+                    : tr('Adaugă la favorite')
+                }
+              >
+                <Heart
+                  className={`w-5 h-5 ${
+                    progress.favorites.includes(activeGame.id)
+                      ? 'fill-[var(--h-e2485c)] text-[var(--h-e2485c)]'
+                      : 'text-[var(--h-8397bb)]'
+                  }`}
+                />
+              </button>
+            </header>
+
+            <div
+              className="rounded-3xl p-4 mb-4 flex items-center gap-3.5 shadow-[0_5px_0_rgba(43,34,80,0.14)]"
+              style={{ backgroundColor: activeGame.color }}
+            >
+              <span className="w-14 h-14 rounded-2xl bg-card/75 flex items-center justify-center text-4xl shrink-0">
+                {activeGame.e}
+              </span>
+              <div>
+                <p className="font-extrabold text-base text-[var(--h-253358)] m-0">{tr(activeGame.d)}</p>
+                <p className="font-body text-xs text-[var(--h-253358)]/80 mt-0.5 m-0">
+                  {tr('Alege nivelul potrivit pentru tine:')}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-3 lg:grid-cols-2">
+              {LV.map((lv, i) => {
+                const rec = best[`${activeGame.id}_${i}`] || 0;
+                const st = getStars(activeGame.id, rec, i);
+                return (
+                  <button
+                    key={tr(lv.n)}
+                    type="button"
+                    onClick={() => startGame(activeGame.id, i)}
+                    className="toy-btn level-btn"
+                    style={{ '--lv-bg': lv.color, '--lv-lip': lv.lip } as React.CSSProperties}
+                  >
+                    <span className="flex items-center gap-3 text-left">
+                      <span className="text-2xl leading-none">{lv.e}</span>
+                      <span>
+                        <b className="block text-xl leading-tight">{tr(lv.n)}</b>
+                        <small className="font-body text-xs opacity-80">{tr(lv.sub)}</small>
+                      </span>
+                    </span>
+
+                    <span className="flex flex-col items-end gap-1">
+                      <span className="inline-flex items-center gap-0.5" aria-label={tr('{n} din 3 stele').replace('{n}', String(st))}>
+                        {[1, 2, 3].map((n) => (
+                          <Star
+                            key={n}
+                            className={`w-4 h-4 ${
+                              n <= st
+                                ? 'fill-amber-400 text-amber-600 drop-shadow-[0_1px_0_rgba(255,255,255,0.8)]'
+                                : 'fill-white/45 text-[var(--h-253358)]/20'
+                            }`}
+                          />
+                        ))}
+                      </span>
+                      <span className="text-xs font-extrabold bg-card/75 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full">
+                        {tr('Record:')} {rec}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className="hidden sm:block text-center font-body text-xs text-[var(--h-71819f)] mt-4">
+              {tr('💡 Sfat pe calculator: poți folosi tastele')} <b>1–6</b> {tr('pentru răspunsuri,')} <b>{tr('Space')}</b>{' '}
+              la reflexe și <b>{tr('Esc')}</b> {tr('pentru pauză.')}
+            </p>
+          </div>
+  );
+}

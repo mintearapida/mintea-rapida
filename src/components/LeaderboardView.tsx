@@ -85,7 +85,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
   const valOf = (r: LeaderboardRow) => r.score ?? r.points ?? 0;
 
   return (
-    <div className="anim-fade-up">
+    <div className="anim-fade-up max-w-[880px] mx-auto">
       <header className="flex items-center justify-between gap-2 mb-3">
         <button
           type="button"

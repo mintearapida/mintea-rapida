@@ -17,6 +17,20 @@ export const storage = {
       // ignore quota/private-mode errors
     }
   },
+  getRaw(key: string): string | null {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  setRaw(key: string, value: string): void {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // ignore quota/private-mode errors
+    }
+  },
 };
 
 export interface GuestData {

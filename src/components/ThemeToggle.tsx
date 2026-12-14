@@ -3,6 +3,8 @@ import { Moon, Sun } from 'lucide-react';
 import { sfx } from '../lib/sound';
 
 /** Stocarea preferinței de temă (aceeași cheie folosită și de boot-script-ul din index.html). */
+import { storage } from '../lib/storage';
+
 export const THEME_KEY = 'mr_theme';
 
 export function isDarkTheme(): boolean {
@@ -13,7 +15,7 @@ export function isDarkTheme(): boolean {
 export function applyTheme(dark: boolean): void {
   document.documentElement.classList.toggle('dark', dark);
   try {
-    localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+    storage.setRaw(THEME_KEY, dark ? 'dark' : 'light');
   } catch {
     /* stocare indisponibilă */
   }

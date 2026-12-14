@@ -145,7 +145,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
   const doneStars = starsFor(score, total);
 
   return (
-    <div className="anim-fade-up">
+    <div className="anim-fade-up max-w-[880px] mx-auto">
       {/* ==================== HOME: copertă + capitole ==================== */}
       {screen === 'home' && (
         <>
@@ -167,7 +167,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
             {tr('Toate capitolele')}
           </h3>
 
-          <div className="grid grid-cols-1 gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             {course.chapters.map((c, i) => {
               const st = starsFor(progress.scores[c.id] ?? 0, total);
               const hasScore = progress.scores[c.id] !== undefined;
@@ -252,7 +252,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 mt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-4">
             <button
               type="button"
               onClick={goTheory}

@@ -16,6 +16,7 @@ import level4Ru from '../data/reading/ru/level4.json';
 import level5Ru from '../data/reading/ru/level5.json';
 import level6Ru from '../data/reading/ru/level6.json';
 import { getLang } from './i18n';
+import { storage } from './storage';
 
 export interface ReadingQuestion {
   q: string;
@@ -214,7 +215,7 @@ const recordsKey = (userId: string) => `mr_read_best_${userId}`;
 
 export function loadReadRecords(userId: string): Record<string, number> {
   try {
-    const raw = localStorage.getItem(recordsKey(userId));
+    const raw = storage.getRaw(recordsKey(userId));
     const parsed = raw ? (JSON.parse(raw) as Record<string, number>) : {};
     return parsed && typeof parsed === 'object' ? parsed : {};
   } catch {
@@ -224,7 +225,7 @@ export function loadReadRecords(userId: string): Record<string, number> {
 
 export function saveReadRecords(userId: string, records: Record<string, number>): void {
   try {
-    localStorage.setItem(recordsKey(userId), JSON.stringify(records));
+    storage.setRaw(recordsKey(userId), JSON.stringify(records));
   } catch {
     /* spațiu de stocare indisponibil — recordurile rămân doar pentru sesiune */
   }

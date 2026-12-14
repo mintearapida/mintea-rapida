@@ -339,6 +339,8 @@ export const RU: Record<string, string> = {
   'Intră': 'Войти',
   'Intră în cont': 'Войти в аккаунт',
   'Intră 🚀': 'Войти 🚀',
+  'Ai uitat parola? Scrie-ne pe WhatsApp.': 'Забыли пароль? Напишите нам в Ватсап.',
+  'Se încarcă…': 'Загрузка…',
   'Isteț': 'Умный',
   'Joacă': 'Играть',
   'Joacă 10 runde în total': 'Сыграйте 10 раундов всего',

@@ -1,0 +1,4 @@
+-- Migrare aplicată live prin Supabase connector (create_migration), 2026-12-14.
+-- 1) mr_is_valid_game: whitelist complet (48 jocuri) — lipseau sent,syn,pattern,money,cal.
+-- 2) submit_score: validare joc prin whitelist + plafon 2000 (înainte: orice text, 10000).
+-- Conținutul exact: vezi supabase/functions-core.sql (secțiunile marcate 2026-12-14).

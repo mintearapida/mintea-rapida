@@ -55,13 +55,13 @@ function evalExpr(expr: string): number {
 
 /** Răspunsul corect pentru o întrebare, calculat din textul ei. NaN dacă modelul nu o acoperă. */
 function solveByModel(q: string, options: string[]): number {
-  let frac: RegExpMatchArray | null = q.match(/^Cât este (\d+)\/(\d+) din (\d+)\?$/);
+  const frac: RegExpMatchArray | null = q.match(/^Cât este (\d+)\/(\d+) din (\d+)\?$/);
   if (frac) {
     const res = (parseInt(frac[1], 10) / parseInt(frac[2], 10)) * parseInt(frac[3], 10);
     return options.findIndex((o) => parseInt(o.trim(), 10) === res);
   }
   // Completează/Găsește: ? OP b = c  (op invers: + → c−b; × → c/b; − → c+b)
-  let missL = q.match(/^(?:Completează|Găsește numărul): \? ([+×−]) (\d+) = (\d+)$/);
+  const missL = q.match(/^(?:Completează|Găsește numărul): \? ([+×−]) (\d+) = (\d+)$/);
   if (missL) {
     const op = missL[1];
     const b = parseInt(missL[2], 10);
@@ -70,7 +70,7 @@ function solveByModel(q: string, options: string[]): number {
     return options.findIndex((o) => parseInt(o.trim(), 10) === res);
   }
   // a OP ? = c (+ → c−a; − → c+a; × → c/a)
-  let midQ = q.match(/^(?:Completează|Găsește numărul): (\d+) ([+×−]) \? = (\d+)$/);
+  const midQ = q.match(/^(?:Completează|Găsește numărul): (\d+) ([+×−]) \? = (\d+)$/);
   if (midQ) {
     const a = parseInt(midQ[1], 10);
     const op = midQ[2];
@@ -79,29 +79,29 @@ function solveByModel(q: string, options: string[]): number {
     return options.findIndex((o) => parseInt(o.trim(), 10) === res);
   }
   // a : ? = b
-  let missD = q.match(/^(?:Completează|Găsește numărul): (\d+) : \? = (\d+)$/);
+  const missD = q.match(/^(?:Completează|Găsește numărul): (\d+) : \? = (\d+)$/);
   if (missD) {
     const res = parseInt(missD[1], 10) / parseInt(missD[2], 10);
     return options.findIndex((o) => parseInt(o.trim(), 10) === res);
   }
   // expr simple
-  let expr = q.match(/^(?:Cât face|Calculează ușor|Calculează:|Cât este) (.+)\?$/);
+  const expr = q.match(/^(?:Cât face|Calculează ușor|Calculează:|Cât este) (.+)\?$/);
   if (expr && /^[\d\s()+\-×:]+$/.test(expr[1])) {
     const res = evalExpr(expr[1]);
     return options.findIndex((o) => parseInt(o.trim(), 10) === res);
   }
-  let aduna = q.match(/^Adună: (.+)$/);
+  const aduna = q.match(/^Adună: (.+)$/);
   if (aduna && /^[\d\s()+\-×:]+$/.test(aduna[1])) {
     const res = evalExpr(aduna[1]);
     return options.findIndex((o) => parseInt(o.trim(), 10) === res);
   }
-  let scade = q.match(/^Scade: (.+)$/);
+  const scade = q.match(/^Scade: (.+)$/);
   if (scade && /^[\d\s()+\-×:]+$/.test(scade[1])) {
     const res = evalExpr(scade[1]);
     return options.findIndex((o) => parseInt(o.trim(), 10) === res);
   }
   // cât mai mare: a decât b → a − b
-  let maiMare = q.match(/^Cu cât mai mare este (\d+) decât (\d+)\?$/);
+  const maiMare = q.match(/^Cu cât mai mare este (\d+) decât (\d+)\?$/);
   if (maiMare) {
     const res = parseInt(maiMare[1], 10) - parseInt(maiMare[2], 10);
     return options.findIndex((o) => parseInt(o.trim(), 10) === res);
@@ -322,7 +322,10 @@ describe('pickPracticeRound', () => {
       const r = pickPracticeRound([], 50);
       expect(r).toHaveLength(12);
       expect(new Set(r).size).toBe(12);
-      for (const i of r) expect(i).toBeGreaterThanOrEqual(0), expect(i).toBeLessThan(50);
+      for (const i of r) {
+    expect(i).toBeGreaterThanOrEqual(0);
+    expect(i).toBeLessThan(50);
+  }
     }
   });
 
