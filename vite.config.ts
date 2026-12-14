@@ -9,6 +9,9 @@ const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Obligatoriu pentru GitHub Pages (proiect pe subcalea /mintea-rapida/):
+  // URL-uri RELATIVE la asset-uri, ca să meargă din orice rădăcină.
+  base: "./",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
