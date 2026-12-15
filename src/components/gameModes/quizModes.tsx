@@ -3,11 +3,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { tr, getLang } from '../../lib/i18n';
 import { sfx } from '../../lib/sound';
-import { WORDS, nums, rnd, shuf, sim, sl } from '../../lib/constants';
+import { WORDS, nums, rnd, shuf, sim } from '../../lib/constants';
 import { WORDS_RU } from '../../lib/contentRu';
 import { generateQuizQuestion, type QuizQuestion } from '../../lib/quizGenerators';
 import type { EngineCtx } from './types';
-import { ChoiceView } from './shared';
+import { ChoiceView, waitMs } from './shared';
 
 export const TimedQuizMode: React.FC<{ id: string; ctx: EngineCtx }> = ({ id, ctx }) => {
   const [qNum, setQNum] = useState(0);
@@ -66,27 +66,26 @@ export const CountMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   useEffect(() => {
     let alive = true;
     const dur = startRound();
-    const h = window.setTimeout(() => {
+    waitMs(ctx, dur).then(() => {
       if (alive && !ctx.isTimedOver()) setPhase('ask');
-    }, dur);
+    });
     return () => {
       alive = false;
-      window.clearTimeout(h);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const timerRef = useRef<number | null>(null);
-  useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
+  const aliveRef = useRef(true);
+  useEffect(() => () => { aliveRef.current = false; }, []);
 
   const handlePick = (ok: boolean) => {
     if (ctx.isTimedOver()) return;
     if (ok) ctx.hit(5, 3);
     else ctx.miss(3);
     const dur = startRound();
-    timerRef.current = window.setTimeout(() => {
-      if (!ctx.isTimedOver()) setPhase('ask');
-    }, dur);
+    waitMs(ctx, dur).then(() => {
+      if (aliveRef.current && !ctx.isTimedOver()) setPhase('ask');
+    });
   };
 
   if (phase === 'show') {
@@ -153,17 +152,17 @@ export const FlashSumMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         setInfo(tr('Runda {a} / 8 · {n} numere').replace('{a}', String(r + 1)).replace('{n}', String(k)));
         setQuestion(null);
 
-        await sl(280);
+        await waitMs(ctx, 280);
         let sum = 0;
         for (let i = 0; i < seq.length; i++) {
           if (!alive) return;
           sfx.tick();
           setDisplay(String(seq[i]));
           setFlashKey((fk) => fk + 1);
-          await sl(sp);
+          await waitMs(ctx, sp);
           if (!alive) return;
           setDisplay(null);
-          await sl(130);
+          await waitMs(ctx, 130);
           sum += seq[i];
         }
         if (!alive) return;
@@ -215,7 +214,7 @@ export const FlashSumMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] min-h-[240px] flex flex-col items-center justify-center p-6 text-center">
       <small className="font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-2">
-        {info} · Adună în minte!
+        {info} · {tr('Adună în minte!')}
       </small>
       <div className="h-28 flex items-center justify-center">
         {display !== null ? (
@@ -264,10 +263,10 @@ export const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         setRoundLabel(tr('Cuvânt {a} / {b}').replace('{a}', String(r + 1)).replace('{b}', String(list.length)));
         setQuestion(null);
         setShown(w);
-        await sl(Math.max(tm, t0 - r * 40));
+        await waitMs(ctx, Math.max(tm, t0 - r * 40));
         if (!alive) return;
         setShown('…');
-        await sl(150);
+        await waitMs(ctx, 150);
         if (!alive) return;
 
         const set = new Set<string>([w]);

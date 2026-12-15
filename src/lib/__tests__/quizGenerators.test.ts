@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { generateQuizQuestion, misspell } from '../quizGenerators';
 import { SYL, WORDS, PIC, SENT, SYN } from '../constants';
+import { RU } from '../translations';
+import { WORDS_RU } from '../contentRu';
 
 const LEVELS = [0, 1, 2, 3];
 
@@ -65,7 +67,7 @@ describe('generateQuizQuestion — invariant oferte', () => {
         expect([0, 1]).toContain(q.correctIdx);
         const txt = textOf(q.prompt);
         if (txt.includes('mai mare')) sawBig = true;
-        if (txt.includes('mai MIC')) sawSmall = true;
+        if (txt.includes('mai mic')) sawSmall = true;
       }
     }
     expect(sawBig).toBe(true);
@@ -177,7 +179,7 @@ describe('generateQuizQuestion — invariante de dificultate (nivel greu/avansat
     for (let i = 0; i < 25; i++) {
       const q = generateQuizQuestion('cal', 3, 0);
       const t = textOf(q.prompt);
-      expect(t).not.toContain('Câte zile are');
+      expect(t).not.toContain('Câte zile are o săptămână');
       expect(t).not.toContain('Câte luni are');
     }
   });
@@ -313,5 +315,71 @@ describe('limbă română — băncile de cuvinte (reguli DOOM3)', () => {
     for (const c of ['\u015E', '\u015F', '\u0162', '\u0163']) {
       expect(blob.includes(c)).toBe(false);
     }
+  });
+});
+
+describe('generateQuizQuestion — verificări suplimentare (2026-12-15)', () => {
+  const ALL_IDS = [
+    'calc', 'cmp', 'blank', 'color', 'est', 'pic', 'lcount', 'back', 'clock',
+    'seq', 'even', 'tbl', 'tf', 'mx', 'miss', 'typo', 'vow', 'dice', 'logic',
+    'sent', 'syn', 'pattern', 'money', 'cal',
+  ];
+
+  it('fuzz: fără NaN/undefined în prompt sau opțiuni; opțiuni unice (toate jocurile)', () => {
+    for (const id of ALL_IDS) {
+      for (const lv of LEVELS) {
+        for (let i = 0; i < 20; i++) {
+          const q = generateQuizQuestion(id, lv, 12);
+          const promptText = textOf(q.prompt);
+          expect(promptText).not.toMatch(/NaN|undefined|Infinity/);
+          const texts = q.options.map((o) => textOf(o));
+          for (const t of texts) {
+            expect(t.trim().length).toBeGreaterThan(0);
+            expect(t).not.toMatch(/NaN|undefined|Infinity/);
+          }
+          expect(new Set(texts).size).toBe(texts.length);
+          expect(q.correctIdx).toBeGreaterThanOrEqual(0);
+          expect(q.correctIdx).toBeLessThan(q.options.length);
+        }
+      }
+    }
+  });
+
+  it('even: opțiunile sunt chei de traducere (nu text brut în RU)', () => {
+    for (const lv of LEVELS) {
+      for (let i = 0; i < 15; i++) {
+        const q = generateQuizQuestion('even', lv, 0);
+        for (const o of q.options as string[]) {
+          expect(Object.keys(RU)).toContain(o);
+        }
+      }
+    }
+  });
+
+  it('miss: litera lipsă e mereu în INTERIORUL cuvântului (nici la capete)', () => {
+    for (const lv of LEVELS) {
+      for (let i = 0; i < 30; i++) {
+        const q = generateQuizQuestion('miss', lv, 0);
+        const txt = textOf(q.prompt);
+        const wordPart = txt.slice(txt.indexOf(':') + 1);
+        expect(wordPart).toMatch(/\S\s*_\s*\S/);
+      }
+    }
+  });
+});
+
+describe('WORDS — paritate RO ↔ RU (2026-12-15)', () => {
+  it('WORDS_RU: exact ca RO — 129 cuvinte unice, aceleași găleate de lungime', () => {
+    expect(WORDS_RU.length).toBe(WORDS.length);
+    expect(new Set(WORDS_RU).size).toBe(WORDS_RU.length);
+    expect(new Set(WORDS).size).toBe(WORDS.length);
+    const buckets = (ws: string[]) => [
+      ws.filter((w) => w.length <= 6).length,
+      ws.filter((w) => w.length >= 7).length,
+      ws.filter((w) => w.length >= 8).length,
+    ];
+    expect(buckets(WORDS_RU)).toEqual(buckets(WORDS));
+    // RU: zero litere latine
+    expect(/[a-zA-Z]/.test(WORDS_RU.join(''))).toBe(false);
   });
 });

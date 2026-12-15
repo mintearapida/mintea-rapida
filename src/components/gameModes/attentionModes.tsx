@@ -3,9 +3,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { tr, getLang } from '../../lib/i18n';
 import { sfx } from '../../lib/sound';
-import { rnd, shuf, sl } from '../../lib/constants';
+import { rnd, shuf } from '../../lib/constants';
 import type { EngineCtx } from './types';
-import { ChoiceView } from './shared';
+import { ChoiceView, waitMs } from './shared';
 
 export const ReactMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const [i0, im, sz] = [
@@ -30,10 +30,14 @@ export const ReactMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         em: icons[rnd(0, icons.length - 1)],
         key: prev.key + 1,
       }));
-      timerRef.current = window.setTimeout(
-        () => spawn(ctx.getScore()),
-        Math.max(im, i0 - sc * 6)
-      );
+      timerRef.current = window.setTimeout(() => {
+        // În pauză ținta rămâne pe loc (se reia după)
+        if (ctx.isPaused()) {
+          timerRef.current = window.setTimeout(() => spawn(ctx.getScore()), 200);
+          return;
+        }
+        spawn(ctx.getScore());
+      }, Math.max(im, i0 - sc * 6));
     },
     [ctx, i0, im]
   );
@@ -157,9 +161,11 @@ export const OddMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   return (
     <div>
-      <p className="text-center font-body text-sm font-bold text-[var(--h-5b6a91)] mb-2.5">
-        {tr('Găsește-l pe cel diferit! 🔍')}
-      </p>
+      <div className="text-center mb-2.5">
+        <span className="text-3xl block mb-1">🔍</span>
+        <span className="text-2xl sm:text-3xl font-extrabold block">{tr('Găsește-l pe cel diferit!')}</span>
+        <small className="block text-sm font-body font-bold text-[#5b6a91] mt-1">{tr('O literă se ascunde printre altele')}</small>
+      </div>
       <div
         className="grid"
         style={{
@@ -494,12 +500,12 @@ export const SimonMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         setCanTap(false);
         setStatus('👀 Privește cu atenție…');
         setProg({ pos: 0, total: seq.length });
-        await sl(520);
+        await waitMs(ctx, 520);
 
         for (const pad of seq) {
           if (!alive) return;
           lightPad(pad, fl);
-          await sl(gp);
+          await waitMs(ctx, gp);
         }
         if (!alive) return;
 
@@ -514,13 +520,13 @@ export const SimonMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         if (!ok) {
           sfx.bad();
           setStatus('❌ Ups! Altă ordine.');
-          await sl(450);
+          await waitMs(ctx, 450);
           break;
         }
         score = seq.length * 10;
         ctx.setScoreDirect(score, '+10');
         setStatus('✨ Super!');
-        await sl(420);
+        await waitMs(ctx, 420);
       }
       if (alive) ctx.finish(score);
     };
@@ -597,7 +603,6 @@ export const SequenceTapMode: React.FC<{ isAbc: boolean; ctx: EngineCtx }> = ({ 
 
   const [nextIdx, setNextIdx] = useState(0);
   const [bad, setBad] = useState<string | null>(null);
-  const t0Ref = useRef(Date.now());
 
   useEffect(() => {
     ctx.setProgress((nextIdx / N) * 100, `${nextIdx} / ${N}`);
@@ -618,7 +623,7 @@ export const SequenceTapMode: React.FC<{ isAbc: boolean; ctx: EngineCtx }> = ({ 
     setNextIdx(nx);
     ctx.setScoreDirect(nx);
     if (nx >= N) {
-      const sec = (Date.now() - t0Ref.current) / 1000;
+      const sec = ctx.activeElapsed() / 1000;
       const finalScore = Math.max(10, Math.round(N * 10 - sec * 4));
       window.setTimeout(() => ctx.finish(finalScore), 380);
     }
@@ -699,7 +704,7 @@ export const PatternMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         setShow(true);
         lockedRef.current = true;
 
-        await sl(t);
+        await waitMs(ctx, t);
         if (!alive) return;
         setShow(false);
         lockedRef.current = false;
@@ -819,10 +824,21 @@ export const GoneMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         setQuestion(null);
         setShown(shuf(a));
 
-        await sl(t);
+        await waitMs(ctx, t);
         if (!alive) return;
 
-        const opts = shuf([missing, ...shuf(rest).slice(0, 3)]);
+        const opts = (() => {
+          // La nivele ușoare distractorii rămân vizibili (eliminare = prietenoasă).
+          // La greu/avansat vin din AFARA setului arătat — cere memorie reală.
+          const outside = shuf(pool.filter((x) => !a.includes(x)));
+          const mix =
+            ctx.lv >= 3
+              ? outside.slice(0, 3)
+              : ctx.lv === 2
+                ? [...outside.slice(0, 2), ...shuf(rest).slice(0, 1)]
+                : shuf(rest).slice(0, 3);
+          return shuf([missing, ...mix]);
+        })();
         setQuestion({ rest, opts, ci: opts.indexOf(missing), key: r });
 
         const ok = await new Promise<boolean>((res) => {

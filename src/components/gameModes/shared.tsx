@@ -1,6 +1,22 @@
 // Vizual comun de alegeri (mutat din SinglePlayerGame.tsx).
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { sl } from '../../lib/constants';
+import type { EngineCtx } from './types';
+
+/**
+ * Așteaptă `ms` de joc efectiv — se oprește la pauză și continuă după.
+ * Înlocuiește sl() în motoarele care NU trebuie să ruleze prin pauză
+ * (afișaje, secvențe, ceasuri de scor).
+ */
+export const waitMs = async (ctx: EngineCtx, ms: number): Promise<void> => {
+  let left = ms;
+  while (left > 0) {
+    await sl(Math.min(80, left));
+    if (!ctx.isPaused()) left -= 80;
+    if (ctx.isTimedOver()) return;
+  }
+};
 
 export const ChoiceView: React.FC<{
   prompt: React.ReactNode;

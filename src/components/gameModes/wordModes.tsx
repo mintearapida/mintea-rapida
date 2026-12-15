@@ -31,7 +31,7 @@ export const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const [pos, setPos] = useState(0);
   const [badIdx, setBadIdx] = useState<number | null>(null);
   const scoreRef = useRef(0);
-  const t0Ref = useRef(Date.now());
+  const wordStartRef = useRef(ctx.activeElapsed());
 
   const [hintEmoji, currentWord] = words[wIdx];
   const currentChars = [...currentWord];
@@ -49,7 +49,7 @@ export const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
       setUsed(nextUsed);
       setPos(nextPos);
       if (nextPos === currentChars.length) {
-        const gain = Math.max(5, 15 - Math.floor((Date.now() - t0Ref.current) / 3000));
+        const gain = Math.max(5, 15 - Math.floor((ctx.activeElapsed() - wordStartRef.current) / 3000));
         scoreRef.current += gain;
         sfx.ok();
         ctx.noteResult(true);
@@ -63,7 +63,7 @@ export const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
             setTiles(scramble(nextW));
             setUsed(new Set());
             setPos(0);
-            t0Ref.current = Date.now();
+            wordStartRef.current = ctx.activeElapsed();
           }
         }, 380);
       }
@@ -150,10 +150,11 @@ export const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const [pos, setPos] = useState(0);
   const [badIdx, setBadIdx] = useState<number | null>(null);
   const scoreRef = useRef(0);
-  const t0Ref = useRef(Date.now());
+  const wordStartRef = useRef(ctx.activeElapsed());
 
   const current = words[wIdx];
-  const hint = ctx.lv < 3 ? PIC.find(([, w]) => w === current.join(''))?.[0] : undefined;
+  const PICx = getLang() === 'ru' ? PIC_RU : PIC;
+  const hint = ctx.lv < 3 ? PICx.find(([, w]) => w === current.join(''))?.[0] : undefined;
 
   useEffect(() => {
     ctx.setProgress(((wIdx + 1) / words.length) * 100, tr('Cuvânt {a} / {b}').replace('{a}', String(wIdx + 1)).replace('{b}', String(words.length)));
@@ -168,7 +169,7 @@ export const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
       setUsed(nextUsed);
       setPos(nextPos);
       if (nextPos === current.length) {
-        const gain = Math.max(5, 15 - Math.floor((Date.now() - t0Ref.current) / 3000));
+        const gain = Math.max(5, 15 - Math.floor((ctx.activeElapsed() - wordStartRef.current) / 3000));
         scoreRef.current += gain;
         sfx.ok();
         ctx.noteResult(true);
@@ -182,7 +183,7 @@ export const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
             setTiles(makeTiles(nextW));
             setUsed(new Set());
             setPos(0);
-            t0Ref.current = Date.now();
+            wordStartRef.current = ctx.activeElapsed();
           }
         }, 400);
       }
@@ -198,8 +199,8 @@ export const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     <div className="anim-fade-up">
       <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-6 text-center mb-4">
         <small className="block font-body text-xs font-bold text-[var(--h-8397bb)] mb-1">
-          {tr('Cuvânt')} {wIdx + 1} / {words.length} · Pune silabele în ordine
-          {ctx.lv === 3 ? ' (2 sunt capcane!)' : ''}
+          {tr('Cuvânt')} {wIdx + 1} / {words.length} · {tr('Pune silabele în ordine')}
+          {ctx.lv === 3 ? ` ${tr('(2 sunt capcane!)')}` : ''}
         </small>
         {hint && <div className="text-4xl leading-none mb-2">{hint}</div>}
         <div className="text-3xl sm:text-4xl font-extrabold text-[var(--h-253358)] min-h-[48px] flex items-center justify-center">

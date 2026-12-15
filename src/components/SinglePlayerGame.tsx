@@ -77,6 +77,8 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
   const burstIdRef = useRef(0);
   const endedRef = useRef(false);
   const overRef = useRef(false);
+  // Cronometru de joc efectiv (fără pauze) pentru scorurile bazate pe viteză
+  const clockRef = useRef({ start: Date.now(), pausedAcc: 0, pauseStart: 0 });
   const onEndRef = useRef(onEnd);
   onEndRef.current = onEnd;
 
@@ -84,6 +86,12 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
   useEffect(() => {
     pausedRef.current = paused;
     document.body.dataset.mrPaused = paused ? '1' : '0';
+    const clk = clockRef.current;
+    if (paused) clk.pauseStart = Date.now();
+    else if (clk.pauseStart) {
+      clk.pausedAcc += Date.now() - clk.pauseStart;
+      clk.pauseStart = 0;
+    }
     return () => {
       document.body.dataset.mrPaused = '0';
     };
@@ -166,6 +174,11 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
       lv: level,
       isTimedOver: () => overRef.current || endedRef.current,
       isPaused: () => pausedRef.current,
+      activeElapsed: () => {
+        const c = clockRef.current;
+        const pausedNow = c.pauseStart ? Date.now() - c.pauseStart : 0;
+        return Date.now() - c.start - c.pausedAcc - pausedNow;
+      },
       setProgress: (pct, label) => {
         if (pct !== null) setBarPct(Math.max(4, Math.min(100, pct)));
         else setBarPct(100);
