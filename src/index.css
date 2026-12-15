@@ -222,10 +222,6 @@ body {
   cursor: pointer;
 }
 
-.toy-btn:hover:not(:disabled) {
-  filter: brightness(1.025);
-}
-
 .toy-btn:active:not(:disabled) {
   transform: translateY(3px) !important;
 }
@@ -247,6 +243,7 @@ body {
   color: var(--ink);
 }
 .toy-icon-btn:active:not(:disabled) {
+  transform: translateY(2px);
   box-shadow: 0 0 0 var(--bd-lip);
 }
 
@@ -309,6 +306,7 @@ body {
   overflow: hidden;
 }
 .game-card:active:not(:disabled) {
+  transform: translateY(2px);
   box-shadow: 0 2px 0 var(--card-lip, rgba(43, 34, 80, 0.18)),
     inset 0 2px 0 rgba(255, 255, 255, 0.4);
 }
@@ -334,7 +332,12 @@ body {
     inset 0 2px 0 rgba(255, 255, 255, 0.6);
   color: var(--ink);
 }
+.level-btn {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 .level-btn:active:not(:disabled) {
+  transform: translateY(2px);
   box-shadow: 0 2px 0 var(--lv-lip, rgba(43, 34, 80, 0.18));
 }
 
@@ -354,7 +357,13 @@ body {
   text-align: center;
   line-height: 1.15;
 }
+.opt-btn {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease, border-color 140ms ease;
+}
 .opt-btn:active:not(:disabled) {
+  transform: translateY(2px);
   box-shadow: 0 1px 0 var(--bd-lip);
 }
 .opt-btn.is-ok {
@@ -369,7 +378,7 @@ body {
   border-color: var(--bad);
   box-shadow: 0 5px 0 var(--bad-dark);
   color: var(--card);
-  animation: shakeX 320ms ease;
+  animation: shakeX 280ms ease;
 }
 
 .tile-btn {
@@ -386,7 +395,13 @@ body {
   min-width: 0;
   aspect-ratio: 1;
 }
+.tile-btn {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 120ms ease, background-color 140ms ease, border-color 140ms ease;
+}
 .tile-btn:active:not(:disabled) {
+  transform: translateY(2px);
   box-shadow: 0 1px 0 var(--bd-lip);
 }
 .tile-btn.is-up {
@@ -579,7 +594,7 @@ body {
 }
 
 @keyframes starBounce {
-  0% { transform: scale(0) rotate(-35deg); opacity: 0; }
+  0% { transform: scale(0.3) rotate(-35deg); opacity: 0; }
   65% { transform: scale(1.28) rotate(8deg); opacity: 1; }
   100% { transform: scale(1) rotate(0deg); opacity: 1; }
 }
@@ -1266,4 +1281,100 @@ html.dark {
   --h-fff6e3: #6e5010;
   --h-fff8d6: #38300f;
   --h-ffffff: #483d3d;
+}
+
+/* ============ Stratul de hover (doar mouse adevărat) ============
+   Regula Taste #5 + Emil: cardurile se ridică 2px, butoanele „calcă" la
+   hover și apasă la click. Gating (hover: hover) ca touch-ul să nu rămână
+   cu hover „lipit". */
+@media (hover: hover) and (pointer: fine) {
+  .toy-btn:not(:disabled):hover:not(:active),
+  .toy-icon-btn:not(:disabled):hover:not(:active),
+  .toy-pri:not(:disabled):hover:not(:active),
+  .toy-sec:not(:disabled):hover:not(:active),
+  .toy-wa:hover:not(:active) {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+  }
+
+  .game-card:not(.game-card-locked):hover:not(:active) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 var(--card-lip, rgba(43, 34, 80, 0.18)),
+      inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .level-btn:not(:disabled):hover:not(:active) {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--lv-lip, rgba(43, 34, 80, 0.18)),
+      inset 0 2px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .opt-btn:not(:disabled):hover:not(:active) {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--bd-lip);
+  }
+
+  .tile-btn:not(:disabled):hover:not(:active) {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+}
+
+/* ============ Reduced motion: „mai puțin și mai blând", nu zero ============
+   (Emil: păstrează tranzițiile care ajută înțelegerea — opacity, culoare,
+   umbră — și scoate mișcarea.) Blocul de mai sus omoară animațiile global;
+   aici readucem pe elementele interactive tranziții blânde fără transform. */
+@media (prefers-reduced-motion: reduce) {
+  .toy-btn,
+  .toy-icon-btn,
+  .toy-pri,
+  .toy-sec,
+  .toy-wa,
+  .game-card,
+  .level-btn,
+  .opt-btn,
+  .tile-btn {
+    transition: opacity 150ms ease, filter 150ms ease, box-shadow 150ms ease,
+      background-color 150ms ease, border-color 150ms ease, color 150ms ease !important;
+  }
+
+  .game-card:not(.game-card-locked):hover,
+  .level-btn:not(:disabled):hover,
+  .opt-btn:not(:disabled):hover,
+  .tile-btn:not(:disabled):hover,
+  .toy-btn:not(:disabled):hover,
+  .toy-icon-btn:not(:disabled):hover,
+  .toy-pri:not(:disabled):hover,
+  .toy-sec:not(:disabled):hover,
+  .toy-wa:hover {
+    transform: none;
+  }
+}
+
+/* ============ Suprafețe de browser din paletă (craft floor Impeccable) ============ */
+::selection {
+  background: rgba(226, 72, 92, 0.22);
+}
+html.dark ::selection {
+  background: rgba(255, 130, 160, 0.35);
+}
+body {
+  caret-color: var(--pri-1, #e2485c);
+}
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bd, #bfe2f5) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bd, #bfe2f5);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
