@@ -193,7 +193,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
           <div>
             <span className="text-3xl block mb-1">⚖️</span>
             <span className="text-2xl sm:text-3xl font-extrabold">
-              {tr('Care rezultat e mai ')}{askBig ? tr('mare') : tr('MIC')}?
+              {askBig ? tr('Care rezultat e mai mare?') : tr('Care rezultat e mai mic?')}
             </span>
           </div>
         ),
@@ -313,7 +313,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'pic': {
-      const p = PICx[rnd(0, PIC.length - 1)];
+      const p = PICx[rnd(0, PICx.length - 1)];
       const s = new Set<string>([p[1]]);
       // Distractori = cuvinte REALE din banc (test de vocabular, nu șiruri fără sens)
       const others = PICx.filter((x) => x[1] !== p[1]);
@@ -436,13 +436,13 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
                 <div className="flex flex-col items-center bg-[#f2f9ff] rounded-2xl px-3 py-2 border-2 border-[#cfe8f8]">
                   <span className="text-4xl leading-none">{isNight ? '🌙' : '☀️'}</span>
                   <span className="text-xs font-extrabold text-[#5b6a91] mt-1">
-                    {isNight ? 'seara/noaptea' : 'ziua'}
+                    {isNight ? tr('seara/noaptea') : tr('ziua')}
                   </span>
                 </div>
               )}
             </div>
             {lv > 1 && (
-              <small className="block text-[11px] font-body text-[#5b6a91] mt-1.5">{tr('☀️ = până la 12 · 🌙 = de la 12 la 00')}</small>
+              <small className="block text-[11px] font-body text-[#5b6a91] mt-1.5">{tr('☀️ = înainte de ora 12 · 🌙 = după ora 12')}</small>
             )}
             <small className="block text-sm font-body font-bold text-[#253358] mt-1">{tr('Cât arată ceasul?')}</small>
           </div>
@@ -518,7 +518,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
             </small>
           </div>
         ),
-        options: k === 2 ? ['Par', 'Impar'] : ['Da', 'Nu'],
+        options: k === 2 ? [tr('Par'), tr('Impar')] : [tr('Da'), tr('Nu')],
         correctIdx: n % k === 0 ? 0 : 1,
       };
     }
@@ -631,7 +631,9 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'miss': {
-      const pool = filterWords(lv);
+      // Cuvinte de minimum 3 litere: litera lipsă trebuie să rămână ÎN INTERIOR
+      let pool = filterWords(lv).filter((w) => w.length >= 3);
+      if (!pool.length) pool = filterWords(lv);
       const w = pool[rnd(0, pool.length - 1)];
       const chars = [...w];
       const idx = rnd(1, chars.length - 2);
@@ -813,7 +815,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'pattern': {
-      const pool = ['🔴', '🔵', '🟢', '🟡', '🟣', '⭐'];
+      const pool = ['🔴', '🔵', '🟢', '🟡', '🟣', '⭐', '🟠', '🔺'];
       const k = [2, 2, 3, 3][lv];
       const syms = shuf(pool).slice(0, k);
       const unit = shuf(syms.slice());
@@ -857,6 +859,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       const SHOP: Array<[string, number]> = [
         ['🍦', 5], ['🍫', 7], ['🍪', 3], ['🎈', 8], ['📖', 15], ['✏️', 4],
         ['🧸', 25], ['🥤', 6], ['🍎', 2], ['🎁', 20], ['⚽', 18], ['🧢', 12],
+        ['🍌', 4], ['🧃', 6], ['🖍️', 5], ['🧩', 22],
       ];
       const unit = (v: number) => plural(v, ['lei', 'lei'], ['лей', 'лея', 'лей']);
       const chips = (picks: Array<[string, number]>) => (
@@ -949,6 +952,10 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         : MRO;
       const Mgen = ru
         ? ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
+        : MRO;
+      // Locativ RU pentru „în luna …" (в мае, в декабre)
+      const Mloc = ru
+        ? ['январе', 'феврале', 'марте', 'апреле', 'мае', 'июне', 'июле', 'августе', 'сентябре', 'октябре', 'ноябре', 'декабре']
         : MRO;
       const pickStr = (correct: string, pool: string[]): [string[], number] => {
         const s = new Set<string>([correct]);
@@ -1099,6 +1106,33 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
             };
           },
         },
+        {
+          tag: 0,
+          make: () => {
+            const [opts, ci] = nums(24);
+            return { prompt: qText('🕐', tr('Câte ore are o zi?')), options: opts, correctIdx: ci };
+          },
+        },
+        {
+          tag: 0,
+          make: () => {
+            const [opts, ci] = nums(60);
+            return { prompt: qText('⏱️', tr('Câte minute are o oră?')), options: opts, correctIdx: ci };
+          },
+        },
+        {
+          tag: 2,
+          make: () => {
+            const i = rnd(0, 11);
+            const days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][i];
+            const [opts, ci] = nums(days);
+            return {
+              prompt: qText('🗓️', tr('Câte zile are luna {m}?').replace('{m}', ru ? Mloc[i] : Mnom[i])),
+              options: opts,
+              correctIdx: ci,
+            };
+          },
+        },
       ];
       // Fereastră de dificultate: la nivel greu NU apar întrebările de bază
       const [lo, hi] = ([[0, 0], [0, 1], [1, 2], [2, 3]] as Array<[number, number]>)[lv] ?? [2, 3];
@@ -1117,13 +1151,18 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         g: ['🥕', '🌽', '🥦', '🥒', '🧅', '🥔'],
         b: ['⚽', '🏀', '🎾', '🏐', '🏈', '🎱'],
         w: ['⛄', '🎄', '🎁', '🎅', '🔔', '❄️'],
+        t: ['🧸', '🪁', '🎈', '🎲', '🪀', '🪆'],
+        h: ['🪑', '🛏️', '🚪', '💡', '🧹', '🧺'],
+        m: ['🎸', '🥁', '🎹', '🎺', '🎻', '🎤'],
       };
-      const pair = [
-        ['a', 'v'],
+      // Perechi mai variate la nivele grele — mai puțină repetiție între runde
+      const pairPool = [
+        [['a', 'v']],
         null,
-        ['a', 's'],
-        ['f', 'g'],
+        [['a', 's'], ['b', 'w'], ['t', 'h'], ['m', 'b']],
+        [['f', 'g'], ['t', 'm'], ['a', 's'], ['h', 'b'], ['v', 'g']],
       ][lv];
+      const pair = pairPool ? pairPool[rnd(0, pairPool.length - 1)] : null;
       const n = [4, 4, 5, 6][lv];
       const keys = pair ? shuf(pair) : shuf(Object.keys(cats)).slice(0, 2);
       const main = shuf(cats[keys[0]]).slice(0, n - 1);
@@ -1134,6 +1173,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
           <div>
             <span className="text-3xl block mb-1">🧐</span>
             <span className="text-2xl sm:text-3xl font-extrabold">{tr('Care nu se potrivește?')}</span>
+            <small className="block text-sm font-body font-bold text-[#5b6a91] mt-1">{tr('O imagine e din altă categorie')}</small>
           </div>
         ),
         options: opts.map((em) => <span className="text-4xl leading-none">{em}</span>),

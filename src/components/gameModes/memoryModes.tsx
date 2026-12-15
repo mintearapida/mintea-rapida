@@ -6,7 +6,7 @@ import { sfx } from '../../lib/sound';
 import { WORDS, rnd, shuf, sl } from '../../lib/constants';
 import { WORDS_RU } from '../../lib/contentRu';
 import type { EngineCtx } from './types';
-import { ChoiceView } from './shared';
+import { ChoiceView, waitMs } from './shared';
 
 export const NBackMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const ms = [2200, 1800, 1500, 1500][ctx.lv];
@@ -138,7 +138,7 @@ export const PairsMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const [matched, setMatched] = useState<Set<number>>(new Set());
   const [moves, setMoves] = useState(0);
   const lockRef = useRef(false);
-  const t0Ref = useRef(Date.now());
+  const wordStartRef = useRef(ctx.activeElapsed());
 
   useEffect(() => {
     ctx.setProgress((matched.size / (n * 2)) * 100, tr('Perechi: {a} / {b}').replace('{a}', String(matched.size / 2)).replace('{b}', String(n)));
@@ -165,7 +165,7 @@ export const PairsMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         setFlipped([]);
         lockRef.current = false;
         if (nextMatched.size === n * 2) {
-          const sec = Math.floor((Date.now() - t0Ref.current) / 1000);
+          const sec = Math.floor((ctx.activeElapsed() - wordStartRef.current) / 1000);
           const sc = Math.max(10, base - nextMoves * 5 - sec);
           ctx.setScoreDirect(sc);
           window.setTimeout(() => ctx.finish(sc), 480);
@@ -260,16 +260,16 @@ export const DigitsMode: React.FC<{ reverse: boolean; ctx: EngineCtx }> = ({ rev
         ctx.setProgress(null, `${L} cifre`);
 
         const seq = Array.from({ length: L }, () => rnd(0, 9));
-        await sl(300);
+        await waitMs(ctx, 300);
         for (const d of seq) {
           if (!alive) return;
           sfx.tick();
           setCurDigit(String(d));
           setDigitKey((k) => k + 1);
-          await sl(sp);
+          await waitMs(ctx, sp);
           if (!alive) return;
           setCurDigit(null);
-          await sl(200);
+          await waitMs(ctx, 200);
         }
         if (!alive) return;
 
@@ -285,12 +285,12 @@ export const DigitsMode: React.FC<{ reverse: boolean; ctx: EngineCtx }> = ({ rev
           setFeedback('ok');
           sfx.ok();
           ctx.setScoreDirect(score, `+10`);
-          await sl(420);
+          await waitMs(ctx, 420);
           L++;
         } else {
           setFeedback('bad');
           sfx.bad();
-          await sl(500);
+          await waitMs(ctx, 500);
           break;
         }
       }
@@ -342,7 +342,7 @@ export const DigitsMode: React.FC<{ reverse: boolean; ctx: EngineCtx }> = ({ rev
     return (
       <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] min-h-[240px] flex flex-col items-center justify-center p-6 text-center">
         <small className="font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-2">
-          {tr('Memorează')} {len} cifre {reverse ? '(apoi pe dos!)' : ''}
+          {tr('Memorează')} {len} cifre {reverse ? ` ${tr('(apoi pe dos!)')}` : ''}
         </small>
         <div className="h-28 flex items-center justify-center">
           {curDigit !== null ? (
@@ -449,7 +449,7 @@ export const RecallMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         setQuestion(null);
         setShownList(shown);
 
-        await sl(t0 + K * 300);
+        await waitMs(ctx, t0 + K * 300);
         if (!alive) return;
 
         // Cuvântul întrebat e ales aleator din listă (nu mereu primul!)
@@ -510,7 +510,7 @@ export const RecallMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-6 text-center anim-fade-up">
       <small className="block font-body text-xs font-bold uppercase tracking-wide text-[var(--h-8397bb)] mb-3">
-        {rLabel} · Memorează lista! 📋
+        {rLabel} · {tr('Memorează lista! 📋')}
       </small>
       <div className="space-y-1.5">
         {shownList.map((w) => (
@@ -564,7 +564,7 @@ export const WhereMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         setPicked(null);
         setShow(true);
 
-        await sl(t);
+        await waitMs(ctx, t);
         if (!alive) return;
         setShow(false);
 
