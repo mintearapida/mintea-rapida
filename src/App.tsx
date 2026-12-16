@@ -36,8 +36,8 @@ export function App() {
 
   return (
     <div data-lang={lang} className="min-h-screen relative">
-      {/* Soft pastel decorative background blobs */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden -z-10" aria-hidden="true">
+      {/* Soft pastel decorative background blobs (doar tema deschisă) */}
+      <div className="soft-blobs pointer-events-none fixed inset-0 overflow-hidden -z-10" aria-hidden="true">
         <div className="absolute -top-20 -left-16 w-72 h-72 rounded-full bg-[var(--h-ffd98a)]/30 blur-3xl" />
         <div className="absolute top-1/3 -right-20 w-72 h-72 rounded-full bg-[var(--h-ff9aa8)]/25 blur-3xl" />
         <div className="absolute -bottom-24 left-1/4 w-80 h-80 rounded-full bg-[var(--h-9fd4ff)]/25 blur-3xl" />
