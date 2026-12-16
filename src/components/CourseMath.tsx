@@ -326,7 +326,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
           <div className="h-2 rounded-full bg-[var(--h-bfe2f5)] overflow-hidden mb-4">
             <div
-              className="h-full rounded-full transition-all duration-300"
+              className="h-full rounded-full transition-[width] duration-300"
               style={{ width: `${((thIdx + 1) / ch.theory.length) * 100}%`, background: ch.color }}
             />
           </div>
@@ -402,7 +402,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
           <div className="h-2 rounded-full bg-[var(--h-bfe2f5)] overflow-hidden mb-4">
             <div
-              className="h-full rounded-full transition-all duration-300"
+              className="h-full rounded-full transition-[width] duration-300"
               style={{ width: `${((svIdx + 1) / ch.solved.length) * 100}%`, background: ch.color }}
             />
           </div>
@@ -477,7 +477,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
           <div className="h-2 rounded-full bg-[var(--h-bfe2f5)] overflow-hidden mb-4">
             <div
-              className="h-full rounded-full transition-all duration-300"
+              className="h-full rounded-full transition-[width] duration-300"
               style={{ width: `${((prIdx + 1) / total) * 100}%`, background: ch.color }}
             />
           </div>
@@ -506,7 +506,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                     type="button"
                     disabled={picked !== null}
                     onClick={() => pickOption(i)}
-                    className={`rounded-2xl border-2 px-3 py-3.5 font-extrabold text-[16px] text-[var(--h-253358)] transition-all ${cls} ${picked === null ? 'active:scale-[0.97]' : ''}`}
+                    className={`rounded-2xl border-2 px-3 py-3.5 font-extrabold text-[16px] text-[var(--h-253358)] transition-[background-color,border-color,box-shadow,transform] ${cls} ${picked === null ? 'active:scale-[0.97]' : ''}`}
                   >
                     {picked !== null && isCorrect && '✅ '}
                     {picked !== null && isPicked && !isCorrect && '❌ '}
