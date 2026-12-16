@@ -109,14 +109,15 @@ const BoardGrid: React.FC<BoardRenderProps> = ({
       const isCapRing = Boolean(caps && caps.has(i));
 
       return (
-        <div
+        <button
           key={v}
+          type="button"
           onClick={onTap ? () => onTap(i) : undefined}
+          disabled={!onTap}
           className={`board-sq ${isDark ? 'sq-dark' : 'sq-light'}${isSel ? ' sq-sel' : ''}${
             isLast ? ' sq-last' : ''
           }${isHint ? ' sq-hint' : ''}${isChk ? ' sq-check' : ''}`}
-          role={onTap ? 'button' : undefined}
-          aria-label={onTap ? chSQ(i) : undefined}
+          aria-label={chSQ(i)}
         >
           {v % 8 === 0 && (
             <span
@@ -160,7 +161,7 @@ const BoardGrid: React.FC<BoardRenderProps> = ({
           {kind === 'checkers' && isCapRing && (
             <span className="absolute inset-[3px] rounded-full border-[3.5px] border-[#ff4757]/90 pointer-events-none" />
           )}
-        </div>
+        </button>
       );
     })}
   </div>

@@ -303,7 +303,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 </div>
                 <div className="h-2 rounded-full bg-card overflow-hidden border border-[var(--h-f0dfc6)]">
                   <div
-                    className="h-full rounded-full transition-all duration-300"
+                    className="h-full rounded-full transition-[width] duration-300"
                     style={{
                       width: `${pct}%`,
                       background: m.done

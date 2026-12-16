@@ -477,6 +477,15 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  /* reset de buton (pătratele sunt butoane adevărate pentru tastatură) */
+  appearance: none;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+}
+button.board-sq:disabled {
+  cursor: default;
 }
 .board-sq.sq-light {
   background: #f6e3bf;

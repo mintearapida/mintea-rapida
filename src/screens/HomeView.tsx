@@ -46,7 +46,11 @@ export function HomeView({ api }: { api: AppApi }) {
                 <span className="relative text-xl leading-none shrink-0">
                   {me ? me.e : '👤'}
                   {dailyMissionsDone < dailyMissions.length && (
-                    <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[var(--h-26cc6b)] ring-2 ring-card" />
+                    <span
+                      className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[var(--h-26cc6b)] ring-2 ring-card"
+                      role="img"
+                      aria-label={tr('Misiuni rămase azi')}
+                    />
                   )}
                 </span>
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
@@ -227,7 +231,7 @@ export function HomeView({ api }: { api: AppApi }) {
                   </div>
                   <div className="h-2.5 rounded-full bg-[var(--h-eaf4fd)] overflow-hidden border border-[var(--h-cfe8f8)]">
                     <div
-                      className="h-full rounded-full transition-all duration-300"
+                      className="h-full rounded-full transition-[width] duration-300"
                       style={{
                         width: `${Math.max(earnedStars > 0 ? 6 : 0, (earnedStars / 48) * 100)}%`,
                         background: 'linear-gradient(90deg,var(--h-26cc6b),var(--h-ffd43b),var(--h-e23b48))',

@@ -161,7 +161,7 @@ export function ResultView({ api }: { api: AppApi }) {
                   </p>
                   <div className="h-2 rounded-full bg-card mt-2 overflow-hidden">
                     <div
-                      className="h-full bg-[var(--h-3478c9)] transition-all"
+                      className="h-full bg-[var(--h-3478c9)] transition-[width]"
                       style={{ width: `${((quickWorkout.index + 1) / quickWorkout.gameIds.length) * 100}%` }}
                     />
                   </div>
