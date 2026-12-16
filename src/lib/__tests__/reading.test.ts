@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   READING_LEVELS,
+  langTexts,
   computeReadingSpeed,
   countWords,
   formatClock,
@@ -101,11 +102,12 @@ describe('conținutul testului de citire (regresie)', () => {
 
   it.each(RANGES)(
     'nivelul %d: 15 texte în intervalul %d–%d cuvinte, 10 întrebări valide fiecare',
-    (n, lo, hi) => {
+    async (n, lo, hi) => {
       const level = READING_LEVELS[n - 1];
       expect(level.n).toBe(n);
-      expect(level.texts).toHaveLength(15);
-      for (const t of level.texts) {
+      const { texts } = await langTexts(n - 1);
+      expect(texts).toHaveLength(15);
+      for (const t of texts) {
         const words = countWords(t.text);
         expect(words, `${t.id} are ${words} cuvinte`).toBeGreaterThanOrEqual(lo);
         expect(words, `${t.id} are ${words} cuvinte`).toBeLessThanOrEqual(hi);
@@ -122,20 +124,22 @@ describe('conținutul testului de citire (regresie)', () => {
     },
   );
 
-  it('răspunsurile corecte nu sunt toate pe aceeași poziție', () => {
+  it('răspunsurile corecte nu sunt toate pe aceeași poziție', async () => {
     const dist = [0, 0, 0, 0];
     for (const level of READING_LEVELS) {
-      for (const t of level.texts) {
+      const { texts } = await langTexts(level.n - 1);
+      for (const t of texts) {
         for (const q of t.questions) dist[q.answer]++;
       }
     }
     for (const d of dist) expect(d).toBeGreaterThan(50);
   });
 
-  it('folosește diacritice corecte (fără sedilă U+015E/F, U+0162/3)', () => {
+  it('folosește diacritice corecte (fără sedilă U+015E/F, U+0162/3)', async () => {
     const wrong = /[\u015E\u015F\u0162\u0163]/;
     for (const level of READING_LEVELS) {
-      for (const t of level.texts) {
+      const { texts } = await langTexts(level.n - 1);
+      for (const t of texts) {
         expect(wrong.test(t.text), t.id).toBe(false);
         expect(wrong.test(t.title), t.id).toBe(false);
       }

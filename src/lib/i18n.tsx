@@ -23,6 +23,12 @@ function load(): Lang {
 }
 
 let lang: Lang = load();
+// `<html lang>` corect pentru cititoare de ecran, despărțire în silabe și stiluri per-limbă
+try {
+  document.documentElement.lang = lang;
+} catch {
+  /* ignore */
+}
 const subs = new Set<() => void>();
 
 export function getLang(): Lang {
@@ -33,6 +39,7 @@ export function setLang(l: Lang): void {
   if (l === lang) return;
   lang = l;
   try {
+    document.documentElement.lang = l;
     storage.setRaw(KEY, l);
   } catch {
     /* ignore */
