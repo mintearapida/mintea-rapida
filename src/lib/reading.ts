@@ -3,19 +3,29 @@
 //   Q = numărul de cuvinte ale textului
 //   T = minute + secunde/60, exprimat cu 2 zecimale
 //   K = numărul de răspunsuri corecte / 10 (câte 0,1 fiecare)
-import level1 from '../data/reading/level1.json';
-import level2 from '../data/reading/level2.json';
-import level3 from '../data/reading/level3.json';
-import level4 from '../data/reading/level4.json';
-import level5 from '../data/reading/level5.json';
-import level6 from '../data/reading/level6.json';
-import level1Ru from '../data/reading/ru/level1.json';
-import level2Ru from '../data/reading/ru/level2.json';
-import level3Ru from '../data/reading/ru/level3.json';
-import level4Ru from '../data/reading/ru/level4.json';
-import level5Ru from '../data/reading/ru/level5.json';
-import level6Ru from '../data/reading/ru/level6.json';
 import { getLang } from './i18n';
+
+/* Textele se încarcă DINAMIC per nivel și per limbă (Vite face câte un chunk per fișier).
+   Astfel, testul de citire nu mai cară ~1,2 MB de texte în bundle-ul inițial — se descarcă
+   doar nivelul ales, în limba curentă. */
+const roMods = import.meta.glob('../data/reading/level*.json') as Record<string, () => Promise<unknown>>;
+const ruMods = import.meta.glob('../data/reading/ru/level*.json') as Record<string, () => Promise<unknown>>;
+
+const textsCache = new Map<string, ReadingText[]>();
+
+async function loadRaw(lang: 'ro' | 'ru', levelIndex: number): Promise<ReadingText[]> {
+  const key = `${lang}:${levelIndex}`;
+  const hit = textsCache.get(key);
+  if (hit) return hit;
+  const path =
+    lang === 'ru'
+      ? `../data/reading/ru/level${levelIndex + 1}.json`
+      : `../data/reading/level${levelIndex + 1}.json`;
+  const mod = (lang === 'ru' ? ruMods : roMods)[path];
+  const texts = mod ? ((await mod()) as { default: ReadingText[] }).default : [];
+  textsCache.set(key, texts);
+  return texts;
+}
 import { storage } from './storage';
 
 export interface ReadingQuestion {
@@ -39,7 +49,6 @@ export interface ReadingLevelDef {
   wordsLabel: string;
   color: string;
   lip: string;
-  texts: ReadingText[];
 }
 
 export interface ReadingResult {
@@ -110,35 +119,20 @@ const META: Array<Omit<ReadingLevelDef, 'n' | 'texts'>> = [
   },
 ];
 
-const RAW: ReadingText[][] = [
-  level1 as unknown as ReadingText[],
-  level2 as unknown as ReadingText[],
-  level3 as unknown as ReadingText[],
-  level4 as unknown as ReadingText[],
-  level5 as unknown as ReadingText[],
-  level6 as unknown as ReadingText[],
-];
 
-const RU_RAW: ReadingText[][] = [
-  level1Ru as unknown as ReadingText[],
-  level2Ru as unknown as ReadingText[],
-  level3Ru as unknown as ReadingText[],
-  level4Ru as unknown as ReadingText[],
-  level5Ru as unknown as ReadingText[],
-  level6Ru as unknown as ReadingText[],
-];
-
-/** Textele în limba curentă; RU cade pe RO când traducerea lipsește. */
-export function langTexts(levelIndex: number): { texts: ReadingText[]; fallback: boolean } {
-  const ru = RU_RAW[levelIndex] || [];
-  if (getLang() === 'ru' && ru.length > 0) return { texts: ru, fallback: false };
-  return { texts: RAW[levelIndex], fallback: getLang() === 'ru' };
+/** Textele în limba curentă (încărcate lazy); RU cade pe RO când traducerea lipsește. */
+export async function langTexts(levelIndex: number): Promise<{ texts: ReadingText[]; fallback: boolean }> {
+  const ru = getLang() === 'ru';
+  if (ru) {
+    const ruTexts = await loadRaw('ru', levelIndex);
+    if (ruTexts.length > 0) return { texts: ruTexts, fallback: false };
+  }
+  return { texts: await loadRaw('ro', levelIndex), fallback: ru };
 }
 
 export const READING_LEVELS: ReadingLevelDef[] = META.map((m, i) => ({
   ...m,
   n: i + 1,
-  texts: RAW[i],
 }));
 
 /** Q — numărul de cuvinte (separare prin spații albe, ca `str.split()` în Python). */
@@ -202,8 +196,8 @@ export function formatK(k: number): string {
 }
 
 /** Alege un text aleatoriu din nivel (opțional, diferit de un text exclus). */
-export function pickRandomText(level: ReadingLevelDef, excludeId?: string): ReadingText {
-  const { texts: curTexts } = langTexts(level.n - 1);
+export async function pickRandomText(level: ReadingLevelDef, excludeId?: string): Promise<ReadingText> {
+  const { texts: curTexts } = await langTexts(level.n - 1);
   const pool = excludeId ? curTexts.filter((t) => t.id !== excludeId) : curTexts;
   const list = pool.length > 0 ? pool : curTexts;
   return list[Math.floor(Math.random() * list.length)];

@@ -66,10 +66,11 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
 
   const liveMs = stage === 'citire' ? Math.max(0, nowMs - startMs) : elapsedMs;
 
-  const pickLevel = useCallback((lvl: ReadingLevelDef) => {
+  const pickLevel = useCallback(async (lvl: ReadingLevelDef) => {
     sfx.tap();
     setLevel(lvl);
-    setText(pickRandomText(lvl));
+    const t = await pickRandomText(lvl);
+    setText(t);
     setStage('pregatire');
   }, []);
 
@@ -136,10 +137,11 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
     setStage('rezultat');
   }, [correctCount, elapsedMs, level, onResult, qIndex, records, text, userId]);
 
-  const anotherText = useCallback(() => {
+  const anotherText = useCallback(async () => {
     if (!level) return;
     sfx.tap();
-    setText(pickRandomText(level, text?.id));
+    const t = await pickRandomText(level, text?.id);
+    setText(t);
     setStage('pregatire');
   }, [level, text]);
 
