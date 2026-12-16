@@ -750,17 +750,14 @@ html.mr-reduced-motion *::after {
 
 /* ============ Polișare temă întunecată (stil „neon" din mockup) ============ */
 
-/* Blob-uri luminoase de fundal */
+/* Fără blob-uri luminoase de fundal în dark (decizie design: fundal curat —
+   magia rămâne în stele/zăpadă, titlul în degrade și glow-ul CTA).
+   Blob-urile pastelate (.soft-blobs) sunt pentru tema deschisă și se ascund în dark. */
 html.dark body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(560px 380px at 8% 4%, var(--glow-1), transparent 70%),
-    radial-gradient(680px 460px at 96% 18%, var(--glow-2), transparent 72%),
-    radial-gradient(520px 420px at 84% 96%, var(--glow-1), transparent 70%);
+  content: none;
+}
+html.dark .soft-blobs {
+  display: none;
 }
 
 /* CTA principal: gradient violet cu glow, ca în referință */
