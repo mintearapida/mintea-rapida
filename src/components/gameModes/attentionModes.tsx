@@ -498,7 +498,7 @@ export const SimonMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         seq.push(rnd(0, np - 1));
         ctx.setProgress(null, tr('Secvență: {n}').replace('{n}', String(seq.length)));
         setCanTap(false);
-        setStatus('👀 Privește cu atenție…');
+        setStatus(tr('👀 Privește cu atenție…'));
         setProg({ pos: 0, total: seq.length });
         await waitMs(ctx, 520);
 
@@ -519,7 +519,7 @@ export const SimonMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         if (!alive) return;
         if (!ok) {
           sfx.bad();
-          setStatus('❌ Ups! Altă ordine.');
+          setStatus(tr('❌ Ups! Altă ordine.'));
           await waitMs(ctx, 450);
           break;
         }

@@ -360,7 +360,7 @@ export function useApp() {
   const openPick = (id: string) => {
     sfx.tap();
     if (!me && !isFreeGame(id)) {
-      return openLogin(LOCKMSG);
+      return openLogin(tr(LOCKMSG));
     }
     if (id === 'chess') {
       setView('chess');
@@ -381,7 +381,7 @@ export function useApp() {
   const startGame = (id: string, lv: number) => {
     sfx.tap();
     if (!me && !isFreeGame(id)) {
-      return openLogin(LOCKMSG);
+      return openLogin(tr(LOCKMSG));
     }
     setActiveGameId(id);
     setActiveLevel(lv);
@@ -533,14 +533,14 @@ export function useApp() {
 
       const messages =
         isRec && !oldBest
-          ? ['Un început grozav! Primul tău rezultat la acest nivel e salvat. 🌟']
+          ? [tr('Un început grozav! Primul tău rezultat la acest nivel e salvat. 🌟')]
           : isRec
-          ? ['Bravo, campionule! Ai doborât recordul! 🎉', 'Uimitor! Devii tot mai rapid! 🚀']
+          ? [tr('Bravo, campionule! Ai doborât recordul! 🎉'), tr('Uimitor! Devii tot mai rapid! 🚀')]
           : score === 0
-          ? ['Nicio problemă, prima încercare e de încălzire. Mai încearcă! 🌈']
+          ? [tr('Nicio problemă, prima încercare e de încălzire. Mai încearcă! 🌈')]
           : score >= oldBest * 0.8
-          ? ['Aproape! Încă puțin și bați recordul! 💪']
-          : ['Bine jucat! Cu exercițiu devii tot mai rapid! ⭐', 'Ești pe drumul cel bun, continuă! 😊'];
+          ? [tr('Aproape! Încă puțin și bați recordul! 💪')]
+          : [tr('Bine jucat! Cu exercițiu devii tot mai rapid! ⭐'), tr('Ești pe drumul cel bun, continuă! 😊')];
 
       if (progRes.newBadges.length > 0) sfx.badge();
       else if (isRec) sfx.record();

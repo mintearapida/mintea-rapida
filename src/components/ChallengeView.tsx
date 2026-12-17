@@ -271,7 +271,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
             {win ? tr('Ai câștigat!') : v === 'lose' ? tr('De data asta ai pierdut.') : tr('Egalitate!')}
           </h2>
           <p className="text-sm font-bold text-[var(--h-4a5a82)] mb-4">
-            {incomingResult.myName} ți-a întors rezultatul duelului.
+            {tr('{n} ți-a întors rezultatul duelului.').replace('{n}', incomingResult.myName)}
           </p>
           <ScoreRow mine={{ label: tr('Al tău'), correct: incomingResult.ch.correct, timeMs: incomingResult.ch.timeMs }}
             theirs={{ label: incomingResult.myName, correct: incomingResult.myCorrect, timeMs: incomingResult.myTimeMs }} />

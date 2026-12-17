@@ -193,7 +193,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
         : 'draw';
       sync(sid, {
         status: 'finished',
-        opp_name: `${st.speed.e} Robot ${tr(st.speed.n)}`,
+        opp_name: `${st.speed.e} ${tr('Robot')} ${tr(st.speed.n)}`,
         cur: st.cur,
         total: botQsRef.current.length,
         s_me: st.sMe,
@@ -225,7 +225,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
       const pushView = (msLeft: number, msStart = 0, winner: 'me' | 'opp' | null = null) => {
         sync(sid, {
           status: 'active',
-          opp_name: `${st.speed.e} Robot ${tr(st.speed.n)}`,
+          opp_name: `${st.speed.e} ${tr('Robot')} ${tr(st.speed.n)}`,
           cur: idx,
           total: qs.length,
           q: { t: q.t, o: q.o },
@@ -413,7 +413,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
           clearBotTimers();
           sync(sid, {
             status: 'active',
-            opp_name: `${st.speed.e} Robot ${tr(st.speed.n)}`,
+            opp_name: `${st.speed.e} ${tr('Robot')} ${tr(st.speed.n)}`,
             cur: st.cur,
             total: botQsRef.current.length,
             q: { t: q.t, o: q.o },
@@ -442,7 +442,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
             clearBotTimers();
             sync(sid, {
               status: 'active',
-              opp_name: `${st.speed.e} Robot ${tr(st.speed.n)}`,
+              opp_name: `${st.speed.e} ${tr('Robot')} ${tr(st.speed.n)}`,
               cur: st.cur,
               total: botQsRef.current.length,
               q: { t: q.t, o: q.o },
@@ -466,7 +466,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
           } else {
             sync(sid, {
               status: 'active',
-              opp_name: `${st.speed.e} Robot ${tr(st.speed.n)}`,
+              opp_name: `${st.speed.e} ${tr('Robot')} ${tr(st.speed.n)}`,
               cur: st.cur,
               total: botQsRef.current.length,
               q: { t: q.t, o: q.o },

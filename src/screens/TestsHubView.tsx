@@ -47,7 +47,7 @@ export function TestsHubView({ api }: { api: AppApi }) {
                   type="button"
                   onClick={() => {
                     sfx.tap();
-                    if (!me) return openLogin(READING_LOCKMSG);
+                    if (!me) return openLogin(tr(READING_LOCKMSG));
                     if (t.id === 'read-speed') setView('readtest');
                   }}
                   className={`toy-btn game-card group min-h-[138px] ${me ? '' : 'game-card-locked'}`}

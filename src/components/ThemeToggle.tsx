@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { tr } from '../lib/i18n';
 import { Moon, Sun } from 'lucide-react';
 import { sfx } from '../lib/sound';
 
@@ -37,8 +38,8 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       type="button"
       onClick={toggle}
       className={`toy-btn toy-icon-btn ${className}`}
-      aria-label={dark ? 'Comută pe tema deschisă' : 'Comută pe tema întunecată'}
-      title={dark ? 'Temă deschisă' : 'Temă întunecată'}
+      aria-label={tr(dark ? 'Comută pe tema deschisă' : 'Comută pe tema întunecată')}
+      title={tr(dark ? 'Temă deschisă' : 'Temă întunecată')}
     >
       {dark ? <Sun className="w-5 h-5 text-gold2" /> : <Moon className="w-5 h-5 text-ink3" />}
     </button>

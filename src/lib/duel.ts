@@ -3,6 +3,7 @@
 // provocatorului). Cine deschide linkul joacă exact aceleași întrebări.
 
 import { storage } from './storage';
+import { tr } from './i18n';
 
 export interface DuelChallenge {
   v: 1;
@@ -72,7 +73,7 @@ export function sanitizeName(raw: string): string {
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 24);
-  return cleaned || 'Un prieten';
+  return cleaned || tr('Un prieten');
 }
 
 // ── Verdict ──────────────────────────────────────────────────────
@@ -159,7 +160,7 @@ export function decodeResult(code: string): DuelResultPayload | null {
   const body: DuelResultPayload = {
     v: 1,
     ch: challenge,
-    myName: typeof myName === 'string' ? sanitizeName(myName) : 'Un prieten',
+    myName: typeof myName === 'string' ? sanitizeName(myName) : tr('Un prieten'),
     myCorrect: Math.max(0, Math.min(CH_SIZE, Math.floor(myCorrect))),
     myTimeMs: Math.max(0, Math.floor(myTimeMs)),
     ts: typeof ts === 'number' ? Math.max(0, Math.floor(ts)) : 0,

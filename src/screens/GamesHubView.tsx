@@ -171,8 +171,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
             {me && search.trim() ? (
               <div>
                 <p className="font-body text-xs font-bold text-[var(--h-5b6a91)] mb-2.5 px-1">
-                  {searchResults.length}{' '}
-                  {searchResults.length === 1 ? 'joc găsit' : 'jocuri găsite'}
+                  {tr('Jocuri găsite:')} {searchResults.length}
                 </p>
                 {searchResults.length ? (
                   <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
