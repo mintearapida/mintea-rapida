@@ -335,9 +335,9 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
           </div>
           <div className="h-2.5 rounded-full bg-[var(--h-eaf4fd)] overflow-hidden border border-[var(--h-cfe8f8)] mb-3">
             <div
-              className="h-full rounded-full transition-[width] duration-300"
+              className="h-full w-full rounded-full transition-[clip-path] duration-300"
               style={{
-                width: `${((qIndex + (chosen !== null ? 1 : 0)) / text.questions.length) * 100}%`,
+                clipPath: `inset(0 ${100 - (((qIndex + (chosen !== null ? 1 : 0)) / text.questions.length) * 100)}% 0 0)`,
                 background: 'linear-gradient(90deg,var(--h-26cc6b),var(--h-ffd43b),var(--h-e23b48))',
               }}
             />

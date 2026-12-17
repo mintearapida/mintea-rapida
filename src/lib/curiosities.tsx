@@ -251,7 +251,7 @@ export function makeCuriosityQuestion(fact: Curiosity): QuizQuestion {
   return {
     prompt: (
       <div>
-        <small className="block text-sm font-body font-bold text-[#5b6a91] mb-2">{tr('🧠 Curiozitate')}</small>
+        <small className="block text-sm font-body font-bold text-[var(--h-5b6a91)] mb-2">{tr('🧠 Curiozitate')}</small>
         <span className="text-xl sm:text-2xl font-extrabold">{pickText(fact.q)}</span>
       </div>
     ),

@@ -164,7 +164,7 @@ export const OddMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
       <div className="text-center mb-2.5">
         <span className="text-3xl block mb-1">🔍</span>
         <span className="text-2xl sm:text-3xl font-extrabold block">{tr('Găsește-l pe cel diferit!')}</span>
-        <small className="block text-sm font-body font-bold text-[#5b6a91] mt-1">{tr('O literă se ascunde printre altele')}</small>
+        <small className="block text-sm font-body font-bold text-[var(--h-5b6a91)] mt-1">{tr('O literă se ascunde printre altele')}</small>
       </div>
       <div
         className="grid"

@@ -156,9 +156,9 @@ export function LightningQuiz({ items, seed, label, opponent, onFinish }: Lightn
       {/* Cronometrul întrebării */}
       <div className="h-2.5 rounded-full bg-[var(--h-eaf4fd)] overflow-hidden mb-4" aria-hidden="true">
         <div
-          className="h-full rounded-full transition-[width] duration-100 ease-linear"
+          className="h-full w-full rounded-full transition-[clip-path] duration-100 ease-linear"
           style={{
-            width: `${pct * 100}%`,
+            clipPath: `inset(0 ${100 - (pct * 100)}% 0 0)`,
             backgroundColor: pct > 0.5 ? 'var(--h-43ac67)' : pct > 0.22 ? 'var(--h-dd9a3f)' : 'var(--h-d96a6a)',
           }}
         />

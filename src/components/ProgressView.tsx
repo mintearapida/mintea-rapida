@@ -303,9 +303,9 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 </div>
                 <div className="h-2 rounded-full bg-card overflow-hidden border border-[var(--h-f0dfc6)]">
                   <div
-                    className="h-full rounded-full transition-[width] duration-300"
+                    className="h-full w-full rounded-full transition-[clip-path] duration-300"
                     style={{
-                      width: `${pct}%`,
+                      clipPath: `inset(0 ${100 - (pct)}% 0 0)`,
                       background: m.done
                         ? 'var(--h-26cc6b)'
                         : 'linear-gradient(90deg,var(--h-ffd43b),var(--h-e23b48))',
@@ -464,7 +464,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             className="w-full flex items-center justify-between bg-[var(--h-f6fbff)] rounded-2xl px-3.5 py-2.5 border border-[var(--h-d3eaf8)] cursor-pointer text-left"
           >
             <span className="flex items-center gap-2.5 font-bold text-[var(--h-253358)]">
-              <Timer className="w-4 h-4 text-[#3b82f6]" />
+              <Timer className="w-4 h-4 text-[var(--h-3b82f6)]" />
               <span>
                 {tr('Numărătoare')} <b>3-2-1</b> {tr('la start')}
                 <small className="block text-[11px] font-normal text-[var(--h-5b6a91)]">

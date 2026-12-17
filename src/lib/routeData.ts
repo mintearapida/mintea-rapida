@@ -1,0 +1,259 @@
+import { GAMES, GAME_MAP, LV, isFreeGame } from './constants';
+import type { GameDef } from './constants';
+
+// ===== Rutare cu URL-uri proprii pentru fiecare joc =====
+// O singură sursă de adevăr: slug-urile SEO, maparea stare↔cale și meta pentru
+// fiecare pagină. Folosită de aplicație (useApp) și de scripts/prerender.mjs
+// (care citește acest fișier cu regex la build — testele verifică sincronizarea).
+
+/** id joc → slug SEO (fără diacritice, prietenos cu URL-ul și cu Google). */
+export const GAME_SLUGS: Record<string, string> = {
+  calc: 'calcul-rapid',
+  flash: 'suma-fulger',
+  read: 'citire-rapida',
+  pairs: 'perechi',
+  color: 'culorile',
+  digits: 'tine-minte-cifrele',
+  react: 'prinde-l',
+  odd: 'gaseste-intrusul',
+  order: 'in-ordine',
+  cmp: 'mai-mare-sau-mai-mic',
+  simon: 'culori-in-ordine',
+  count: 'cate-sunt',
+  blank: 'numarul-lipsa',
+  green: 'doar-verde',
+  seq: 'sirul-continua',
+  even: 'par-sau-impar',
+  tbl: 'tabla-inmultirii',
+  tf: 'adevarat-sau-fals',
+  mx: 'cel-mai-mare-numar',
+  miss: 'litera-lipsa',
+  typo: 'scris-corect',
+  vow: 'vocale-si-consoane',
+  abc: 'ordine-alfabetica',
+  recall: 'ce-cuvant-a-fost',
+  size: 'cel-mai-mare-cerc',
+  dice: 'zaruri',
+  logic: 'care-nu-se-potriveste',
+  est: 'estimare',
+  rev: 'cifre-pe-dos',
+  anag: 'cuvinte-amestecate',
+  pic: 'ce-e-in-imagine',
+  syl: 'silabe',
+  lcount: 'numara-literele',
+  back: 'cuvantul-pe-dos',
+  where: 'unde-era',
+  pat: 'modelul',
+  nback: 'la-fel-ca-inainte',
+  gone: 'ce-lipseste',
+  hunt: 'vanatoare-de-litere',
+  clock: 'citeste-ceasul',
+  sent: 'propozitia',
+  syn: 'sinonime',
+  pattern: 'ce-urmeaza',
+  money: 'la-magazin',
+  cal: 'calendarul',
+  chess: 'sah',
+  dame: 'dame',
+  duel: 'duelul-mintii',
+};
+
+/** slug → id joc (inversul lui GAME_SLUGS). */
+export const SLUG_TO_GAME: Record<string, string> = Object.fromEntries(
+  Object.entries(GAME_SLUGS).map(([id, slug]) => [slug, id]),
+);
+
+/** Vizualizări „speciale" care au calea lor fixă. */
+export const SPECIAL_ROUTES: Record<string, string> = {
+  challenge: 'provocarea-zilei',
+  readtest: 'test-citire',
+};
+
+export const SECTION_PATHS = {
+  home: '/',
+  games: '/jocuri',
+  tests: '/teste',
+  cursuri: '/cursuri',
+  lb: '/clasament',
+  prog: '/progres',
+  login: '/cont',
+  terms: '/termeni',
+  privacy: '/confidentialitate',
+  report: '/raporteaza',
+} as const;
+
+export const GROUP_IDS = ['online', 'num', 'let', 'mem', 'att', 'spec'] as const;
+
+export const SITE_NAME = 'Mintea Rapidă';
+
+/** Rădăcina site-ului ('' pe domeniu propriu, '/mintea-rapida' pe GitHub Pages). */
+export function siteBase(): string {
+  if (typeof location === 'undefined') return ''; // node (teste, prerender)
+  const seg = location.pathname.split('/').filter(Boolean)[0];
+  return seg === 'mintea-rapida' ? '/mintea-rapida' : '';
+}
+
+/** Calea completă (cu baza) pentru o cale de aplicație ('/adunare'). */
+export function fullPath(appPath: string): string {
+  return (siteBase() + appPath) || '/';
+}
+
+export interface RouteState {
+  view: string;
+  gameId?: string;
+  level?: number;
+  lbGame?: string;
+  groupId?: string;
+}
+
+const slugOf = (id: string) => GAME_SLUGS[id] ?? id;
+
+/** Starea aplicației → cale (null = nu atingem URL-ul, ex. 'loading'). */
+export function pathForState(s: RouteState): string | null {
+  const v = s.view;
+  if (v === 'loading') return null;
+  if (v === 'home') return SECTION_PATHS.home;
+  if (v === 'games') return SECTION_PATHS.games;
+  if (v === 'tests') return SECTION_PATHS.tests;
+  if (v === 'cursuri') return SECTION_PATHS.cursuri;
+  if (v === 'prog') return SECTION_PATHS.prog;
+  if (v === 'login') return SECTION_PATHS.login;
+  if (v === 'terms') return SECTION_PATHS.terms;
+  if (v === 'privacy') return SECTION_PATHS.privacy;
+  if (v === 'report') return SECTION_PATHS.report;
+  if (v === 'challenge') return '/' + SPECIAL_ROUTES.challenge;
+  if (v === 'readtest') return '/' + SPECIAL_ROUTES.readtest;
+  if (v === 'grp') return SECTION_PATHS.games + '/' + (s.groupId ?? 'num');
+  if (v === 'lb') return SECTION_PATHS.lb + (s.lbGame ? '/' + slugOf(s.lbGame) : '');
+  if (v === 'chess') return '/sah';
+  if (v === 'dame') return '/dame';
+  if (v === 'duel') return '/duelul-mintii';
+  if (v === 'pick') {
+    return s.gameId ? '/' + slugOf(s.gameId) : SECTION_PATHS.games;
+  }
+  if (v === 'res') {
+    // Rezultatul rămâne pe calea nivelului jucat (reîmprospătare = reluarea lui).
+    if (!s.gameId) return SECTION_PATHS.games;
+    return '/' + slugOf(s.gameId) + '/' + ((s.level ?? 0) + 1);
+  }
+  if (v === 'game') {
+    if (!s.gameId) return SECTION_PATHS.games;
+    return '/' + slugOf(s.gameId) + '/' + ((s.level ?? 0) + 1);
+  }
+  return null;
+}
+
+/** Cale → starea de boot (null = necunoscută → acasă). */
+export function parsePath(pathname: string): RouteState | null {
+  let p = pathname;
+  const base = siteBase();
+  if (base && p.startsWith(base)) p = p.slice(base.length);
+  p = p.replace(/\/+$/, '') || '/';
+  const seg = p.split('/').filter(Boolean);
+  if (seg.length === 0) return { view: 'home' };
+
+  // Secțiuni fixe
+  const s0 = seg[0];
+  if (s0 === 'jocuri') {
+    if (seg.length === 1) return { view: 'games' };
+    if ((GROUP_IDS as readonly string[]).includes(seg[1])) return { view: 'grp', groupId: seg[1] };
+    return { view: 'games' };
+  }
+  if (s0 === 'teste') return { view: 'tests' };
+  if (s0 === 'cursuri') return { view: 'cursuri' };
+  if (s0 === 'progres') return { view: 'prog' };
+  if (s0 === 'cont') return { view: 'login' };
+  if (s0 === 'termeni') return { view: 'terms' };
+  if (s0 === 'confidentialitate') return { view: 'privacy' };
+  if (s0 === 'raporteaza') return { view: 'report' };
+  if (s0 === 'clasament') {
+    if (seg.length === 1) return { view: 'lb' };
+    const id = SLUG_TO_GAME[seg[1]];
+    return id ? { view: 'lb', lbGame: id } : { view: 'lb' };
+  }
+  if (s0 === SPECIAL_ROUTES.challenge) return { view: 'challenge' };
+  if (s0 === SPECIAL_ROUTES.readtest) return { view: 'readtest' };
+
+  // Jocuri: /{slug} sau /{slug}/{nivel}
+  const id = SLUG_TO_GAME[s0];
+  if (!id) return null;
+  if (id === 'chess') return { view: 'chess', gameId: id };
+  if (id === 'dame') return { view: 'dame', gameId: id };
+  if (id === 'duel') return { view: 'duel', gameId: id };
+  const lvRaw = seg[1] ? parseInt(seg[1], 10) : NaN;
+  if (Number.isFinite(lvRaw) && lvRaw >= 1 && lvRaw <= LV.length) {
+    const level = lvRaw - 1;
+    // Doar jocurile libere pornesc direct în joc la boot (fără cont);
+    // restul ajung la alegerea nivelului, unde se aplică deblocarea.
+    if (isFreeGame(id)) return { view: 'game', gameId: id, level };
+    return { view: 'pick', gameId: id, level };
+  }
+  return { view: 'pick', gameId: id };
+}
+
+export interface PageMeta {
+  title: string;
+  description: string;
+}
+
+const DESC_SUFFIX = ' Joacă gratuit pe telefon sau calculator. Alege nivelul și depășește-ți recordul!';
+
+/** Meta (titlu + descriere) pentru o cale — pentru document.title, OG și prerender. */
+export function metaFor(pathname: string): PageMeta {
+  let p = pathname;
+  const base = siteBase();
+  if (base && p.startsWith(base)) p = p.slice(base.length);
+  p = p.replace(/\/+$/, '') || '/';
+  const seg = p.split('/').filter(Boolean);
+
+  const gameMeta = (g: GameDef, level?: number): PageMeta => ({
+    title:
+      level !== undefined
+        ? `${g.n} — nivelul ${level + 1} | ${SITE_NAME}`
+        : `${g.n} — joc online pentru copii | ${SITE_NAME}`,
+    description: `${g.d}.${DESC_SUFFIX}`,
+  });
+
+  if (seg.length === 0) {
+    return {
+      title: `${SITE_NAME} – jocuri educative pentru copii`,
+      description:
+        'Jocuri educative pentru copii: matematică, memorie, atenție, citire și logică. Învață jucându-te, gratuit, pe telefon sau calculator.',
+    };
+  }
+  const s0 = seg[0];
+  const fixed: Record<string, PageMeta> = {
+    jocuri: { title: `Jocuri de logică, memorie și atenție | ${SITE_NAME}`, description: '48 de jocuri educative pentru copii: numere, litere, memorie și atenție. Joacă gratuit!' },
+    teste: { title: `Teste rapide pentru copii | ${SITE_NAME}`, description: 'Teste viteză de citire și alte provocări. Descoperă cât de rapidă e mintea ta!' },
+    cursuri: { title: `Cursuri pentru copii — lecții și exerciții | ${SITE_NAME}`, description: 'Lecții și exerciții captivante pentru copii: matematică pas cu pas.' },
+    clasament: { title: `Clasament | ${SITE_NAME}`, description: 'Cei mai rapizi jucători. Urcă în clasament și câștigă insigne!' },
+    progres: { title: `Progresul tău | ${SITE_NAME}`, description: 'Niveluri, stele și insigne — urmărește-ți evoluția!' },
+    cont: { title: `Intră în cont | ${SITE_NAME}`, description: 'Creează un cont gratuit pentru a-ți salva progresul și a debloca toate jocurile.' },
+    termeni: { title: `Termeni și condiții | ${SITE_NAME}`, description: 'Termenii și condițiile de utilizare ale platformei Mintea Rapidă.' },
+    confidentialitate: { title: `Confidențialitate | ${SITE_NAME}`, description: 'Politica de confidențialitate Mintea Rapidă.' },
+    raporteaza: { title: `Raportează o problemă | ${SITE_NAME}`, description: 'Semnalează o problemă sau o greșeală. Mulțumim!' },
+    'provocarea-zilei': { title: `Provocarea zilei | ${SITE_NAME}`, description: 'Curiozități de ghicit și provocări identice pentru toți. Care e seria ta?' },
+    'test-citire': { title: `Test viteză de citire | ${SITE_NAME}`, description: 'Cât de repede citești? Un test rapid și distractiv.' },
+    sah: { title: `Șah online pentru copii | ${SITE_NAME}`, description: 'Învață șah: tutorial, robot și joc online.' },
+    dame: { title: `Dame online pentru copii | ${SITE_NAME}`, description: 'Învață dame: tutorial, robot și joc online.' },
+    'duelul-mintii': { title: `Duelul minții — joc în doi | ${SITE_NAME}`, description: 'Calcule rapide, față în față. Provocă-ți prietenul!' },
+  };
+  if (fixed[s0]) {
+    if (s0 === 'clasament' && seg[1]) {
+      const g = SLUG_TO_GAME[seg[1]] ? GAME_MAP[SLUG_TO_GAME[seg[1]]] : null;
+      if (g) return { title: `Clasament — ${g.n} | ${SITE_NAME}`, description: `Cei mai buni jucători la ${g.n}. Urcă în clasament!` };
+    }
+    return fixed[s0];
+  }
+  const id = SLUG_TO_GAME[s0];
+  const g = id ? GAME_MAP[id] : null;
+  if (g) {
+    const lvRaw = seg[1] ? parseInt(seg[1], 10) : NaN;
+    if (Number.isFinite(lvRaw) && lvRaw >= 1 && lvRaw <= LV.length) return gameMeta(g, lvRaw - 1);
+    return gameMeta(g);
+  }
+  return {
+    title: `${SITE_NAME} – jocuri educative pentru copii`,
+    description: 'Jocuri educative pentru copii: matematică, memorie, atenție, citire și logică.',
+  };
+}

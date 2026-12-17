@@ -159,7 +159,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
 
       {loading ? (
         <div className="bg-card/80 rounded-3xl p-8 text-center border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
-          <div className="text-3xl mb-2 animate-bounce">🏆</div>
+          <div className="text-3xl mb-2 anim-fade-up">🏆</div>
           <p className="font-bold">{tr('Se încarcă clasamentul…')}</p>
         </div>
       ) : error ? (
