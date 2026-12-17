@@ -907,4 +907,59 @@ export const RU: Record<string, string> = {
   '🤖 Contra calculatorului': '🤖 Против компьютера',
   '🤝 Propune remiză': '🤝 Предложить ничью',
   '🤝 Remiză': '🤝 Ничья',
+
+  // ── Provocarea zilei + duel cu link (ChallengeView / LightningQuiz / ChallengeCard) ──
+  '⚡ Am făcut {n}/5 la Provocarea zilei pe Mintea Rapidă! Poți să mă bați? 🔥':
+    '⚡ Я набрал {n}/5 в Ежедневном испытании Быстрого Ума! Сможешь побить меня? 🔥',
+  '⚔️ Te provoc la un duel de minte pe Mintea Rapidă! Bate-mi scorul: {n}/5. Link: {u}':
+    '⚔️ Бросаю тебе вызов на дуэль ума в Быстром Уме! Побей мой результат: {n}/5. Ссылка: {u}',
+  '🏁 Rezultatul duelului nostru de pe Mintea Rapidă: eu {n}/5. Vezi cine a câștigat! {u}':
+    '🏁 Результат нашей дуэли в Быстром Уме: у меня {n}/5. Посмотри, кто победил! {u}',
+  'Rezultatul duelului': 'Результат дуэли',
+  'Ai câștigat!': 'Ты победил!',
+  'De data asta ai pierdut.': 'В этот раз ты проиграл.',
+  'Al tău': 'Твой',
+  'Revanșă cu întrebări noi': 'Реванш с новыми вопросами',
+  'Duel': 'Дуэль',
+  'Te-a provocat {n}!': 'Тебя вызвал {n}!',
+  'Aceleași {k} întrebări. Cine are mai multe corecte câștigă; la egalitate contează timpul.':
+    'Те же {k} вопросов. Побеждает тот, у кого больше правильных ответов; при равенстве важнее время.',
+  'De bătut': 'Что побить',
+  'Începe provocarea!': 'Начать испытание!',
+  'Duel fulger': 'Молниеносная дуэль',
+  'Ai câștigat duelul!': 'Ты выиграл дуэль!',
+  'Ai pierdut de data asta. Revanșă?': 'В этот раз проиграл. Реванш?',
+  'Egalitate perfectă!': 'Идеальная ничья!',
+  'Dueluri jucate: {p} · Victorii: {w} · Înfrângeri: {l}':
+    'Дуэлей сыграно: {p} · Побед: {w} · Поражений: {l}',
+  'Trimite-i rezultatul': 'Отправить ему результат',
+  'Provoacă pe altcineva (întrebări noi)': 'Вызвать кого-то ещё (новые вопросы)',
+  'până la provocarea următoare': 'до следующего испытания',
+  'Ai terminat provocarea de azi!': 'Ты прошёл сегодняшнее испытание!',
+  'Rezultatul tău: {n}/{t} corecte · {s}': 'Твой результат: {n}/{t} правильных · {s}',
+  'Provocă un prieten cu scorul tău': 'Брось вызов другу со своим результатом',
+  'Împărtășește rezultatul': 'Поделись результатом',
+  'Antrenament (nu afectează seria)': 'Тренировка (не влияет на серию)',
+  'Curiozități de ghicit și provocări grele, 15 secunde fiecare. Identice pentru toți — compară scorul cu prietenii!':
+    'Угадай-ка и сложные испытания по 15 секунд. Одинаковые для всех — сравни результат с друзьями!',
+  'Joacă provocarea': 'Пройти испытание',
+  'Antrenament': 'Тренировка',
+  'Rezultat salvat! Seria ta ține {u}. 🔥': 'Результат сохранён! Твоя серия держится {u}. 🔥',
+  'Antrenament terminat — rezultatul oficial rămâne cel de azi.':
+    'Тренировка завершена — официальным остаётся сегодняшний результат.',
+  'Gata': 'Готово',
+  'Terminat azi — provoacă un prieten sau joacă în antrenament!':
+    'Сегодня пройдено — брось вызов другу или потренируйся!',
+  'Curiozități de ghicit și provocări · identice pentru toți · seria ta 🔥':
+    'Угадай-ка и испытания · одинаковые для всех · твоя серия 🔥',
+  '{n} secunde': '{n} секунд',
+  'Timpul a expirat!': 'Время вышло!',
+  'Timpul a expirat! Răspunsul corect era evidențiat.':
+    'Время вышло! Правильный ответ подсвечен.',
+  'Copiat! ✓': 'Скопировано! ✓',
+  'Copiază textul de mai jos': 'Скопируй текст ниже',
+  'Apasă lung pe text și alege Copiază, apoi trimite-l unde vrei.':
+    'Нажми и удерживай текст и выбери «Копировать», а затем отправь его куда нужно.',
+  'Selectează tot': 'Выделить всё',
+  '🧠 Curiozitate': '🧠 Любопытный факт',
 };

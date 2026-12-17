@@ -36,6 +36,26 @@ import type { ReadingResult } from './lib/reading';
 import { sfx } from './lib/sound';
 import { net, sb, subscribeWake } from './lib/supabase';
 import type { UserProfile } from './components/LeaderboardView';
+import type { LightningResult } from './components/LightningQuiz';
+import {
+  challengeKey,
+  loadChallenge,
+  recordChallengePlay,
+  saveChallenge,
+  type ChallengeData,
+} from './lib/dailyChallenge';
+import {
+  decodeChallenge,
+  decodeResult,
+  loadDuelStats,
+  parseHash,
+  recordDuel,
+  saveDuelStats,
+  type DuelChallenge,
+  type DuelResultPayload,
+  type DuelStats,
+  type DuelVerdict,
+} from './lib/duel';
 
 /** Ecrane grele — încărcate lazy (code-splitting). Bundle-ul inițial scade substanțial. */
 import type { ViewName, ResultState, ScoreRow } from './appTypes';
@@ -75,6 +95,12 @@ export function useApp() {
 
   const [search, setSearch] = useState<string>('');
 
+  // Provocarea zilei + duel cu link
+  const [challengeData, setChallengeData] = useState<ChallengeData>(() => loadChallenge());
+  const [duelStats, setDuelStats] = useState<DuelStats>(() => loadDuelStats());
+  const [incomingDuel, setIncomingDuel] = useState<DuelChallenge | null>(null);
+  const [incomingResult, setIncomingResult] = useState<DuelResultPayload | null>(null);
+
   // Slow-server wake banner subscription
   useEffect(() => subscribeWake(setWaking), []);
 
@@ -105,6 +131,34 @@ export function useApp() {
     const t = window.setTimeout(() => setToastBadge(null), 4000);
     return () => window.clearTimeout(t);
   }, [toastBadge]);
+
+  // Linkuri de duel/rezultat: #/provocare/<cod> sau #/rezultat/<cod>
+  useEffect(() => {
+    const applyHash = () => {
+      const route = parseHash(window.location.hash);
+      if (!route) return;
+      if (route.kind === 'provocare') {
+        const ch = decodeChallenge(route.code);
+        if (ch) {
+          setIncomingDuel(ch);
+          setIncomingResult(null);
+          setView('challenge');
+        }
+      } else {
+        const p = decodeResult(route.code);
+        if (p) {
+          setIncomingResult(p);
+          setIncomingDuel(null);
+          setView('challenge');
+        }
+      }
+      // Curățăm hash-ul: refresh-ul nu trebuie să reintre automat în flux.
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    };
+    applyHash();
+    window.addEventListener('hashchange', applyHash);
+    return () => window.removeEventListener('hashchange', applyHash);
+  }, []);
 
   const loadUserProfile = useCallback(async (userId: string) => {
     if (!sb) return;
@@ -385,6 +439,55 @@ export function useApp() {
     [best, me]
   );
 
+  // Provocarea zilei: salvează rezultatul oficial al zilei + marchează ziua activă.
+  const handleChallengeFinish = useCallback(
+    (r: LightningResult, official: boolean) => {
+      if (!official) return;
+      const key = challengeKey();
+      setChallengeData((prev) => {
+        const next = recordChallengePlay(prev, {
+          dateKey: key,
+          correct: r.correct,
+          total: r.total,
+          timeMs: r.timeMs,
+          at: Date.now(),
+          official: true,
+        });
+        saveChallenge(next);
+        return next;
+      });
+      setProgress((prev) => {
+        if (prev.activeDays.includes(key)) return prev;
+        const activeDays = [...prev.activeDays, key];
+        const next: ProgressData = {
+          ...prev,
+          activeDays,
+          bestStreak: Math.max(prev.bestStreak, getStreakInfo(activeDays).best),
+        };
+        saveProgress(me?.id ?? null, next);
+        return next;
+      });
+    },
+    [me]
+  );
+
+  // Duel cu link: înregistrează verdictul în statistici.
+  const handleDuelFinish = useCallback(
+    (r: LightningResult, ch: DuelChallenge, v: DuelVerdict) => {
+      setDuelStats((prev) => {
+        const next = recordDuel(prev, v, r.correct, ch.correct, ch.name);
+        saveDuelStats(next);
+        return next;
+      });
+    },
+    []
+  );
+
+  const clearIncoming = useCallback(() => {
+    setIncomingDuel(null);
+    setIncomingResult(null);
+  }, []);
+
   const handleGameEnd = useCallback(
     (score: number, meta: RoundMeta) => {
       const game = GAME_MAP[activeGameId];
@@ -569,6 +672,13 @@ export function useApp() {
     handleSpecialWin,
     handleReadingResult,
     handleGameEnd,
+    handleChallengeFinish,
+    handleDuelFinish,
+    clearIncoming,
+    challengeData,
+    duelStats,
+    incomingDuel,
+    incomingResult,
     searchResults,
     activeGame,
     activeGroup,

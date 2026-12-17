@@ -19,6 +19,7 @@ export type ViewName =
   | 'chess'
   | 'dame'
   | 'duel'
+  | 'challenge'
   | 'readtest'
   | 'tests'
   | 'games'

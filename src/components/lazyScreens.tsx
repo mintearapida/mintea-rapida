@@ -23,6 +23,9 @@ export const BoardGames = lazyScreen(
   React.lazy(() => import('./BoardGames').then((m) => ({ default: m.BoardGames }))),
 );
 export const DuelGame = lazyScreen(React.lazy(() => import('./DuelGame').then((m) => ({ default: m.DuelGame }))));
+export const ChallengeView = lazyScreen(
+  React.lazy(() => import('./ChallengeView').then((m) => ({ default: m.ChallengeView }))),
+);
 export const LeaderboardView = lazyScreen(
   React.lazy(() => import('./LeaderboardView').then((m) => ({ default: m.LeaderboardView }))),
 );
