@@ -1,7 +1,7 @@
 import { tr } from './lib/i18n';
 import { X } from 'lucide-react';
 import { useApp } from './useApp';
-import { DuelGame } from './components/lazyScreens';
+import { ChallengeView, DuelGame } from './components/lazyScreens';
 import { PrivacyPage, ReportPage, TermsPage } from './components/LegalPages';
 import { HomeView } from './screens/HomeView';
 import { GamesHubView } from './screens/GamesHubView';
@@ -136,6 +136,9 @@ export function App() {
             onWin={() => handleSpecialWin('duel')}
           />
         )}
+
+        {/* ==================== PROVOCĂRI (zi + link) ==================== */}
+        {view === 'challenge' && <ChallengeView api={api} />}
 
         {/* ==================== TERMS, PRIVACY & REPORT ==================== */}
         {view === 'terms' && (

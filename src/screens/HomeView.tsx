@@ -1,5 +1,6 @@
 import { FooterLinks } from '../components/LegalPages';
 import { BrainMascot, FestiveLights } from '../components/Mascot';
+import { ChallengeCard } from '../components/ChallengeCard';
 import { applyTheme, isDarkTheme } from '../components/ThemeToggle';
 import { GAMES } from '../lib/constants';
 import { setLang, tr } from '../lib/i18n';
@@ -241,6 +242,9 @@ export function HomeView({ api }: { api: AppApi }) {
                 </div>
               )}
             </section>
+
+            {/* Provocarea zilei — întrebări fulger identice pentru toți */}
+            <ChallengeCard api={api} />
 
             {/* Categorii principale: Jocuri / Teste / Cursuri */}
             <div className="grid gap-3.5 mb-2 lg:grid-cols-3">
