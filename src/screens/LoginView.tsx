@@ -98,7 +98,7 @@ export function LoginView({ api }: { api: AppApi }) {
                       type="button"
                       onClick={() => setShowPw((s) => !s)}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--h-8397bb)] hover:text-[var(--h-253358)] cursor-pointer p-1"
-                      aria-label={showPw ? 'Ascunde parola' : 'Arată parola'}
+                      aria-label={tr(showPw ? 'Ascunde parola' : 'Arată parola')}
                     >
                       {showPw ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                     </button>

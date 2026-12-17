@@ -173,8 +173,8 @@ export function ResultView({ api }: { api: AppApi }) {
                   className={`toy-btn toy-pri w-full ${resLocked ? 'opacity-50' : ''}`}
                 >
                   {quickWorkout.index + 1 < quickWorkout.gameIds.length
-                    ? '➡️ Următorul joc'
-                    : '🎉 Încheie antrenamentul'}
+                    ? tr('➡️ Următorul joc')
+                    : tr('🎉 Încheie antrenamentul')}
                 </button>
                 <button
                   type="button"

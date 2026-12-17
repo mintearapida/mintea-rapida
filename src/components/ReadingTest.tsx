@@ -427,7 +427,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
               </div>
             )}
             <p className="font-body text-[13.5px] text-[var(--h-253358)]/85 leading-snug mt-2 mb-0">
-              {speedMessage(result.speed)}
+              {tr(speedMessage(result.speed))}
             </p>
           </div>
 

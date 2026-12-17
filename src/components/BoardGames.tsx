@@ -390,7 +390,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
     setPhase('play');
     phaseRef.current = 'play';
     setMyColor(col);
-    setOppName(`Robot · ${diffInfo.n}`);
+    setOppName(`${tr('Robot')} · ${tr(diffInfo.n)}`);
     setSel(-1);
     setHl(new Set());
     setPre([]);
@@ -513,7 +513,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           if (dlgRef.current === 'offer') setDlg(null);
           if (pendDrawRef.current && v.draw_offer !== 'me') {
             if (dlgRef.current === 'wait') setDlg('declined');
-            else setNote('Adversarul a refuzat remiza.');
+            else setNote(tr('Adversarul a refuzat remiza.'));
           }
         }
         pendDrawRef.current = v.draw_offer === 'me';
@@ -570,7 +570,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           if (sessionIdRef.current !== sid) return;
           failRef.current++;
           if (failRef.current === 4 && phaseRef.current === 'play') {
-            setNote('Conexiune slabă…');
+            setNote(tr('Conexiune slabă…'));
           }
         }
       }
@@ -648,7 +648,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
       setBusy(false);
       busyRef.current = false;
       setChessState(prev);
-      setNote('Mutarea nu a fost trimisă. Se resincronizează…');
+      setNote(tr('Mutarea nu a fost trimisă. Se resincronizează…'));
     }
   };
 
@@ -702,7 +702,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
       setBusy(false);
       busyRef.current = false;
       setDkState(prev);
-      setNote('Mutarea nu a fost trimisă. Se resincronizează…');
+      setNote(tr('Mutarea nu a fost trimisă. Se resincronizează…'));
     }
   };
 
@@ -808,7 +808,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
       if (res.error) throw res.error;
       syncOnline(sid, res.data as OnlinePayload);
     } catch {
-      setNote('Eroare de conexiune.');
+      setNote(tr('Eroare de conexiune.'));
     }
   };
 
