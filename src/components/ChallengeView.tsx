@@ -595,7 +595,7 @@ function Toast({ msg }: { msg: string }) {
   return (
     <div
       className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[92%] rounded-2xl text-sm font-extrabold px-4 py-3 shadow-xl anim-fade-up"
-      style={{ backgroundColor: '#253358', color: '#ffffff', border: '2px solid rgba(255,255,255,0.3)' }}
+      style={{ backgroundColor: 'var(--h-253358)', color: 'var(--h-ffffff)', border: '2px solid rgba(255,255,255,0.3)' }}
     >
       {msg}
     </div>
@@ -637,7 +637,7 @@ function CopyDialog({ text, onClose }: { text: string; onClose: () => void }) {
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 rounded-2xl bg-card border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] font-extrabold py-3 cursor-pointer"
+            className="flex-1 rounded-2xl bg-transparent border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] font-extrabold py-3 cursor-pointer"
           >
             {tr('Gata')}
           </button>

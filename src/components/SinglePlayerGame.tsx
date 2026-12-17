@@ -364,9 +364,9 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
       <div className="flex items-center gap-2 mb-4">
         <div className="flex-1 h-4 bg-card rounded-full border-2 border-[var(--h-bfe2f5)] overflow-hidden p-0.5">
           <div
-            className="h-full rounded-full transition-[width] duration-75"
+            className="h-full w-full rounded-full transition-[clip-path] duration-75"
             style={{
-              width: `${barPct}%`,
+              clipPath: `inset(0 ${100 - (barPct)}% 0 0)`,
               background: isTimed
                 ? secLeft <= 6
                   ? 'linear-gradient(90deg,var(--h-ff5d6c),var(--h-ff8787))'

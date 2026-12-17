@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { tr, useLang } from './lib/i18n';
 import {
   FREE_IDS,
@@ -59,6 +59,7 @@ import {
 
 /** Ecrane grele — încărcate lazy (code-splitting). Bundle-ul inițial scade substanțial. */
 import type { ViewName, ResultState, ScoreRow } from './appTypes';
+import { parsePath, pathForState, fullPath, metaFor } from './lib/routeData';
 
 export function useApp() {
   const lang = useLang();
@@ -201,7 +202,22 @@ export function useApp() {
       } catch {
         // continue as guest
       } finally {
-        if (active) setView('home');
+        if (active) {
+          // Boot de pe URL: /jocuri, /calcul-rapid, /calcul-rapid/2 etc. (rutare cu pagini proprii)
+          const boot = parsePath(window.location.pathname);
+          if (boot && boot.view !== 'home') {
+            if (boot.gameId) {
+              setActiveGameId(boot.gameId);
+              setActiveLevel(boot.level ?? 0);
+            }
+            if (boot.lbGame) setLbGame(boot.lbGame);
+            if (boot.groupId) setActiveGroupId(boot.groupId as GroupDef['id']);
+            if (boot.view === 'game') setPlayNonce((n) => n + 1);
+            setView(boot.view as ViewName);
+          } else {
+            setView('home');
+          }
+        }
       }
     };
     init();
@@ -209,6 +225,66 @@ export function useApp() {
       active = false;
     };
   }, [loadUserProfile]);
+
+  // ===== Sincronizare URL ↔ stare (fiecare joc cu pagina lui) =====
+  const lastSyncedView = useRef<ViewName | null>(null);
+  const routeState = { view, gameId: activeGameId, level: activeLevel, lbGame, groupId: activeGroupId };
+
+  useEffect(() => {
+    if (view === 'loading') return;
+    const appPath = pathForState(routeState);
+    if (!appPath) return;
+    const full = fullPath(appPath);
+    if (window.location.pathname.replace(/\/+$/, '') !== full.replace(/\/+$/, '')) {
+      // Navigare = push (butonul „înapoi" merge la ecranul anterior); schimbări
+      // în interiorul aceluiași ecran (ex. nivelul) = replace (fără spam în istoric).
+      const isNav = lastSyncedView.current !== null && lastSyncedView.current !== view;
+      if (isNav) window.history.pushState({}, '', full);
+      else window.history.replaceState({}, '', full);
+    }
+    lastSyncedView.current = view;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view, activeGameId, activeLevel, lbGame, activeGroupId]);
+
+  useEffect(() => {
+    const onPop = () => {
+      const st = parsePath(window.location.pathname);
+      if (!st) {
+        setView('home');
+        return;
+      }
+      if (st.gameId) {
+        setActiveGameId(st.gameId);
+        setActiveLevel(st.level ?? 0);
+      }
+      setLbGame(st.lbGame ?? '');
+      if (st.groupId) setActiveGroupId(st.groupId as GroupDef['id']);
+      if (st.view === 'game') setPlayNonce((n) => n + 1);
+      lastSyncedView.current = st.view as ViewName;
+      setView(st.view as ViewName);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  // Titlu + meta dinamice (Google vede și varianta client-side; boții de chat
+  // primesc varianta statică din scripts/prerender.mjs).
+  useEffect(() => {
+    if (view === 'loading') return;
+    const appPath = pathForState(routeState);
+    if (!appPath) return;
+    const m = metaFor(appPath);
+    document.title = m.title;
+    const setMeta = (sel: string, attr: string, val: string) => {
+      const el = document.head.querySelector(sel);
+      if (el) el.setAttribute(attr, val);
+    };
+    setMeta('meta[name="description"]', 'content', m.description);
+    setMeta('meta[property="og:title"]', 'content', m.title);
+    setMeta('meta[property="og:description"]', 'content', m.description);
+    setMeta('meta[property="og:url"]', 'content', window.location.href);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view, activeGameId, activeLevel, lbGame, activeGroupId]);
 
   const weeklyPoints = useMemo(
     () =>

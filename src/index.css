@@ -1,3 +1,9 @@
+/* Hallmark · MinteaRapidă · surface: fixed-gradient · posture: full-palette (Tactile Toybox)
+   · nav: topbar · footer: none (app) · hero: none (app screen) · theme: user-named (Taste #5)
+   Audit 2026-12-17 (hallmark Floor + better-colors/motion). Waive pe înregistrare:
+   30a emoji=conținut joc (gen playful), 67 casing etichete=identitate aprobată,
+   2b titlu gradient=brand, 48 artă SVG/Mascot + palete joc + gradienți/shine-uri Toybox,
+   24b padding butoane=valorile optice ale identității (gap/margin readuse pe scala 4px). */
 @import "tailwindcss";
 
 /* ===== Runtime palette (light = default) ===== */
@@ -11,7 +17,7 @@
   --ink-2: #4a5a82;
   --ink-3: #8397bb;
   --ink-4: #93a3c4;
-  --card: #ffffff;
+  --card: #fdfeff;
   --card-2: #f6fbff;
   --card-3: #eaf4fd;
   --accent: #e23b48;
@@ -58,6 +64,8 @@
   --bd-2: #cfe8f8;
   --bd-lip: #8ec5e8;
   --focus-ring: #7c5cf5;
+  --on-ok: #0d2b18;
+  --on-bad: #4a0d17;
   --deep: #253358;
   --deep-lip: #16223d;
   --shine: rgba(255, 255, 255, 0.55);
@@ -204,7 +212,16 @@ body {
   background: linear-gradient(175deg, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%) fixed;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+html {
+  overflow-x: clip;
+}
+
+/* Titluri: echilibru pe rânduri (evită „orfani" de un cuvânt) */
+main :is(h1, h2) {
+  text-wrap: balance;
 }
 
 .font-body {
@@ -293,11 +310,11 @@ body {
   position: relative;
   border: 0;
   border-radius: 24px;
-  padding: 14px;
+  padding: 16px;
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   min-height: 152px;
   background: var(--card-bg, #ffe066);
   box-shadow: 0 6px 0 var(--card-lip, rgba(43, 34, 80, 0.18)),
@@ -370,15 +387,15 @@ body {
   background: var(--ok);
   border-color: var(--ok);
   box-shadow: 0 5px 0 var(--ok-dark);
-  color: var(--card);
+  color: var(--on-ok);
   animation: popOk 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .opt-btn.is-bad {
   background: var(--bad);
   border-color: var(--bad);
   box-shadow: 0 5px 0 var(--bad-dark);
-  color: var(--card);
-  animation: shakeX 280ms ease;
+  color: var(--on-bad);
+  animation: softPress 240ms ease;
 }
 
 .tile-btn {
@@ -411,19 +428,18 @@ body {
   animation: cardFlip 200ms ease-out;
 }
 .tile-btn.is-done {
-  background: var(--ok);
+  background: var(--ok-soft);
   border-color: var(--ok-bd);
   box-shadow: 0 2px 0 var(--ok-lip);
   color: var(--ok-ink);
-  opacity: 0.72;
   transform: translateY(2px);
 }
 .tile-btn.is-bad {
   background: var(--bad);
   border-color: var(--bad);
   box-shadow: 0 4px 0 var(--bad-dark);
-  color: var(--card);
-  animation: shakeX 280ms ease;
+  color: var(--on-bad);
+  animation: softPress 240ms ease;
 }
 .tile-btn.is-pat {
   background: var(--gold);
@@ -468,7 +484,7 @@ body {
   border-width: 4px;
   border-radius: 14px;
   box-shadow: 0 5px 0 #7b5030;
-  margin: 10px auto 4px;
+  margin: 12px auto 4px;
 }
 
 .board-sq {
@@ -527,11 +543,10 @@ button.board-sq:disabled {
   100% { transform: scale(1) rotate(0deg); opacity: 1; }
 }
 
-@keyframes shakeX {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-6px); }
-  45% { transform: translateX(6px); }
-  70% { transform: translateX(-4px); }
+@keyframes softPress {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.96); }
+  100% { transform: scale(1); }
 }
 
 @keyframes cardFlip {
@@ -1316,7 +1331,8 @@ html.dark {
   }
 
   .opt-btn:not(:disabled):hover:not(:active) {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
+    filter: brightness(1.03);
     box-shadow: 0 7px 0 var(--bd-lip);
   }
 
@@ -1383,4 +1399,18 @@ html {
   border-radius: 99px;
   border: 2px solid transparent;
   background-clip: content-box;
+}
+
+/* ===== --h- vars adăugate la auditul 2026-12-17 (hallmark/better-colors) ===== */
+:root {
+  --h-7c502b: #7c502b;
+  --h-3b82f6: #3478c9;
+  --h-2563eb: #245a9b;
+  --h-ff4757: #ff4757;
+}
+html.dark {
+  --h-7c502b: #f6e3bf;
+  --h-3b82f6: #7bb9ff;
+  --h-2563eb: #6aa8ff;
+  --h-ff4757: #ff6b78;
 }

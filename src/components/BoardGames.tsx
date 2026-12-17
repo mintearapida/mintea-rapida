@@ -123,7 +123,7 @@ const BoardGrid: React.FC<BoardRenderProps> = ({
             <span
               className={`absolute top-0.5 left-1 font-sans font-bold leading-none pointer-events-none opacity-75 ${
                 mini ? 'text-[8px]' : 'text-[10px]'
-              } ${isDark ? 'text-[#f6e3bf]' : 'text-[#7c502b]'}`}
+              } text-[var(--h-7c502b)]}`}
             >
               {8 - r}
             </span>
@@ -132,7 +132,7 @@ const BoardGrid: React.FC<BoardRenderProps> = ({
             <span
               className={`absolute bottom-0.5 right-1 font-sans font-bold leading-none pointer-events-none opacity-75 ${
                 mini ? 'text-[8px]' : 'text-[10px]'
-              } ${isDark ? 'text-[#f6e3bf]' : 'text-[#7c502b]'}`}
+              } text-[var(--h-7c502b)]}`}
             >
               {'abcdefgh'[f]}
             </span>
@@ -149,7 +149,7 @@ const BoardGrid: React.FC<BoardRenderProps> = ({
             <span
               className={
                 p
-                  ? 'absolute inset-[3px] rounded-full border-[3.5px] border-[#ff4757]/85 pointer-events-none'
+                  ? 'absolute inset-[3px] rounded-full border-[3.5px] border-[var(--h-ff4757)]/85 pointer-events-none'
                   : 'absolute w-[30%] h-[30%] rounded-full bg-[var(--h-24b55c)]/80 pointer-events-none shadow-sm'
               }
             />
@@ -159,7 +159,7 @@ const BoardGrid: React.FC<BoardRenderProps> = ({
             <span className="absolute w-[30%] h-[30%] rounded-full bg-[var(--h-24b55c)]/85 pointer-events-none shadow-sm" />
           )}
           {kind === 'checkers' && isCapRing && (
-            <span className="absolute inset-[3px] rounded-full border-[3.5px] border-[#ff4757]/90 pointer-events-none" />
+            <span className="absolute inset-[3px] rounded-full border-[3.5px] border-[var(--h-ff4757)]/90 pointer-events-none" />
           )}
         </button>
       );
@@ -1398,7 +1398,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
               type="button"
               disabled={!isMyTurn}
               onClick={handleHintBot}
-              className={`toy-btn toy-sec min-h-[44px] text-sm flex items-center justify-center gap-1.5 text-[#2563eb] ${
+              className={`toy-btn toy-sec min-h-[44px] text-sm flex items-center justify-center gap-1.5 text-[var(--h-2563eb)] ${
                 !isMyTurn ? 'opacity-45' : ''
               }`}
             >

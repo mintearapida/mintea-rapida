@@ -775,9 +775,9 @@ export const DuelGame: React.FC<DuelGameProps> = ({
 
             <div className="h-3.5 bg-card rounded-full border-2 border-[var(--h-bfe2f5)] overflow-hidden mb-5">
               <div
-                className="h-full transition-[width] duration-200 ease-linear"
+                className="h-full w-full transition-[clip-path] duration-200 ease-linear"
                 style={{
-                  width: `${barPct}%`,
+                  clipPath: `inset(0 ${100 - (barPct)}% 0 0)`,
                   background: 'linear-gradient(90deg,var(--h-26cc6b),var(--h-ffd43b),var(--h-e23b48))',
                 }}
               />

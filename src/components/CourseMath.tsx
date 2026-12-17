@@ -326,8 +326,8 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
           <div className="h-2 rounded-full bg-[var(--h-bfe2f5)] overflow-hidden mb-4">
             <div
-              className="h-full rounded-full transition-[width] duration-300"
-              style={{ width: `${((thIdx + 1) / ch.theory.length) * 100}%`, background: ch.color }}
+              className="h-full w-full rounded-full transition-[clip-path] duration-300"
+              style={{ clipPath: `inset(0 ${100 - (((thIdx + 1) / ch.theory.length) * 100)}% 0 0)`, background: ch.color }}
             />
           </div>
 
@@ -402,8 +402,8 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
           <div className="h-2 rounded-full bg-[var(--h-bfe2f5)] overflow-hidden mb-4">
             <div
-              className="h-full rounded-full transition-[width] duration-300"
-              style={{ width: `${((svIdx + 1) / ch.solved.length) * 100}%`, background: ch.color }}
+              className="h-full w-full rounded-full transition-[clip-path] duration-300"
+              style={{ clipPath: `inset(0 ${100 - (((svIdx + 1) / ch.solved.length) * 100)}% 0 0)`, background: ch.color }}
             />
           </div>
 
@@ -477,8 +477,8 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
           <div className="h-2 rounded-full bg-[var(--h-bfe2f5)] overflow-hidden mb-4">
             <div
-              className="h-full rounded-full transition-[width] duration-300"
-              style={{ width: `${((prIdx + 1) / total) * 100}%`, background: ch.color }}
+              className="h-full w-full rounded-full transition-[clip-path] duration-300"
+              style={{ clipPath: `inset(0 ${100 - (((prIdx + 1) / total) * 100)}% 0 0)`, background: ch.color }}
             />
           </div>
 
