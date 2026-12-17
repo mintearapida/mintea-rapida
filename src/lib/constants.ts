@@ -94,6 +94,7 @@ const RAW_GAMES: Array<{ id: string; e: string; n: string; d: string; grp: Group
   { id: 'chess', e: '♟️', n: 'Șah', d: 'Tutorial, robot, joc online', grp: 'online' },
   { id: 'dame', e: '🔴', n: 'Dame', d: 'Tutorial, robot, joc online', grp: 'online' },
   { id: 'duel', e: '⚔️', n: 'Duelul minții', d: 'Calcule rapide, față în față', grp: 'online' },
+  { id: 'redball', e: '⚽', n: 'Bila Roșie', d: 'Urmărește biluța roșie printre schimbări', grp: 'att' },
 ];
 
 export const GAMES: GameDef[] = RAW_GAMES.map((g, i) => ({
