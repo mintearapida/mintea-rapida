@@ -18,6 +18,7 @@ import {
   PatternMode,
   GoneMode,
 } from './gameModes/attentionModes';
+import { RedBallMode } from './gameModes/redBallMode';
 import { NBackMode, PairsMode, DigitsMode, RecallMode, WhereMode } from './gameModes/memoryModes';
 import { AnagramMode, SyllablesMode } from './gameModes/wordModes';
 
@@ -252,6 +253,8 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
         return <OddMode ctx={ctx} />;
       case 'green':
         return <GreenMode ctx={ctx} />;
+      case 'redball':
+        return <RedBallMode ctx={ctx} />;
       case 'size':
         return <SizeMode ctx={ctx} />;
       case 'hunt':

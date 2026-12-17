@@ -505,8 +505,9 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
     }
 
     case 'even': {
-      // La avansat: divizori mai greu de verificat (7, 9, 11), nu doar 2/3/5
-      const k = lv > 2 ? [3, 5, 7, 9, 11][rnd(0, 4)] : lv > 1 ? [2, 3, 5][rnd(0, 2)] : 2;
+      // L0: par/impar · L1: par/impar + multiplu de 3 · L2: multiplu de 2/3/5 ·
+      // L3: divizori mai greu de verificat (7, 9, 11)
+      const k = lv > 2 ? [3, 5, 7, 9, 11][rnd(0, 4)] : lv > 1 ? [2, 3, 5][rnd(0, 2)] : lv === 1 ? [2, 2, 3][rnd(0, 2)] : 2;
       let n = rnd(2, [20, 99, 300, 999][lv]);
       if (k > 2 && rnd(0, 1)) n = Math.max(k, n - (n % k));
       return {
@@ -1155,10 +1156,11 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         h: ['🪑', '🛏️', '🚪', '💡', '🧹', '🧺'],
         m: ['🎸', '🥁', '🎹', '🎺', '🎻', '🎤'],
       };
-      // Perechi mai variate la nivele grele — mai puțină repetiție între runde
+      // Perechi tot mai greu de deosebit pe nivele — la L1 variate, dar mereu
+      // vizibil distincte; la L3 doar aproape identice.
       const pairPool = [
         [['a', 'v']],
-        null,
+        [['a', 'h'], ['f', 't'], ['m', 's'], ['v', 'w']],
         [['a', 's'], ['b', 'w'], ['t', 'h'], ['m', 'b']],
         [['f', 'g'], ['t', 'm'], ['a', 's'], ['h', 'b'], ['v', 'g']],
       ][lv];

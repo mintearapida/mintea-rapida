@@ -184,6 +184,24 @@ describe('generateQuizQuestion — invariante de dificultate (nivel greu/avansat
     }
   });
 
+  it('even: nivelul 1 aduce și „multiplu de 3", nu doar par/impar ca nivelul 0', () => {
+    const seen = new Set<string>();
+    for (let i = 0; i < 60; i++) {
+      const q = generateQuizQuestion('even', 1, 0);
+      const t = textOf(q.prompt);
+      expect(t).not.toContain('exact la 7'); // L1 nu sare la divizorii grei de la L3
+      expect(t).not.toContain('exact la 9');
+      expect(t).not.toContain('exact la 11');
+      seen.add(t.includes('Par sau impar') ? 'par' : 'mult');
+    }
+    expect(seen.has('par')).toBe(true);
+    expect(seen.has('mult')).toBe(true);
+    // nivelul 0 rămâne pur par/impar (doar numere mai mici)
+    for (let i = 0; i < 30; i++) {
+      expect(textOf(generateQuizQuestion('even', 0, 0).prompt)).toContain('Par sau impar');
+    }
+  });
+
   it('dice: la avansat apare întrebarea cu diferența max−min', () => {
     let sawDiff = false;
     for (let i = 0; i < 60 && !sawDiff; i++) {

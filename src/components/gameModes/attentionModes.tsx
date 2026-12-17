@@ -118,6 +118,15 @@ const ODD_PAIRS: Array<Array<[string, string]>> = [
     ['👍', '👌'],
     ['🌗', '🌘'],
   ],
+  // Nivel avansat: aproape identice — doar detaliile fine le deosebesc
+  [
+    ['🚗', '🚙'],
+    ['⚽', '🏐'],
+    ['🌲', '🌳'],
+    ['🦆', '🐦'],
+    ['🧦', '🧤'],
+    ['🥕', '🍠'],
+  ],
 ];
 
 
@@ -128,7 +137,7 @@ export const OddMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     [4, 6, 25],
     [5, 7, 25],
   ][ctx.lv];
-  const pairs = ODD_PAIRS[Math.min(ctx.lv, 2)];
+  const pairs = ODD_PAIRS[Math.min(ctx.lv, 3)];
 
   const makeBoard = useCallback(
     (sc: number) => {

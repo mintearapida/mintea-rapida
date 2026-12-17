@@ -56,6 +56,7 @@ export const GAME_SLUGS: Record<string, string> = {
   chess: 'sah',
   dame: 'dame',
   duel: 'duelul-mintii',
+  redball: 'bila-rosie',
 };
 
 /** slug → id joc (inversul lui GAME_SLUGS). */
