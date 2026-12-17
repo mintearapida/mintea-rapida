@@ -457,7 +457,7 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
           {tr('În limitele permise de legislația Republicii Moldova, Operatorul nu răspunde pentru pagube\n          indirecte, pierderi de date sau de profit rezultate din folosirea sau imposibilitatea temporară de\n          folosire a Platformei. Răspunderea totală a Operatorului, pentru orice motiv, se limitează la suma\n          plătită de tine în ultimele 12 luni.')}
         </p>
         <p>
-          <strong>{tr('Important:')}</strong> {tr('nimic din acești Termeni nu limitează și nu exclude răspunderea pentru\n          vătămarea intenționatăă ori culpa gravă, pentru vătămarea vieții sau sănătății și nici drepturile\n          imperative ale consumatorului prevăzute de lege. În caz de conflict între acești Termeni și lege,\n          prevalează legea.')}
+          <strong>{tr('Important:')}</strong> {tr('nimic din acești Termeni nu limitează și nu exclude răspunderea pentru\n          vătămarea intenționată ori culpa gravă, pentru vătămarea vieții sau sănătății și nici drepturile\n          imperative ale consumatorului prevăzute de lege. În caz de conflict între acești Termeni și lege,\n          prevalează legea.')}
         </p>
       </Sec>
 

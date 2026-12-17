@@ -40,13 +40,13 @@ export const CURIOSITIES: Curiosity[] = [
     options: [
       { ro: 'Balena albastră', ru: 'Синий кит' },
       { ro: 'T-rex', ru: 'Тираннозавр' },
-      { ro: 'Brachiozaurul', ru: 'Брхиозавр' },
+      { ro: 'Brachiozaurul', ru: 'Брахиозавр' },
       { ro: 'Megalodonul', ru: 'Мегалодон' },
     ],
     correct: 0,
   },
   {
-    q: { ro: 'Ce animal poate dormi chiar și trei ani la rând?', ru: 'Какое животное может спать подряд даже три года?' },
+    q: { ro: 'Ce animal poate dormi chiar și trei ani la rând?', ru: 'Какое животное может проспать подряд три года?' },
     options: [
       { ro: 'Melcul', ru: 'Улитка' },
       { ro: 'Ursul', ru: 'Медведь' },
@@ -76,7 +76,7 @@ export const CURIOSITIES: Curiosity[] = [
     correct: 0,
   },
   {
-    q: { ro: 'Ce pasăre e cea mai rapidă în picaj?', ru: 'Какая птица самая быстрая в пикировании?' },
+    q: { ro: 'Ce pasăre e cea mai rapidă în picaj?', ru: 'Какая птица быстрее всего пикирует?' },
     options: [
       { ro: 'Șoimul călător', ru: 'Сапсан' },
       { ro: 'Vulturul', ru: 'Орёл' },
@@ -86,7 +86,7 @@ export const CURIOSITIES: Curiosity[] = [
     correct: 0,
   },
   {
-    q: { ro: 'Ce animal are sângele albastru?', ru: 'Какое животное имеет синюю кровь?' },
+    q: { ro: 'Ce animal are sângele albastru?', ru: 'У какого животного синяя кровь?' },
     options: [
       { ro: 'Caracatița', ru: 'Осьминог' },
       { ro: 'Delfinul', ru: 'Дельфин' },
@@ -96,7 +96,7 @@ export const CURIOSITIES: Curiosity[] = [
     correct: 0,
   },
   {
-    q: { ro: 'Câți dinți poate avea un rechin într-o viață?', ru: 'Сколько зубов может быть у акулы за жизнь?' },
+    q: { ro: 'Câți dinți poate avea un rechin într-o viață?', ru: 'Сколько зубов вырастает у акулы за жизнь?' },
     options: [
       { ro: 'Peste 2000', ru: 'Больше 2000' },
       { ro: '20', ru: '20' },
@@ -116,7 +116,7 @@ export const CURIOSITIES: Curiosity[] = [
     correct: 0,
   },
   {
-    q: { ro: 'Ce animal are amprente asemănătoare cu ale omului?', ru: 'Какое животное имеет отпечатки пальцев, похожие на человеческие?' },
+    q: { ro: 'Ce animal are amprente asemănătoare cu ale omului?', ru: 'У какого животного отпечатки пальцев похожи на человеческие?' },
     options: [
       { ro: 'Koala', ru: 'Коала' },
       { ro: 'Ursul panda', ru: 'Панда' },

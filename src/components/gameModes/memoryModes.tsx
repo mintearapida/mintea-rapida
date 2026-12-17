@@ -601,7 +601,7 @@ export const WhereMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     <div>
       <div className="bg-card/95 rounded-2xl py-2.5 px-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] text-center mb-3">
         <span className="font-extrabold text-lg text-[var(--h-253358)]">
-          {show ? tr('Runda {n}/8 · Ține minte unde sunt! 👀').replace('{n}', String(rNum)) : tr('Unde era {e} ?').replace('{e}', emojis[targetIdx])}
+          {show ? tr('Runda {n}/8 · Ține minte unde sunt! 👀').replace('{n}', String(rNum)) : tr('Unde era {e}?').replace('{e}', emojis[targetIdx])}
         </span>
       </div>
 
