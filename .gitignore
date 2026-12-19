@@ -1,18 +1,17 @@
 node_modules/
-dist/
+.next/
+.env*
+*.tsbuildinfo
 
-# QA / scratch (niciodată commit-uite)
+# memorie de lucru + zona de upload (niciodată commit-uite)
 SESSION_MEMORY.md
-video/
-qa_*.mjs
-qa_*.ts
-qa-*.png
-qa-fix-*.png
-dk*.png
-dk*.jpg
-fix-*.png
-*.mp4
-skills-upstream/
-qc_*.jpg
-spec_*.png
-up_f*.jpg
+inbox/
+
+# video: intermediare regenerabile (randări, cadre, materiale QA)
+video/**/out/
+video/**/stills/
+video/**/qa*/
+video/qa*
+video/**/music.wav
+video/**/sounds/
+video/motlab-promo-v2/footage-raw/*/

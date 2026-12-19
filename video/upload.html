@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Încarcă fișiere — Mintea Rapidă</title>
+<style>
+  :root { --bg:#0d1220; --card:#151c30; --line:#26304d; --txt:#eef1ff; --dim:#9aa5c4; --acc:#ffd54a; --ok:#3ddc84; --bad:#ff5a5a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,sans-serif; padding:20px; }
+  h1 { font-size:22px; margin:6px 0 2px; }
+  .sub { color:var(--dim); font-size:14px; margin-bottom:18px; }
+  .zone { background:var(--card); border:2px dashed var(--line); border-radius:16px; padding:28px 16px; text-align:center; transition:.2s; }
+  .zone.hot { border-color:var(--acc); background:#1b2340; }
+  .zone p { margin:8px 0 14px; color:var(--dim); font-size:14px; }
+  .btn { display:inline-block; background:var(--acc); color:#14102b; font-weight:800; font-size:16px; padding:14px 26px; border-radius:999px; border:0; cursor:pointer; }
+  input[type=file] { display:none; }
+  ul { list-style:none; padding:0; margin:18px 0 0; }
+  li.item { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; font-size:14px; }
+  li.item .name { word-break:break-all; font-weight:600; }
+  li.item .st { font-size:12px; margin-top:4px; color:var(--dim); }
+  li.item.done .st { color:var(--ok); }
+  li.item.err .st { color:var(--bad); }
+  progress { width:100%; height:8px; margin-top:8px; accent-color:var(--acc); }
+  .list-title { margin-top:26px; font-size:15px; font-weight:700; }
+  .file { display:flex; justify-content:space-between; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-top:8px; font-size:13px; }
+  .file .sz { color:var(--dim); white-space:nowrap; }
+  .note { margin-top:22px; font-size:12px; color:var(--dim); line-height:1.5; }
+</style>
+</head>
+<body>
+  <h1>Încarcă fișiere</h1>
+  <div class="sub">Fișierele și zip-urile ajung direct în workspace. Le procesez eu după ce le trimiți.</div>
+
+  <div class="zone" id="zone">
+    <div style="font-size:34px">📦</div>
+    <p>Trage fișierele aici<br>sau</p>
+    <label class="btn" for="pick">Alege fișiere</label>
+    <input id="pick" type="file" multiple>
+    <p style="margin-top:14px">Poți selecta mai multe deodată (zip, mp4, imagini, orice).</p>
+  </div>
+
+  <ul id="queue"></ul>
+
+  <div class="list-title">Deja ajunse în inbox</div>
+  <div id="inbox"></div>
+
+  <div class="note">
+    Upload-urile sunt salvate în folderul <b>inbox/</b> din workspace.<br>
+    Linkul funcționează cât timp mediul de lucru este pornit.
+  </div>
+
+<script>
+const zone = document.getElementById('zone');
+const queue = document.getElementById('queue');
+
+['dragover','dragenter'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add('hot'); }));
+['dragleave','drop'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove('hot'); }));
+zone.addEventListener('drop', e => handle(e.dataTransfer.files));
+document.getElementById('pick').addEventListener('change', e => handle(e.target.files));
+
+function fmt(b) {
+  if (b > 1048576) return (b/1048576).toFixed(1) + ' MB';
+  if (b > 1024) return (b/1024).toFixed(1) + ' KB';
+  return b + ' B';
+}
+
+function handle(files) {
+  for (const file of files) uploadOne(file);
+}
+
+function uploadOne(file) {
+  const li = document.createElement('li');
+  li.className = 'item';
+  li.innerHTML = '<div class="name"></div><div class="st">Se încarcă…</div><progress value="0" max="1"></progress>';
+  li.querySelector('.name').textContent = file.name + ' (' + fmt(file.size) + ')';
+  queue.prepend(li);
+  const bar = li.querySelector('progress');
+  const st = li.querySelector('.st');
+  const xhr = new XMLHttpRequest();
+  xhr.open('PUT', '/upload/inbox/' + encodeURIComponent(file.name));
+  xhr.upload.onprogress = e => { if (e.lengthComputable) bar.value = e.loaded / e.total; };
+  xhr.onload = () => {
+    if (xhr.status === 200) { li.className = 'item done'; st.textContent = '✓ Ajuns — ' + xhr.responseText.trim(); bar.value = 1; refreshInbox(); }
+    else { li.className = 'item err'; st.textContent = '✗ Eroare ' + xhr.status; }
+  };
+  xhr.onerror = () => { li.className = 'item err'; st.textContent = '✗ Conexiune eșuată — mai încearcă'; };
+  xhr.send(file);
+}
+
+async function refreshInbox() {
+  try {
+    const r = await fetch('/inbox-list');
+    const items = await r.json();
+    const box = document.getElementById('inbox');
+    if (!items.length) { box.innerHTML = '<div class="file"><span>gol momentan</span></div>'; return; }
+    box.innerHTML = items.map(f =>
+      '<div class="file"><span>' + f.name.replace(/[<>&]/g, '') + '</span><span class="sz">' + fmt(f.size) + '</span></div>'
+    ).join('');
+  } catch (e) {}
+}
+refreshInbox();
+</script>
+</body>
+</html>

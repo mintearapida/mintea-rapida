@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video — Mintea Rapidă</title>
+<style>
+  :root { --bg:#141c3a; --card:#1b2447; --ink:#f4f6ff; --dim:#a9b4d6; --gold:#ffd166; --violet:#8b5cf6; --red:#e23b48; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: radial-gradient(120% 90% at 50% 0%, #2a3568 0%, #1b2447 55%, #141c3a 100%);
+    color: var(--ink); font-family: "Open Sans", system-ui, sans-serif;
+    min-height: 100vh; padding: 32px 20px 64px;
+  }
+  header { max-width: 1100px; margin: 0 auto 28px; }
+  h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 800; }
+  h1 .accent { color: var(--gold); }
+  .sub { color: var(--dim); margin-top: 6px; font-size: 15px; }
+  .grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  .card {
+    background: var(--card); border: 2px solid rgba(139,92,246,0.35); border-radius: 22px;
+    overflow: hidden; box-shadow: 0 10px 30px rgba(5,8,25,0.45);
+  }
+  .card video { width: 100%; aspect-ratio: 9/16; max-height: 62vh; background: #0b0e22; display: block; }
+  .card .body { padding: 16px 18px 20px; }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .08em;
+    background: rgba(255,209,102,0.16); color: var(--gold); border-radius: 999px; padding: 4px 12px; margin-bottom: 10px;
+  }
+  .card h2 { font-size: 19px; font-weight: 800; }
+  .card p { color: var(--dim); font-size: 14px; margin-top: 8px; line-height: 1.55; }
+  .meta { margin-top: 12px; font-size: 12.5px; color: var(--dim); display: flex; gap: 14px; flex-wrap: wrap; }
+  .meta b { color: var(--ink); font-weight: 700; }
+  .note {
+    max-width: 1100px; margin: 34px auto 0; padding: 18px 20px; border-radius: 16px;
+    background: rgba(139,92,246,0.10); border: 1px dashed rgba(139,92,246,0.45); color: var(--dim); font-size: 13.5px; line-height: 1.6;
+  }
+  .note b { color: var(--ink); }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Video <span class="accent">Mintea Rapidă</span></h1>
+    <div class="sub">Arhiva de clipuri — reclame, demonstrații și momente din jocuri.</div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <video controls playsinline preload="metadata" src="uploads/mintea-promo-15s.mp4"></video>
+      <div class="body">
+        <span class="tag">RECLAMĂ · TIKTOK</span>
+        <h2>Mintea Rapidă — promo aplicație</h2>
+        <p>Reclama de 15 secunde: titlu cu fulger, carduri cu jocuri, provocarea zilei, clasamente, teste de citire și cursuri. Voce + beat electronic + pop-uri pe text, totul sincronizat.</p>
+        <div class="meta"><span><b>Durată:</b> ~16 s</span><span><b>Format:</b> 4K · 9:16</span><span><b>Data:</b> 17 dec. 2026</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <video controls playsinline preload="metadata" src="uploads/bila-rosie-tiktok.mp4"></video>
+      <div class="body">
+        <span class="tag">JOC NOU · TIKTOK</span>
+        <h2>Bila Roșie — urmărește biluța</h2>
+        <p>Demonstrație verticală pentru cel mai nou joc de atenție: bilele se schimbă, culorile se camuflează, inelul auriu dă verdictul. Voce + muzică + efecte, sincronizate pe cadru.</p>
+        <div class="meta"><span><b>Durată:</b> ~39 s</span><span><b>Format:</b> 4K · 9:16</span><span><b>Data:</b> 17 dec. 2026</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <video controls playsinline preload="metadata" src="uploads/mintea-promo-v2.mp4"></video>
+      <div class="body">
+        <span class="tag">RECLAMĂ · SCENE REALE</span>
+        <h2>Mintea Rapidă — promo cu gameplay real</h2>
+        <p>Reclamă de 15,8 secunde cu înregistrări reale de pe platformă: nivelul Ușor la Bila Roșie cu mingea care sare, pagina Provocarea zilei cu numărătoarea inversă, un quiz live „4 + 2 = ?" cu răspuns apăsat pe ecran, pagina de cursuri și ecranul principal cu mascota. Vocea aceeași, ritm același, dar cu viață reală în locul animațiilor simple.</p>
+        <div class="meta"><span><b>Durată:</b> ~16 s</span><span><b>Format:</b> 4K · 9:16</span><span><b>Data:</b> 18 dec. 2026</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Despre arhivă:</b> cardurile mai vechi (clipurile #8–#30) au fost pierdute la migrarea mediului de lucru — fișierele nu fuseseră salvate în repository.
+    Clipurile vechi se pot reconstrui din scripturile <b>video/build8.py … build11.py</b> și din materialele sursă.
+    De acum înainte, fiecare clip nou se salvează în <b>video/uploads/</b> și primește card aici.
+  </div>
+</body>
+</html>

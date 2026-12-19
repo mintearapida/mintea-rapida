@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><title>05 reveal</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script>
+// 5. Momentul payoff: „ERA ASTA!" — inelul auriu cade pe țintă. VO5.
+const T = { reveal: 0.7, stamp: 1.2, cap: 2.15 };
+window.EVENTS = [{ name: 's5.reveal', t: T.reveal }, { name: 's5.stamp', t: T.stamp }, { name: 's5.cap', t: T.cap }];
+const slots0 = [0, 1, 2, null, 3, 4]; // 5 bile camuflate, nicio mișcare — doar tensiune
+const swaps = [];
+scene(3.9, t => {
+  bg(t);
+  figure(t);
+  const k = ease(prog(t, T.reveal, T.reveal + 0.45));
+  drawBalls(t, slots0, swaps, i => (i === 0 ? mix(CAMO, TARGET, k) : mix(CAMO, '#2c3468', k * 0.55)), 52);
+  goldRing(...anch(0), 52, k * (0.8 + 0.2 * Math.sin(t * 3)), t * 30);
+  // flash scurt la reveal
+  const fl = prog(t, T.reveal, T.reveal + 0.18) * (1 - prog(t, T.reveal + 0.18, T.reveal + 0.5));
+  if (fl > 0) { ctx.fillStyle = `rgba(255,255,255,${fl * 0.22})`; ctx.fillRect(0, 0, W, H); }
+  // „ERA ASTA!" — scale pop
+  ctx.save();
+  const p = ease(prog(t, T.stamp, T.stamp + 0.4));
+  ctx.globalAlpha = p;
+  ctx.translate(W / 2, 430); ctx.scale(0.7 + 0.3 * p, 0.7 + 0.3 * p);
+  ctx.font = `800 130px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = GOLD; ctx.shadowColor = 'rgba(255,209,102,0.55)'; ctx.shadowBlur = 36;
+  ctx.rotate(-0.03);
+  ctx.fillText('ERA ASTA!', 0, 0);
+  ctx.restore();
+  caption('Atenție, nu ghicire.', 1585, t, T.cap, 54);
+  vignette(0.42);
+});
+</script></body></html>

@@ -565,11 +565,11 @@ export const BADGES: BadgeDef[] = [
     id: 'read_levels_3',
     e: '🗺️',
     n: 'Explorator de texte',
-    d: 'Citește texte de la cel puțin 3 nivele diferite',
+    d: 'Citește texte de la cel puțin 3 niveluri diferite',
     color: 'var(--h-d9f7dc)',
     lip: 'var(--h-65c470)',
     check: (p) => p.readLevels.length >= 3,
-    progress: (p) => tr('{n}/3 nivele').replace('{n}', String(Math.min(p.readLevels.length, 3))),
+    progress: (p) => tr('{n}/3 niveluri').replace('{n}', String(Math.min(p.readLevels.length, 3))),
   },
   {
     id: 'read_fast_200',

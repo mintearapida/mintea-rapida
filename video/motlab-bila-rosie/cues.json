@@ -1,0 +1,17 @@
+[
+  {"event": "s1.title", "file": "pop", "role": "pop"},
+  {"event": "s1.swap1", "file": "tick", "role": "tick"},
+  {"event": "s2.camo", "file": "whoosh-medium", "role": "whoosh"},
+  {"event": "s3.riser", "file": "riser", "role": "riser"},
+  {"event": "s3.step6", "file": "pop", "role": "pop"},
+  {"event": "s4.step1", "file": "riser", "role": "riser"},
+  {"event": "s4.done", "file": "pop", "role": "pop"},
+  {"event": "s5.reveal", "file": "shutter", "role": "click"},
+  {"event": "s5.stamp", "file": "pop", "role": "pop"},
+  {"event": "s6.lv1", "file": "tick", "role": "tick"},
+  {"event": "s6.lv2", "file": "tick", "role": "tick"},
+  {"event": "s6.lv3", "file": "tick", "role": "tick"},
+  {"event": "s6.lv4", "file": "tick", "role": "tick"},
+  {"event": "s7.logo", "file": "pop", "role": "pop"},
+  {"event": "s7.glow", "file": "whoosh-short", "role": "whoosh"}
+]

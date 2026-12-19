@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>04 viteza</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script>
+// 4. Cinci bile, douăsprezece schimbări, un singur număr care scade. Ritm accelerat. VO4.
+const T = { cap: 0.5, t0: 0.95, stepDur: 0.415 };
+window.EVENTS = Array.from({ length: 12 }, (_, i) => ({ name: `s4.step${i + 1}`, t: T.t0 + i * T.stepDur }));
+window.EVENTS.push({ name: 's4.done', t: T.t0 + 12 * T.stepDur });
+const slots0 = [0, 1, 2, null, 3, 4];
+const PAIRS = [[0, 1], [1, 2], [2, 5], [5, 4], [4, 0], [0, 2], [1, 4], [2, 4], [5, 0], [1, 5], [0, 4], [2, 1]];
+const swaps = PAIRS.map((p, i) => ({ t: T.t0 + i * T.stepDur, a: p[0], b: p[1], dur: 0.38 }));
+scene(6.45, t => {
+  bg(t);
+  figure(t);
+  drawBalls(t, slots0, swaps, () => CAMO, 48, { dur: 0.38 });
+  const done = Math.min(12, Math.floor(Math.max(0, t - T.t0) / T.stepDur));
+  const left = 12 - done;
+  // contor mare
+  ctx.save();
+  ctx.globalAlpha = ease(prog(t, 0.35, 0.8));
+  ctx.font = `800 220px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = left === 0 ? GOLD : WHITE;
+  ctx.shadowColor = 'rgba(10,12,30,0.85)'; ctx.shadowBlur = 30;
+  const pop = left > 0 ? 1 + 0.06 * Math.sin((t - T.t0) * Math.PI / T.stepDur) : 1 + 0.1 * ease(prog(t, T.t0 + 12 * T.stepDur, T.t0 + 12 * T.stepDur + 0.3));
+  ctx.translate(W / 2, 350); ctx.scale(pop, pop);
+  ctx.fillText(left === 0 ? 'GATA!' : String(left), 0, 0);
+  ctx.restore();
+  caption('12 schimbări. O singură țintă.', 1560, t, T.cap, 52);
+  vignette(0.42);
+});
+</script></body></html>

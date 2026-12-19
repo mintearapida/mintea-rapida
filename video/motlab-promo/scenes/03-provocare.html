@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><title>03 provocare</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script>
+// 3. Provocarea zilei + clasamente și insigne. VO: „Participă la provocarea zilei."
+const T = { chip1: 0.35, chip2: 1.35 };
+window.EVENTS = [{ name: 's3.chip1', t: T.chip1 }, { name: 's3.chip2', t: T.chip2 }];
+scene(3.0, t => {
+  bgGrad(t, VIOLET, PINK, '#5b1a86');
+  confetti(t, 0.65);
+  // trofeu + provocarea zilei
+  const p1 = easeOutBack(prog(t, T.chip1, T.chip1 + 0.5));
+  if (p1 > 0) {
+    ctx.save(); ctx.translate(W / 2, 620); ctx.scale(p1, p1);
+    icoTrophy(0, 0, 150, YELLOW);
+    ctx.restore();
+  }
+  chip('Provocarea zilei', t, T.chip1 + 0.15, W / 2, 900, YELLOW, INK, 48);
+  // podium (clasament)
+  const p2 = ease(prog(t, T.chip2, T.chip2 + 0.5));
+  const bars = [[260, 240, '#c7d2fe', '2'], [540, 360, YELLOW, '1'], [820, 190, '#fca5a5', '3']];
+  for (const [x, h, c] of bars) {
+    const hh = h * p2;
+    ctx.fillStyle = c;
+    ctx.beginPath(); ctx.roundRect(x - 110, 1400 - hh, 220, hh, 22); ctx.fill();
+  }
+  for (let i = 0; i < 3; i++) {
+    const [x, h, , num] = bars[i];
+    const m = ease(prog(t, T.chip2 + 0.25 + i * 0.12, T.chip2 + 0.7 + i * 0.12));
+    if (m > 0) {
+      ctx.save(); ctx.globalAlpha = m;
+      ctx.fillStyle = [WHITE, YELLOW, '#fb923c'][i];
+      ctx.beginPath(); ctx.arc(x, 1400 - h - 46, 34, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = INK; ctx.font = `800 36px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(num, x, 1400 - h - 44);
+      ctx.restore();
+    }
+  }
+  chip('Clasamente și insigne', t, T.chip2, W / 2, 1560, WHITE, INK, 46);
+});
+</script></body></html>

@@ -129,11 +129,11 @@ export const TEST_CATEGORIES: TestCategoryDef[] = [
   {
     id: 'read-speed',
     e: '📖',
-    n: 'Teste viteză de citire',
-    desc: 'Află cât de repede citești · 6 nivele · 90 de texte cu întrebări',
+    n: 'Teste de viteză de citire',
+    desc: 'Află cât de repede citești · 6 niveluri · 90 de texte cu întrebări',
     color: 'var(--h-8fe0f5)',
     lip: 'var(--h-3fa9cd)',
-    meta: '6 nivele',
+    meta: '6 niveluri',
   },
 ];
 
@@ -311,9 +311,8 @@ export const SYN: Array<[string, string, string[], number]> = [
   ['a nădăjdui', 'a spera', ['a deznădăjdui', 'a se teme', 'a uita'], 3],
 ];
 
-export const SB_URL = 'https://hqqdijquzafodbvxxlbl.supabase.co';
-export const SB_KEY =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhxcWRpanF1emFmb2Ridnh4bGJsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTE4OTYsImV4cCI6MjExMTk2Nzg5Nn0.Zhwd-1OY7S7_4dX5GPjUNJHtwdgsjYk1bzIuzBsozI8';
+export const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
+export const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
 export const MAIL_DOMAIN = '@mintea.example';
 export const LOCKMSG = 'Acest joc e doar pentru conturi. Conectează-te.';
 export const READING_LOCKMSG = 'Testul de viteză de citire e doar pentru conturi. Conectează-te.';

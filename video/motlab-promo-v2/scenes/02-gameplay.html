@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><title>02 gameplay v2</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script src="fx.js"></script>
+<script>
+// 2. GAMEPLAY REAL (Bila Roșie) în ramă de telefon + carduri care zboară
+const T = { card1: 0.25, card2: 0.55, card3: 0.85, text: 1.35 };
+window.EVENTS = [{ name: 's2.card1', t: 2 + T.card1 }, { name: 's2.card2', t: 2 + T.card2 }, { name: 's2.card3', t: 2 + T.card3 }, { name: 's2.text', t: 2 + T.text }];
+window.TOTAL = 3.0;
+let clip = null;
+window.ready = (async () => {
+  const { openFootage } = await import('/__motlab/footage.js');
+  clip = await openFootage('../footage/bila.mp4');
+  await document.fonts.ready;
+})();
+window.renderAt = async t => {
+  ctx.setTransform(S, 0, 0, S, 0, 0); ctx.globalAlpha = 1;
+  bgDeep(t, 22, 265, 195);
+  rays(t, 0.07);
+  sparkles(t, 20);
+  sweep(t, 4.2, 0.07);
+
+  // telefon cu footage real
+  const p = ease(prog(t, 0.05, 1.15));
+  const w = 620, h = 1340;
+  const x = W / 2 - w / 2 + Math.sin(t * 0.8) * 10;
+  const y = lerp(H + 200, 330, p);
+  ringPulse(W / 2, y + h / 2, 430, t, '255,196,0', 2);
+  if (clip) {
+    const f = await clip.frame(Math.min(clip.duration - 0.05, 0.4 + t));
+    if (f) phoneFrame(f, x, y, w, h, 54, '255,180,60');
+  } else phoneFrame(null, x, y, w, h);
+
+  // etichetă deasupra
+  const la = Math.min(1, prog(t, 0.9, 1.4) * 2.2);
+  ctx.globalAlpha = la;
+  const ly = 250 + Math.sin(t * 2) * 8;
+  ctx.font = '800 52px ' + FONT; ctx.textAlign = 'center';
+  const tw = ctx.measureText('BILA ROȘIE · NIVEL UȘOR').width + 90;
+  const tg = ctx.createLinearGradient(W / 2 - tw / 2, 0, W / 2 + tw / 2, 0);
+  tg.addColorStop(0, '#ff5a3c'); tg.addColorStop(1, '#ff8f3c');
+  ctx.fillStyle = tg;
+  rr(ctx, W / 2 - tw / 2, ly - 46, tw, 92, 46); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.fillText('BILA ROȘIE · NIVEL UȘOR', W / 2, ly + 16);
+  ctx.globalAlpha = 1;
+
+  // carduri zburătoare (beat-uri)
+  flyCard(t, T.card1, 80, 420, 300, 250, -0.06, icoPuzzle, '49 de jocuri', VIOLET);
+  flyCard(t, T.card2, W - 380, 500, 300, 250, 0.06, icoTimer, 'Logică', BLUE);
+  flyCard(t, T.card3, 80, H - 640, 300, 250, 0.05, icoMemory, 'Memorie', TEAL);
+
+  // text principal
+  const ts = lerp(1.15, 1, ease(prog(t, T.text, T.text + 0.5)));
+  ctx.save(); ctx.translate(W / 2, H - 190); ctx.scale(ts, ts);
+  popText('Jocuri de logică, memorie și atenție', t, T.text, 0, 0, 46, WHITE);
+  ctx.restore();
+};
+</script></body></html>

@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><title>03 provocare v2</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script src="fx.js"></script>
+<script>
+// 3. Provocarea zilei (pagină reală) + clasamente/insigne
+const T = { chip1: 0.35, chip2: 1.35 };
+window.EVENTS = [{ name: 's3.chip1', t: 5 + T.chip1 }, { name: 's3.chip2', t: 5 + T.chip2 }];
+window.TOTAL = 3.0;
+let imgChallenge = null, imgPick = null;
+function loadImg(src) {
+  return new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+}
+window.ready = (async () => {
+  imgPick = await loadImg('../footage-raw/niveluri.png');
+  imgChallenge = await loadImg('../footage-raw/challenge.png');
+  await document.fonts.ready;
+})();
+window.renderAt = async t => {
+  ctx.setTransform(S, 0, 0, S, 0, 0); ctx.globalAlpha = 1;
+  bgDeep(t, 15, 275, 220);
+  rays(t, 0.08);
+  sparkles(t, 22);
+  sweep(t, 3.6, 0.08);
+
+  // card mare: pagina Provocarea zilei (reală, cu countdown)
+  const p1 = ease(prog(t, 0.05, 0.8));
+  const cx = lerp(-700, 90, p1);
+  if (imgChallenge) imgCard(imgChallenge, cx, 320, 520, 1120, -0.035, '255,196,0');
+
+  // card mic: alegerea nivelului (Bila Roșie)
+  const p2 = ease(prog(t, 0.35, 1.05));
+  const px = lerp(W + 300, 620, p2);
+  if (imgPick) imgCard(imgPick, px, 780, 380, 820, 0.05, '120,190,255');
+
+  // titlu sus
+  const ta = Math.min(1, prog(t, 0.15, 0.65) * 2);
+  ctx.globalAlpha = ta;
+  ctx.font = '800 64px ' + FONT; ctx.textAlign = 'center';
+  const g = ctx.createLinearGradient(0, 140, 0, 230);
+  g.addColorStop(0, '#fff'); g.addColorStop(1, '#ffd97a');
+  ctx.fillStyle = g;
+  ctx.fillText('Provocarea zilei', W / 2, 225);
+  ctx.globalAlpha = 1;
+
+  // badge-uri
+  flyCard(t, T.chip1, W - 400, 330, 320, 250, 0.07, icoTrophy, 'Clasamente', YELLOW);
+  flyCard(t, T.chip2, W - 430, H - 620, 320, 250, -0.06, icoTrophy, 'Insigne', ORANGE);
+  vignette();
+};
+</script></body></html>

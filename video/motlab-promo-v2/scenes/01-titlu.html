@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><title>01 titlu v2</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script src="fx.js"></script>
+<script>
+// 1. Titlu „MINTEA RAPIDĂ" — hero întunecat cu aură, raze, fulger + flash pe beat
+const T = { title: 0.25, flash: 0.55 };
+window.EVENTS = [{ name: 's1.title', t: T.title }, { name: 's1.flash', t: T.flash }];
+window.TOTAL = 2.0;
+window.renderAt = t => {
+  ctx.setTransform(S, 0, 0, S, 0, 0); ctx.globalAlpha = 1;
+  bgDeep(t, 22, 285, 205);
+  rays(t, 0.10);
+  sparkles(t, 34);
+  sweep(t, 3.2, 0.09);
+  ringPulse(W / 2, 640, 300, t, '255,196,0', 3);
+
+  if (t < T.flash + 0.07) {
+    boltGlow(W / 2, 620, 420, t, 0.25 + 0.5 * Math.abs(Math.sin(t * 30)));
+    flashWhite(t, T.flash, 0.18);
+  }
+
+  // logo (cerc auriu cu MR) cu pop
+  const lp = ease(prog(t, 0.10, 0.80));
+  const sc = lerp(0.55, 1, lp);
+  const ly = lerp(800, 640, lp);
+  ctx.save();
+  ctx.translate(W / 2, ly); ctx.scale(sc, sc);
+  const g = ctx.createRadialGradient(0, 0, 20, 0, 0, 280);
+  g.addColorStop(0, 'rgba(255,196,0,0.35)'); g.addColorStop(1, 'rgba(255,196,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(-320, -320, 640, 640);
+  const lg = ctx.createLinearGradient(-170, -170, 170, 170);
+  lg.addColorStop(0, '#ffd54a'); lg.addColorStop(1, '#ff9d2e');
+  ctx.fillStyle = lg;
+  ctx.beginPath(); ctx.arc(0, 0, 172, 0, 7); ctx.fill();
+  ctx.fillStyle = '#12102b';
+  ctx.beginPath(); ctx.arc(0, 0, 148, 0, 7); ctx.fill();
+  ctx.font = '900 172px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ffd54a';
+  ctx.fillText('MR', 0, 12);
+  ctx.restore();
+  if (t >= T.flash + 0.07) boltGlow(W / 2, 380, 120, t, 0.9);
+
+  // titlu
+  const sc2 = lerp(1.18, 1, ease(prog(t, T.title, T.title + 0.5)));
+  ctx.save(); ctx.translate(W / 2, 1020); ctx.scale(sc2, sc2);
+  popText('MINTEA', t, T.title, 0, -80, 122, WHITE);
+  popText('RAPIDĂ', t, T.title + 0.12, 0, 70, 122, YELLOW);
+  ctx.restore();
+
+  // subtitlu fade
+  const sa = Math.min(1, prog(t, 0.9, 1.4) * 2);
+  ctx.globalAlpha = sa;
+  ctx.font = '700 50px ' + FONT; ctx.textAlign = 'center';
+  ctx.fillStyle = '#e8ecff';
+  ctx.fillText('Jocuri de logică, memorie și atenție', W / 2, 1300);
+  ctx.globalAlpha = 1;
+  vignette();
+};
+window.ready = document.fonts.ready.then(() => window.renderAt(0));
+</script></body></html>

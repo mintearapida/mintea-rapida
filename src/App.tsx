@@ -36,13 +36,6 @@ export function App() {
 
   return (
     <div data-lang={lang} className="min-h-screen relative">
-      {/* Soft pastel decorative background blobs (doar tema deschisă) */}
-      <div className="soft-blobs pointer-events-none fixed inset-0 overflow-hidden -z-10" aria-hidden="true">
-        <div className="absolute -top-20 -left-16 w-72 h-72 rounded-full bg-[var(--h-ffd98a)]/30 blur-3xl" />
-        <div className="absolute top-1/3 -right-20 w-72 h-72 rounded-full bg-[var(--h-ff9aa8)]/25 blur-3xl" />
-        <div className="absolute -bottom-24 left-1/4 w-80 h-80 rounded-full bg-[var(--h-9fd4ff)]/25 blur-3xl" />
-      </div>
-
       {/* Floating badge unlock toast (for Chess / Dame / Duel wins) */}
       {toastBadge && (
         <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[380px] anim-fade-up">
@@ -81,7 +74,7 @@ export function App() {
         </div>
       )}
 
-      <main className="max-w-[600px] lg:max-w-[1080px] mx-auto px-3.5 py-3.5 sm:py-5 lg:px-8 lg:py-7">
+      <main className={view === 'home' ? 'landing' : "max-w-[600px] lg:max-w-[1080px] mx-auto px-3.5 py-3.5 sm:py-5 lg:px-8 lg:py-7"}>
         {/* ==================== LOADING ==================== */}
         {view === 'loading' && <LoadingView api={api} />}
 
@@ -116,7 +109,7 @@ export function App() {
         {view === 'readtest' && me && <ReadTestView api={api} />}
 
         {/* ==================== LOGIN ==================== */}
-        {view === 'login' && <LoginView api={api} />}
+        {(view === 'login' || (!me && (view === 'readtest' || view === 'lb'))) && <LoginView api={api} />}
 
         {/* ==================== LEADERBOARD ==================== */}
         {view === 'lb' && me && <LbView api={api} />}

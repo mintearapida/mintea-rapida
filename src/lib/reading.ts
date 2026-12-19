@@ -5,11 +5,25 @@
 //   K = numărul de răspunsuri corecte / 10 (câte 0,1 fiecare)
 import { getLang } from './i18n';
 
-/* Textele se încarcă DINAMIC per nivel și per limbă (Vite face câte un chunk per fișier).
+/* Textele se încarcă DINAMIC per nivel și per limbă (Next.js generează câte un chunk per fișier).
    Astfel, testul de citire nu mai cară ~1,2 MB de texte în bundle-ul inițial — se descarcă
    doar nivelul ales, în limba curentă. */
-const roMods = import.meta.glob('../data/reading/level*.json') as Record<string, () => Promise<unknown>>;
-const ruMods = import.meta.glob('../data/reading/ru/level*.json') as Record<string, () => Promise<unknown>>;
+const roMods: Record<string, () => Promise<unknown>> = {
+  '../data/reading/level1.json': () => import('../data/reading/level1.json'),
+  '../data/reading/level2.json': () => import('../data/reading/level2.json'),
+  '../data/reading/level3.json': () => import('../data/reading/level3.json'),
+  '../data/reading/level4.json': () => import('../data/reading/level4.json'),
+  '../data/reading/level5.json': () => import('../data/reading/level5.json'),
+  '../data/reading/level6.json': () => import('../data/reading/level6.json'),
+};
+const ruMods: Record<string, () => Promise<unknown>> = {
+  '../data/reading/ru/level1.json': () => import('../data/reading/ru/level1.json'),
+  '../data/reading/ru/level2.json': () => import('../data/reading/ru/level2.json'),
+  '../data/reading/ru/level3.json': () => import('../data/reading/ru/level3.json'),
+  '../data/reading/ru/level4.json': () => import('../data/reading/ru/level4.json'),
+  '../data/reading/ru/level5.json': () => import('../data/reading/ru/level5.json'),
+  '../data/reading/ru/level6.json': () => import('../data/reading/ru/level6.json'),
+};
 
 const textsCache = new Map<string, ReadingText[]>();
 

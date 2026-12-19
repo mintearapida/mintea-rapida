@@ -2,7 +2,7 @@
   {
     "id": "L1-01",
     "title": "Pisica năzdrăvană",
-    "text": "Mia este o pisică neagră, cu ochi verzi și coada lungă. Într-o seară, stăpâna ei, Ana, nu își mai găsea cheile de la casă. A căutat prin toate buzunarele, pe masă și în poștă, dar cheile nu apăreau nicăieri. Mia a mirosit podeaua, a sărit sub canapea și a scos cu botul un obiect mic și rece: era chiar cheia! Ana a râs și a mângâiat-o pe pisică. De atunci, de fiecare dată când se pierde ceva prin casă, toată lumea strigă: „Mia, vino încoace!” Iar pisica vine, pentru că știe că va primi o recompensă gustoasă: o bucățică de pește. Pisica toarce fericită lângă stăpâna ei.",
+    "text": "Mia este o pisică neagră, cu ochi verzi și coada lungă. Într-o seară, stăpâna ei, Ana, nu își mai găsea cheile de la casă. A căutat prin toate buzunarele, pe masă și în geantă, dar cheile nu apăreau nicăieri. Mia a mirosit podeaua, a sărit sub canapea și a scos cu botul un obiect mic și rece: era chiar cheia! Ana a râs și a mângâiat-o pe pisică. De atunci, de fiecare dată când se pierde ceva prin casă, toată lumea strigă: „Mia, vino încoace!” Iar pisica vine, pentru că știe că va primi o recompensă gustoasă: o bucățică de pește. Pisica toarce fericită lângă stăpâna ei.",
     "questions": [
       {
         "q": "Ce culoare avea pisica Mia?",
@@ -28,7 +28,7 @@
         "q": "Unde se afla cheia pierdută?",
         "options": [
           "În buzunar",
-          "În poștă",
+          "În geantă",
           "Sub canapea",
           "Pe masă"
         ],

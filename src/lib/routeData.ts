@@ -181,7 +181,7 @@ export function parsePath(pathname: string): RouteState | null {
   if (id === 'chess') return { view: 'chess', gameId: id };
   if (id === 'dame') return { view: 'dame', gameId: id };
   if (id === 'duel') return { view: 'duel', gameId: id };
-  const lvRaw = seg[1] ? parseInt(seg[1], 10) : NaN;
+  const lvRaw = /^\d+$/.test(seg[1]) ? Number(seg[1]) : NaN;
   if (Number.isFinite(lvRaw) && lvRaw >= 1 && lvRaw <= LV.length) {
     const level = lvRaw - 1;
     // Doar jocurile libere pornesc direct în joc la boot (fără cont);
@@ -197,7 +197,7 @@ export interface PageMeta {
   description: string;
 }
 
-const DESC_SUFFIX = ' Joacă gratuit pe telefon sau calculator. Alege nivelul și depășește-ți recordul!';
+const DESC_SUFFIX = ' Joacă pe telefon sau calculator. Alege nivelul și depășește-ți recordul!';
 
 /** Meta (titlu + descriere) pentru o cale — pentru document.title, OG și prerender. */
 export function metaFor(pathname: string): PageMeta {
@@ -212,7 +212,7 @@ export function metaFor(pathname: string): PageMeta {
       level !== undefined
         ? `${g.n} — nivelul ${level + 1} | ${SITE_NAME}`
         : `${g.n} — joc online pentru copii | ${SITE_NAME}`,
-    description: `${g.d}.${DESC_SUFFIX}`,
+    description: `${g.d.replace(/[.!?]$/, '')}.${DESC_SUFFIX}`,
   });
 
   if (seg.length === 0) {
@@ -224,17 +224,17 @@ export function metaFor(pathname: string): PageMeta {
   }
   const s0 = seg[0];
   const fixed: Record<string, PageMeta> = {
-    jocuri: { title: `Jocuri de logică, memorie și atenție | ${SITE_NAME}`, description: '48 de jocuri educative pentru copii: numere, litere, memorie și atenție. Joacă gratuit!' },
-    teste: { title: `Teste rapide pentru copii | ${SITE_NAME}`, description: 'Teste viteză de citire și alte provocări. Descoperă cât de rapidă e mintea ta!' },
+    jocuri: { title: `Jocuri de logică, memorie și atenție | ${SITE_NAME}`, description: 'Jocuri de matematică, citire, memorie și atenție. Încearcă primele patru jocuri fără cont.' },
+    teste: { title: `Teste rapide pentru copii | ${SITE_NAME}`, description: 'Află câte cuvinte citești pe minut și cât de bine înțelegi textul.' },
     cursuri: { title: `Cursuri pentru copii — lecții și exerciții | ${SITE_NAME}`, description: 'Lecții și exerciții captivante pentru copii: matematică pas cu pas.' },
     clasament: { title: `Clasament | ${SITE_NAME}`, description: 'Cei mai rapizi jucători. Urcă în clasament și câștigă insigne!' },
     progres: { title: `Progresul tău | ${SITE_NAME}`, description: 'Niveluri, stele și insigne — urmărește-ți evoluția!' },
-    cont: { title: `Intră în cont | ${SITE_NAME}`, description: 'Creează un cont gratuit pentru a-ți salva progresul și a debloca toate jocurile.' },
+    cont: { title: `Intră în cont | ${SITE_NAME}`, description: 'Conectează-te cu datele primite pentru a accesa toate jocurile.' },
     termeni: { title: `Termeni și condiții | ${SITE_NAME}`, description: 'Termenii și condițiile de utilizare ale platformei Mintea Rapidă.' },
     confidentialitate: { title: `Confidențialitate | ${SITE_NAME}`, description: 'Politica de confidențialitate Mintea Rapidă.' },
     raporteaza: { title: `Raportează o problemă | ${SITE_NAME}`, description: 'Semnalează o problemă sau o greșeală. Mulțumim!' },
     'provocarea-zilei': { title: `Provocarea zilei | ${SITE_NAME}`, description: 'Curiozități de ghicit și provocări identice pentru toți. Care e seria ta?' },
-    'test-citire': { title: `Test viteză de citire | ${SITE_NAME}`, description: 'Cât de repede citești? Un test rapid și distractiv.' },
+    'test-citire': { title: `Test de viteză de citire | ${SITE_NAME}`, description: 'Cât de repede citești? Un test rapid și distractiv.' },
     sah: { title: `Șah online pentru copii | ${SITE_NAME}`, description: 'Învață șah: tutorial, robot și joc online.' },
     dame: { title: `Dame online pentru copii | ${SITE_NAME}`, description: 'Învață dame: tutorial, robot și joc online.' },
     'duelul-mintii': { title: `Duelul minții — joc în doi | ${SITE_NAME}`, description: 'Calcule rapide, față în față. Provocă-ți prietenul!' },
@@ -249,7 +249,7 @@ export function metaFor(pathname: string): PageMeta {
   const id = SLUG_TO_GAME[s0];
   const g = id ? GAME_MAP[id] : null;
   if (g) {
-    const lvRaw = seg[1] ? parseInt(seg[1], 10) : NaN;
+    const lvRaw = /^\d+$/.test(seg[1]) ? Number(seg[1]) : NaN;
     if (Number.isFinite(lvRaw) && lvRaw >= 1 && lvRaw <= LV.length) return gameMeta(g, lvRaw - 1);
     return gameMeta(g);
   }

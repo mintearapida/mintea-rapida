@@ -1,0 +1,13 @@
+{
+  "fps": 30,
+  "scenes": [
+    "scenes/01-titlu.html",
+    "scenes/02-gameplay.html",
+    "scenes/03-provocare.html",
+    "scenes/04-citire.html",
+    "scenes/05-cta.html"
+  ],
+  "audio": [
+    { "file": "audio/master.wav", "start": 0, "volume": 1 }
+  ]
+}

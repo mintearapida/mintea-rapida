@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><title>02 camuflaj</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script>
+// 2. Culorile ajută — apoi camuflajul: toate bilele devin la fel. VO2.
+const T = { swap1: 1.15, camo: 3.0, cap2: 3.55, swap2: 4.75 };
+window.EVENTS = [
+  { name: 's2.swap1', t: T.swap1 }, { name: 's2.camo', t: T.camo }, { name: 's2.swap2', t: T.swap2 },
+];
+const COLORS = ['#e23b48', '#2fd06a', '#3fa9f5', '#b06aef'];
+const slots0 = [0, 1, 2, 3, null, null]; // cap, umeri, burtă
+const swaps = [{ t: T.swap1, a: 0, b: 2 }, { t: T.swap2, a: 1, b: 3 }];
+const colorOf = (i, camoK) => mix(COLORS[i], CAMO, camoK);
+
+scene(6.15, t => {
+  bg(t);
+  figure(t);
+  const camoK = ease(prog(t, T.camo, T.camo + 0.6));
+  drawBalls(t, slots0, swaps, i => colorOf(i, camoK), 52);
+  const [rx, ry] = ballPos(t, slots0, swaps, 0);
+  goldRing(rx, ry, 52, (0.55 + 0.35 * Math.sin(t * 2.2)) * (1 - camoK), t * 26);
+  caption('Mai întâi, culorile.', 1500, t, 0.45, 54);
+  if (t >= T.camo - 0.1) caption('Apoi, camuflajul.', 1585, t, T.cap2, 54, GOLD);
+  vignette(0.42);
+});
+</script></body></html>

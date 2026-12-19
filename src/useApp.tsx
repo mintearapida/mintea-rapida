@@ -14,7 +14,6 @@ import {
   type GroupDef,
 } from './lib/constants';
 import { loadGuest, saveGuest } from './lib/storage';
-import { isDarkTheme } from './components/ThemeToggle';
 import {
   applyReadingResult,
   applyRoundProgress,
@@ -38,7 +37,6 @@ import { net, sb, subscribeWake } from './lib/supabase';
 import type { UserProfile } from './components/LeaderboardView';
 import type { LightningResult } from './components/LightningQuiz';
 import {
-  challengeKey,
   loadChallenge,
   recordChallengePlay,
   saveChallenge,
@@ -65,8 +63,7 @@ export function useApp() {
   const lang = useLang();
   const [waking, setWaking] = useState(false);
   const [soundOn, setSoundOn] = useState(() => sfx.isEnabled());
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [darkTheme, setDarkTheme] = useState(() => isDarkTheme());
+  const [launchDaily, setLaunchDaily] = useState(false);
   const [vibrateOn, setVibrateOn] = useState(() => sfx.isVibrateEnabled());
   const [prefs, setPrefs] = useState<AppPrefs>(() => loadPrefs());
   const [quickWorkout, setQuickWorkout] = useState<{ gameIds: string[]; index: number } | null>(null);
@@ -115,6 +112,7 @@ export function useApp() {
 
   // Scroll to top on major view change
   useEffect(() => {
+    if(view !== 'challenge') setLaunchDaily(false);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [view, activeGroupId, activeGameId]);
 
@@ -133,6 +131,7 @@ export function useApp() {
     return () => window.clearTimeout(t);
   }, [toastBadge]);
 
+  const invitePending = useRef(false);
   // Linkuri de duel/rezultat: #/provocare/<cod> sau #/rezultat/<cod>
   useEffect(() => {
     const applyHash = () => {
@@ -143,6 +142,7 @@ export function useApp() {
         if (ch) {
           setIncomingDuel(ch);
           setIncomingResult(null);
+          invitePending.current = true;
           setView('challenge');
         }
       } else {
@@ -150,6 +150,7 @@ export function useApp() {
         if (p) {
           setIncomingResult(p);
           setIncomingDuel(null);
+          invitePending.current = true;
           setView('challenge');
         }
       }
@@ -158,7 +159,7 @@ export function useApp() {
     };
     applyHash();
     window.addEventListener('hashchange', applyHash);
-    return () => window.removeEventListener('hashchange', applyHash);
+    return () => {window.removeEventListener('hashchange', applyHash)};
   }, []);
 
   const loadUserProfile = useCallback(async (userId: string) => {
@@ -202,7 +203,7 @@ export function useApp() {
       } catch {
         // continue as guest
       } finally {
-        if (active) {
+        if (active && !invitePending.current) {
           // Boot de pe URL: /jocuri, /calcul-rapid, /calcul-rapid/2 etc. (rutare cu pagini proprii)
           const boot = parsePath(window.location.pathname);
           if (boot && boot.view !== 'home') {
@@ -300,14 +301,14 @@ export function useApp() {
   const freeLevelsDone = useMemo(
     () =>
       FREE_IDS.reduce(
-        (acc, id) => acc + [0, 1, 2, 3].filter((l) => (best[`${id}_${l}`] || 0) > 0).length,
+        (acc, id) => acc + LV.map((_,i)=>i).filter((l) => (best[`${id}_${l}`] || 0) > 0).length,
         0
       ),
     [best]
   );
 
   const earnedStars = useMemo(() => countAllStars(best, !me), [best, me]);
-  const maxStars = (me ? GAMES.filter((g) => g.grp !== 'online').length : FREE_IDS.length) * 12;
+  const maxStars = (me ? GAMES.filter((g) => g.grp !== 'online').length : FREE_IDS.length) * LV.length * 3;
 
   const streak = useMemo(
     () => getStreakInfo(progress.activeDays, new Date(), progress.bestStreak),
@@ -318,7 +319,7 @@ export function useApp() {
     [progress, me]
   );
   const dailyMissionsDone = dailyMissions.filter((m) => m.done).length;
-  const featuredMission = dailyMissions[0];
+  const featuredMission = dailyMissions.find(m => !m.done) ?? dailyMissions[0];
 
   const favoriteGames = useMemo(
     () =>
@@ -517,9 +518,8 @@ export function useApp() {
 
   // Provocarea zilei: salvează rezultatul oficial al zilei + marchează ziua activă.
   const handleChallengeFinish = useCallback(
-    (r: LightningResult, official: boolean) => {
+    (r: LightningResult, official: boolean, key: string) => {
       if (!official) return;
-      const key = challengeKey();
       setChallengeData((prev) => {
         const next = recordChallengePlay(prev, {
           dateKey: key,
@@ -649,8 +649,8 @@ export function useApp() {
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '');
     const nq = norm(q);
-    return GAMES.filter((g) => norm(g.n).includes(nq) || norm(g.d).includes(nq));
-  }, [search]);
+    return GAMES.filter((g) => [g.n, g.d, tr(g.n), tr(g.d)].some(text => norm(text).includes(nq)));
+  }, [search, lang]);
 
   const activeGame = GAME_MAP[activeGameId] || GAMES[0];
   const activeGroup = GROUPS.find((g) => g.id === activeGroupId) || GROUPS[0];
@@ -671,10 +671,8 @@ export function useApp() {
     setWaking,
     soundOn,
     setSoundOn,
-    menuOpen,
-    setMenuOpen,
-    darkTheme,
-    setDarkTheme,
+    launchDaily,
+    setLaunchDaily,
     vibrateOn,
     setVibrateOn,
     prefs,

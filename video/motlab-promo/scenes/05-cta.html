@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>05 cta</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script>
+// 5. Final: logo, banner „Primele 4 jocuri sunt gratuite!", buton „Înceape acum", URL.
+// VO5 „Primele patru jocuri sunt gratuite." (0.12) · VO6 „Intră pe Mintea Rapidă și începe chiar acum!" (2.3)
+const T = { logo: 0.05, banner: 0.22, button: 2.35, url: 2.95 };
+window.EVENTS = [
+  { name: 's5.logo', t: T.logo }, { name: 's5.banner', t: T.banner },
+  { name: 's5.button', t: T.button }, { name: 's5.url', t: T.url },
+];
+scene(4.8, t => {
+  bgGrad(t, PINK, ORANGE, VIOLET);
+  confetti(t, 1);
+  // logo: pătrat rotunjit cu fulger + nume
+  const pl = easeOutBack(prog(t, T.logo, T.logo + 0.5));
+  if (pl > 0) {
+    ctx.save(); ctx.translate(W / 2, 420); ctx.scale(pl, pl);
+    ctx.shadowColor = 'rgba(20,15,60,0.5)'; ctx.shadowBlur = 30;
+    const g = ctx.createLinearGradient(-130, -130, 130, 130);
+    g.addColorStop(0, VIOLET); g.addColorStop(1, BLUE);
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.roundRect(-130, -130, 260, 260, 62); ctx.fill();
+    ctx.shadowBlur = 0;
+    lightning(0, 0, 82, 1);
+    ctx.restore();
+  }
+  popText('Mintea Rapidă', t, T.logo + 0.18, W / 2, 660, 88, WHITE);
+  // banner galben
+  const pb = easeOutBack(prog(t, T.banner, T.banner + 0.5));
+  if (pb > 0) {
+    ctx.save(); ctx.translate(W / 2, 900); ctx.scale(pb, pb);
+    ctx.shadowColor = 'rgba(20,15,60,0.45)'; ctx.shadowBlur = 26;
+    ctx.fillStyle = YELLOW;
+    ctx.beginPath(); ctx.roundRect(-470, -86, 940, 172, 44); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.font = `800 62px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = INK;
+    ctx.fillText('Primele 4 jocuri', 0, -34);
+    ctx.fillText('sunt gratuite!', 0, 40);
+    ctx.restore();
+  }
+  ctaButton('Începe acum', t, T.button, W / 2, 1240, 520, 150);
+  popText('mintearapida.github.io/mintea-rapida', t, T.url, W / 2, 1470, 42, WHITE, { weight: 700 });
+});
+</script></body></html>

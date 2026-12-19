@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>01 titlu</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script>
+// 1. Titlul „MINTEA RAPIDĂ" cu zoom + fulger. VO: „Vrei să-ți antrenezi mintea?"
+const T = { title: 0.25, flash: 0.55 };
+window.EVENTS = [{ name: 's1.title', t: T.title }, { name: 's1.flash', t: T.flash }];
+scene(2.0, t => {
+  bgGrad(t, VIOLET, BLUE, '#12224e');
+  confetti(t, 0.8);
+  const sc = lerp(1.22, 1, ease(prog(t, T.title, T.title + 0.5)));
+  ctx.save();
+  ctx.translate(W / 2, 860); ctx.scale(sc, sc);
+  popText('MINTEA', t, T.title, 0, -70, 128, WHITE);
+  popText('RAPIDĂ', t, T.title + 0.12, 0, 78, 128, YELLOW);
+  ctx.restore();
+  lightning(W / 2, 1180, 120, prog(t, T.flash, T.flash + 0.12) * (1 - prog(t, T.flash + 0.12, T.flash + 0.5)) + 0.85 * (t > T.flash ? 1 - prog(t, T.flash, T.flash + 0.9) : 0));
+  const fl = prog(t, T.flash, T.flash + 0.1) * (1 - prog(t, T.flash + 0.1, T.flash + 0.42));
+  if (fl > 0) { ctx.fillStyle = `rgba(255,255,255,${fl * 0.55})`; ctx.fillRect(0, 0, W, H); }
+});
+</script></body></html>

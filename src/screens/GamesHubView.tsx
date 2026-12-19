@@ -68,7 +68,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-e23b48)]">
-                        {tr('Provocarea zilei')}
+                        {tr('🎯 Misiunile zilei')}
                       </span>
                       <span className="text-[10.5px] font-extrabold bg-card/80 text-[var(--h-253358)] px-2 py-0.5 rounded-full">
                         {dailyMissionsDone}/{dailyMissions.length} {tr('misiuni')}
@@ -76,10 +76,10 @@ export function GamesHubView({ api }: { api: AppApi }) {
                     </div>
                     <p className="text-sm font-extrabold text-[var(--h-253358)] truncate m-0 mt-0.5">
                       {dailyMissionsDone === dailyMissions.length
-                        ? 'Toate misiunile de azi sunt gata!'
+                        ? (api.lang === 'ro' ? 'Ai îndeplinit toate misiunile de azi!' : 'Все задания на сегодня выполнены!')
                         : featuredMission.done
-                        ? 'Vezi celelalte misiuni ale zilei →'
-                        : featuredMission.title}
+                        ? tr('🎯 Misiunile zilei')
+                        : tr(featuredMission.title)}
                     </p>
                   </div>
                 </button>

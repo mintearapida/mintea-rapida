@@ -1,94 +1,71 @@
-import { READING_LOCKMSG, TEST_CATEGORIES, WA_ACCESS_URL } from '../lib/constants';
-import { tr } from '../lib/i18n';
-import { sfx } from '../lib/sound';
-import { ArrowLeft, Lock, MessageCircle } from 'lucide-react';
-import React from 'react';
-
-import type { AppApi } from '../useApp';
+import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
+import { READING_LOCKMSG, WA_ACCESS_URL } from "../lib/constants";
+import { tr } from "../lib/i18n";
+import { sfx } from "../lib/sound";
+import type { AppApi } from "../useApp";
 
 export function TestsHubView({ api }: { api: AppApi }) {
-  const {
-    me,
-    openLogin,
-    setView,
-  } = api;
+  const { lang, me, setView, openLogin } = api;
+  const text = (ro: string, ru: string) => (lang === "ro" ? ro : ru);
   return (
-          <div className="anim-fade-up">
-            <header className="flex items-center justify-between gap-2 mb-3">
-              <button
-                type="button"
-                className="toy-btn toy-icon-btn"
-                onClick={() => {
-                  sfx.tap();
-                  setView('home');
-                }}
-                aria-label={tr('Înapoi')}
-              >
-                <ArrowLeft className="w-5 h-5" />
-              </button>
-              <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">{tr('📝 Teste')}</h1>
-              <span className="text-xs font-extrabold bg-card px-2.5 py-1.5 rounded-xl border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
-                {TEST_CATEGORIES.length}
-              </span>
-            </header>
-
-            {!me && (
-              <div className="bg-card/95 rounded-2xl p-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_4px_0_var(--h-8ec5e8)] mb-4 text-center">
-                <p className="font-body text-xs sm:text-sm text-[var(--h-3c4c73)] m-0">
-                  {tr('👀 Aici poți răsfoi toate testele. Ca să începi un test, ai nevoie de un cont.')}
-                </p>
-              </div>
+    <div className="max-w-[760px] mx-auto anim-fade-up">
+      <header className="flex items-center gap-4 mb-6">
+        <button
+          aria-label={tr("Înapoi")}
+          className="toy-btn toy-icon-btn"
+          onClick={() => setView("home")}
+        >
+          <ArrowLeft />
+        </button>
+        <h1 className="text-2xl">{tr("Teste")}</h1>
+      </header>
+      <section className="bg-[var(--surface)] border border-[var(--edge)] rounded-[28px] overflow-hidden shadow-sm">
+        <div className="bg-[#deefff] flex items-center justify-center py-7">
+          <span
+            aria-hidden
+            className="art w-36 h-32"
+            style={{ backgroundImage: "url(/toy5.webp)" }}
+          />
+        </div>
+        <div className="p-6 sm:p-9 space-y-4">
+          <p className="font-extrabold text-[var(--violet)]">
+            {text("6 niveluri · 90 de texte", "6 уровней · 90 текстов")}
+          </p>
+          <h2 className="text-[var(--type)] text-3xl font-black tracking-tight">
+            {text("Cât de repede citești?", "Как быстро ты читаешь?")}
+          </h2>
+          <p className="text-[var(--sub)] leading-relaxed">
+            {text(
+              "Alege un text și citește-l în ritmul tău. Oprește cronometrul când termini, apoi răspunde la 10 întrebări. Rezultatul ține cont atât de viteza de citire, cât și de numărul de răspunsuri corecte.",
+              "Выбери текст и читай в своём темпе. Когда закончишь, останови таймер и ответь на 10 вопросов. Результат учитывает и скорость чтения, и количество правильных ответов.",
             )}
-
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
-              {TEST_CATEGORIES.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => {
-                    sfx.tap();
-                    if (!me) return openLogin(tr(READING_LOCKMSG));
-                    if (t.id === 'read-speed') setView('readtest');
-                  }}
-                  className={`toy-btn game-card group min-h-[138px] ${me ? '' : 'game-card-locked'}`}
-                  style={{ '--card-bg': t.color, '--card-lip': t.lip } as React.CSSProperties}
-                >
-                  <span
-                    className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-card/30 transition-transform group-hover:scale-110"
-                    aria-hidden="true"
-                  />
-                  <div className="flex items-start justify-between w-full mb-1 relative">
-                    <span className="text-[32px] leading-none">{t.e}</span>
-                    {!me && (
-                      <span className="w-7 h-7 rounded-full bg-card/80 flex items-center justify-center text-[var(--h-4a5a82)] shadow-sm">
-                        <Lock className="w-3.5 h-3.5" />
-                      </span>
-                    )}
-                  </div>
-                  <b className="text-[17px] font-extrabold leading-tight text-[var(--h-253358)] relative">
-                    {tr(t.n)}
-                  </b>
-                  <small className="font-body text-[12px] text-[var(--h-253358)]/80 relative mb-2">
-                    {tr(t.desc)}
-                  </small>
-                  <span className="mt-auto inline-block self-start text-[11.5px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full relative">
-                    {tr(t.meta)}
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            {!me && (
-              <a
-                href={WA_ACCESS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="toy-wa flex items-center justify-center gap-2 py-3.5 px-4 mt-4 text-[15px]"
-              >
-                <MessageCircle className="w-5 h-5 shrink-0" />
-                <span>{tr('Vrei acces la teste? Scrie-mi pe WhatsApp')}</span>
-              </a>
-            )}
-          </div>
+          </p>
+          <button
+            className="flex items-center justify-center gap-2 cursor-pointer rounded-2xl px-6 py-4 bg-[#6942e7] hover:bg-[#5431ce] font-extrabold text-white"
+            onClick={() => {
+              sfx.tap();
+              if (!me) return openLogin(tr(READING_LOCKMSG));
+              setView("readtest");
+            }}
+          >
+            {me
+              ? text("Alege nivelul", "Выбрать уровень")
+              : text("Intră în cont pentru a începe", "Войти, чтобы начать")}
+            <ArrowRight size={18} />
+          </button>
+          {!me && (
+            <a
+              href={WA_ACCESS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 pt-2 text-sm text-[var(--sub)] hover:underline"
+            >
+              <MessageCircle size={18} />
+              {tr("Vrei acces la teste? Scrie-mi pe WhatsApp")}
+            </a>
+          )}
+        </div>
+      </section>
+    </div>
   );
 }

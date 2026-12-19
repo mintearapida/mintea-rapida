@@ -35,7 +35,7 @@ function formatTime(ms: number, lang: 'ro' | 'ru'): string {
 
 /** „1 zi la rând” / „3 zile la rând” · „1 день подряд” / „3 дня подряд” / „5 дней подряд” */
 function daysLabel(n: number): string {
-  return plural(n, ['zi la rând', 'zile la rând'], ['день подряд', 'дня подряд', 'дней подряд']);
+  return `${n} ` + plural(n, ['zi la rând', 'zile la rând'], ['день подряд', 'дня подряд', 'дней подряд']);
 }
 
 function recordLabel(n: number): string {
@@ -100,7 +100,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
   } = api;
 
   const mode: Mode = incomingResult ? 'result' : incomingDuel ? 'duel' : 'daily';
-  const [phase, setPhase] = useState<'home' | 'playing' | 'done'>('home');
+  const [phase, setPhase] = useState<'home' | 'playing' | 'done'>(()=>api.launchDaily && mode==='daily' && !challengeData.history[challengeKey()] ? 'playing' : 'home');
   const [official, setOfficial] = useState(true);
   const [dailyResult, setDailyResult] = useState<LightningResult | null>(null);
   const [duelResult, setDuelResult] = useState<{ r: LightningResult; v: 'win' | 'lose' | 'draw'; ch: DuelChallenge } | null>(null);
@@ -108,8 +108,9 @@ export function ChallengeView({ api }: { api: AppApi }) {
   const [fallbackText, setFallbackText] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
 
-  const todayKey = challengeKey();
-  const streak = useMemo(() => getChallengeStreak(challengeData.history), [challengeData.history]);
+  const [roundDay, setRoundDay] = useState(challengeKey);
+  const todayKey = phase === 'home' ? challengeKey() : roundDay;
+  const streak = useMemo(() => getChallengeStreak(challengeData.history), [challengeData.history, todayKey]);
   const todayPlay = challengeData.history[todayKey];
   const myName = sanitizeName(me?.name || '');
 
@@ -142,6 +143,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
 
   const startDaily = useCallback(
     (asOfficial: boolean) => {
+      setRoundDay(challengeKey());
       setOfficial(asOfficial);
       setDailyResult(null);
       setPhase('playing');
@@ -154,10 +156,10 @@ export function ChallengeView({ api }: { api: AppApi }) {
     (r: LightningResult) => {
       setDailyResult(r);
       setPhase('done');
-      handleChallengeFinish(r, official);
+      handleChallengeFinish(r, official, todayKey);
       if (r.correct >= 3) sfx.streak();
     },
-    [handleChallengeFinish, official]
+    [handleChallengeFinish, official, todayKey]
   );
 
   // ── Duel primit pe link ────────────────────────────────────────
@@ -233,7 +235,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
 
   const dateLabel = useMemo(() => {
     try {
-      return new Date().toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'ro-RO', {
+      return new Date(todayKey+'T12:00:00').toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'ro-RO', {
         weekday: 'long',
         day: 'numeric',
         month: 'long',
@@ -263,7 +265,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
     );
     const win = v === 'win';
     return (
-      <div className="anim-fade-up max-w-[560px] mx-auto">
+      <div className="challenge-panel anim-fade-up max-w-[560px] mx-auto">
         <Header title={tr('Rezultatul duelului')} onBack={() => { clearIncoming(); setView('home'); }} />
         <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-6 text-center">
           <div className="text-5xl mb-2">{win ? '🏆' : v === 'lose' ? '😅' : '🤝'}</div>
@@ -303,7 +305,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
   // ── Ecran: duel primit pe link ─────────────────────────────────
   if (mode === 'duel' && incomingDuel) {
     return (
-      <div className="anim-fade-up max-w-[560px] mx-auto">
+      <div className="challenge-panel anim-fade-up max-w-[560px] mx-auto">
         <Header title={tr('Duel')} onBack={() => { clearIncoming(); setView('home'); }} />
         {phase === 'home' && (
           <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-6 text-center">
@@ -391,11 +393,10 @@ export function ChallengeView({ api }: { api: AppApi }) {
 
   // ── Ecran: Provocarea zilei ────────────────────────────────────
   return (
-    <div className="anim-fade-up max-w-[560px] mx-auto">
+    <div className="challenge-panel anim-fade-up max-w-[560px] mx-auto">
       <Header title={tr('Provocarea zilei')} onBack={() => setView('home')} />
 
-      {/* Card-erou */}
-      <div className="rounded-3xl border-2 border-[var(--h-f5c542)] bg-gradient-to-b from-[var(--h-fff3bf)] to-[var(--h-ffedd5)] p-5 shadow-[0_5px_0_var(--h-f5c542)] mb-4">
+      {phase !== 'playing' && <div className="rounded-3xl border-2 border-[var(--h-f5c542)] bg-gradient-to-b from-[var(--h-fff3bf)] to-[var(--h-ffedd5)] p-5 shadow-[0_5px_0_var(--h-f5c542)] mb-4">
         <div className="flex items-center justify-between gap-2">
           <div>
             <div className="text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-7a5200)]">
@@ -430,7 +431,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
             {tr('până la provocarea următoare')}
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* Stare + acțiuni */}
       {phase === 'home' && (
@@ -476,7 +477,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
           ) : (
             <>
               <p className="text-center text-sm font-bold text-[var(--h-4a5a82)] mb-4">
-                {tr('Curiozități de ghicit și provocări grele, 15 secunde fiecare. Identice pentru toți — compară scorul cu prietenii!')}
+                {tr('Răspunde la 5 întrebări. Ai 15 secunde pentru fiecare. La final, poți compara scorul cu prietenii.')}
               </p>
               <button
                 type="button"

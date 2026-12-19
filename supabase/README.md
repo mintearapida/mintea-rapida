@@ -19,8 +19,8 @@ Acest folder este **sursa de adevăr versionată** a schemei DB a proiectului
 - **Fiecare funcție `SECURITY DEFINER` are `SET search_path = 'public', 'pg_temp'`** (anti search-path hijack).
 - `submit_score` validează jocul prin `mr_is_valid_game(g, true)` și **plafonează scorul la 2000**
   (aliniat cu CHECK-urile `user_best_stars` / `user_recent_plays`, care cer `score ≤ 2000`).
-- `mr_is_valid_game` conține **toate cele 48 de id-uri de joc din `src/lib/constants.ts`**
-  (45 solo + `chess`,`dame`,`duel`). Versiunea veche lipsea 5 jocuri reale:
+- `mr_is_valid_game` conține **toate cele 49 de id-uri de joc din `src/lib/constants.ts`**
+  (46 solo + `chess`,`dame`,`duel`). Versiunea veche lipsea 5 jocuri reale:
   `sent`, `syn`, `pattern`, `money`, `cal` — sync-ul pică silențios pentru ele.
 - RLS: `scores`, `user_*`, `profiles` = clientul scrie DOAR rândurile proprii
   (`user_id = auth.uid()`); `board_games`/`duel_games` sunt mutate DOAR prin funcții.

@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8"><title>05 cta v2</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script src="fx.js"></script>
+<script>
+// 5. CTA — home real full-bleed + logo + banner + buton + URL + confetti
+const T = { logo: 0.05, banner: 0.22, button: 2.35, url: 2.95 };
+window.EVENTS = [{ name: 's5.logo', t: 11 + T.logo }, { name: 's5.banner', t: 11 + T.banner }, { name: 's5.button', t: 11 + T.button }, { name: 's5.url', t: 11 + T.url }];
+window.TOTAL = 4.8;
+let homeClip = null;
+window.ready = (async () => {
+  const { openFootage } = await import('/__motlab/footage.js');
+  homeClip = await openFootage('../footage/home.mp4');
+  await document.fonts.ready;
+})();
+window.renderAt = async t => {
+  ctx.setTransform(S, 0, 0, S, 0, 0); ctx.globalAlpha = 1;
+
+  // fundal: HOME REAL full-bleed
+  if (homeClip) {
+    const f = await homeClip.frame(Math.min(homeClip.duration - 0.05, 0.2 + t));
+    if (f) f.draw(ctx, 0, 0, homeClip.width, homeClip.height, 0, 0, W, H);
+  } else { bgDeep(t, 20, 285, 205); }
+
+  // overlay închis pentru lizibilitate
+  const og = ctx.createLinearGradient(0, 0, 0, H);
+  og.addColorStop(0, 'rgba(10,10,30,0.62)');
+  og.addColorStop(0.45, 'rgba(10,10,30,0.45)');
+  og.addColorStop(1, 'rgba(10,10,30,0.78)');
+  ctx.fillStyle = og; ctx.fillRect(0, 0, W, H);
+  rays(t, 0.06);
+  sparkles(t, 26);
+  sweep(t, 3.4, 0.08);
+
+  // logo
+  const lp = ease(prog(t, T.logo, T.logo + 0.5));
+  const lsc = lerp(0.5, 1, lp);
+  ctx.save(); ctx.translate(W / 2, 380); ctx.scale(lsc, lsc);
+  const g = ctx.createRadialGradient(0, 0, 20, 0, 0, 240);
+  g.addColorStop(0, 'rgba(255,196,0,0.35)'); g.addColorStop(1, 'rgba(255,196,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(-260, -260, 520, 520);
+  const lg = ctx.createLinearGradient(-130, -130, 130, 130);
+  lg.addColorStop(0, '#ffd54a'); lg.addColorStop(1, '#ff9d2e');
+  ctx.fillStyle = lg;
+  ctx.beginPath(); ctx.arc(0, 0, 132, 0, 7); ctx.fill();
+  ctx.fillStyle = '#12102b';
+  ctx.beginPath(); ctx.arc(0, 0, 112, 0, 7); ctx.fill();
+  ctx.font = '900 132px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ffd54a';
+  ctx.fillText('MR', 0, 10);
+  ctx.restore();
+
+  // banner gratuit
+  const bp = ease(prog(t, T.banner, T.banner + 0.45));
+  const bs = lerp(0.6, 1, bp);
+  ctx.save(); ctx.translate(W / 2, 640); ctx.scale(bs, bs);
+  ctx.font = '800 58px ' + FONT; ctx.textAlign = 'center';
+  const bw = ctx.measureText('Primele 4 jocuri sunt gratuite!').width + 80;
+  const bg2 = ctx.createLinearGradient(-bw / 2, 0, bw / 2, 0);
+  bg2.addColorStop(0, '#7c3aed'); bg2.addColorStop(1, '#ec4899');
+  ctx.fillStyle = bg2;
+  rr(ctx, -bw / 2, -56, bw, 112, 56); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.fillText('Primele 4 jocuri sunt gratuite!', 0, 18);
+  ctx.restore();
+
+  // titlu
+  const ta = Math.min(1, prog(t, 0.5, 1.0) * 2);
+  ctx.globalAlpha = ta;
+  ctx.font = '800 116px ' + FONT; ctx.textAlign = 'center';
+  const tg = ctx.createLinearGradient(0, 760, 0, 900);
+  tg.addColorStop(0, '#fff'); tg.addColorStop(1, '#ffd97a');
+  ctx.fillStyle = tg;
+  ctx.fillText('MINTEA RAPIDĂ', W / 2, 880);
+  ctx.globalAlpha = 1;
+
+  // buton CTA
+  ctaButton('Începe acum', t, T.button, W / 2 - 300, 1030, 600, 170);
+
+  // URL
+  const ua = Math.min(1, prog(t, T.url, T.url + 0.4) * 2);
+  ctx.globalAlpha = ua;
+  ctx.font = '700 46px ' + FONT; ctx.textAlign = 'center';
+  ctx.fillStyle = '#fff';
+  ctx.fillText('mintearapida.github.io/mintea-rapida', W / 2, 1420);
+  ctx.globalAlpha = 1;
+
+  // confetti la apăsarea butonului
+  const cp = prog(t, T.button, T.button + 1.2);
+  if (cp > 0 && cp < 1) confetti(t, 1);
+  vignette();
+};
+</script></body></html>

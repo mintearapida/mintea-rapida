@@ -19,8 +19,6 @@ export interface RoundPlan {
   steps: SwapStep[];
   /** Milisecunde per pas de schimbare (scade cu runda). */
   speed: number;
-  /** Indicii pașilor care se petrec în întuneric (schimbul e nevăzut). */
-  hiddenSteps: number[];
 }
 
 /** Paleta de momeli — culori văzute DOAR la intro (la amestecare e camuflaj). */

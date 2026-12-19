@@ -1,0 +1,16 @@
+[
+  {"event": "s1.title", "file": "pop", "role": "pop"},
+  {"event": "s1.flash", "file": "shutter", "role": "click"},
+  {"event": "s2.card1", "file": "tick", "role": "tap"},
+  {"event": "s2.card2", "file": "tick", "role": "tap"},
+  {"event": "s2.card3", "file": "tick", "role": "tap"},
+  {"event": "s2.text", "file": "pop", "role": "pop"},
+  {"event": "s3.chip1", "file": "pop", "role": "pop"},
+  {"event": "s3.chip2", "file": "pop", "role": "pop"},
+  {"event": "s4.chip1", "file": "pop", "role": "pop"},
+  {"event": "s4.chip2", "file": "pop", "role": "pop"},
+  {"event": "s5.logo", "file": "pop", "role": "pop"},
+  {"event": "s5.banner", "file": "pop", "role": "pop"},
+  {"event": "s5.button", "file": "pop", "role": "pop"},
+  {"event": "s5.url", "file": "pop", "role": "pop"}
+]
