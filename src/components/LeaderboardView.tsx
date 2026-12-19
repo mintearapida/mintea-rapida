@@ -84,6 +84,14 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
   ];
 
   const valOf = (r: LeaderboardRow) => r.score ?? r.points ?? 0;
+  // Clasament anonim implicit (protecția minorilor): numele propriu rămâne,
+  // ceilalți jucători apar ca pseudonim stabil.
+  const shownName = (r: LeaderboardRow, isMe: boolean): string => {
+    if (isMe) return r.name;
+    let h = 0;
+    for (const c of r.name) h = (h * 31 + c.charCodeAt(0)) % 89;
+    return `${tr('Jucător')} ${10 + h}`;
+  };
 
   return (
     <div className="anim-fade-up max-w-[880px] mx-auto">
@@ -199,9 +207,9 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                     <span className="inline-block leading-none mb-1"><Glyph name="trophy" size={20} /></span>
                     <span className="text-2xl leading-none mb-1">{r.avatar}</span>
                     <span className="text-xs font-extrabold text-[var(--h-253358)] truncate w-full">
-                      {r.name}
+                      {shownName(r, isMe)}
                     </span>
-                    <span className="mt-1 inline-block bg-card/80 rounded-full px-2 py-0.5 text-xs font-extrabold text-[var(--h-e23b48)]">
+                    <span className="nums mt-1 inline-block bg-card/80 rounded-full px-2 py-0.5 text-xs font-extrabold text-[var(--h-e23b48)]">
                       {valOf(r)}
                     </span>
                   </div>
@@ -227,14 +235,14 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                   </span>
                   <span className="text-2xl leading-none">{r.avatar}</span>
                   <span className="flex-1 font-extrabold text-[var(--h-253358)] truncate">
-                    {r.name}
+                    {shownName(r, isMe)}
                     {isMe && (
                       <span className="ml-1.5 text-[11px] bg-[var(--h-e23b48)] text-white px-2 py-0.5 rounded-full font-bold align-middle">
                         {tr('tu')}
                       </span>
                     )}
                   </span>
-                  <span className="font-extrabold text-lg text-[var(--h-253358)] bg-[var(--h-fff4d6)] px-3 py-0.5 rounded-xl">
+                  <span className="nums font-extrabold text-lg text-[var(--h-253358)] bg-[var(--h-fff4d6)] px-3 py-0.5 rounded-xl">
                     {valOf(r)}
                   </span>
                 </li>
@@ -246,6 +254,9 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
 
       <p className="font-body text-xs text-[var(--h-5b6a91)] leading-relaxed bg-card/60 rounded-2xl p-3.5 mt-4 border border-[var(--h-cfe8f8)]">
         <b>{tr('Cum se calculează:')}</b> {tr('Totalul adună recordurile tale din săptămâna asta, înmulțite cu 1\n        (Ușor), 1,5 (Mediu), 2 (Greu) sau 3 (Avansat). Pe joc: cel mai bun scor la nivelul ales. Se\n        resetează în fiecare luni.')}
+      </p>
+      <p className="font-body text-xs text-[var(--h-5b6a91)] leading-relaxed mt-2 px-1">
+        {tr('Numele celorlalți jucători sunt ascunse pentru protecția lor. Tu îți vezi propriul nume.')}
       </p>
     </div>
   );

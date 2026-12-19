@@ -46,6 +46,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
   const [svIdx, setSvIdx] = useState(0);
   const [prIdx, setPrIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
+  const [attempted, setAttempted] = useState(false);
   const [score, setScore] = useState(0);
   const [round, setRound] = useState<number[]>([]);
   const [progress, setProgress] = useState(() => loadCourseProgress());
@@ -80,12 +81,36 @@ export function CourseMath({ onHome }: CourseMathProps) {
     setRound(r);
     setPrIdx(0);
     setPicked(null);
+    setAttempted(false);
     setScore(0);
     // marchează întrebările trase ca „văzute" — runda următoare aduce altele
     const seen = { ...progress.seen, [ch.id]: [...(progress.seen[ch.id] ?? []), ...r] };
-    saveCourseProgress({ scores: progress.scores, seen });
-    setProgress({ scores: progress.scores, seen });
+    const wip = { ...progress.wip, [ch.id]: { round: r, idx: 0, score: 0 } };
+    saveCourseProgress({ scores: progress.scores, seen, wip });
+    setProgress({ scores: progress.scores, seen, wip });
     setScreen('practice');
+  };
+
+  /** Reiau rundă întreruptă: aceleași întrebări, de la poziția salvată. */
+  const resumePractice = () => {
+    sfx.tap();
+    const w = progress.wip[ch.id];
+    if (!w) {
+      goPractice();
+      return;
+    }
+    setRound(w.round);
+    setPrIdx(Math.min(w.idx, w.round.length - 1));
+    setPicked(null);
+    setAttempted(false);
+    setScore(w.score);
+    setScreen('practice');
+  };
+
+  const retryQuestion = () => {
+    sfx.tap();
+    setPicked(null);
+    // `attempted` rămâne adevărat: răspunsul corect a doua oară nu mai adaugă puncte
   };
 
   const nextTheory = () => {
@@ -105,9 +130,11 @@ export function CourseMath({ onHome }: CourseMathProps) {
     setPicked(i);
     if (i === cur.correctIdx) {
       sfx.ok();
-      setScore(score + 1);
+      // punctul se acordă numai la prima încercare a întrebării
+      if (!attempted) setScore(score + 1);
     } else {
       sfx.bad();
+      if (!attempted) setAttempted(true);
     }
   };
 
@@ -117,16 +144,25 @@ export function CourseMath({ onHome }: CourseMathProps) {
     else if (stars >= 1) sfx.finish();
     const scores = { ...progress.scores };
     scores[ch.id] = Math.max(scores[ch.id] ?? 0, score);
-    saveCourseProgress({ scores, seen: progress.seen });
-    setProgress({ scores, seen: progress.seen });
+    // runda s-a terminat: nu mai e nimic de reluat
+    const wip = { ...progress.wip };
+    delete wip[ch.id];
+    saveCourseProgress({ scores, seen: progress.seen, wip });
+    setProgress({ scores, seen: progress.seen, wip });
     setScreen('done');
   };
 
   const nextPractice = () => {
     sfx.tap();
     if (prIdx < total - 1) {
-      setPrIdx(prIdx + 1);
+      const next = prIdx + 1;
+      setPrIdx(next);
       setPicked(null);
+      setAttempted(false);
+      // salvez poziția: la revenire — „Continuă de la întrebarea N"
+      const wip = { ...progress.wip, [ch.id]: { round, idx: next, score } };
+      saveCourseProgress({ scores: progress.scores, seen: progress.seen, wip });
+      setProgress({ scores: progress.scores, seen: progress.seen, wip });
     } else {
       finishPractice();
     }
@@ -290,22 +326,54 @@ export function CourseMath({ onHome }: CourseMathProps) {
               <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
             </button>
 
-            <button
-              type="button"
-              onClick={goPractice}
-              className="bg-card/95 rounded-3xl p-4 flex items-center gap-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform active:scale-[0.98]"
-            >
-              <span className="w-11 h-11 rounded-2xl bg-[var(--h-ffe470)] flex items-center justify-center shrink-0">
-                <Target className="w-6 h-6 text-[var(--h-253358)]" />
-              </span>
-              <span className="flex-1 text-left">
-                <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">{tr('Încearcă tu!')}</span>
-                <span className="block text-xs font-body text-[var(--h-4a5a82)]">
-                  <Glyph name="target" size={18} /> {ch.practice.length} {tr('întrebări')} · {total} {tr('per rundă')}
-                </span>
-              </span>
-              <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
-            </button>
+            <div className="bg-card/95 rounded-3xl p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
+              {progress.wip[ch.id] && progress.wip[ch.id].idx > 0 ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={resumePractice}
+                    className="w-full flex items-center gap-3.5 transition-transform active:scale-[0.98]"
+                  >
+                    <span className="w-11 h-11 rounded-2xl bg-[var(--h-ffe470)] flex items-center justify-center shrink-0">
+                      <Target className="w-6 h-6 text-[var(--h-253358)]" />
+                    </span>
+                    <span className="flex-1 text-left">
+                      <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">
+                        {tr('Continuă de la întrebarea {n}').replace('{n}', String(progress.wip[ch.id].idx + 1))}
+                      </span>
+                      <span className="block text-xs font-body text-[var(--h-4a5a82)]">
+                        {tr('rundă întreruptă')} · <Glyph name="star" size={16} /> {progress.wip[ch.id].score}/{total}
+                      </span>
+                    </span>
+                    <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goPractice}
+                    className="mt-2 w-full text-left text-xs font-extrabold text-[var(--h-5b6a91)] underline underline-offset-2 py-1"
+                  >
+                    {tr('Începe o rundă nouă')}
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={goPractice}
+                  className="w-full flex items-center gap-3.5 transition-transform active:scale-[0.98]"
+                >
+                  <span className="w-11 h-11 rounded-2xl bg-[var(--h-ffe470)] flex items-center justify-center shrink-0">
+                    <Target className="w-6 h-6 text-[var(--h-253358)]" />
+                  </span>
+                  <span className="flex-1 text-left">
+                    <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">{tr('Încearcă tu!')}</span>
+                    <span className="block text-xs font-body text-[var(--h-4a5a82)]">
+                      <Glyph name="target" size={18} /> {ch.practice.length} {tr('întrebări')} · {total} {tr('per rundă')}
+                    </span>
+                  </span>
+                  <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
+                </button>
+              )}
+            </div>
           </div>
         </>
       )}
@@ -344,7 +412,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 {pick(ch.theory[thIdx].title)}
               </h2>
             </div>
-            <p className="font-body text-[15px] text-[var(--h-253358)] leading-relaxed mt-3 mb-0 whitespace-pre-line">
+            <p className="prose-65 font-body text-[15px] text-[var(--h-253358)] leading-relaxed mt-3 mb-0 whitespace-pre-line">
               {pick(ch.theory[thIdx].body)}
             </p>
             {ch.theory[thIdx].example && (
@@ -352,7 +420,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 <div className="text-xs font-extrabold text-[var(--h-4a5a82)] mb-1">
                   <Glyph name="clipboard" size={18} /> {tr('Exemplu')}
                 </div>
-                <div className="font-body text-[15px] text-[var(--h-253358)] leading-relaxed whitespace-pre-line">
+                <div className="prose-65 font-body text-[15px] text-[var(--h-253358)] leading-relaxed whitespace-pre-line">
                   {pick(ch.theory[thIdx].example!)}
                 </div>
               </div>
@@ -535,14 +603,25 @@ export function CourseMath({ onHome }: CourseMathProps) {
           </div>
 
           {picked !== null && (
-            <button
-              type="button"
-              className={`${BTN} w-full py-3.5 text-[15px] flex items-center justify-center gap-1.5 mt-4`}
-              onClick={nextPractice}
-            >
-              {prIdx < total - 1 ? tr('Următorul') : tr('Vezi rezultatul')}{' '}
-              <ChevronRight className="w-4 h-4" />
-            </button>
+            <div className="flex gap-2.5 mt-4">
+              {picked !== cur.correctIdx && (
+                <button
+                  type="button"
+                  className={`${BTN} flex-1 py-3.5 text-[15px] flex items-center justify-center gap-1.5`}
+                  onClick={retryQuestion}
+                >
+                  <RotateCcw className="w-4 h-4" /> {tr('Încearcă din nou')}
+                </button>
+              )}
+              <button
+                type="button"
+                className={`${picked !== cur.correctIdx ? 'flex-1 bg-card/95 border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] shadow-[0_3px_0_var(--h-8ec5e8)]' : BTN} py-3.5 text-[15px] flex items-center justify-center gap-1.5 rounded-2xl font-extrabold transition-transform active:translate-y-0.5`}
+                onClick={nextPractice}
+              >
+                {prIdx < total - 1 ? tr('Următorul') : tr('Vezi rezultatul')}{' '}
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
           )}
         </>
       )}

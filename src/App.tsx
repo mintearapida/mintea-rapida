@@ -37,6 +37,10 @@ export function App() {
 
   return (
     <div data-lang={lang} className="min-h-screen relative">
+      {/* Legătură de salt la conținut (WCAG 2.2) — devine vizibilă la focus */}
+      <a href="#continut" className="skip-link">
+        {tr('Sari la conținut')}
+      </a>
       {/* Floating badge unlock toast (for Chess / Dame / Duel wins) */}
       {toastBadge && (
         <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[380px] anim-fade-up">
@@ -75,7 +79,7 @@ export function App() {
         </div>
       )}
 
-      <main className={view === 'home' ? 'landing' : "max-w-[600px] lg:max-w-[1080px] mx-auto px-3.5 py-3.5 sm:py-5 lg:px-8 lg:py-7"}>
+      <main id="continut" tabIndex={-1} className={view === 'home' ? 'landing' : "max-w-[600px] lg:max-w-[1080px] mx-auto px-3.5 py-3.5 sm:py-5 lg:px-8 lg:py-7"}>
         {/* ==================== LOADING ==================== */}
         {view === 'loading' && <LoadingView api={api} />}
 

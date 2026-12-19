@@ -175,7 +175,7 @@ export function LightningQuiz({
       {/* Bara de stare: etapă + cronometru + scor de bătut */}
       <div className="flex items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-7a5200)] bg-[var(--h-fff3bf)] border-2 border-[var(--h-f5c542)] rounded-full px-3 py-1">
+          <span className="nums text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-7a5200)] bg-[var(--h-fff3bf)] border-2 border-[var(--h-f5c542)] rounded-full px-3 py-1">
             {label}
           </span>
           <span className="text-sm font-extrabold text-[var(--h-253358)]">
@@ -216,7 +216,7 @@ export function LightningQuiz({
         }`}
       >
         <div className="w-full text-[var(--h-253358)]">
-          <div className="text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-4a5a82)] mb-2">
+          <div className="nums text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-4a5a82)] mb-2">
             {secsLeft > 0
               ? tr("{n} secunde").replace("{n}", String(secsLeft))
               : tr("Timpul a expirat!")}

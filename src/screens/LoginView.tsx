@@ -51,7 +51,7 @@ export function LoginView({ api }: { api: AppApi }) {
               </div>
 
               {loginMsg && (
-                <div className="bg-[var(--h-ffe4e7)] border-2 border-[var(--h-ff9aa4)] text-[var(--h-a61e2b)] font-bold text-sm rounded-2xl px-3.5 py-2.5 mb-4 text-center">
+                <div id="mr-login-err" role="alert" className="bg-[var(--h-ffe4e7)] border-2 border-[var(--h-ff9aa4)] text-[var(--h-a61e2b)] font-bold text-sm rounded-2xl px-3.5 py-2.5 mb-4 text-center">
                   {tr(loginMsg)}
                 </div>
               )}
@@ -67,6 +67,9 @@ export function LoginView({ api }: { api: AppApi }) {
                   <input
                     id="mr-user"
                     type="text"
+                    required
+                    aria-required="true"
+                    aria-describedby={loginMsg ? "mr-login-err" : undefined}
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder={tr('ex: andrei')}
@@ -88,6 +91,9 @@ export function LoginView({ api }: { api: AppApi }) {
                     <input
                       id="mr-pw"
                       type={showPw ? 'text' : 'password'}
+                      required
+                      aria-required="true"
+                      aria-describedby={loginMsg ? "mr-login-err" : undefined}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
