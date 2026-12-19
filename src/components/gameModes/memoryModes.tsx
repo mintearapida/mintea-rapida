@@ -7,6 +7,7 @@ import { WORDS, rnd, shuf, sl } from '../../lib/constants';
 import { WORDS_RU } from '../../lib/contentRu';
 import type { EngineCtx } from './types';
 import { ChoiceView, waitMs } from './shared';
+import { Emoji } from '../Glyph';
 
 export const NBackMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const ms = [2200, 1800, 1500, 1500][ctx.lv];
@@ -208,7 +209,7 @@ export const PairsMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
               aria-label={isUp || isDone ? em : tr('Carte ascunsă')}
             >
               {isUp || isDone ? (
-                em
+                <Emoji code={em} size={34} />
               ) : (
                 <span className="text-[var(--h-e0a86a)] text-2xl font-extrabold">?</span>
               )}
@@ -635,7 +636,7 @@ export const WhereMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
               onClick={() => tap(i)}
               className={`toy-btn tile-btn ${n === 4 ? 'text-3xl' : 'text-4xl'} ${cls}`}
             >
-              {content}
+              <Emoji code={String(content)} size={30} />
             </button>
           );
         })}

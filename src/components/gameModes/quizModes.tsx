@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { tr, getLang } from '../../lib/i18n';
 import { sfx } from '../../lib/sound';
-import { Glyph } from '../Glyph';
+import { Emoji, Glyph } from '../Glyph';
 import { WORDS, nums, rnd, shuf, sim } from '../../lib/constants';
 import { WORDS_RU } from '../../lib/contentRu';
 import { generateQuizQuestion, type QuizQuestion } from '../../lib/quizGenerators';
@@ -98,7 +98,7 @@ export const CountMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         <div className="flex flex-wrap items-center justify-center gap-2.5 text-4xl leading-none max-w-[340px]">
           {items.map((em, i) => (
             <span key={i} className="anim-target" style={{ animationDelay: `${i * 15}ms` }}>
-              {em}
+              <Emoji code={em} size={36} />
             </span>
           ))}
         </div>
