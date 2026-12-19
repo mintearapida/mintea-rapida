@@ -175,7 +175,7 @@ export function LightningQuiz({
       {/* Bara de stare: etapă + cronometru + scor de bătut */}
       <div className="flex items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-7a5200)] bg-[var(--h-fff3bf)] border-2 border-[var(--h-f5c542)] rounded-full px-3 py-1">
+          <span className="nums text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-7a5200)] bg-[var(--h-fff3bf)] border-2 border-[var(--h-f5c542)] rounded-full px-3 py-1">
             {label}
           </span>
           <span className="text-sm font-extrabold text-[var(--h-253358)]">
@@ -216,7 +216,7 @@ export function LightningQuiz({
         }`}
       >
         <div className="w-full text-[var(--h-253358)]">
-          <div className="text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-4a5a82)] mb-2">
+          <div className="nums text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-4a5a82)] mb-2">
             {secsLeft > 0
               ? tr("{n} secunde").replace("{n}", String(secsLeft))
               : tr("Timpul a expirat!")}
@@ -241,9 +241,9 @@ export function LightningQuiz({
               disabled={phase === "feedback"}
               className={`rounded-2xl border-2 px-3 py-4 min-h-[68px] font-extrabold text-[var(--h-253358)] shadow-[0_4px_0_rgba(37,51,88,0.18)] transition-transform active:translate-y-0.5 cursor-pointer ${
                 isOk
-                  ? "bg-[var(--h-d8fae6)] border-[var(--h-65d191)]"
+                  ? "anim-match-pop bg-[var(--h-d8fae6)] border-[var(--h-65d191)]"
                   : isBad
-                    ? "bg-[var(--h-f7a3a3)] border-[var(--h-d96a6a)]"
+                    ? "anim-try-again bg-[var(--h-f7a3a3)] border-[var(--h-d96a6a)]"
                     : "bg-card border-[var(--h-bfe2f5)] hover:-translate-y-0.5"
               }`}
             >

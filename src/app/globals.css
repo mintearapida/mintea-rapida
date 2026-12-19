@@ -1405,3 +1405,91 @@ html.dark {
   --h-2563eb: #6aa8ff;
   --h-ff4757: #ff6b78;
 }
+
+/* ══════════ Standard de calitate (GHID design educație) ══════════ */
+
+/* Legătură de salt la conținut: invizibilă în repaus, clară la focus */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: #253358;
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus-visible {
+  top: 12px;
+  outline: 3px solid var(--h-5b4be0, #5b4be0);
+  outline-offset: 3px;
+}
+#continut:focus {
+  outline: none;
+}
+
+/* Inel de focus vizibil și consistent pe orice control (WCAG 2.2) */
+:focus-visible {
+  outline: 3px solid var(--h-5b4be0, #5b4be0);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Ținte apăsabile minime 44×44 px CSS — controalele mici din bare */
+.bar-inner nav button,
+.utilities > button,
+.toy-icon-btn,
+[data-compact-btn] {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Măsura textului curent: ~65 caractere pe rând (doar lățimea, restul rămâne la stilul locului) */
+.prose-65 {
+  max-inline-size: 65ch;
+}
+
+/* Cifre tabulare pentru timpi, scoruri, statistici ce se schimbă */
+.nums,
+[data-nums] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Titluri: echilibru automat de rânduri */
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+/* Respectarea preferinței de mișcare redusă (extins la toate animațiile) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Animații pedagogice: o dată, calme, fără confetti (§6 ghid) */
+@keyframes tryAgain {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.035); }
+}
+.anim-try-again {
+  animation: tryAgain 0.5s ease-in-out 1;
+}
+@keyframes matchPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.anim-match-pop {
+  animation: matchPop 0.45s ease-out 1;
+}

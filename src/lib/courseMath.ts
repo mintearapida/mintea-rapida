@@ -17,9 +17,20 @@ export { MATH_COURSE } from './courseMathContent';
 /** Mărimea unei runde de exerciții (trasă din bancă, fără repetiții). */
 export const PRACTICE_ROUND = 12;
 
+/** Rundă în desfășurare, pentru reluare: „Continuă de la întrebarea N”. */
+export interface WipRound {
+  /** Indicii întrebărilor din runda curentă. */
+  round: number[];
+  /** Poziția următoarei întrebări (0 = la început). */
+  idx: number;
+  /** Scorul obținut până acum în rundă (numai la prima încercare). */
+  score: number;
+}
+
 export interface CourseProgress {
   scores: Record<string, number>;
   seen: Record<string, number[]>;
+  wip: Record<string, WipRound>;
 }
 
 export function loadCourseProgress(): CourseProgress {
@@ -34,13 +45,27 @@ export function loadCourseProgress(): CourseProgress {
             if (Array.isArray(v)) seen[k] = [...new Set(v.filter((n) => Number.isInteger(n)))].slice(-200);
           }
         }
-        return { scores: { ...parsed.scores }, seen };
+        const wip: Record<string, WipRound> = {};
+        if (parsed.wip && typeof parsed.wip === 'object') {
+          for (const [k, v] of Object.entries(parsed.wip)) {
+            if (
+              v &&
+              Array.isArray(v.round) &&
+              v.round.every((n) => Number.isInteger(n)) &&
+              Number.isInteger(v.idx) &&
+              Number.isInteger(v.score)
+            ) {
+              wip[k] = { round: [...v.round], idx: v.idx, score: v.score };
+            }
+          }
+        }
+        return { scores: { ...parsed.scores }, seen, wip };
       }
     }
   } catch {
     // ignore
   }
-  return { scores: {}, seen: {} };
+  return { scores: {}, seen: {}, wip: {} };
 }
 
 export function saveCourseProgress(progress: CourseProgress): void {

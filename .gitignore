@@ -15,3 +15,6 @@ video/qa*
 video/**/music.wav
 video/**/sounds/
 video/motlab-promo-v2/footage-raw/*/
+
+# capturi QA (neinteresante pentru repo)
+qa_*.png

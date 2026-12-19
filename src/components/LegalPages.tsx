@@ -41,7 +41,7 @@ const LegalHeader: React.FC<{ title: string; onBack: () => void }> = ({ title, o
 );
 
 const LegalCard: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <article className="bg-card/95 rounded-3xl p-5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] font-body text-[14.5px] leading-relaxed text-[var(--h-392e5c)] space-y-4">
+  <article className="prose-65 bg-card/95 rounded-3xl p-5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] font-body text-[14.5px] leading-relaxed text-[var(--h-392e5c)] space-y-4">
     {children}
   </article>
 );
@@ -153,7 +153,7 @@ export const ReportPage: React.FC<LegalNavProps> = ({ onBack, onTerms, onPrivacy
   <div className="anim-fade-up max-w-[780px] mx-auto">
     <LegalHeader title={tr('🐞 Raportează o problemă')} onBack={onBack} />
 
-    <div className="bg-card/95 rounded-3xl p-5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] font-body text-[15px] leading-relaxed text-[var(--h-253358)] space-y-4">
+    <div className="prose-65 bg-card/95 rounded-3xl p-5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] font-body text-[15px] leading-relaxed text-[var(--h-253358)] space-y-4">
       <p>
         {tr('Ai găsit o eroare, o greșeală de scris sau un joc care nu merge bine? Scrie-mi pe WhatsApp\n        și o rezolv cât mai repede.')}
       </p>

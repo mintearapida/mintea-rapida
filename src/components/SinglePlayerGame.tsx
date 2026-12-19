@@ -358,7 +358,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
               {burst.text}
             </span>
           )}
-          <div className="min-w-[54px] h-11 px-3 rounded-2xl bg-card border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] flex items-center justify-center font-extrabold text-xl text-[var(--h-253358)]">
+          <div className="nums min-w-[54px] h-11 px-3 rounded-2xl bg-card border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] flex items-center justify-center font-extrabold text-xl text-[var(--h-253358)]">
             {score}
           </div>
         </div>
@@ -415,7 +415,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
             <div className="text-4xl mb-1 flex justify-center"><GameIcon id={game.id} size={40} /></div>
             <h3 className="text-2xl font-extrabold text-[var(--h-253358)] mb-0.5">{tr('Pauză')}</h3>
             <p className="font-body text-sm text-[var(--h-5b6a91)] mb-4">
-              {tr(game.n)} · <span className="inline-block w-3 h-3 rounded-full border-2 border-[rgba(43,34,80,0.25)] align-middle" style={{ background: LV[level].color }} /> {tr(LV[level].n)} · {tr('Scor:')} <b className="text-[var(--h-253358)]">{score}</b>
+              {tr(game.n)} · <span className="inline-block w-3 h-3 rounded-full border-2 border-[rgba(43,34,80,0.25)] align-middle" style={{ background: LV[level].color }} /> {tr(LV[level].n)} · {tr('Scor:')} <b className="nums text-[var(--h-253358)]">{score}</b>
             </p>
             <div className="space-y-2.5">
               <button

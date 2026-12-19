@@ -298,9 +298,13 @@ describe('Progres', () => {
     vi.unstubAllGlobals();
   });
 
-  it('round-trip: scores + seen', () => {
+  it('round-trip: scores + seen + wip', () => {
     stub();
-    const data = { scores: { numere: 5, fractii: 4 }, seen: { numere: [0, 3, 7], fractii: [] } };
+    const data = {
+      scores: { numere: 5, fractii: 4 },
+      seen: { numere: [0, 3, 7], fractii: [] },
+      wip: { numere: { round: [1, 4, 9], idx: 2, score: 1 } },
+    };
     saveCourseProgress(data);
     expect(loadCourseProgress()).toEqual(data);
   });
@@ -308,11 +312,17 @@ describe('Progres', () => {
   it('tolerează date corupte sau parțiale', () => {
     stub();
     localStorage.setItem('mr_course_math', 'not-json');
-    expect(loadCourseProgress()).toEqual({ scores: {}, seen: {} });
+    expect(loadCourseProgress()).toEqual({ scores: {}, seen: {}, wip: {} });
     localStorage.setItem('mr_course_math', JSON.stringify({ scores: { numere: 2 } }));
-    expect(loadCourseProgress()).toEqual({ scores: { numere: 2 }, seen: {} });
+    expect(loadCourseProgress()).toEqual({ scores: { numere: 2 }, seen: {}, wip: {} });
     localStorage.setItem('mr_course_math', JSON.stringify({ foo: 1 }));
-    expect(loadCourseProgress()).toEqual({ scores: {}, seen: {} });
+    expect(loadCourseProgress()).toEqual({ scores: {}, seen: {}, wip: {} });
+    // rundă WIP invalidă = ignorată, nu blochează încărcarea
+    localStorage.setItem(
+      'mr_course_math',
+      JSON.stringify({ scores: { numere: 1 }, seen: {}, wip: { numere: { round: 'x', idx: 'y', score: null } } }),
+    );
+    expect(loadCourseProgress()).toEqual({ scores: { numere: 1 }, seen: {}, wip: {} });
   });
 });
 

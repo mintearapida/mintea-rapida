@@ -307,7 +307,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
             </span>
           </div>
           <div className="bg-card/95 rounded-[22px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-3">
-            <p className="font-body text-[16px] sm:text-[17px] leading-[1.8] text-[var(--h-253358)] m-0 whitespace-pre-wrap">
+            <p className="prose-65 font-body text-[16px] sm:text-[17px] leading-[1.8] text-[var(--h-253358)] m-0 whitespace-pre-wrap">
               {text.text}
             </p>
           </div>
