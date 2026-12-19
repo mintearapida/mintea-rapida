@@ -1,6 +1,3 @@
-import { db } from "@/db";
-import { sql } from "drizzle-orm";
-
 export const dynamic = "force-dynamic";
 
 /**
@@ -28,6 +25,9 @@ export async function GET() {
 
   if (usablePg) {
     try {
+      // import dinamic: @/db cere DATABASE_URL la încărcare — doar acum chiar e nevoie de el
+      const { db } = await import("@/db");
+      const { sql } = await import("drizzle-orm");
       await db.execute(sql`select 1`);
       return Response.json({ ok: true, database: "ok", via: "postgres" });
     } catch {
