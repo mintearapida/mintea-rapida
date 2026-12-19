@@ -176,6 +176,8 @@ const EMOJI_GLYPH: Record<string, string> = {
   "🤖": "robot", "🐣": "chick", "🦉": "owl", "🏆": "trophy", "❤️": "star", "❤": "star",
   "❗": "spark", "‼️": "spark", "🎉": "sparkle", "💪": "target", "😎": "sparkle",
   "🥇": "trophy", "🥈": "trophy", "🥉": "trophy",
+  "➗": "multiply", "📏": "scale", "🍕": "apple", "🧮": "count",
+  "🌱": "spark", "💛": "star", "🌤️": "sun", "🌤": "sun", "🧭": "target", "👑": "trophy", "🗺️": "globe", "🗺": "globe", "📚": "book", "🦊": "cat", "🎮": "dice",
 };
 
 export const Emoji: React.FC<{ code: string; size?: number; className?: string }> = ({

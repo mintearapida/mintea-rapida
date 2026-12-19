@@ -196,7 +196,6 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
 }) => {
   const isChess = kind === 'chess';
   const title = isChess ? tr('Șah') : tr('Dame');
-  const emoji = isChess ? 'S' : 'D';
 
   const [screen, setScreen] = useState<SubScreen>('menu');
   const [mode, setMode] = useState<'bot' | 'on'>('bot');
@@ -853,7 +852,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
             <ArrowLeft className="w-5 h-5" />
           </button>
           <h1 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">
-            {emoji} {title}
+            {isChess ? <Glyph name="chess" size={22} /> : <Glyph name="checker" size={22} />} {title}
           </h1>
           <ThemeToggle />
         </header>
@@ -1291,7 +1290,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           <ArrowLeft className="w-5 h-5" />
         </button>
         <b className="text-base sm:text-lg text-[var(--h-253358)] truncate">
-          {mode === 'bot' ? `${title} ${tr('vs Robot')}` : `${emoji} vs ${oppName || '?'}`}
+          {mode === 'bot' ? `${title} ${tr('vs Robot')}` : `${title} vs ${oppName || '?'}`}
         </b>
         {mode === 'on' && !gameOver ? (
           <span

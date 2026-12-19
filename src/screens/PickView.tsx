@@ -1,4 +1,5 @@
 import { LV } from '../lib/constants';
+import { GameIcon } from "../components/Glyph";
 import { tr } from '../lib/i18n';
 import { getStars } from '../lib/progress';
 import { sfx } from '../lib/sound';
@@ -37,7 +38,7 @@ export function PickView({ api }: { api: AppApi }) {
                 <ArrowLeft className="w-5 h-5" />
               </button>
               <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0 truncate">
-                {activeGame.e} {tr(activeGame.n)}
+                <GameIcon id={activeGame.id} size={22} /> {tr(activeGame.n)}
               </h1>
               <button
                 type="button"
@@ -65,7 +66,7 @@ export function PickView({ api }: { api: AppApi }) {
               style={{ backgroundColor: activeGame.color }}
             >
               <span className="w-14 h-14 rounded-2xl bg-card/75 flex items-center justify-center text-4xl shrink-0">
-                {activeGame.e}
+                <GameIcon id={activeGame.id} size={38} />
               </span>
               <div>
                 <p className="font-extrabold text-base text-[var(--h-253358)] m-0">{tr(activeGame.d)}</p>
@@ -88,7 +89,7 @@ export function PickView({ api }: { api: AppApi }) {
                     style={{ '--lv-bg': lv.color, '--lv-lip': lv.lip } as React.CSSProperties}
                   >
                     <span className="flex items-center gap-3 text-left">
-                      <span className="text-2xl leading-none">{lv.e}</span>
+                      <span className="inline-block w-4 h-4 rounded-full border-2 border-[rgba(43,34,80,0.25)]" style={{ background: lv.color }} />
                       <span>
                         <b className="block text-xl leading-tight">{tr(lv.n)}</b>
                         <small className="font-body text-xs opacity-80">{tr(lv.sub)}</small>
