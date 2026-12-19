@@ -204,7 +204,11 @@ export const PairsMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
               type="button"
               onClick={() => flipCard(i)}
               className={`toy-btn tile-btn ${cols === 5 ? 'text-2xl sm:text-3xl' : 'text-4xl'} ${
-                isDone ? 'is-done' : isUp ? 'is-up' : 'bg-gradient-to-b from-card to-[var(--h-fff5e4)]'
+                isDone
+                  ? 'is-done anim-match-pop'
+                  : isUp
+                    ? `is-up${flipped.length === 2 ? ' anim-try-again' : ''}`
+                    : 'bg-gradient-to-b from-card to-[var(--h-fff5e4)]'
               }`}
               aria-label={isUp || isDone ? em : tr('Carte ascunsă')}
             >

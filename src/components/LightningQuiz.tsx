@@ -241,9 +241,9 @@ export function LightningQuiz({
               disabled={phase === "feedback"}
               className={`rounded-2xl border-2 px-3 py-4 min-h-[68px] font-extrabold text-[var(--h-253358)] shadow-[0_4px_0_rgba(37,51,88,0.18)] transition-transform active:translate-y-0.5 cursor-pointer ${
                 isOk
-                  ? "bg-[var(--h-d8fae6)] border-[var(--h-65d191)]"
+                  ? "anim-match-pop bg-[var(--h-d8fae6)] border-[var(--h-65d191)]"
                   : isBad
-                    ? "bg-[var(--h-f7a3a3)] border-[var(--h-d96a6a)]"
+                    ? "anim-try-again bg-[var(--h-f7a3a3)] border-[var(--h-d96a6a)]"
                     : "bg-card border-[var(--h-bfe2f5)] hover:-translate-y-0.5"
               }`}
             >
