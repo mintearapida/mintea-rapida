@@ -12,6 +12,7 @@ import {
   generateChallengeQuestions,
   type ChallengeItem,
 } from "../lib/dailyChallenge";
+import { Glyph } from "./Glyph";
 
 export interface LightningResult {
   correct: number;
@@ -183,7 +184,7 @@ export function LightningQuiz({
         </div>
         {opponent && (
           <span className="text-[11px] font-extrabold text-[var(--h-4a5a82)] bg-[var(--h-eaf5ff)] border-2 border-[var(--h-bfe2f5)] rounded-full px-3 py-1 truncate max-w-[45%]">
-            ⚔️ {tr("De bătut")}: {opponent.correct}/{CHALLENGE_SIZE} ·{" "}
+            <Glyph name="swords" size={18} /> {tr("De bătut")}: {opponent.correct}/{CHALLENGE_SIZE} ·{" "}
             {opponent.name}
           </span>
         )}

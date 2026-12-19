@@ -263,7 +263,7 @@ export const RedBallMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
                 {/* alegerea greșită */}
                 {pickedWrong && (
                   <span className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[var(--h-ff5d6c)] text-white text-[11px] font-extrabold px-2 py-[3px] rounded-full shadow">
-                    ✗
+                    ×
                   </span>
                 )}
               </button>

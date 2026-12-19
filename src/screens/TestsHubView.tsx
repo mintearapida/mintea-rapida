@@ -24,7 +24,7 @@ export function TestsHubView({ api }: { api: AppApi }) {
           <span
             aria-hidden
             className="art w-36 h-32"
-            style={{ backgroundImage: "url(/toy5.webp)" }}
+            style={{ backgroundImage: "url(/toy1.webp)" }}
           />
         </div>
         <div className="p-6 sm:p-9 space-y-4">

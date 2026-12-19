@@ -8,6 +8,11 @@ import { RU } from './translations';
 
 import { storage } from './storage';
 
+// Interfața nu afișează emoji: orice text tradus trece prin stripEmoji.
+const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u{25A0}-\u{25FF}\u{FE0F}]/gu;
+export const stripEmoji = (s: string): string =>
+  s.replace(EMOJI_RE, ' ').replace(/\s{2,}/g, ' ').trim();
+
 export type Lang = 'ro' | 'ru';
 const KEY = 'mr_lang';
 
@@ -63,16 +68,16 @@ let RU_NORM: Record<string, string> | null = null;
 const normKey = (x: string): string => x.replace(/\\n/g, '\n').replace(/\s+/g, ' ').trim();
 
 export function tr(s: string): string {
-  if (lang !== 'ru') return s;
+  if (lang !== 'ru') return stripEmoji(s);
   const hit = RU[s];
-  if (hit !== undefined) return hit.replace(/\\n/g, '\n');
+  if (hit !== undefined) return stripEmoji(hit.replace(/\\n/g, '\n'));
   // cautare toleranta: cheile pot contine \n literal sau whitespace diferit de sursa
   if (!RU_NORM) {
     RU_NORM = {};
     for (const k of Object.keys(RU)) RU_NORM[normKey(k)] = RU[k];
   }
   const nh = RU_NORM[normKey(s)];
-  return nh !== undefined ? nh.replace(/\\n/g, '\n') : s;
+  return stripEmoji(nh !== undefined ? nh.replace(/\\n/g, '\n') : s);
 }
 
 /** Componentă pentru text JSX: <Tx>Provocarea zilei</Tx> */

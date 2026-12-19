@@ -623,9 +623,6 @@ button.board-sq:disabled {
   100% { transform: scale(1) rotate(0deg); opacity: 1; }
 }
 
-.anim-star-1 {
-  animation: starBounce 460ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
-}
 
 /* ============ Winter holidays: falling snow & fairy lights ============ */
 @keyframes mrSnow {
@@ -704,12 +701,6 @@ html.mr-high-contrast body::after {
 
 .anim-twinkle {
   animation: twinkle 1.7s ease-in-out infinite;
-}
-.anim-star-2 {
-  animation: starBounce 460ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
-}
-.anim-star-3 {
-  animation: starBounce 460ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
 }
 
 /* Keyboard focus and optional accessibility preferences */

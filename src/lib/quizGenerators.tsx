@@ -2,6 +2,7 @@ import React from 'react';
 import { CONS_RU, PIC, SENT, SYN, VOWELS_RU, WORDS, isCyr, nums, rnd, shuf, sim } from './constants';
 import { PIC_RU, SENT_RU, SYN_RU, WORDS_RU } from './contentRu';
 import { getLang, plural, tr } from './i18n';
+import { Emoji, Glyph } from '../components/Glyph';
 import { AnalogClock, DieFace } from '../components/Mascot';
 
 export interface QuizQuestion {
@@ -191,7 +192,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <span className="text-3xl block mb-1">⚖️</span>
+            <span className="block mb-1"><Glyph name="scale" size={30} /></span>
             <span className="text-2xl sm:text-3xl font-extrabold">
               {askBig ? tr('Care rezultat e mai mare?') : tr('Care rezultat e mai mic?')}
             </span>
@@ -332,7 +333,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         prompt: (
           <div>
             <small className="block text-sm font-body font-bold text-[var(--h-5b6a91)] mb-1">{tr('Ce este în imagine?')}</small>
-            <span className="text-7xl leading-none block py-1">{p[0]}</span>
+            <span className="leading-none block py-1"><Emoji code={p[0]} size={64} /></span>
           </div>
         ),
         options: opts,
@@ -434,7 +435,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
               <AnalogClock hour={h} minute={mm} />
               {lv > 1 && (
                 <div className="flex flex-col items-center bg-[var(--h-f2f9ff)] rounded-2xl px-3 py-2 border-2 border-[var(--h-cfe8f8)]">
-                  <span className="text-4xl leading-none">{isNight ? '🌙' : '☀️'}</span>
+                  <span className="inline-flex items-center"><Glyph name={isNight ? 'moon' : 'sun'} size={34} /></span>
                   <span className="text-xs font-extrabold text-[var(--h-5b6a91)] mt-1">
                     {isNight ? tr('seara/noaptea') : tr('ziua')}
                   </span>
@@ -682,7 +683,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <span className="text-3xl block mb-1">📝</span>
+            <span className="block mb-1"><Glyph name="clipboard" size={30} /></span>
             <span className="text-2xl sm:text-3xl font-extrabold">{tr('Care cuvânt e scris corect?')}</span>
           </div>
         ),
@@ -1173,7 +1174,7 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
       return {
         prompt: (
           <div>
-            <span className="text-3xl block mb-1">🧐</span>
+            <span className="block mb-1"><Glyph name="detective" size={30} /></span>
             <span className="text-2xl sm:text-3xl font-extrabold">{tr('Care nu se potrivește?')}</span>
             <small className="block text-sm font-body font-bold text-[var(--h-5b6a91)] mt-1">{tr('O imagine e din altă categorie')}</small>
           </div>

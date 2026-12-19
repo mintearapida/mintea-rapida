@@ -6,6 +6,7 @@ import { getChallengeStreak } from '../lib/dailyChallenge';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import type { AppApi } from '../useApp';
+import { Emoji, Glyph } from "./Glyph";
 
 export function ChallengeCard({ api }: { api: AppApi }) {
   const { challengeData, setView } = api;
@@ -27,7 +28,7 @@ export function ChallengeCard({ api }: { api: AppApi }) {
           done ? 'bg-[var(--h-43ac67)] shadow-[0_3px_0_var(--h-b32733)]' : 'bg-[var(--h-e23b48)] shadow-[0_3px_0_var(--h-b32733)]'
         }`}
       >
-        {done ? '✅' : '⚡'}
+        {done ? <Glyph name="check" size={18} /> : <Glyph name="bolt" size={18} />}
       </span>
       <span className="min-w-0 flex-1">
         <b className="block text-[17px] font-extrabold text-[var(--h-5c4a00)] leading-tight">

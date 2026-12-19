@@ -5,6 +5,7 @@ import { sfx } from '../lib/sound';
 import { ArrowRight, CheckCircle2, Star } from 'lucide-react';
 
 import type { AppApi } from '../useApp';
+import { Emoji, GameIcon, Glyph } from "../components/Glyph";
 
 export function ResultView({ api }: { api: AppApi }) {
   const {
@@ -27,7 +28,7 @@ export function ResultView({ api }: { api: AppApi }) {
 
             <div className="bg-card/95 rounded-[28px] p-6 sm:p-7 text-center border-2 border-[var(--h-bfe2f5)] shadow-[0_7px_0_var(--h-8ec5e8)] relative overflow-hidden">
               <div className="text-[74px] leading-none anim-big-pop inline-block mb-1.5">
-                {result.isRecord ? '🏆' : result.stars === 3 ? '🌟' : '👏'}
+                {result.isRecord ? <Glyph name="trophy" size={56} /> : result.stars === 3 ? <Glyph name="star" size={56} /> : <Glyph name="sparkle" size={56} />}
               </div>
 
               {/* Staggered 1-3 Stars Row */}
@@ -49,11 +50,11 @@ export function ResultView({ api }: { api: AppApi }) {
 
               <div className="flex items-center justify-center gap-1.5 text-xs font-extrabold text-[var(--h-5b6a91)] uppercase tracking-wide mt-1">
                 <span>
-                  {result.game.e} {tr(result.game.n)}
+                  <GameIcon id={result.game.id} size={18} /> {tr(result.game.n)}
                 </span>
                 <span>·</span>
                 <span>
-                  {LV[result.level].e} {tr(LV[result.level].n)}
+                  <span className="inline-block w-3 h-3 rounded-full border-2 border-[rgba(43,34,80,0.25)] align-middle" style={{ background: LV[result.level].color }} /> {tr(LV[result.level].n)}
                 </span>
               </div>
 
@@ -92,7 +93,9 @@ export function ResultView({ api }: { api: AppApi }) {
                 {nextStarHint && (
                   <span className="font-body text-xs text-[var(--h-8397bb)]">
                     {tr('Încă')} <b>{nextStarHint.diff} pct</b> {tr('până la')}{' '}
-                    {'⭐'.repeat(nextStarHint.nextCount)}!
+                    {Array.from({ length: nextStarHint.nextCount }, (_, i) => (
+            <Glyph key={i} name="star" size={16} />
+          ))}!
                   </span>
                 )}
               </div>
@@ -122,7 +125,7 @@ export function ResultView({ api }: { api: AppApi }) {
                       boxShadow: `0 4px 0 ${b.lip}`,
                     }}
                   >
-                    <span className="text-3xl leading-none">{b.e}</span>
+                    <span className="leading-none"><Emoji code={b.e} size={28} /></span>
                     <div className="min-w-0 flex-1">
                       <div className="text-[10.5px] font-extrabold uppercase tracking-wide text-[var(--h-7a5200)]">
                         {tr('🏅 Insignă nouă deblocată!')}
@@ -225,7 +228,7 @@ export function ResultView({ api }: { api: AppApi }) {
                     }`}
                   >
                     <span>
-                      {tr('Încearcă')} {LV[result.level + 1].e} {LV[result.level + 1].n}
+                      {tr('Încearcă')} <span className="inline-block w-3 h-3 rounded-full border-2 border-[rgba(43,34,80,0.25)] align-middle" style={{ background: LV[result.level + 1].color }} /> {LV[result.level + 1].n}
                     </span>
                     <ArrowRight className="w-4 h-4" />
                   </button>

@@ -6,6 +6,7 @@ import { sfx } from '../../lib/sound';
 import { PIC, SYL, shuf } from '../../lib/constants';
 import { PIC_RU, SYL_RU } from '../../lib/contentRu';
 import type { EngineCtx } from './types';
+import { Emoji } from '../Glyph';
 
 export const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   // Cuvintele vin din bancul cu imagini, ca să primească un indiciu vizual
@@ -82,7 +83,7 @@ export const AnagramMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
           {tr('Cuvânt')} {wIdx + 1} / {words.length} · {tr('Formează cuvântul')}
           {ctx.lv >= 3 ? ` ${tr('(fără indiciu!)')}` : ''}
         </small>
-        {ctx.lv < 3 && <div className="text-5xl leading-none mb-2.5">{hintEmoji}</div>}
+        {ctx.lv < 3 && <div className="leading-none mb-2.5"><Emoji code={hintEmoji} size={44} /></div>}
         <div className="flex items-center justify-center flex-wrap gap-1.5">
           {currentChars.map((ch, idx) => (
             <span
@@ -202,7 +203,7 @@ export const SyllablesMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
           {tr('Cuvânt')} {wIdx + 1} / {words.length} · {tr('Pune silabele în ordine')}
           {ctx.lv === 3 ? ` ${tr('(2 sunt capcane!)')}` : ''}
         </small>
-        {hint && <div className="text-4xl leading-none mb-2">{hint}</div>}
+        {hint && <div className="leading-none mb-2"><Emoji code={hint} size={34} /></div>}
         <div className="text-3xl sm:text-4xl font-extrabold text-[var(--h-253358)] min-h-[48px] flex items-center justify-center">
           {pos > 0 ? (
             <>

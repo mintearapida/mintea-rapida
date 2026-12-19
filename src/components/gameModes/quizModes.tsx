@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { tr, getLang } from '../../lib/i18n';
 import { sfx } from '../../lib/sound';
+import { Emoji, Glyph } from '../Glyph';
 import { WORDS, nums, rnd, shuf, sim } from '../../lib/constants';
 import { WORDS_RU } from '../../lib/contentRu';
 import { generateQuizQuestion, type QuizQuestion } from '../../lib/quizGenerators';
@@ -97,7 +98,7 @@ export const CountMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         <div className="flex flex-wrap items-center justify-center gap-2.5 text-4xl leading-none max-w-[340px]">
           {items.map((em, i) => (
             <span key={i} className="anim-target" style={{ animationDelay: `${i * 15}ms` }}>
-              {em}
+              <Emoji code={em} size={36} />
             </span>
           ))}
         </div>
@@ -110,7 +111,7 @@ export const CountMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
       key={round}
       prompt={
         <div>
-          <span className="text-4xl block mb-1">🤔</span>
+          <span className="block mb-1"><Glyph name="question" size={38} /></span>
           <span className="text-3xl font-extrabold">{tr('Câte au fost?')}</span>
         </div>
       }

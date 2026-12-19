@@ -23,6 +23,7 @@ import {
   type ProgressData,
 } from '../lib/progress';
 import { sfx } from '../lib/sound';
+import { Emoji, GameIcon, Glyph } from "./Glyph";
 
 interface ProgressViewProps {
   playerName: string;
@@ -118,7 +119,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           <ArrowLeft className="w-5 h-5" />
         </button>
         <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">
-          {playerEmoji} {tr('Progres & Insigne')}
+          <Emoji code={playerEmoji} size={22} /> {tr('Progres & Insigne')}
         </h1>
         <ThemeToggle />
       </header>
@@ -184,7 +185,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
         <div className="bg-[var(--h-fff4c2)] rounded-2xl p-3 text-center border-2 border-[var(--h-f5d056)] shadow-[0_4px_0_var(--h-dfb930)]">
           <div className="text-2xl font-extrabold text-[var(--h-253358)] leading-tight">
-            ⭐ {totalStars}
+            <Glyph name="star" size={18} /> {totalStars}
           </div>
           <div className="font-body text-[11px] font-bold text-[var(--h-6e5200)]">
             {tr('din')} {maxStars} {tr('stele')}
@@ -192,19 +193,19 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         </div>
         <div className="bg-[var(--h-e3f4ff)] rounded-2xl p-3 text-center border-2 border-[var(--h-a8d8fc)] shadow-[0_4px_0_var(--h-6aaee3)]">
           <div className="text-2xl font-extrabold text-[var(--h-253358)] leading-tight">
-            🎮 {progress.plays}
+            <Glyph name="dice" size={18} /> {progress.plays}
           </div>
           <div className="font-body text-[11px] font-bold text-[var(--h-2b547e)]">{tr('runde jucate')}</div>
         </div>
         <div className="bg-[var(--h-ffe4f0)] rounded-2xl p-3 text-center border-2 border-[var(--h-ffb8d7)] shadow-[0_4px_0_var(--h-e173a1)]">
           <div className="text-2xl font-extrabold text-[var(--h-253358)] leading-tight">
-            🏆 {progress.recordsBroken}
+            <Glyph name="trophy" size={18} /> {progress.recordsBroken}
           </div>
           <div className="font-body text-[11px] font-bold text-[var(--h-7c274c)]">{tr('recorduri noi')}</div>
         </div>
         <div className="bg-[var(--h-dcfce7)] rounded-2xl p-3 text-center border-2 border-[var(--h-90e8b0)] shadow-[0_4px_0_var(--h-46bc70)]">
           <div className="text-2xl font-extrabold text-[var(--h-253358)] leading-tight">
-            ⚡ {progress.bestCombo}
+            <Glyph name="bolt" size={18} /> {progress.bestCombo}
           </div>
           <div className="font-body text-[11px] font-bold text-[var(--h-155930)]">{tr('serie maximă')}</div>
         </div>
@@ -215,7 +216,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="w-12 h-12 rounded-2xl bg-[var(--h-dceeff)] border-2 border-[var(--h-78b5f0)] flex items-center justify-center shadow-[0_3px_0_var(--h-5c9bd6)] text-2xl leading-none">
-              📖
+              <Glyph name="book" size={18} />
             </span>
             <div className="min-w-0">
               <div className="text-[15px] font-extrabold text-[var(--h-253358)] leading-tight">
@@ -276,7 +277,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="text-xl leading-none shrink-0">{m.e}</span>
+                    <span className="leading-none shrink-0"><Emoji code={m.e} size={20} /></span>
                     <span className="text-sm font-extrabold text-[var(--h-253358)] truncate">
                       {tr(m.title)}
                     </span>
@@ -347,7 +348,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                     : undefined
                 }
               >
-                <span className="text-3xl leading-none mt-0.5">{b.e}</span>
+                <span className="leading-none mt-0.5"><Emoji code={b.e} size={30} /></span>
                 <b className="text-xs font-extrabold text-[var(--h-253358)] leading-tight mt-1">{tr(b.n)}</b>
                 <small className="font-body text-[10px] leading-tight text-[var(--h-3d3161)]/85 mt-0.5">
                   {tr(b.d)}
@@ -375,11 +376,11 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   className="flex items-center justify-between gap-2 bg-[var(--h-f6fbff)] rounded-xl px-3 py-2 border border-[var(--h-d3eaf8)]"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="text-xl leading-none">{g.e}</span>
+                    <span className="inline-flex items-center"><GameIcon id={g.id} size={18} /></span>
                     <div className="min-w-0">
                       <div className="text-sm font-extrabold text-[var(--h-253358)] truncate leading-tight">
                         {tr(g.n)}{' '}
-                        <span className="text-xs font-bold">{LV[item.level]?.e}</span>
+                        <span className="inline-block w-2.5 h-2.5 rounded-full border-2 border-[rgba(43,34,80,0.25)]" style={{ background: LV[item.level]?.color }} />
                       </div>
                       <div className="flex items-center gap-0.5 mt-0.5">
                         {[1, 2, 3].map((s) => (
@@ -489,11 +490,11 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
 
       <section aria-labelledby="accessibility-settings" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-b9aaf0)] shadow-[0_5px_0_var(--h-9282dc)]">
         <h2 id="accessibility-settings" className="text-base font-extrabold text-[var(--h-253358)] mb-3 flex items-center gap-1.5">
-          <span aria-hidden="true">♿</span> {tr('Setări de accesibilitate')}
+          <span aria-hidden="true"><Glyph name="question" size={16} /></span> {tr('Setări de accesibilitate')}
         </h2>
         <div className="space-y-2.5 font-body text-sm">
           <AccessibilitySwitch
-            icon="🔎"
+            icon="◌"
             label={tr('Text mai mare')}
             description={tr('Mărește elementele de text ale interfeței')}
             enabled={prefs.largeText}
@@ -507,7 +508,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             onToggle={onToggleHighContrast}
           />
           <AccessibilitySwitch
-            icon="〰️"
+            icon="〰"
             label={tr('Redu animațiile')}
             description={tr('Limitează mișcarea și tranzițiile decorative')}
             enabled={prefs.reducedMotion}

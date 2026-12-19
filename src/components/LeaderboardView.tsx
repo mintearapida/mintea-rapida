@@ -5,6 +5,7 @@ import ThemeToggle from './ThemeToggle';
 import { GAMES, GROUPS, LV } from '../lib/constants';
 import { net, sb } from '../lib/supabase';
 import { sfx } from '../lib/sound';
+import { Emoji, Glyph } from "./Glyph";
 
 export interface UserProfile {
   id: string;
@@ -127,7 +128,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
             <optgroup key={og.id} label={og.n}>
               {GAMES.filter((g) => g.grp === og.id && g.id !== 'chess').map((g) => (
                 <option key={g.id} value={g.id}>
-                  {g.e} {tr(g.n)}
+                  <Emoji code={g.e} size={18} /> {tr(g.n)}
                 </option>
               ))}
             </optgroup>
@@ -150,7 +151,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                     : 'bg-card text-[var(--h-253358)] border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)]'
                 }`}
               >
-                {lv.e} {tr(lv.n)}
+                <Emoji code={lv.e} size={18} /> {tr(lv.n)}
               </button>
             ))}
           </div>
@@ -159,7 +160,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
 
       {loading ? (
         <div className="bg-card/80 rounded-3xl p-8 text-center border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
-          <div className="text-3xl mb-2 anim-fade-up">🏆</div>
+          <div className="text-3xl mb-2 anim-fade-up"><Glyph name="trophy" size={32} /></div>
           <p className="font-bold">{tr('Se încarcă clasamentul…')}</p>
         </div>
       ) : error ? (
@@ -171,7 +172,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
         </div>
       ) : rows.length === 0 ? (
         <div className="bg-card/90 rounded-3xl p-8 text-center border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
-          <div className="text-4xl mb-2">🌟</div>
+          <div className="text-4xl mb-2"><Glyph name="star" size={38} /></div>
           <p className="font-bold text-[var(--h-253358)]">{tr('Încă nimeni nu a jucat.')}</p>
           <p className="text-sm font-body mt-1">{tr('Fii primul pe locul întâi în această săptămână!')}</p>
         </div>
@@ -195,7 +196,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                         : 'bg-[var(--h-ffedd5)] border-[var(--h-fdba74)] shadow-[0_4px_0_var(--h-e09142)]'
                     } ${isMe ? 'ring-2 ring-[var(--h-e23b48)] ring-offset-1' : ''}`}
                   >
-                    <span className="text-xl leading-none mb-1">{['🥇', '🥈', '🥉'][idx]}</span>
+                    <span className="inline-block leading-none mb-1"><Glyph name="trophy" size={20} /></span>
                     <span className="text-2xl leading-none mb-1">{r.avatar}</span>
                     <span className="text-xs font-extrabold text-[var(--h-253358)] truncate w-full">
                       {r.name}
@@ -222,7 +223,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                   }`}
                 >
                   <span className="w-8 text-center font-extrabold text-lg">
-                    {['🥇', '🥈', '🥉'][i] || <span className="text-sm text-[var(--h-5b6a91)]">{i + 1}</span>}
+                    {i < 3 ? <Glyph name="trophy" size={18} /> : <span className="text-sm text-[var(--h-5b6a91)]">{i + 1}</span>}
                   </span>
                   <span className="text-2xl leading-none">{r.avatar}</span>
                   <span className="flex-1 font-extrabold text-[var(--h-253358)] truncate">

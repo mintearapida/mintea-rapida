@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { tr, getLang } from '../../lib/i18n';
 import { sfx } from '../../lib/sound';
 import { rnd, shuf } from '../../lib/constants';
+import { Emoji, Glyph } from '../Glyph';
 import type { EngineCtx } from './types';
 import { ChoiceView, waitMs } from './shared';
 
@@ -82,7 +83,7 @@ export const ReactMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
           className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center cursor-pointer border-0 bg-[var(--h-fff8d6)]/80 hover:bg-[var(--h-ffe899)] active:scale-75 transition-transform shadow-md anim-target"
           aria-label={tr('Prinde ținta')}
         >
-          {pos.em}
+          <Emoji code={pos.em} size={40} />
         </button>
       </div>
       <p className="text-center font-body text-sm text-[var(--h-5b6a91)] mt-2.5">
@@ -171,7 +172,7 @@ export const OddMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   return (
     <div>
       <div className="text-center mb-2.5">
-        <span className="text-3xl block mb-1">🔍</span>
+        <span className="block mb-1"><Glyph name="search" size={30} /></span>
         <span className="text-2xl sm:text-3xl font-extrabold block">{tr('Găsește-l pe cel diferit!')}</span>
         <small className="block text-sm font-body font-bold text-[var(--h-5b6a91)] mt-1">{tr('O literă se ascunde printre altele')}</small>
       </div>
@@ -189,7 +190,7 @@ export const OddMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
             onClick={() => tap(i)}
             className={`toy-btn tile-btn ${fontSize} ${badIdx === i ? 'is-bad' : ''}`}
           >
-            {i === board.oddIdx ? board.pair[1] : board.pair[0]}
+            <Emoji code={i === board.oddIdx ? board.pair[1] : board.pair[0]} size={30} />
           </button>
         ))}
       </div>

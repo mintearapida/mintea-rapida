@@ -25,6 +25,7 @@ import {
   starsFor,
   type LangText,
 } from '../lib/courseMath';
+import { Emoji, Glyph } from "./Glyph";
 
 interface CourseMathProps {
   onHome?: () => void;
@@ -155,7 +156,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
             <img src={course.img} alt="" className="w-full h-44 sm:h-52 object-cover" />
             <div className="p-6 pt-5 text-center">
               <h2 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">
-                {course.icon} {pick(course.title)}
+                <Emoji code={course.icon} size={22} /> {pick(course.title)}
               </h2>
               <p className="font-body text-sm text-[var(--h-4a5a82)] leading-relaxed mt-2.5 mb-0">
                 {pick(course.desc)}
@@ -183,13 +184,13 @@ export function CourseMath({ onHome }: CourseMathProps) {
                     boxShadow: `0 5px 0 ${c.lip}`,
                   }}
                 >
-                  <span className="text-4xl leading-none shrink-0">{c.icon}</span>
+                  <span className="leading-none shrink-0"><Emoji code={c.icon} size={36} /></span>
                   <span className="flex-1 min-w-0">
                     <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">
                       {pick(c.title)}
                     </span>
                     <span className="inline-block mt-1 text-[11px] font-extrabold bg-card/70 text-[var(--h-4a5a82)] px-2.5 py-0.5 rounded-full">
-                      🎒 {pick(c.grade)}
+                      <Glyph name="book" size={18} /> {pick(c.grade)}
                     </span>
                     {hasScore && (
                       <span className="ml-1.5 inline-flex items-center gap-0.5 text-[11px] font-extrabold text-[var(--h-253358)]">
@@ -227,10 +228,10 @@ export function CourseMath({ onHome }: CourseMathProps) {
             <img src={ch.img} alt="" className="w-full h-36 object-cover" />
             <div className="p-5" style={{ background: ch.color }}>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-3xl">{ch.icon}</span>
+                <span className="inline-flex items-center"><Emoji code={ch.icon} size={28} /></span>
                 <h2 className="text-xl font-extrabold text-[var(--h-253358)] m-0">{pick(ch.title)}</h2>
                 <span className="text-[11px] font-extrabold bg-card/70 text-[var(--h-4a5a82)] px-2.5 py-0.5 rounded-full">
-                  🎒 {pick(ch.grade)}
+                  <Glyph name="book" size={18} /> {pick(ch.grade)}
                 </span>
               </div>
               <p className="font-body text-sm text-[var(--h-253358)] leading-relaxed mt-2 mb-0">
@@ -264,7 +265,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
               <span className="flex-1 text-left">
                 <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">{tr('Teorie')}</span>
                 <span className="block text-xs font-body text-[var(--h-4a5a82)]">
-                  {ch.theory.length} × 📖 {tr('lecții scurte')}
+                  {ch.theory.length} × <Glyph name="book" size={18} /> {tr('lecții scurte')}
                 </span>
               </span>
               <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
@@ -283,7 +284,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                   {tr('Exerciții rezolvate')}
                 </span>
                 <span className="block text-xs font-body text-[var(--h-4a5a82)]">
-                  {ch.solved.length} × ✏️ {tr('cu pași explicați')}
+                  {ch.solved.length} × <Glyph name="pen" size={18} /> {tr('cu pași explicați')}
                 </span>
               </span>
               <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
@@ -300,7 +301,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
               <span className="flex-1 text-left">
                 <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">{tr('Încearcă tu!')}</span>
                 <span className="block text-xs font-body text-[var(--h-4a5a82)]">
-                  🎯 {ch.practice.length} {tr('întrebări')} · {total} {tr('per rundă')}
+                  <Glyph name="target" size={18} /> {ch.practice.length} {tr('întrebări')} · {total} {tr('per rundă')}
                 </span>
               </span>
               <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
@@ -317,7 +318,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
               <ArrowLeft className="w-5 h-5" />
             </button>
             <span className="font-extrabold text-[var(--h-253358)] flex-1">
-              {ch.icon} {pick(ch.title)} · {tr('Teorie')}
+              <Emoji code={ch.icon} size={20} /> {pick(ch.title)} · {tr('Teorie')}
             </span>
             <span className="text-xs font-extrabold text-[var(--h-4a5a82)]">
               {thIdx + 1}/{ch.theory.length}
@@ -349,7 +350,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
             {ch.theory[thIdx].example && (
               <div className="mt-4 rounded-2xl border-2 border-dashed border-[var(--h-8ec5e8)] p-3.5 bg-[var(--h-bfe2f5)]/30">
                 <div className="text-xs font-extrabold text-[var(--h-4a5a82)] mb-1">
-                  📝 {tr('Exemplu')}
+                  <Glyph name="clipboard" size={18} /> {tr('Exemplu')}
                 </div>
                 <div className="font-body text-[15px] text-[var(--h-253358)] leading-relaxed whitespace-pre-line">
                   {pick(ch.theory[thIdx].example!)}
@@ -360,7 +361,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
           {thIdx === ch.theory.length - 1 && (
             <div className="rounded-3xl p-5 mt-3 border-2 border-[var(--h-ffc882)] bg-[var(--h-ffe470)]/40">
-              <div className="font-extrabold text-[var(--h-253358)] mb-1.5">🌟 {tr('Știai că?')}</div>
+              <div className="font-extrabold text-[var(--h-253358)] mb-1.5"><Glyph name="star" size={18} /> {tr('Știai că?')}</div>
               <p className="font-body text-sm text-[var(--h-253358)] leading-relaxed m-0">{pick(ch.fact)}</p>
             </div>
           )}
@@ -393,7 +394,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
               <ArrowLeft className="w-5 h-5" />
             </button>
             <span className="font-extrabold text-[var(--h-253358)] flex-1">
-              {ch.icon} {pick(ch.title)} · {tr('Exerciții rezolvate')}
+              <Emoji code={ch.icon} size={20} /> {pick(ch.title)} · {tr('Exerciții rezolvate')}
             </span>
             <span className="text-xs font-extrabold text-[var(--h-4a5a82)]">
               {svIdx + 1}/{ch.solved.length}
@@ -409,7 +410,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
           <div className="bg-card/95 rounded-3xl p-6 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
             <div className="text-xs font-extrabold text-[var(--h-4a5a82)] mb-1.5">
-              ✏️ {tr('Exercițiul')} {svIdx + 1}
+              <Glyph name="pen" size={18} /> {tr('Exercițiul')} {svIdx + 1}
             </div>
             <p className="font-extrabold text-[17px] text-[var(--h-253358)] leading-snug m-0">
               {pick(ch.solved[svIdx].problem)}
@@ -430,7 +431,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
               ))}
             </ul>
             <div className="mt-4 rounded-2xl border-2 border-[var(--h-83eba6)] p-3.5 flex items-center gap-2.5">
-              <span className="text-2xl">✅</span>
+              <span className="inline-block align-middle"><Glyph name="check" size={24} /></span>
               <span>
                 <span className="block text-xs font-extrabold text-[var(--h-4a5a82)]">{tr('Răspuns')}</span>
                 <span className="block font-extrabold text-[17px] text-[var(--h-253358)]">
@@ -468,10 +469,10 @@ export function CourseMath({ onHome }: CourseMathProps) {
               <ArrowLeft className="w-5 h-5" />
             </button>
             <span className="font-extrabold text-[var(--h-253358)] flex-1">
-              {ch.icon} {pick(ch.title)} · {tr('Încearcă tu!')}
+              <Emoji code={ch.icon} size={20} /> {pick(ch.title)} · {tr('Încearcă tu!')}
             </span>
             <span className="text-xs font-extrabold text-[var(--h-4a5a82)]">
-              ⭐ {score}/{total}
+              <Glyph name="star" size={18} /> {score}/{total}
             </span>
           </div>
 
@@ -484,7 +485,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
           <div className="bg-card/95 rounded-3xl p-6 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
             <div className="text-xs font-extrabold text-[var(--h-4a5a82)] mb-1.5">
-              🎯 {tr('Întrebarea')} {prIdx + 1}/{total}
+              <Glyph name="target" size={18} /> {tr('Întrebarea')} {prIdx + 1}/{total}
             </div>
             <p className="font-extrabold text-[17px] text-[var(--h-253358)] leading-snug m-0">
               {pick(cur.q)}
@@ -508,8 +509,8 @@ export function CourseMath({ onHome }: CourseMathProps) {
                     onClick={() => pickOption(i)}
                     className={`rounded-2xl border-2 px-3 py-3.5 font-extrabold text-[16px] text-[var(--h-253358)] transition-[background-color,border-color,box-shadow,transform] ${cls} ${picked === null ? 'active:scale-[0.97]' : ''}`}
                   >
-                    {picked !== null && isCorrect && '✅ '}
-                    {picked !== null && isPicked && !isCorrect && '❌ '}
+                    {picked !== null && isCorrect && <Glyph name="check" size={16} />} 
+                    {picked !== null && isPicked && !isCorrect && <Glyph name="multiply" size={16} />} 
                     {pick(o)}
                   </button>
                 );
@@ -519,10 +520,10 @@ export function CourseMath({ onHome }: CourseMathProps) {
             {picked !== null && (
               <div className="mt-4">
                 {picked === cur.correctIdx ? (
-                  <div className="font-extrabold text-[var(--h-253358)] text-[15px]">✅ {tr('Corect!')}</div>
+                  <div className="font-extrabold text-[var(--h-253358)] text-[15px]"><Glyph name="check" size={18} /> {tr('Corect!')}</div>
                 ) : (
                   <div className="font-extrabold text-[var(--h-253358)] text-[15px]">
-                    ❌ {tr('Răspunsul corect este:')} {pick(cur.options[cur.correctIdx])}
+                    <Glyph name="multiply" size={18} /> {tr('Răspunsul corect este:')} {pick(cur.options[cur.correctIdx])}
                   </div>
                 )}
                 <div className="mt-2 rounded-2xl border-2 border-dashed border-[var(--h-8ec5e8)] p-3.5 bg-[var(--h-bfe2f5)]/30 font-body text-sm text-[var(--h-253358)] leading-relaxed">
@@ -594,7 +595,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
             className={`${BTN} w-full py-3 text-sm mt-2.5`}
             onClick={backToHome}
           >
-            🧮 {tr('Toate capitolele')}
+            <Glyph name="count" size={18} /> {tr('Toate capitolele')}
           </button>
           {onHome && (
             <button
@@ -605,7 +606,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 onHome();
               }}
             >
-              🏠 {tr('Înapoi acasă')}
+              <Glyph name="house" size={18} /> {tr('Înapoi acasă')}
             </button>
           )}
         </>

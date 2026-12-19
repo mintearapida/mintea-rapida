@@ -1,5 +1,6 @@
 import React from 'react';
 import { tr } from '../lib/i18n';
+import { Glyph } from "./Glyph";
 
 interface State {
   hasError: boolean;
@@ -54,7 +55,7 @@ export default class ErrorBoundary extends React.Component<React.PropsWithChildr
     if (!this.state.hasError) return this.props.children;
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-6">
-        <div className="text-6xl mb-4">❄️</div>
+        <div className="text-6xl mb-4"><Glyph name="snowflake" size={56} /></div>
         <h1 className="text-2xl font-extrabold text-[var(--h-253358)] mb-2">
           {tr('Ceva n-a mers bine')}
         </h1>

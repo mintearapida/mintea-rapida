@@ -17,6 +17,7 @@ import { ProgView } from './screens/ProgView';
 import { ReadTestView } from './screens/ReadTestView';
 import { LbView } from './screens/LbView';
 import { ChessView } from './screens/ChessView';
+import { Emoji, Glyph } from "./components/Glyph";
 
 export function App() {
   const api = useApp();
@@ -46,7 +47,7 @@ export function App() {
               borderColor: toastBadge.lip,
             }}
           >
-            <span className="text-3xl leading-none">{toastBadge.e}</span>
+            <span className="leading-none"><Emoji code={toastBadge.e} size={28} /></span>
             <div className="flex-1 min-w-0">
               <div className="text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-7a5200)]">
                 {tr('✨ Insignă nouă deblocată!')}
