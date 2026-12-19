@@ -4,6 +4,7 @@ import {
   PRACTICE_ROUND,
   pickPracticeRound,
   loadCourseProgress,
+  rezultat,
   saveCourseProgress,
   starsFor,
 } from '../courseMath';
@@ -387,5 +388,58 @@ describe('starsFor', () => {
     expect(starsFor(7, 12)).toBe(1);
     expect(starsFor(6, 12)).toBe(1);
     expect(starsFor(5, 12)).toBe(0);
+  });
+});
+
+describe('rezultat (clasificare pentru recapitulare, ghid V2.0)', () => {
+  it('corect din prima încercare → direct', () => {
+    expect(rezultat([true])).toBe('direct');
+    expect(rezultat([true, false])).toBe('direct');
+  });
+
+  it('greșit apoi corect → asistat (zero puncte competitive)', () => {
+    expect(rezultat([false, true])).toBe('asistat');
+    expect(rezultat([false, false, true])).toBe('asistat');
+  });
+
+  it('fără succes → în lucru; fără încercări → neînceput', () => {
+    expect(rezultat([false])).toBe('în lucru');
+    expect(rezultat([false, false])).toBe('în lucru');
+    expect(rezultat([])).toBe('neînceput');
+  });
+});
+
+describe('indicii (pilot adunări, ghid V2.0 pasul 6)', () => {
+  it('hint: ro/ru ne-goale, RU fără litere latine', () => {
+    const latin = /[A-Za-z]/;
+    let count = 0;
+    for (const ch of MATH_COURSE.chapters) {
+      for (const p of ch.practice) {
+        if (!p.hint) continue;
+        count += 1;
+        expect(p.hint.ro.trim(), `${ch.id}: hint.ro gol la "${p.q.ro}"`).not.toBe('');
+        expect(p.hint.ru.trim(), `${ch.id}: hint.ru gol la "${p.q.ro}"`).not.toBe('');
+        expect(latin.test(p.hint.ru), `${ch.id}: hint.ru "${p.hint.ru}"`).toBe(false);
+      }
+    }
+    // pilotul acoperă adunările din „Adunarea și scăderea”
+    expect(count).toBeGreaterThanOrEqual(20);
+  });
+
+  it('pilotul: indiciile sunt pe întrebări de adunare', () => {
+    const withHint = MATH_COURSE.chapters.flatMap((c) =>
+      c.practice.filter((p) => p.hint).map((p) => p.q.ro),
+    );
+    for (const q of withHint) {
+      expect(
+        /\+|sum|adun|plătit|total|mai (mare|mult)/i.test(q),
+        `fără semn de adunare: "${q}"`,
+      ).toBe(true);
+    }
+    // cel puțin 20 de întrebări din capitolul pilot au deja indiciu
+    const ch = MATH_COURSE.chapters.find((c) => c.title.ro === 'Adunarea și scăderea');
+    expect(ch).toBeTruthy();
+    const hinted = ch!.practice.filter((p) => p.hint).length;
+    expect(hinted).toBeGreaterThanOrEqual(20);
   });
 });

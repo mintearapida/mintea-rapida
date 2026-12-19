@@ -1,0 +1,85 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it } from 'vitest';
+import { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { HomeView } from '../HomeView';
+import type { AppApi } from '../../useApp';
+
+// act() în React 19 cere mediul de test marcat explicit
+(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+
+function mockApi(lang: 'ro' | 'ru'): AppApi {
+  return {
+    me: null,
+    lang,
+    soundOn: true,
+    toggleSound: () => {},
+    setView: () => {},
+    challengeData: { history: {} },
+    openLogin: () => {},
+    openPick: () => {},
+    openLeaderboard: () => {},
+    handleSignOut: () => {},
+    clearIncoming: () => {},
+    setLaunchDaily: () => {},
+    freeLevelsDone: 0,
+  } as unknown as AppApi;
+}
+
+function mount(lang: 'ro' | 'ru' = 'ro'): Root {
+  const container = document.createElement('div');
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  act(() => {
+    root.render(<HomeView api={mockApi(lang)} />);
+  });
+  return root;
+}
+
+describe('HomeView (pasul 2: structură și UX — ghid V2.0)', () => {
+  afterEach(() => {
+    act(() => {
+      document.body.innerHTML = '';
+    });
+  });
+
+  it('jocurile gratuite sunt în față: #free-games înainte de Explorează, cu tabindex=-1', () => {
+    mount();
+    const titles = [...document.querySelectorAll('.section-title h2')];
+    expect(titles.length).toBe(2);
+    expect(titles[0].id).toBe('free-games');
+    expect(titles[0].getAttribute('tabindex')).toBe('-1');
+    expect(titles[0].textContent).toContain('Jocuri gratuite');
+    expect(titles[1].textContent).toContain('Explorează');
+  });
+
+  it('linkul secundar din hero mută focalizarea la titlul secțiunii (RO)', () => {
+    const root = mount('ro');
+    const link = document.querySelector('a.secondary') as HTMLAnchorElement;
+    expect(link).toBeTruthy();
+    expect(link.getAttribute('href')).toBe('#free-games');
+    expect(link.textContent).toContain('Alege un joc gratuit');
+    // o singură acțiune principală (galbenă) — pornirea rundei
+    expect(document.querySelectorAll('.launch').length).toBe(1);
+    act(() => {
+      link.click();
+    });
+    expect(document.activeElement?.id).toBe('free-games');
+    act(() => {
+      root.unmount();
+    });
+  });
+
+  it('aceeași comportare în rusă', () => {
+    const root = mount('ru');
+    const link = document.querySelector('a.secondary') as HTMLAnchorElement;
+    expect(link.textContent).toContain('Выбрать бесплатную игру');
+    act(() => {
+      link.click();
+    });
+    expect(document.activeElement?.id).toBe('free-games');
+    act(() => {
+      root.unmount();
+    });
+  });
+});

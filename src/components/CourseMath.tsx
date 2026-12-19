@@ -21,6 +21,7 @@ import {
   PRACTICE_ROUND,
   loadCourseProgress,
   pickPracticeRound,
+  rezultat,
   saveCourseProgress,
   starsFor,
   type LangText,
@@ -47,6 +48,13 @@ export function CourseMath({ onHome }: CourseMathProps) {
   const [prIdx, setPrIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [attempted, setAttempted] = useState(false);
+  /** Încercările pe întrebarea curentă (prima contează pentru scor). */
+  const [attempts, setAttempts] = useState<boolean[]>([]);
+  /** Răspunsul corect se arată abia la final (după indiciu/reîncercări). */
+  const [revealed, setRevealed] = useState(false);
+  /** Încercările fiecărei întrebări din rundă — pentru „din prima” vs „cu ajutor”. */
+  const [outcomes, setOutcomes] = useState<boolean[][]>([]);
+  const [summary, setSummary] = useState({ direct: 0, asistat: 0 });
   const [score, setScore] = useState(0);
   const [round, setRound] = useState<number[]>([]);
   const [progress, setProgress] = useState(() => loadCourseProgress());
@@ -82,6 +90,10 @@ export function CourseMath({ onHome }: CourseMathProps) {
     setPrIdx(0);
     setPicked(null);
     setAttempted(false);
+    setAttempts([]);
+    setRevealed(false);
+    setOutcomes([]);
+    setSummary({ direct: 0, asistat: 0 });
     setScore(0);
     // marchează întrebările trase ca „văzute" — runda următoare aduce altele
     const seen = { ...progress.seen, [ch.id]: [...(progress.seen[ch.id] ?? []), ...r] };
@@ -103,6 +115,8 @@ export function CourseMath({ onHome }: CourseMathProps) {
     setPrIdx(Math.min(w.idx, w.round.length - 1));
     setPicked(null);
     setAttempted(false);
+    setAttempts([]);
+    setRevealed(false);
     setScore(w.score);
     setScreen('practice');
   };
@@ -110,6 +124,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
   const retryQuestion = () => {
     sfx.tap();
     setPicked(null);
+    setRevealed(false);
     // `attempted` rămâne adevărat: răspunsul corect a doua oară nu mai adaugă puncte
   };
 
@@ -127,18 +142,22 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
   const pickOption = (i: number) => {
     if (picked !== null) return;
+    const ok = i === cur.correctIdx;
     setPicked(i);
-    if (i === cur.correctIdx) {
+    setAttempts([...attempts, ok]);
+    if (ok) {
       sfx.ok();
       // punctul se acordă numai la prima încercare a întrebării
       if (!attempted) setScore(score + 1);
     } else {
       sfx.bad();
       if (!attempted) setAttempted(true);
+      // Prima greșeală arată indiciul (dacă există); a doua arată răspunsul.
+      if (cur.hint && attempts.length >= 1) setRevealed(true);
     }
   };
 
-  const finishPractice = () => {
+  const finishPractice = (all: boolean[][] = [...outcomes, attempts]) => {
     const stars = starsFor(score, total);
     if (stars >= 3) sfx.record();
     else if (stars >= 1) sfx.finish();
@@ -149,22 +168,32 @@ export function CourseMath({ onHome }: CourseMathProps) {
     delete wip[ch.id];
     saveCourseProgress({ scores, seen: progress.seen, wip });
     setProgress({ scores, seen: progress.seen, wip });
+    // recapitulare: corecte din prima vs. rezolvate cu ajutor (fără puncte competitive)
+    const kinds = all.map(rezultat);
+    setSummary({
+      direct: kinds.filter((k) => k === 'direct').length,
+      asistat: kinds.filter((k) => k === 'asistat').length,
+    });
     setScreen('done');
   };
 
   const nextPractice = () => {
     sfx.tap();
+    const all = [...outcomes, attempts];
+    setOutcomes(all);
     if (prIdx < total - 1) {
       const next = prIdx + 1;
       setPrIdx(next);
       setPicked(null);
       setAttempted(false);
+      setAttempts([]);
+      setRevealed(false);
       // salvez poziția: la revenire — „Continuă de la întrebarea N"
       const wip = { ...progress.wip, [ch.id]: { round, idx: next, score } };
       saveCourseProgress({ scores: progress.scores, seen: progress.seen, wip });
       setProgress({ scores: progress.scores, seen: progress.seen, wip });
     } else {
-      finishPractice();
+      finishPractice(all);
     }
   };
 
@@ -180,6 +209,11 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
   const best = progress.scores[ch.id];
   const doneStars = starsFor(score, total);
+  // Pilot de feedback (ghid V2.0, pasul 6): la greșeală — indiciul, nu direct
+  // răspunsul; răspunsul corect se arată când întrebarea se închide.
+  const solved = picked !== null && picked === cur.correctIdx;
+  const showAnswer = picked !== null && (solved || revealed || !cur.hint);
+  const showHint = picked !== null && !solved && !revealed && !!cur.hint;
 
   return (
     <div className="anim-fade-up max-w-[880px] mx-auto">
@@ -565,8 +599,8 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 const isPicked = i === picked;
                 let cls = 'border-[var(--h-bfe2f5)] bg-card/60';
                 if (picked !== null) {
-                  if (isCorrect) cls = 'border-[var(--h-83eba6)] bg-[var(--h-83eba6)]/30';
-                  else if (isPicked) cls = 'border-[var(--h-ffa4a4)] bg-[var(--h-ffa4a4)]/25';
+                  if (showAnswer && isCorrect) cls = 'border-[var(--h-83eba6)] bg-[var(--h-83eba6)]/30';
+                  else if (isPicked && !isCorrect) cls = 'border-[var(--h-ffa4a4)] bg-[var(--h-ffa4a4)]/25';
                   else cls = 'border-[var(--h-bfe2f5)] bg-card/60 opacity-50';
                 }
                 return (
@@ -577,17 +611,23 @@ export function CourseMath({ onHome }: CourseMathProps) {
                     onClick={() => pickOption(i)}
                     className={`rounded-2xl border-2 px-3 py-3.5 font-extrabold text-[16px] text-[var(--h-253358)] transition-[background-color,border-color,box-shadow,transform] ${cls} ${picked === null ? 'active:scale-[0.97]' : ''}`}
                   >
-                    {picked !== null && isCorrect && <Glyph name="check" size={16} />} 
-                    {picked !== null && isPicked && !isCorrect && <Glyph name="multiply" size={16} />} 
+                    {showAnswer && isCorrect && <Glyph name="check" size={16} />}{' '}
+                    {picked !== null && isPicked && !isCorrect && <Glyph name="multiply" size={16} />}{' '}
                     {pick(o)}
                   </button>
                 );
               })}
             </div>
 
-            {picked !== null && (
+            {showHint && (
+              <div className="mt-4 rounded-2xl border-2 border-[var(--h-ffc882)] p-3.5 bg-[var(--h-ffe470)]/25 font-body text-sm text-[var(--h-253358)] leading-relaxed">
+                <Lightbulb className="w-4 h-4 inline-block mr-1 -mt-0.5 text-[var(--h-ffc882)]" />
+                <b>{tr('Indiciu')}:</b> {pick(cur.hint!)}
+              </div>
+            )}
+            {showAnswer && (
               <div className="mt-4">
-                {picked === cur.correctIdx ? (
+                {solved ? (
                   <div className="font-extrabold text-[var(--h-253358)] text-[15px]"><Glyph name="check" size={18} /> {tr('Corect!')}</div>
                 ) : (
                   <div className="font-extrabold text-[var(--h-253358)] text-[15px]">
@@ -604,23 +644,48 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
           {picked !== null && (
             <div className="flex gap-2.5 mt-4">
-              {picked !== cur.correctIdx && (
-                <button
-                  type="button"
-                  className={`${BTN} flex-1 py-3.5 text-[15px] flex items-center justify-center gap-1.5`}
-                  onClick={retryQuestion}
-                >
-                  <RotateCcw className="w-4 h-4" /> {tr('Încearcă din nou')}
-                </button>
+              {showHint && (
+                <>
+                  <button
+                    type="button"
+                    className={`${BTN} flex-1 py-3.5 text-[15px] flex items-center justify-center gap-1.5`}
+                    onClick={retryQuestion}
+                  >
+                    <RotateCcw className="w-4 h-4" /> {tr('Încearcă din nou')}
+                  </button>
+                  <button
+                    type="button"
+                    className="flex-1 bg-card/95 border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] shadow-[0_3px_0_var(--h-8ec5e8)] py-3.5 text-[15px] flex items-center justify-center gap-1.5 rounded-2xl font-extrabold transition-transform active:translate-y-0.5"
+                    onClick={() => {
+                      sfx.tap();
+                      setRevealed(true);
+                    }}
+                  >
+                    {tr('Vezi răspunsul')}
+                  </button>
+                </>
               )}
-              <button
-                type="button"
-                className={`${picked !== cur.correctIdx ? 'flex-1 bg-card/95 border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] shadow-[0_3px_0_var(--h-8ec5e8)]' : BTN} py-3.5 text-[15px] flex items-center justify-center gap-1.5 rounded-2xl font-extrabold transition-transform active:translate-y-0.5`}
-                onClick={nextPractice}
-              >
-                {prIdx < total - 1 ? tr('Următorul') : tr('Vezi rezultatul')}{' '}
-                <ChevronRight className="w-4 h-4" />
-              </button>
+              {showAnswer && (
+                <>
+                  {!solved && (
+                    <button
+                      type="button"
+                      className={`${BTN} flex-1 py-3.5 text-[15px] flex items-center justify-center gap-1.5`}
+                      onClick={retryQuestion}
+                    >
+                      <RotateCcw className="w-4 h-4" /> {tr('Încearcă din nou')}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className={`${!solved ? 'flex-1 bg-card/95 border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] shadow-[0_3px_0_var(--h-8ec5e8)]' : BTN} py-3.5 text-[15px] flex items-center justify-center gap-1.5 rounded-2xl font-extrabold transition-transform active:translate-y-0.5`}
+                    onClick={nextPractice}
+                  >
+                    {prIdx < total - 1 ? tr('Următorul') : tr('Vezi rezultatul')}{' '}
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </>
+              )}
             </div>
           )}
         </>
@@ -651,6 +716,14 @@ export function CourseMath({ onHome }: CourseMathProps) {
             <p className="font-body text-lg text-[var(--h-4a5a82)] mt-2.5 mb-0">
               {tr('Scorul tău:')} {score} {tr('din')} {total}
             </p>
+            <div className="flex items-center justify-center flex-wrap gap-2 mt-3">
+              <span className="inline-flex items-center gap-1.5 bg-[var(--h-83eba6)]/30 text-[var(--h-253358)] text-xs font-extrabold px-3 py-1.5 rounded-full">
+                <Glyph name="check" size={15} /> {tr('Răspunsuri corecte din prima:')} {summary.direct}
+              </span>
+              <span className="inline-flex items-center gap-1.5 bg-[var(--h-bfe2f5)] text-[var(--h-253358)] text-xs font-extrabold px-3 py-1.5 rounded-full">
+                <Lightbulb className="w-3.5 h-3.5" /> {tr('Rezolvate cu ajutor:')} {summary.asistat}
+              </span>
+            </div>
           </div>
 
           <div className="flex gap-2.5 mt-4">

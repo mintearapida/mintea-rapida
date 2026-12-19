@@ -17,6 +17,21 @@ export { MATH_COURSE } from './courseMathContent';
 /** Mărimea unei runde de exerciții (trasă din bancă, fără repetiții). */
 export const PRACTICE_ROUND = 12;
 
+/**
+ * Clasificarea unui răspuns pentru recapitulare:
+ * - „direct”   — corect din prima încercare (punct competitiv);
+ * - „asistat”  — greșit întâi, apoi corect (zero puncte competitive);
+ * - „în lucru” — nerezolvat încă;
+ * - „neînceput” — fără încercări.
+ */
+export type Rezultat = 'neînceput' | 'în lucru' | 'direct' | 'asistat';
+
+export function rezultat(incercari: boolean[]): Rezultat {
+  if (!incercari.length) return 'neînceput';
+  if (incercari[0]) return 'direct';
+  return incercari.includes(true) ? 'asistat' : 'în lucru';
+}
+
 /** Rundă în desfășurare, pentru reluare: „Continuă de la întrebarea N”. */
 export interface WipRound {
   /** Indicii întrebărilor din runda curentă. */
