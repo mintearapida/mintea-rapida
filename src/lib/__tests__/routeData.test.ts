@@ -129,4 +129,12 @@ describe('routeData: meta per pagină', () => {
     expect(metaFor('/provocarea-zilei').title).toContain('Provocarea');
     expect(metaFor('/').title).toContain('Mintea Rapidă');
   });
+
+  it('brandul apare exact o dată în titlu (un singur proprietar al sufixului)', () => {
+    const count = (t: string) => t.split('Mintea Rapidă').length - 1;
+    expect(count(metaFor('/').title)).toBe(1);
+    expect(count(metaFor('/jocuri').title)).toBe(1);
+    expect(count(metaFor('/provocarea-zilei').title)).toBe(1);
+    expect(count(metaFor('/' + GAME_SLUGS['calc']).title)).toBe(1);
+  });
 });

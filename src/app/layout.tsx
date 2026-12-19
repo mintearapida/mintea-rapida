@@ -7,8 +7,10 @@ import "./dashboard.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://mintea-rapida.vercel.app"),
   title: {
+    // Un singur proprietar al sufixului: titlurile complete vin din
+    // metaFor (routeData) — template identitate, altfel brandul se dubla în <title>.
     default: "Mintea Rapidă — jocuri logice pentru minte iute",
-    template: "%s · Mintea Rapidă",
+    template: "%s",
   },
   description:
     "Șah, dame, duel în doi, exerciții de matematică și lectură, provocări logice — jocuri educative pentru copii, părinți și profesori. Fără reclame, fără chat.",
