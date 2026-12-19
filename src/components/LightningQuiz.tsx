@@ -248,6 +248,8 @@ export function LightningQuiz({
               }`}
             >
               <span className="flex items-center justify-center gap-2 text-xl sm:text-2xl">
+                {isOk && <Glyph name="check" size={22} />}
+                {isBad && <Glyph name="multiply" size={22} />}
                 {opt}
               </span>
             </button>

@@ -54,6 +54,12 @@ html.dark body::after {
 .landing button:active {
   transform: scale(0.97);
 }
+.landing button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+  filter: none;
+}
 .landing button:focus-visible {
   outline: 3px solid #ff9824;
   outline-offset: 3px;
@@ -88,6 +94,8 @@ html.dark body::after {
 }
 .art {
   display: block;
+  width: clamp(72px, 10vw, 128px);
+  aspect-ratio: 1;
   background-position: center;
   background-size: contain;
   background-repeat: no-repeat;
@@ -187,10 +195,9 @@ html.dark body::after {
     radial-gradient(ellipse at 9% 100%, #8253fa, transparent 62%),
     linear-gradient(114deg, #5126d2, #6027d8 52%, #4c1bc6 95%);
   color: white;
-  min-height: 342px;
   display: flex;
   align-items: center;
-  border-radius: 31px;
+  border-radius: 32px;
   box-shadow: 0 10px 21px #4d28ae1c;
 }
 .sky {
@@ -217,7 +224,7 @@ html.dark body::after {
   background-size: auto 100%;
 }
 .hero-copy {
-  padding: 36px 0 40px 4.7%;
+  padding: clamp(24px, 3vw, 40px) 0 clamp(32px, 3.5vw, 48px) 4.7%;
 }
 .quiz-label {
   width: fit-content;
@@ -235,11 +242,12 @@ html.dark body::after {
   color: #ffdf49;
 }
 .orbit h1 {
-  font-size: clamp(2.5rem, 4.85vw, 3.95rem);
+  /* Titlul provocării: maximum 44 px (2.75rem), scală fluidă. */
+  font-size: clamp(1.75rem, 4.4vw, 2.75rem);
   letter-spacing: -0.04em;
   font-weight: 1000;
   line-height: 1.1;
-  margin: 15px 0 12px;
+  margin: 16px 0 8px;
   text-shadow: 0 3px 2px #34139940;
 }
 .quiz-info {
@@ -262,6 +270,7 @@ html.dark body::after {
   background: white;
   opacity: 0.65;
 }
+/* Galbenul este rezervat unei singure acțiuni: pornirea rundei. */
 .landing .launch {
   background: linear-gradient(#ffe566, #ffd43b);
   color: #2b2150;
@@ -271,20 +280,53 @@ html.dark body::after {
   font-size: 1.13rem;
   font-weight: 950;
   gap: 11px;
-  margin-top: 30px;
   border-radius: 16px;
   padding: 15px 25px;
 }
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+.landing a.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 16px;
+  border: 2px solid #ffffff55;
+  color: #fff;
+  font-weight: 850;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+.landing a.secondary:hover {
+  background: #ffffff1a;
+}
+.landing a.secondary:focus-visible {
+  outline: 3px solid #ff9824;
+  outline-offset: 3px;
+}
 .section-title {
   justify-content: space-between;
-  margin: 34px 0 17px;
-  gap: 6px;
+  flex-wrap: wrap;
+  margin: 32px 0 16px;
+  gap: 8px;
 }
 .section-title h2 {
-  font-size: 1.84rem;
+  /* Secțiuni: 22–26 px. */
+  font-size: clamp(1.375rem, 2.4vw, 1.625rem);
   letter-spacing: -0.035em;
   font-weight: 950;
   gap: 7px;
+}
+.section-title h2#free-games:focus {
+  outline: 3px solid var(--violet);
+  outline-offset: 6px;
+  border-radius: 10px;
 }
 .section-title h2 svg {
   width: 24px;
@@ -309,7 +351,7 @@ html.dark body::after {
 .free-games {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 21px;
+  gap: 24px;
 }
 .landing .category {
   position: relative;
@@ -355,8 +397,10 @@ html.dark body::after {
   z-index: -1;
 }
 .category .art {
-  width: 31%;
-  height: 110px;
+  /* Zonă pătrată separată, imaginea întreagă (contain) — fără decupare. */
+  width: clamp(72px, 10vw, 128px);
+  height: auto;
+  border-radius: 17px;
   filter: drop-shadow(0 7px 4px #3822701a);
 }
 .category strong,
@@ -369,7 +413,8 @@ html.dark body::after {
 .category small,
 .free-games small {
   display: block;
-  font-size: 0.94rem;
+  /* Explicații: 16–18 px. */
+  font-size: 1rem;
   color: #494964;
   font-weight: 700;
   margin-top: 4px;
@@ -391,7 +436,7 @@ html.dark body::after {
 }
 .free-games {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 17px;
+  gap: 16px;
 }
 .free-games button,
 .progress-row {
@@ -433,7 +478,6 @@ html.dark body::after {
 }
 .free-games small {
   color: var(--sub);
-  font-size: 0.86rem;
 }
 .free-games button > svg,
 .progress-row svg:last-child {
@@ -490,10 +534,7 @@ html.dark body::after {
   }
   .sections,
   .free-games {
-    gap: 13px;
-  }
-  .category small {
-    font-size: 0.86rem;
+    gap: 16px;
   }
   .category b {
     width: 29px;
@@ -501,9 +542,6 @@ html.dark body::after {
   }
   .sky {
     background-size: cover;
-  }
-  .orbit {
-    min-height: 30vw;
   }
   .free-games button > svg {
     display: none;
@@ -525,9 +563,6 @@ html.dark body::after {
   }
   .category b {
     display: none;
-  }
-  .category .art {
-    width: 36%;
   }
   .landing .category {
     min-height: 140px;
@@ -564,12 +599,8 @@ html.dark body::after {
   }
   .landing .category {
     min-height: 110px;
-    padding: 14px 5%;
-    gap: 18px;
-  }
-  .category .art {
-    width: 84px;
-    height: 84px;
+    padding: 16px 5%;
+    gap: 16px;
   }
   .category b {
     display: grid;
@@ -581,14 +612,8 @@ html.dark body::after {
     left: 0;
     top: 0;
   }
-  .category small {
-    font-size: 0.94rem;
-  }
   .orbit {
-    border-radius: 23px;
-  }
-  .orbit h1 {
-    font-size: 2.05rem;
+    border-radius: 24px;
   }
   .sky {
     width: 55%;
@@ -603,18 +628,14 @@ html.dark body::after {
     display: none;
   }
   .hero-copy {
-    padding: 25px 0 30px 5%;
+    padding: 24px 0 32px 5%;
   }
   .landing .launch {
     font-size: 1rem;
-    padding: 13px 18px;
-    margin-top: 20px;
+    padding: 12px 18px;
   }
   .section-title {
-    margin: 25px 0 13px;
-  }
-  .section-title h2 {
-    font-size: 1.5rem;
+    margin: 24px 0 16px;
   }
   .section-title button {
     font-size: 0.9rem;
@@ -680,17 +701,16 @@ html.dark body::after {
     justify-content: space-between;
   }
   .orbit {
-    min-height: 345px;
     align-items: end;
     background: linear-gradient(135deg, #5724d5, #6434e5);
   }
   .sky {
-    width: 100%;
-    height: 70%;
-    right: 0;
-    top: -2%;
-    mask-image: linear-gradient(black 67%, transparent 100%);
-    background-position: center 45%;
+    /* Racheta stă în colțul din dreapta sus — nu peste text. */
+    inset: 0 0 auto auto;
+    width: 42%;
+    height: 44%;
+    mask-image: linear-gradient(135deg, black 40%, transparent 100%);
+    background-position: 70% 32%;
   }
   .hero-copy {
     padding: 0 8px 24px;
@@ -701,8 +721,8 @@ html.dark body::after {
     display: none;
   }
   .orbit h1 {
-    margin: 0 0 9px;
-    font-size: clamp(1.7rem, 8.6vw, 2.45rem);
+    margin: 0 0 8px;
+    font-size: clamp(1.625rem, 8vw, 2.25rem);
   }
   .quiz-info {
     flex-direction: row;
@@ -722,14 +742,13 @@ html.dark body::after {
     height: 15px;
   }
   .landing .launch {
-    margin: 17px auto 0;
     padding: 12px 20px;
   }
-  .orbit {
-    min-height: calc(51vw + 155px);
-  }
-  .section-title h2 {
-    font-size: 1.34rem;
+  .hero-actions {
+    /* Durata rămâne lângă buton: grupul de acțiuni stă sub quiz-info. */
+    margin: 16px auto 0;
+    justify-content: center;
+    gap: 12px;
   }
   .section-title button {
     font-size: 0.83rem;
@@ -739,17 +758,10 @@ html.dark body::after {
   .section-title button svg {
     width: 16px;
   }
-  .category .art {
-    width: 22%;
-    height: 76px;
-  }
   .landing .category {
-    gap: 13px;
+    gap: 12px;
     padding: 12px 4%;
     border-radius: 20px;
-  }
-  .category small {
-    font-size: 0.865rem;
   }
   .free-games strong {
     font-size: 1rem;
@@ -792,9 +804,6 @@ html.dark body::after {
   .section-title button {
     font-size: 0.75rem;
   }
-  .section-title h2 {
-    font-size: 1.18rem;
-  }
 }
 /* Give the activity hubs the same visual language without recoloring game stimuli. */
 main:not(.landing):not(:has(.board-sq)) > .anim-fade-up {
@@ -824,19 +833,22 @@ main:not(.landing) .anim-fade-up:has(.level-btn) {
 .challenge-panel {--h-e23b48: #6942e7; --h-b32733: #4b2dbe; --h-bfe2f5:var(--edge);--h-8ec5e8:var(--edge)}
 .challenge-panel [data-answer]:not(:disabled):hover {border-color:var(--violet);color:var(--violet)}
 
-/* Ilustrațiile toyN includ fundalul pastel — umplu plăcuța complet */
-.game-art .art,
-.category .art {
+/* Ilustrațiile toyN sunt pătrate, cu fundal pastel propriu: se afișează
+   întregi (contain) într-o zonă pătrată — niciodată decupate. */
+.game-art .art {
   width: 100%;
   height: 100%;
   border-radius: 17px;
-  background-size: cover;
+  background-size: contain;
   background-position: center;
+}
+.category .art {
+  border-radius: 17px;
 }
 .brand .art {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background-size: cover;
+  background-size: contain;
   background-position: center;
 }

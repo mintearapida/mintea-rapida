@@ -25,11 +25,11 @@ import { applyTheme, isDarkTheme } from "../components/ThemeToggle";
 import { FREE_IDS, GAME_MAP, GAMES, LV } from "../lib/constants";
 import { setLang, stripEmoji, tr } from "../lib/i18n";
 import {
-  challengeKey,
   CHALLENGE_SIZE,
   QUESTION_TIME_MS,
 } from "../lib/dailyChallenge";
 import { sfx } from "../lib/sound";
+import { useDayKey } from "./useDayKey";
 import type { AppApi } from "../useApp";
 
 function Art({ index }: { index: number }) {
@@ -58,9 +58,8 @@ export function HomeView({ api }: { api: AppApi }) {
   const [dark, setDark] = useState(isDarkTheme);
   const [menu, show] = useState("");
   const tools = useRef<HTMLDivElement>(null);
-  const [day, setDay] = useState(() => challengeKey());
+  const day = useDayKey();
   useEffect(() => {
-    const timer = setInterval(() => setDay(challengeKey()), 15000);
     const close = (e: PointerEvent) => {
       if (!tools.current?.contains(e.target as Node)) show("");
     };
@@ -70,7 +69,6 @@ export function HomeView({ api }: { api: AppApi }) {
     document.addEventListener("pointerdown", close);
     document.addEventListener("keydown", escape);
     return () => {
-      clearInterval(timer);
       document.removeEventListener("pointerdown", close);
       document.removeEventListener("keydown", escape);
     };
@@ -233,24 +231,56 @@ export function HomeView({ api }: { api: AppApi }) {
                 {txt("secunde pe întrebare", "секунд на вопрос")}
               </span>
             </div>
-            <button
-              className="launch"
-              onClick={() => {
-                api.clearIncoming();
-                api.setLaunchDaily(!result);
-                go("challenge");
-              }}
-            >
-              <Play size={20} fill="currentColor" />
-              {result
-                ? txt(
-                    `Rezultatul tău: ${result.correct}/${result.total}`,
-                    `Результат: ${result.correct}/${result.total}`,
-                  )
-                : txt("Începe provocarea", "Начать испытание")}
-            </button>
+            <div className="hero-actions">
+              <button
+                className="launch"
+                onClick={() => {
+                  api.clearIncoming();
+                  api.setLaunchDaily(!result);
+                  go("challenge");
+                }}
+              >
+                <Play size={20} fill="currentColor" />
+                {result
+                  ? txt(
+                      `Rezultatul tău: ${result.correct}/${result.total}`,
+                      `Результат: ${result.correct}/${result.total}`,
+                    )
+                  : txt("Începe provocarea", "Начать испытание")}
+              </button>
+              <a
+                className="secondary"
+                href="#free-games"
+                onClick={() => document.getElementById("free-games")?.focus()}
+              >
+                {txt("Alege un joc gratuit", "Выбрать бесплатную игру")}
+                <ArrowRight size={18} />
+              </a>
+            </div>
           </div>
         </section>
+        <div className="section-title">
+          <h2 id="free-games" tabIndex={-1}>
+            {txt("Jocuri gratuite", "Бесплатные игры")}
+          </h2>
+          <button onClick={() => go("games")}>
+            {txt("Toate jocurile", "Все игры")} <ArrowRight />
+          </button>
+        </div>
+        <div className="free-games">
+          {FREE_IDS.map((id, i) => (
+            <button key={id} onClick={() => openPick(id)}>
+              <span className="game-art">
+                <Art index={i + 4} />
+              </span>
+              <span>
+                <strong>{tr(GAME_MAP[id].n)}</strong>
+                <small>{freeLabels[i]}</small>
+              </span>
+              <ChevronRight />
+            </button>
+          ))}
+        </div>
         <div className="section-title">
           <h2>
             {txt("Explorează", "Разделы")}
@@ -279,26 +309,6 @@ export function HomeView({ api }: { api: AppApi }) {
               <b>
                 <ArrowRight />
               </b>
-            </button>
-          ))}
-        </div>
-        <div className="section-title">
-          <h2>{txt("Jocuri gratuite", "Бесплатные игры")}</h2>
-          <button onClick={() => go("games")}>
-            {txt("Toate jocurile", "Все игры")} <ArrowRight />
-          </button>
-        </div>
-        <div className="free-games">
-          {FREE_IDS.map((id, i) => (
-            <button key={id} onClick={() => openPick(id)}>
-              <span className="game-art">
-                <Art index={i + 4} />
-              </span>
-              <span>
-                <strong>{tr(GAME_MAP[id].n)}</strong>
-                <small>{freeLabels[i]}</small>
-              </span>
-              <ChevronRight />
             </button>
           ))}
         </div>
