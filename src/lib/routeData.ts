@@ -86,6 +86,8 @@ export const SECTION_PATHS = {
 export const GROUP_IDS = ['online', 'num', 'let', 'mem', 'att', 'spec'] as const;
 
 export const SITE_NAME = 'Mintea Rapidă';
+export const SITE_URL = 'https://mintea-rapida.vercel.app';
+export const OG_IMAGE = { url: '/orbit.jpg', width: 1200, height: 630, alt: `${SITE_NAME} — universul jocurilor logice` };
 
 /** Rădăcina site-ului ('' pe domeniu propriu, '/mintea-rapida' pe GitHub Pages). */
 export function siteBase(): string {
@@ -257,4 +259,22 @@ export function metaFor(pathname: string): PageMeta {
     title: `${SITE_NAME} – jocuri educative pentru copii`,
     description: 'Jocuri educative pentru copii: matematică, memorie, atenție, citire și logică.',
   };
+}
+
+/** Metadata completă pentru generateMetadata — OG cu siteName, imagine și url canonic. */
+export function metadataFor(pathname: string) {
+  const meta = metaFor(pathname);
+  const url = SITE_URL + (pathname === '/' ? '' : pathname);
+  return {
+    ...meta,
+    alternates: { canonical: url },
+    openGraph: {
+      ...meta,
+      type: 'website',
+      locale: 'ro_RO',
+      url,
+      siteName: SITE_NAME,
+      images: [OG_IMAGE],
+    },
+  } as const;
 }

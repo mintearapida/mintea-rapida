@@ -6,6 +6,7 @@ import {
   pathForState,
   parsePath,
   metaFor,
+  metadataFor,
   GROUP_IDS,
 } from '../routeData';
 
@@ -136,5 +137,18 @@ describe('routeData: meta per pagină', () => {
     expect(count(metaFor('/jocuri').title)).toBe(1);
     expect(count(metaFor('/provocarea-zilei').title)).toBe(1);
     expect(count(metaFor('/' + GAME_SLUGS['calc']).title)).toBe(1);
+  });
+
+  it('metadataFor oferă OG complet: siteName, titlu, descriere, imagine, url canonic', () => {
+    const md = metadataFor('/');
+    expect(md.openGraph.siteName).toBe('Mintea Rapidă');
+    expect(md.openGraph.title).toContain('Mintea Rapidă');
+    expect(md.openGraph.description.length).toBeGreaterThan(30);
+    expect(md.openGraph.images[0].url).toBe('/orbit.jpg');
+    expect(md.openGraph.url).toBe('https://mintea-rapida.vercel.app');
+    expect(md.alternates.canonical).toBe('https://mintea-rapida.vercel.app');
+    const sub = metadataFor('/provocarea-zilei');
+    expect(sub.openGraph.url).toBe('https://mintea-rapida.vercel.app/provocarea-zilei');
+    expect(sub.alternates.canonical).toBe(sub.openGraph.url);
   });
 });
