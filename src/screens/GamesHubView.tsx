@@ -6,6 +6,7 @@ import React from 'react';
 
 import type { AppApi } from '../useApp';
 import { GameCard } from '../components/GameCard';
+import { Emoji, GameIcon, Glyph } from "../components/Glyph";
 
 export function GamesHubView({ api }: { api: AppApi }) {
   const {
@@ -63,7 +64,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                   className="flex items-center gap-3 text-left min-w-0 flex-1 cursor-pointer bg-transparent border-0 p-0"
                 >
                   <span className="w-11 h-11 rounded-2xl bg-card/85 flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                    {dailyMissionsDone === dailyMissions.length ? '🎉' : featuredMission.e}
+                    {dailyMissionsDone === dailyMissions.length ? <Glyph name="sparkle" size={22} /> : <Emoji code={featuredMission.e} size={22} />}
                   </span>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
@@ -111,8 +112,8 @@ export function GamesHubView({ api }: { api: AppApi }) {
 
             {/* Short, guided practice session */}
             <section className="bg-[var(--h-eaf5ff)] rounded-3xl p-4 mb-4 border-2 border-[var(--h-a8d8fc)] shadow-[0_4px_0_var(--h-6aaee3)] flex items-center gap-3">
-              <span className="w-12 h-12 rounded-2xl bg-card flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                🧩
+              <span className="w-12 h-12 rounded-2xl bg-card flex items-center justify-center shrink-0 shadow-sm">
+                <Glyph name="puzzle" size={26} />
               </span>
               <div className="min-w-0 flex-1">
                 <h2 className="text-base font-extrabold text-[var(--h-253358)] m-0">{tr('Antrenament rapid')}</h2>
@@ -187,7 +188,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                   </div>
                 ) : (
                   <div className="bg-card/90 rounded-3xl p-6 text-center border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
-                    <div className="text-3xl mb-1">🔍</div>
+                    <div className="text-3xl mb-1"><Glyph name="search" size={30} /></div>
                     <p className="font-bold">{tr('Nu am găsit niciun joc cu „')}{search}”.</p>
                   </div>
                 )}
@@ -215,7 +216,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                             boxShadow: `0 4px 0 ${g.lip}`,
                           }}
                         >
-                          <span className="text-xl leading-none">{g.e}</span>
+                          <span className="inline-flex items-center justify-center"><GameIcon id={g.id} size={20} /></span>
                           <span>{tr(g.n)}</span>
                         </button>
                       ))}
@@ -226,7 +227,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                 {/* 4 Free Games */}
                 <div className="flex items-center justify-between px-1 mb-2">
                   <h2 className="text-lg font-extrabold text-[var(--h-253358)] m-0 flex items-center gap-1.5">
-                    <span>🌟</span> {tr('Jocuri libere')}
+                    <span><Glyph name="star" size={18} /></span> {tr('Jocuri libere')}
                   </h2>
                   <span className="text-xs font-extrabold bg-card/80 text-[var(--h-19a352)] border border-[var(--h-b4f0ca)] px-2.5 py-0.5 rounded-full">
                     {tr('4 gratuite')}
@@ -278,7 +279,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                           aria-hidden="true"
                         />
                         <div className="flex items-start justify-between w-full mb-1 relative">
-                          <span className="text-[32px] leading-none">{grp.e}</span>
+                          <span className="inline-flex items-center justify-center"><GameIcon id={grp.id} size={32} /></span>
                           {!me && (
                             <span className="w-7 h-7 rounded-full bg-card/80 flex items-center justify-center text-[var(--h-4a5a82)] shadow-sm">
                               <Lock className="w-3.5 h-3.5" />

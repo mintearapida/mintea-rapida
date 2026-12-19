@@ -42,6 +42,7 @@ import {
 import { net, sb } from '../lib/supabase';
 import { sfx } from '../lib/sound';
 import { CheckerDisc, ChessPieceSvg, ConfettiBurst } from './Mascot';
+import { Emoji, Glyph } from "./Glyph";
 
 export type BoardKind = 'chess' | 'checkers';
 type SubScreen = 'menu' | 'tut' | 'botmenu' | 'play';
@@ -195,7 +196,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
 }) => {
   const isChess = kind === 'chess';
   const title = isChess ? tr('Șah') : tr('Dame');
-  const emoji = isChess ? '♟️' : '🔴';
+  const emoji = isChess ? 'S' : 'D';
 
   const [screen, setScreen] = useState<SubScreen>('menu');
   const [mode, setMode] = useState<'bot' | 'on'>('bot');
@@ -1093,7 +1094,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                       : 'bg-[var(--h-f6fbff)] text-[var(--h-253358)] border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)]'
                   }`}
                 >
-                  <span className="text-2xl leading-none block mb-1">{d.e}</span>
+                  <span className="leading-none block mb-1"><Emoji code={d.e} size={22} /></span>
                   <span className="text-xs font-extrabold block">{tr(d.n)}</span>
                 </button>
               );
@@ -1150,7 +1151,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
             onClick={() => startBotGame(Math.random() < 0.5 ? 'w' : 'b')}
           >
             <span className="flex items-center gap-3">
-              <span className="text-3xl w-10 text-center">🎲</span>
+              <span className="w-10 flex justify-center"><Glyph name="dice" size={28} /></span>
               <b className="text-xl">{tr('La întâmplare')}</b>
             </span>
             <span className="text-xs font-extrabold bg-card/70 px-3 py-1 rounded-full">
@@ -1176,13 +1177,13 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
             <ArrowLeft className="w-5 h-5" />
           </button>
           <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">
-            🌐 {title} {tr('online')}
+            <Glyph name="globe" size={18} /> {title} {tr('online')}
           </h1>
           <ThemeToggle />
         </header>
 
         <div className="bg-card/95 rounded-3xl p-7 text-center border-2 border-[var(--h-bfe2f5)] shadow-[0_6px_0_var(--h-8ec5e8)] mt-4">
-          <div className="text-6xl mb-3 anim-float inline-block">🔎</div>
+          <div className="text-6xl mb-3 anim-float inline-block"><Glyph name="search" size={56} /></div>
           <h2 className="text-2xl font-extrabold text-[var(--h-e23b48)] mb-2">{tr('Se caută un adversar…')}</h2>
           <p className="font-body text-sm text-[var(--h-4a5a82)] leading-relaxed mb-3">
             {tr('Aștepți până se conectează alt jucător. Dacă este deja cineva în așteptare, partida\n            începe automat. Culoarea (alb sau negru) se alege la întâmplare.')}
@@ -1290,7 +1291,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
           <ArrowLeft className="w-5 h-5" />
         </button>
         <b className="text-base sm:text-lg text-[var(--h-253358)] truncate">
-          {mode === 'bot' ? `🤖 ${title} ${tr('vs Robot')}` : `${emoji} vs ${oppName || '?'}`}
+          {mode === 'bot' ? `${title} ${tr('vs Robot')}` : `${emoji} vs ${oppName || '?'}`}
         </b>
         {mode === 'on' && !gameOver ? (
           <span
@@ -1326,7 +1327,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
       {/* Top (Opponent) strip */}
       <div className="flex items-center justify-between px-1 mb-1.5 text-xs font-bold text-[var(--h-4a5a82)] max-w-[460px] mx-auto">
         <span className="flex items-center gap-1.5">
-          <span>{oppColor === 'w' ? '⚪' : '⚫'}</span>
+          <span>{oppColor === "w" ? <span style={{ display: "inline-block", width: 15, height: 15, borderRadius: "50%", background: "#fff", border: "2px solid #253358" }} /> : <span style={{ display: "inline-block", width: 15, height: 15, borderRadius: "50%", background: "#253358" }} />}</span>
           <span className="truncate max-w-[140px]">{oppName || 'Adversar'}</span>
           {!isChess && counts && (
             <span className="bg-card/80 px-2 py-0.5 rounded-full border border-[var(--h-bfe2f5)]">
@@ -1361,7 +1362,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
       {/* Bottom (You) strip */}
       <div className="flex items-center justify-between px-1 mt-2 text-xs font-bold text-[var(--h-253358)] max-w-[460px] mx-auto">
         <span className="flex items-center gap-1.5">
-          <span>{myColor === 'w' ? '⚪' : '⚫'}</span>
+          <span>{myColor === "w" ? <span style={{ display: "inline-block", width: 15, height: 15, borderRadius: "50%", background: "#fff", border: "2px solid #253358" }} /> : <span style={{ display: "inline-block", width: 15, height: 15, borderRadius: "50%", background: "#253358" }} />}</span>
           <span>{tr('Tu (')}{myColor === 'w' ? 'albele' : 'negrele'})</span>
           {!isChess && counts && (
             <span className="bg-card/90 px-2 py-0.5 rounded-full border border-[var(--h-bfe2f5)]">

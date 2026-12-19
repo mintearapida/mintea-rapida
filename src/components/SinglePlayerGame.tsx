@@ -214,7 +214,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
         setScore(scoreRef.current);
         if (bonus > 0) {
           sfx.streak();
-          triggerBurst(`+${delta} 🔥`, true);
+          triggerBurst(`+${delta}`, true);
         } else {
           sfx.ok();
           triggerBurst(`+${delta}`, true);

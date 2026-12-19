@@ -3,6 +3,7 @@ import { tr } from '../lib/i18n';
 import type { GameDef } from '../lib/constants';
 import { getStars } from '../lib/progress';
 import { Heart, Lock, Star } from 'lucide-react';
+import { GameIcon } from './Glyph';
 
 export const GameCard: React.FC<{
   game: GameDef;
@@ -32,8 +33,8 @@ export const GameCard: React.FC<{
       />
 
       <div className="flex items-start justify-between w-full mb-0.5 relative">
-        <span className="text-[34px] leading-none drop-shadow-[0_2px_0_rgba(0,0,0,0.08)]">
-          {game.e}
+        <span className="text-[var(--h-253358)] drop-shadow-[0_2px_0_rgba(0,0,0,0.08)]">
+          <GameIcon id={game.id} size={34} />
         </span>
         {locked ? (
           <span className="w-7 h-7 rounded-full bg-card/80 flex items-center justify-center text-[var(--h-4a5a82)] shadow-sm">

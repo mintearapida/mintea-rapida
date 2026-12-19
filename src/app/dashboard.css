@@ -823,3 +823,20 @@ main:not(.landing) .anim-fade-up:has(.level-btn) {
 
 .challenge-panel {--h-e23b48: #6942e7; --h-b32733: #4b2dbe; --h-bfe2f5:var(--edge);--h-8ec5e8:var(--edge)}
 .challenge-panel [data-answer]:not(:disabled):hover {border-color:var(--violet);color:var(--violet)}
+
+/* Ilustrațiile toyN includ fundalul pastel — umplu plăcuța complet */
+.game-art .art,
+.category .art {
+  width: 100%;
+  height: 100%;
+  border-radius: 17px;
+  background-size: cover;
+  background-position: center;
+}
+.brand .art {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+}

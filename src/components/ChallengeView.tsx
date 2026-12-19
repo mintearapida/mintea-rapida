@@ -26,6 +26,7 @@ import {
 } from '../lib/duel';
 import { LightningQuiz, type LightningResult } from './LightningQuiz';
 import type { AppApi } from '../useApp';
+import { Emoji, Glyph } from "./Glyph";
 
 type Mode = 'daily' | 'duel' | 'result';
 
@@ -268,7 +269,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
       <div className="challenge-panel anim-fade-up max-w-[560px] mx-auto">
         <Header title={tr('Rezultatul duelului')} onBack={() => { clearIncoming(); setView('home'); }} />
         <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-6 text-center">
-          <div className="text-5xl mb-2">{win ? '🏆' : v === 'lose' ? '😅' : '🤝'}</div>
+          <div className="text-5xl mb-2">{win ? <Glyph name="trophy" size={48} /> : v === "lose" ? <Glyph name="loop" size={48} /> : <Glyph name="handshake" size={48} />}</div>
           <h2 className="text-2xl font-extrabold text-[var(--h-253358)] mb-1">
             {win ? tr('Ai câștigat!') : v === 'lose' ? tr('De data asta ai pierdut.') : tr('Egalitate!')}
           </h2>
@@ -286,7 +287,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
               }}
               className="rounded-2xl bg-[var(--h-e23b48)] text-white font-extrabold py-3.5 shadow-[0_4px_0_var(--h-b32733)] active:translate-y-0.5 cursor-pointer"
             >
-              ⚔️ {tr('Revanșă cu întrebări noi')}
+              <Glyph name="swords" size={18} /> {tr('Revanșă cu întrebări noi')}
             </button>
             <button
               type="button"
@@ -309,7 +310,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
         <Header title={tr('Duel')} onBack={() => { clearIncoming(); setView('home'); }} />
         {phase === 'home' && (
           <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-6 text-center">
-            <div className="text-5xl mb-2">⚔️</div>
+            <div className="text-5xl mb-2"><Glyph name="swords" size={48} /></div>
             <h2 className="text-2xl font-extrabold text-[var(--h-253358)]">
               {tr('Te-a provocat {n}!').replace('{n}', incomingDuel.name)}
             </h2>
@@ -328,7 +329,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
               onClick={() => { setPhase('playing'); sfx.tap(); }}
               className="w-full mt-5 rounded-2xl bg-[var(--h-e23b48)] text-white font-extrabold py-4 text-lg shadow-[0_5px_0_var(--h-b32733)] active:translate-y-0.5 cursor-pointer"
             >
-              🚀 {tr('Începe provocarea!')}
+              <Glyph name="rocket" size={18} /> {tr('Începe provocarea!')}
             </button>
           </div>
         )}
@@ -343,7 +344,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
         )}
         {phase === 'done' && duelResult && (
           <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-6 text-center">
-            <div className="text-5xl mb-2">{duelResult.v === 'win' ? '🏆' : duelResult.v === 'lose' ? '😅' : '🤝'}</div>
+            <div className="text-5xl mb-2">{duelResult.v === "win" ? <Glyph name="trophy" size={48} /> : duelResult.v === "lose" ? <Glyph name="loop" size={48} /> : <Glyph name="handshake" size={48} />}</div>
             <h2 className="text-2xl font-extrabold text-[var(--h-253358)]">
               {duelResult.v === 'win'
                 ? tr('Ai câștigat duelul!')
@@ -367,14 +368,14 @@ export function ChallengeView({ api }: { api: AppApi }) {
                 onClick={() => void sendDuelResult()}
                 className="rounded-2xl bg-[var(--h-43ac67)] text-white font-extrabold py-3.5 shadow-[0_4px_0_rgba(37,51,88,0.22)] active:translate-y-0.5 cursor-pointer"
               >
-                📩 {tr('Trimite-i rezultatul')}
+                <Glyph name="rocket" size={18} /> {tr('Trimite-i rezultatul')}
               </button>
               <button
                 type="button"
                 onClick={() => void shareDuelLink(Date.now() >>> 0, duelResult.r.correct, duelResult.r.timeMs)}
                 className="rounded-2xl bg-[var(--h-e23b48)] text-white font-extrabold py-3.5 shadow-[0_4px_0_var(--h-b32733)] active:translate-y-0.5 cursor-pointer"
               >
-                ⚔️ {tr('Provoacă pe altcineva (întrebări noi)')}
+                <Glyph name="swords" size={18} /> {tr('Provoacă pe altcineva (întrebări noi)')}
               </button>
               <button
                 type="button"
@@ -400,13 +401,13 @@ export function ChallengeView({ api }: { api: AppApi }) {
         <div className="flex items-center justify-between gap-2">
           <div>
             <div className="text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-7a5200)]">
-              ⚡ {tr('Provocarea zilei')}
+              <Glyph name="bolt" size={18} /> {tr('Provocarea zilei')}
             </div>
             <div className="text-sm font-bold text-[var(--h-7a5200)] capitalize">{dateLabel}</div>
           </div>
           <div className="text-right">
             <div className="text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-7a5200)]">
-              🔥 {daysLabel(streak.current)}
+              <Glyph name="target" size={18} /> {daysLabel(streak.current)}
             </div>
             <div className="text-xs font-bold text-[var(--h-7a5200)]">
               {recordLabel(Math.max(streak.best, challengeData.bestStreak))}
@@ -439,7 +440,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
           {todayPlay ? (
             <>
               <div className="text-center mb-4">
-                <div className="text-4xl mb-1">✅</div>
+                <div className="text-4xl mb-1"><Glyph name="check" size={38} /></div>
                 <div className="text-lg font-extrabold text-[var(--h-253358)]">
                   {tr('Ai terminat provocarea de azi!')}
                 </div>
@@ -456,21 +457,21 @@ export function ChallengeView({ api }: { api: AppApi }) {
                   onClick={() => void shareDuelLink(dailySeed, todayPlay.correct, todayPlay.timeMs)}
                   className="rounded-2xl bg-[var(--h-e23b48)] text-white font-extrabold py-3.5 shadow-[0_4px_0_var(--h-b32733)] active:translate-y-0.5 cursor-pointer"
                 >
-                  ⚔️ {tr('Provocă un prieten cu scorul tău')}
+                  <Glyph name="swords" size={18} /> {tr('Provocă un prieten cu scorul tău')}
                 </button>
                 <button
                   type="button"
                   onClick={() => shareDailyResult()}
                   className="rounded-2xl bg-card border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] font-extrabold py-3 cursor-pointer"
                 >
-                  📣 {tr('Împărtășește rezultatul')}
+                  <Glyph name="sparkle" size={18} /> {tr('Împărtășește rezultatul')}
                 </button>
                 <button
                   type="button"
                   onClick={() => startDaily(false)}
                   className="rounded-2xl bg-card border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] font-extrabold py-3 cursor-pointer"
                 >
-                  🔁 {tr('Antrenament (nu afectează seria)')}
+                  <Glyph name="repeat" size={18} /> {tr('Antrenament (nu afectează seria)')}
                 </button>
               </div>
             </>
@@ -484,7 +485,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
                 onClick={() => startDaily(true)}
                 className="w-full rounded-2xl bg-[var(--h-e23b48)] text-white font-extrabold py-4 text-lg shadow-[0_5px_0_var(--h-b32733)] active:translate-y-0.5 cursor-pointer"
               >
-                ⚡ {tr('Joacă provocarea')}
+                <Glyph name="bolt" size={18} /> {tr('Joacă provocarea')}
               </button>
             </>
           )}
@@ -502,7 +503,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
 
       {phase === 'done' && dailyResult && (
         <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] p-6 text-center">
-          <div className="text-5xl mb-2">{dailyResult.correct >= 4 ? '⚡' : dailyResult.correct >= 3 ? '🌟' : '💪'}</div>
+          <div className="text-5xl mb-2">{dailyResult.correct >= 4 ? <Glyph name="bolt" size={48} /> : dailyResult.correct >= 3 ? <Glyph name="star" size={48} /> : <Glyph name="target" size={48} />}</div>
           <h2 className="text-2xl font-extrabold text-[var(--h-253358)]">
             {dailyResult.correct}/{CHALLENGE_SIZE} {tr('corecte')} · {formatTime(dailyResult.timeMs, lang)}
           </h2>
@@ -517,14 +518,14 @@ export function ChallengeView({ api }: { api: AppApi }) {
               onClick={() => void shareDuelLink(dailySeed, dailyResult.correct, dailyResult.timeMs)}
               className="rounded-2xl bg-[var(--h-e23b48)] text-white font-extrabold py-3.5 shadow-[0_4px_0_var(--h-b32733)] active:translate-y-0.5 cursor-pointer"
             >
-              ⚔️ {tr('Provocă un prieten cu scorul tău')}
+              <Glyph name="swords" size={18} /> {tr('Provocă un prieten cu scorul tău')}
             </button>
             <button
               type="button"
               onClick={() => shareDailyResult()}
               className="rounded-2xl bg-card border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] font-extrabold py-3 cursor-pointer"
             >
-              📣 {tr('Împărtășește rezultatul')}
+              <Glyph name="sparkle" size={18} /> {tr('Împărtășește rezultatul')}
             </button>
             <button
               type="button"
@@ -556,7 +557,7 @@ function Header({ title, onBack }: { title: string; onBack: () => void }) {
         className="w-10 h-10 rounded-2xl bg-card border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] font-extrabold flex items-center justify-center cursor-pointer"
         aria-label={tr('Înapoi')}
       >
-        ←
+        <Glyph name="backarrow" size={18} />
       </button>
       <h1 className="text-xl font-extrabold text-[var(--h-253358)]">{title}</h1>
     </div>

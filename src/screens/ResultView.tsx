@@ -5,6 +5,7 @@ import { sfx } from '../lib/sound';
 import { ArrowRight, CheckCircle2, Star } from 'lucide-react';
 
 import type { AppApi } from '../useApp';
+import { Emoji, Glyph } from "../components/Glyph";
 
 export function ResultView({ api }: { api: AppApi }) {
   const {
@@ -27,7 +28,7 @@ export function ResultView({ api }: { api: AppApi }) {
 
             <div className="bg-card/95 rounded-[28px] p-6 sm:p-7 text-center border-2 border-[var(--h-bfe2f5)] shadow-[0_7px_0_var(--h-8ec5e8)] relative overflow-hidden">
               <div className="text-[74px] leading-none anim-big-pop inline-block mb-1.5">
-                {result.isRecord ? '🏆' : result.stars === 3 ? '🌟' : '👏'}
+                {result.isRecord ? <Glyph name="trophy" size={56} /> : result.stars === 3 ? <Glyph name="star" size={56} /> : <Glyph name="sparkle" size={56} />}
               </div>
 
               {/* Staggered 1-3 Stars Row */}
@@ -92,7 +93,9 @@ export function ResultView({ api }: { api: AppApi }) {
                 {nextStarHint && (
                   <span className="font-body text-xs text-[var(--h-8397bb)]">
                     {tr('Încă')} <b>{nextStarHint.diff} pct</b> {tr('până la')}{' '}
-                    {'⭐'.repeat(nextStarHint.nextCount)}!
+                    {Array.from({ length: nextStarHint.nextCount }, (_, i) => (
+            <Glyph key={i} name="star" size={16} />
+          ))}!
                   </span>
                 )}
               </div>

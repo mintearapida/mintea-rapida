@@ -23,7 +23,7 @@ import {
 import { FooterLinks } from "../components/LegalPages";
 import { applyTheme, isDarkTheme } from "../components/ThemeToggle";
 import { FREE_IDS, GAME_MAP, GAMES, LV } from "../lib/constants";
-import { setLang, tr } from "../lib/i18n";
+import { setLang, stripEmoji, tr } from "../lib/i18n";
 import {
   challengeKey,
   CHALLENGE_SIZE,
@@ -76,7 +76,8 @@ export function HomeView({ api }: { api: AppApi }) {
     };
   }, []);
   const result = challengeData.history[day];
-  const txt = (ro: string, ru: string) => (lang === "ro" ? ro : ru);
+  const txt = (ro: string, ru: string) =>
+    stripEmoji(lang === "ro" ? ro : ru);
   const go = (screen: Parameters<typeof setView>[0]) => {
     sfx.tap();
     setView(screen);
@@ -291,7 +292,7 @@ export function HomeView({ api }: { api: AppApi }) {
           {FREE_IDS.map((id, i) => (
             <button key={id} onClick={() => openPick(id)}>
               <span className="game-art">
-                <Art index={i + 3} />
+                <Art index={i + 4} />
               </span>
               <span>
                 <strong>{tr(GAME_MAP[id].n)}</strong>

@@ -19,6 +19,7 @@ import {
 import { sfx } from '../lib/sound';
 import { ArrowLeft, Check, Clock, RefreshCw, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import { Glyph } from "./Glyph";
 
 type Stage = 'nivel' | 'pregatire' | 'citire' | 'intrebari' | 'rezultat';
 
@@ -172,7 +173,7 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
           {tr('Teste')}
         </button>
         <div className="flex items-center gap-2 text-[var(--h-253358)]">
-          <span className="text-xl leading-none">📖</span>
+          <span className="inline-block align-middle"><Glyph name="book" size={20} /></span>
           <b className="text-sm sm:text-base font-extrabold">{tr('Test de viteză de citire')}</b>
         </div>
         <div className="flex items-center gap-1.5">
@@ -487,10 +488,10 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
 
           <div className="bg-[var(--h-e6fced)] rounded-[22px] p-3.5 border-2 border-[var(--h-65d191)] shadow-[0_4px_0_var(--h-46bc70)] mb-3.5">
             <p className="font-body text-[12.5px] text-[var(--h-166534)] leading-snug m-0">
-              💡 {tr(TIP_1)}
+              <Glyph name="bulb" size={18} /> {tr(TIP_1)}
             </p>
             <p className="font-body text-[12.5px] text-[var(--h-166534)] leading-snug m-0 mt-1.5">
-              🌟 {tr(TIP_2)}
+              <Glyph name="star" size={18} /> {tr(TIP_2)}
             </p>
           </div>
 
