@@ -1,0 +1,58 @@
+[
+ {
+  "name": "s1.title",
+  "t": 0.25
+ },
+ {
+  "name": "s1.flash",
+  "t": 0.55
+ },
+ {
+  "name": "s2.card1",
+  "t": 2.25
+ },
+ {
+  "name": "s2.card2",
+  "t": 2.55
+ },
+ {
+  "name": "s2.card3",
+  "t": 2.85
+ },
+ {
+  "name": "s2.text",
+  "t": 3.35
+ },
+ {
+  "name": "s3.chip1",
+  "t": 5.35
+ },
+ {
+  "name": "s3.chip2",
+  "t": 6.35
+ },
+ {
+  "name": "s4.chip1",
+  "t": 8.35
+ },
+ {
+  "name": "s4.chip2",
+  "t": 9.35
+ },
+ {
+  "name": "s5.logo",
+  "t": 11.05
+ },
+ {
+  "name": "s5.banner",
+  "t": 11.22
+ },
+ {
+  "name": "s5.button",
+  "t": 13.35
+ },
+ {
+  "name": "s5.url",
+  "t": 13.95
+ }
+]

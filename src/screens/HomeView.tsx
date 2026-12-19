@@ -1,0 +1,320 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight,
+  ChartNoAxesColumn,
+  ChevronDown,
+  ChevronRight,
+  CircleQuestionMark,
+  Clock3,
+  Gamepad2,
+  GraduationCap,
+  House,
+  ClipboardCheck,
+  LogOut,
+  Moon,
+  Play,
+  Sun,
+  Trophy,
+  UserRound,
+  Volume2,
+  VolumeX,
+  Zap,
+} from "lucide-react";
+import { FooterLinks } from "../components/LegalPages";
+import { applyTheme, isDarkTheme } from "../components/ThemeToggle";
+import { FREE_IDS, GAME_MAP, GAMES, LV } from "../lib/constants";
+import { setLang, tr } from "../lib/i18n";
+import {
+  challengeKey,
+  CHALLENGE_SIZE,
+  QUESTION_TIME_MS,
+} from "../lib/dailyChallenge";
+import { sfx } from "../lib/sound";
+import type { AppApi } from "../useApp";
+
+function Art({ index }: { index: number }) {
+  return (
+    <span
+      aria-hidden
+      className="art"
+      style={{ backgroundImage: `url(/toy${index}.webp)` }}
+    />
+  );
+}
+
+export function HomeView({ api }: { api: AppApi }) {
+  const {
+    me,
+    lang,
+    soundOn,
+    toggleSound,
+    setView,
+    challengeData,
+    openLogin,
+    openPick,
+    openLeaderboard,
+    handleSignOut,
+  } = api;
+  const [dark, setDark] = useState(isDarkTheme);
+  const [menu, show] = useState("");
+  const tools = useRef<HTMLDivElement>(null);
+  const [day, setDay] = useState(() => challengeKey());
+  useEffect(() => {
+    const timer = setInterval(() => setDay(challengeKey()), 15000);
+    const close = (e: PointerEvent) => {
+      if (!tools.current?.contains(e.target as Node)) show("");
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") show("");
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", escape);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
+  const result = challengeData.history[day];
+  const txt = (ro: string, ru: string) => (lang === "ro" ? ro : ru);
+  const go = (screen: Parameters<typeof setView>[0]) => {
+    sfx.tap();
+    setView(screen);
+  };
+  const sections = [
+    [
+      "games",
+      Gamepad2,
+      tr("Jocuri"),
+      txt(
+        `${GAMES.length} de jocuri de logică, atenție și memorie`,
+        "Логика, внимание и память",
+      ),
+    ],
+    [
+      "tests",
+      ClipboardCheck,
+      tr("Teste"),
+      txt(
+        "Măsoară cât de repede citești și ce înțelegi",
+        "Проверь скорость и понимание чтения",
+      ),
+    ],
+    [
+      "cursuri",
+      GraduationCap,
+      tr("Cursuri"),
+      txt("Învață matematica pas cu pas", "Изучай математику шаг за шагом"),
+    ],
+  ] as const;
+  const progress = txt("Progres", "Прогресс");
+  const freeLabels = [
+    txt("Matematică", "Математика"),
+    txt("Calcul mintal", "Устный счёт"),
+    txt("Citire", "Чтение"),
+    txt("Memorie", "Память"),
+  ];
+  return (
+    <>
+      <header className="topbar">
+        <div className="wrap bar-inner">
+          <button className="brand" onClick={() => window.scrollTo(0, 0)}>
+            <Art index={8} />
+            <span>
+              Mintea <em>Rapidă</em>
+            </span>
+          </button>
+          <nav aria-label={txt("Navigare", "Навигация")}>
+            <button
+              className="current"
+              aria-current="page"
+              onClick={() => window.scrollTo(0, 0)}
+            >
+              <House />
+              {txt("Acasă", "Главная")}
+            </button>
+            {sections.map(([route, Icon, title]) => (
+              <button key={route} onClick={() => go(route)}>
+                <Icon />
+                {title}
+              </button>
+            ))}
+            <button onClick={() => go("prog")}>
+              <ChartNoAxesColumn />
+              {progress}
+            </button>
+          </nav>
+          <div className="utilities" ref={tools}>
+            <button
+              aria-pressed={soundOn}
+              aria-label={tr("Sunet")}
+              title={tr("Sunet")}
+              onClick={toggleSound}
+            >
+              {soundOn ? <Volume2 /> : <VolumeX />}
+            </button>
+            <button
+              aria-pressed={dark}
+              aria-label={tr("Tema")}
+              title={tr("Tema")}
+              onClick={() => {
+                applyTheme(!dark);
+                setDark(!dark);
+              }}
+            >
+              {dark ? <Sun /> : <Moon />}
+            </button>
+            <button
+              className="lang"
+              aria-label={tr("Limba")}
+              aria-expanded={menu === "lang"}
+              onClick={() => show(menu === "lang" ? "" : "lang")}
+            >
+              {lang.toUpperCase()} <ChevronDown size={15} />
+            </button>
+            <button
+              className="account"
+              aria-label={me?.name || txt("Intră în cont", "Войти")}
+              onClick={() =>
+                me ? show(menu === "user" ? "" : "user") : openLogin("")
+              }
+            >
+              <UserRound />
+              <span>{me?.name || txt("Intră în cont", "Войти")}</span>
+              {me && <ChevronDown size={14} />}
+            </button>
+            {menu && (
+              <div className="options">
+                {menu === "lang" ? (
+                  (["ro", "ru"] as const).map((l) => (
+                    <button
+                      key={l}
+                      onClick={() => {
+                        setLang(l);
+                        show("");
+                      }}
+                    >
+                      {l === "ro" ? "Română" : "Русский"}
+                    </button>
+                  ))
+                ) : (
+                  <>
+                    <button onClick={() => go("prog")}>{progress}</button>
+                    <button onClick={handleSignOut}>
+                      <LogOut />
+                      {tr("Ieși din cont")}
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+      <div className="wrap content">
+        <section className="orbit">
+          <div className="sky" aria-hidden />
+          <div className="hero-copy">
+            <span className="quiz-label">
+              <Zap size={17} fill="currentColor" />
+              {txt("Quiz fulger", "Блиц-викторина")}
+            </span>
+            <h1>{tr("Provocarea zilei")}</h1>
+            <div className="quiz-info">
+              <span>
+                <CircleQuestionMark />
+                {CHALLENGE_SIZE} {txt("întrebări", "вопросов")}
+              </span>
+              <i />
+              <span>
+                <Clock3 />
+                {QUESTION_TIME_MS / 1000}{" "}
+                {txt("secunde pe întrebare", "секунд на вопрос")}
+              </span>
+            </div>
+            <button
+              className="launch"
+              onClick={() => {
+                api.clearIncoming();
+                api.setLaunchDaily(!result);
+                go("challenge");
+              }}
+            >
+              <Play size={20} fill="currentColor" />
+              {result
+                ? txt(
+                    `Rezultatul tău: ${result.correct}/${result.total}`,
+                    `Результат: ${result.correct}/${result.total}`,
+                  )
+                : txt("Începe provocarea", "Начать испытание")}
+            </button>
+          </div>
+        </section>
+        <div className="section-title">
+          <h2>
+            {txt("Explorează", "Разделы")}
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <path d="M4 9l2-6m4 10 7-7m-3 13 7-2" />
+            </svg>
+          </h2>
+          <button onClick={() => openLeaderboard()}>
+            <Trophy />
+            {tr("Clasament")}
+            <ChevronRight />
+          </button>
+        </div>
+        <div className="sections">
+          {sections.map(([route, , title, desc], i) => (
+            <button
+              key={route}
+              className={"category c" + i}
+              onClick={() => go(route)}
+            >
+              <Art index={i} />
+              <span>
+                <strong>{title}</strong>
+                <small>{desc}</small>
+              </span>
+              <b>
+                <ArrowRight />
+              </b>
+            </button>
+          ))}
+        </div>
+        <div className="section-title">
+          <h2>{txt("Jocuri gratuite", "Бесплатные игры")}</h2>
+          <button onClick={() => go("games")}>
+            {txt("Toate jocurile", "Все игры")} <ArrowRight />
+          </button>
+        </div>
+        <div className="free-games">
+          {FREE_IDS.map((id, i) => (
+            <button key={id} onClick={() => openPick(id)}>
+              <span className="game-art">
+                <Art index={i + 3} />
+              </span>
+              <span>
+                <strong>{tr(GAME_MAP[id].n)}</strong>
+                <small>{freeLabels[i]}</small>
+              </span>
+              <ChevronRight />
+            </button>
+          ))}
+        </div>
+        <button className="progress-row" onClick={() => go("prog")}>
+          <ChartNoAxesColumn />
+          {txt("Niveluri gratuite finalizate", "Пройдено бесплатных уровней")}
+          <span>
+            {api.freeLevelsDone} / {FREE_IDS.length * LV.length}
+          </span>
+          <ChevronRight />
+        </button>
+        <FooterLinks
+          onTerms={() => go("terms")}
+          onPrivacy={() => go("privacy")}
+          onReport={() => go("report")}
+        />
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>03 memorie</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script>
+// 3. Toate la fel, șase schimbări rapide cu dâre de mișcare. Memoria face treaba. VO3.
+const T = { cap: 0.6, steps: [1.05, 1.8, 2.55, 3.3, 4.05, 4.8], riser: 0.8 };
+window.EVENTS = [{ name: 's3.riser', t: T.riser }, ...T.steps.map((t, i) => ({ name: `s3.step${i + 1}`, t }))];
+const slots0 = [0, 1, 2, null, 3, 4]; // cap, umeri, mâini — setul de 5 bile (mingi 0..4)
+const swaps = [
+  { t: T.steps[0], a: 0, b: 4 }, { t: T.steps[1], a: 1, b: 5 }, { t: T.steps[2], a: 4, b: 5 },
+  { t: T.steps[3], a: 0, b: 2 }, { t: T.steps[4], a: 1, b: 4 }, { t: T.steps[5], a: 2, b: 5 },
+];
+scene(5.95, t => {
+  bg(t);
+  figure(t);
+  drawBalls(t, slots0, swaps, () => CAMO, 50, { dur: 0.5 });
+  caption('Rămâne doar memoria ta.', 1560, t, T.cap, 54);
+  vignette(0.42);
+});
+</script></body></html>

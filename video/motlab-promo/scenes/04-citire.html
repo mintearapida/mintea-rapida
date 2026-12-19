@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><title>04 citire</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script>
+// 4. Teste de citire rapidă + cursuri pentru copii. VO: „Încearcă teste de citire rapidă și cursuri captivante pentru copii."
+const T = { chip1: 0.35, chip2: 1.35 };
+window.EVENTS = [{ name: 's4.chip1', t: T.chip1 }, { name: 's4.chip2', t: T.chip2 }];
+scene(3.0, t => {
+  bgGrad(t, TEAL, GREEN, '#065f63');
+  confetti(t, 0.5);
+  // carte cu dungi de viteză
+  const p1 = easeOutBack(prog(t, T.chip1, T.chip1 + 0.5));
+  if (p1 > 0) {
+    ctx.save(); ctx.translate(W / 2, 640); ctx.scale(p1, p1);
+    for (let i = 0; i < 4; i++) {
+      const yy = -120 + i * 80;
+      const off = ((t * 260 + i * 90) % 320) - 160;
+      ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-330 + off, yy); ctx.lineTo(-190 + off, yy); ctx.stroke();
+    }
+    icoBook(0, 0, 130, BLUE);
+    ctx.restore();
+  }
+  chip('Teste de citire rapidă', t, T.chip1 + 0.15, W / 2, 930, WHITE, INK, 46);
+  // blocuri ABC + cursuri
+  const p2 = easeOutBack(prog(t, T.chip2, T.chip2 + 0.5));
+  if (p2 > 0) {
+    ctx.save(); ctx.translate(W / 2, 1270); ctx.scale(p2, p2);
+    icoBlocks(0, 0, 110, ORANGE);
+    ctx.restore();
+  }
+  chip('Cursuri pentru copii', t, T.chip2, W / 2, 1560, YELLOW, INK, 46);
+});
+</script></body></html>

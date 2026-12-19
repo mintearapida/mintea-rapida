@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.env*
+*.tsbuildinfo
+
+# memorie de lucru + zona de upload (niciodată commit-uite)
+SESSION_MEMORY.md
+inbox/
+
+# video: intermediare regenerabile (randări, cadre, materiale QA)
+video/**/out/
+video/**/stills/
+video/**/qa*/
+video/qa*
+video/**/music.wav
+video/**/sounds/
+video/motlab-promo-v2/footage-raw/*/

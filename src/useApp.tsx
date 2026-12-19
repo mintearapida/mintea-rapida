@@ -1,0 +1,763 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { tr, useLang } from './lib/i18n';
+import {
+  FREE_IDS,
+  GAMES,
+  GAME_MAP,
+  GROUPS,
+  LOCKMSG,
+  LV,
+  MAIL_DOMAIN,
+  isFreeGame,
+  rnd,
+  type GameDef,
+  type GroupDef,
+} from './lib/constants';
+import { loadGuest, saveGuest } from './lib/storage';
+import {
+  applyReadingResult,
+  applyRoundProgress,
+  applySpecialWin,
+  countAllStars,
+  getDailyMissions,
+  getStarThresholds,
+  getStreakInfo,
+  loadPrefs,
+  loadProgress,
+  savePrefs,
+  saveProgress,
+  type AppPrefs,
+  type BadgeDef,
+  type ProgressData,
+  type RoundMeta,
+} from './lib/progress';
+import type { ReadingResult } from './lib/reading';
+import { sfx } from './lib/sound';
+import { net, sb, subscribeWake } from './lib/supabase';
+import type { UserProfile } from './components/LeaderboardView';
+import type { LightningResult } from './components/LightningQuiz';
+import {
+  loadChallenge,
+  recordChallengePlay,
+  saveChallenge,
+  type ChallengeData,
+} from './lib/dailyChallenge';
+import {
+  decodeChallenge,
+  decodeResult,
+  loadDuelStats,
+  parseHash,
+  recordDuel,
+  saveDuelStats,
+  type DuelChallenge,
+  type DuelResultPayload,
+  type DuelStats,
+  type DuelVerdict,
+} from './lib/duel';
+
+/** Ecrane grele — încărcate lazy (code-splitting). Bundle-ul inițial scade substanțial. */
+import type { ViewName, ResultState, ScoreRow } from './appTypes';
+import { parsePath, pathForState, fullPath, metaFor } from './lib/routeData';
+
+export function useApp() {
+  const lang = useLang();
+  const [waking, setWaking] = useState(false);
+  const [soundOn, setSoundOn] = useState(() => sfx.isEnabled());
+  const [launchDaily, setLaunchDaily] = useState(false);
+  const [vibrateOn, setVibrateOn] = useState(() => sfx.isVibrateEnabled());
+  const [prefs, setPrefs] = useState<AppPrefs>(() => loadPrefs());
+  const [quickWorkout, setQuickWorkout] = useState<{ gameIds: string[]; index: number } | null>(null);
+
+  const [view, setView] = useState<ViewName>('loading');
+  const [me, setMe] = useState<UserProfile | null>(null);
+  const [best, setBest] = useState<Record<string, number>>(() => loadGuest().best);
+  const [wk, setWk] = useState<Record<string, number>>({});
+  const [progress, setProgress] = useState<ProgressData>(() => loadProgress(null));
+  const [toastBadge, setToastBadge] = useState<BadgeDef | null>(null);
+
+  const [activeGroupId, setActiveGroupId] = useState<GroupDef['id']>('num');
+  const [activeGameId, setActiveGameId] = useState<string>('calc');
+  const [activeLevel, setActiveLevel] = useState<number>(0);
+  const [playNonce, setPlayNonce] = useState<number>(0);
+  const [result, setResult] = useState<ResultState | null>(null);
+  const [resLocked, setResLocked] = useState<boolean>(false);
+
+  const [lbGame, setLbGame] = useState<string>('');
+  const [lbLevel, setLbLevel] = useState<number>(0);
+
+  const [loginMsg, setLoginMsg] = useState<string>('');
+  const [username, setUsername] = useState<string>('');
+  const [password, setPassword] = useState<string>('');
+  const [showPw, setShowPw] = useState<boolean>(false);
+  const [loginBusy, setLoginBusy] = useState<boolean>(false);
+
+  const [search, setSearch] = useState<string>('');
+
+  // Provocarea zilei + duel cu link
+  const [challengeData, setChallengeData] = useState<ChallengeData>(() => loadChallenge());
+  const [duelStats, setDuelStats] = useState<DuelStats>(() => loadDuelStats());
+  const [incomingDuel, setIncomingDuel] = useState<DuelChallenge | null>(null);
+  const [incomingResult, setIncomingResult] = useState<DuelResultPayload | null>(null);
+
+  // Slow-server wake banner subscription
+  useEffect(() => subscribeWake(setWaking), []);
+
+  // Apply persisted accessibility preferences globally.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('mr-large-text', prefs.largeText);
+    root.classList.toggle('mr-high-contrast', prefs.highContrast);
+    root.classList.toggle('mr-reduced-motion', prefs.reducedMotion);
+  }, [prefs.largeText, prefs.highContrast, prefs.reducedMotion]);
+
+  // Scroll to top on major view change
+  useEffect(() => {
+    if(view !== 'challenge') setLaunchDaily(false);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [view, activeGroupId, activeGameId]);
+
+  // Safety unlock timer on result screen (1.5s like original)
+  useEffect(() => {
+    if (view !== 'res') return;
+    setResLocked(true);
+    const t = window.setTimeout(() => setResLocked(false), 1500);
+    return () => window.clearTimeout(t);
+  }, [view, result]);
+
+  // Auto-hide floating badge toast
+  useEffect(() => {
+    if (!toastBadge) return;
+    const t = window.setTimeout(() => setToastBadge(null), 4000);
+    return () => window.clearTimeout(t);
+  }, [toastBadge]);
+
+  const invitePending = useRef(false);
+  // Linkuri de duel/rezultat: #/provocare/<cod> sau #/rezultat/<cod>
+  useEffect(() => {
+    const applyHash = () => {
+      const route = parseHash(window.location.hash);
+      if (!route) return;
+      if (route.kind === 'provocare') {
+        const ch = decodeChallenge(route.code);
+        if (ch) {
+          setIncomingDuel(ch);
+          setIncomingResult(null);
+          invitePending.current = true;
+          setView('challenge');
+        }
+      } else {
+        const p = decodeResult(route.code);
+        if (p) {
+          setIncomingResult(p);
+          setIncomingDuel(null);
+          invitePending.current = true;
+          setView('challenge');
+        }
+      }
+      // Curățăm hash-ul: refresh-ul nu trebuie să reintre automat în flux.
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    };
+    applyHash();
+    window.addEventListener('hashchange', applyHash);
+    return () => {window.removeEventListener('hashchange', applyHash)};
+  }, []);
+
+  const loadUserProfile = useCallback(async (userId: string) => {
+    if (!sb) return;
+    let p: { name?: string; avatar?: string } | null = null;
+    try {
+      const res = await sb.from('profiles').select('name,avatar').eq('id', userId).single();
+      p = res.data as { name?: string; avatar?: string } | null;
+    } catch {
+      p = null;
+    }
+    const nextBest: Record<string, number> = {};
+    const nextWk: Record<string, number> = {};
+    try {
+      const { data } = await sb.rpc('my_scores');
+      ((data as ScoreRow[]) || []).forEach((r) => {
+        const key = `${r.game}_${r.level}`;
+        if (r.weekly) nextWk[key] = r.score;
+        else nextBest[key] = r.score;
+      });
+    } catch {
+      // ignore fetch error
+    }
+    setMe({ id: userId, name: p?.name || 'Elev', e: p?.avatar || '🦊' });
+    setBest(nextBest);
+    setWk(nextWk);
+    setProgress(loadProgress(userId));
+  }, []);
+
+  // Restore existing Supabase session on boot
+  useEffect(() => {
+    let active = true;
+    const init = async () => {
+      try {
+        if (sb) {
+          const { data } = await sb.auth.getSession();
+          if (data.session && active) {
+            await net(loadUserProfile(data.session.user.id));
+          }
+        }
+      } catch {
+        // continue as guest
+      } finally {
+        if (active && !invitePending.current) {
+          // Boot de pe URL: /jocuri, /calcul-rapid, /calcul-rapid/2 etc. (rutare cu pagini proprii)
+          const boot = parsePath(window.location.pathname);
+          if (boot && boot.view !== 'home') {
+            if (boot.gameId) {
+              setActiveGameId(boot.gameId);
+              setActiveLevel(boot.level ?? 0);
+            }
+            if (boot.lbGame) setLbGame(boot.lbGame);
+            if (boot.groupId) setActiveGroupId(boot.groupId as GroupDef['id']);
+            if (boot.view === 'game') setPlayNonce((n) => n + 1);
+            setView(boot.view as ViewName);
+          } else {
+            setView('home');
+          }
+        }
+      }
+    };
+    init();
+    return () => {
+      active = false;
+    };
+  }, [loadUserProfile]);
+
+  // ===== Sincronizare URL ↔ stare (fiecare joc cu pagina lui) =====
+  const lastSyncedView = useRef<ViewName | null>(null);
+  const routeState = { view, gameId: activeGameId, level: activeLevel, lbGame, groupId: activeGroupId };
+
+  useEffect(() => {
+    if (view === 'loading') return;
+    const appPath = pathForState(routeState);
+    if (!appPath) return;
+    const full = fullPath(appPath);
+    if (window.location.pathname.replace(/\/+$/, '') !== full.replace(/\/+$/, '')) {
+      // Navigare = push (butonul „înapoi" merge la ecranul anterior); schimbări
+      // în interiorul aceluiași ecran (ex. nivelul) = replace (fără spam în istoric).
+      const isNav = lastSyncedView.current !== null && lastSyncedView.current !== view;
+      if (isNav) window.history.pushState({}, '', full);
+      else window.history.replaceState({}, '', full);
+    }
+    lastSyncedView.current = view;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view, activeGameId, activeLevel, lbGame, activeGroupId]);
+
+  useEffect(() => {
+    const onPop = () => {
+      const st = parsePath(window.location.pathname);
+      if (!st) {
+        setView('home');
+        return;
+      }
+      if (st.gameId) {
+        setActiveGameId(st.gameId);
+        setActiveLevel(st.level ?? 0);
+      }
+      setLbGame(st.lbGame ?? '');
+      if (st.groupId) setActiveGroupId(st.groupId as GroupDef['id']);
+      if (st.view === 'game') setPlayNonce((n) => n + 1);
+      lastSyncedView.current = st.view as ViewName;
+      setView(st.view as ViewName);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  // Titlu + meta dinamice (Google vede și varianta client-side; boții de chat
+  // primesc varianta statică din scripts/prerender.mjs).
+  useEffect(() => {
+    if (view === 'loading') return;
+    const appPath = pathForState(routeState);
+    if (!appPath) return;
+    const m = metaFor(appPath);
+    document.title = m.title;
+    const setMeta = (sel: string, attr: string, val: string) => {
+      const el = document.head.querySelector(sel);
+      if (el) el.setAttribute(attr, val);
+    };
+    setMeta('meta[name="description"]', 'content', m.description);
+    setMeta('meta[property="og:title"]', 'content', m.title);
+    setMeta('meta[property="og:description"]', 'content', m.description);
+    setMeta('meta[property="og:url"]', 'content', window.location.href);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view, activeGameId, activeLevel, lbGame, activeGroupId]);
+
+  const weeklyPoints = useMemo(
+    () =>
+      Math.round(
+        Object.entries(wk).reduce(
+          (acc, [k, v]) => acc + v * (LV[+k.split('_')[1]] || LV[1]).m,
+          0
+        )
+      ),
+    [wk]
+  );
+
+  const freeLevelsDone = useMemo(
+    () =>
+      FREE_IDS.reduce(
+        (acc, id) => acc + LV.map((_,i)=>i).filter((l) => (best[`${id}_${l}`] || 0) > 0).length,
+        0
+      ),
+    [best]
+  );
+
+  const earnedStars = useMemo(() => countAllStars(best, !me), [best, me]);
+  const maxStars = (me ? GAMES.filter((g) => g.grp !== 'online').length : FREE_IDS.length) * LV.length * 3;
+
+  const streak = useMemo(
+    () => getStreakInfo(progress.activeDays, new Date(), progress.bestStreak),
+    [progress.activeDays, progress.bestStreak]
+  );
+  const dailyMissions = useMemo(
+    () => getDailyMissions(progress, Boolean(me)),
+    [progress, me]
+  );
+  const dailyMissionsDone = dailyMissions.filter((m) => m.done).length;
+  const featuredMission = dailyMissions.find(m => !m.done) ?? dailyMissions[0];
+
+  const favoriteGames = useMemo(
+    () =>
+      progress.favorites
+        .map((id) => GAME_MAP[id])
+        .filter((g): g is GameDef => Boolean(g && (me || isFreeGame(g.id)))),
+    [progress.favorites, me]
+  );
+
+  const toggleSound = () => {
+    const next = !soundOn;
+    sfx.setEnabled(next);
+    setSoundOn(next);
+  };
+
+  const toggleVibrate = () => {
+    const next = !vibrateOn;
+    sfx.setVibrateEnabled(next);
+    setVibrateOn(next);
+  };
+
+  const toggleCountdown = () => {
+    sfx.tap();
+    setPrefs((prev) => {
+      const next = { ...prev, countdown: !prev.countdown };
+      savePrefs(next);
+      return next;
+    });
+  };
+
+  const toggleAccessibilityPref = (key: 'largeText' | 'highContrast' | 'reducedMotion') => {
+    sfx.tap();
+    setPrefs((prev) => {
+      const next = { ...prev, [key]: !prev[key] };
+      savePrefs(next);
+      return next;
+    });
+  };
+
+  const toggleFavorite = (gameId: string) => {
+    sfx.tap();
+    setProgress((prev) => {
+      const exists = prev.favorites.includes(gameId);
+      const favorites = exists
+        ? prev.favorites.filter((id) => id !== gameId)
+        : [gameId, ...prev.favorites].slice(0, 6);
+      const next = { ...prev, favorites };
+      saveProgress(me?.id ?? null, next);
+      return next;
+    });
+  };
+
+  const openLogin = useCallback((msg = '') => {
+    setLoginMsg(msg);
+    setLoginBusy(false);
+    setView('login');
+  }, []);
+
+  const handleSignOut = async () => {
+    sfx.tap();
+    try {
+      if (sb) await sb.auth.signOut();
+    } catch {
+      // ignore
+    }
+    setMe(null);
+    setBest(loadGuest().best);
+    setWk({});
+    setProgress(loadProgress(null));
+    setQuickWorkout(null);
+    setSearch('');
+    setView('home');
+  };
+
+  const handleLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const u = username.trim();
+    const p = password;
+    if (!u || !p || loginBusy) return;
+    if (!sb) {
+      setLoginMsg(tr('Platforma nu e conectată la baza de date.'));
+      return;
+    }
+    sfx.tap();
+    setLoginBusy(true);
+    setLoginMsg('');
+    try {
+      const email = u.includes('@') ? u : u.toLowerCase() + MAIL_DOMAIN;
+      const { data, error } = await net(sb.auth.signInWithPassword({ email, password: p }));
+      if (error || !data.user) throw error || new Error('Invalid credentials');
+      await net(loadUserProfile(data.user.id));
+      setPassword('');
+      sfx.record();
+      setView('home');
+    } catch {
+      sfx.bad();
+      setLoginMsg(tr('Nume sau parolă greșite.'));
+      setLoginBusy(false);
+    }
+  };
+
+  const openLeaderboard = () => {
+    sfx.tap();
+    if (!me) return openLogin(tr('Clasamentul e pentru conturi. Conectează-te.'));
+    if (!sb) return openLogin(tr('Platforma nu e conectată la baza de date.'));
+    setView('lb');
+  };
+
+  const openGroup = (id: GroupDef['id']) => {
+    sfx.tap();
+    setActiveGroupId(id);
+    setView('grp');
+  };
+
+  const openPick = (id: string) => {
+    sfx.tap();
+    if (!me && !isFreeGame(id)) {
+      return openLogin(tr(LOCKMSG));
+    }
+    if (id === 'chess') {
+      setView('chess');
+      return;
+    }
+    if (id === 'dame') {
+      setView('dame');
+      return;
+    }
+    if (id === 'duel') {
+      setView('duel');
+      return;
+    }
+    setActiveGameId(id);
+    setView('pick');
+  };
+
+  const startGame = (id: string, lv: number) => {
+    sfx.tap();
+    if (!me && !isFreeGame(id)) {
+      return openLogin(tr(LOCKMSG));
+    }
+    setActiveGameId(id);
+    setActiveLevel(lv);
+    setPlayNonce((n) => n + 1);
+    setView('game');
+  };
+
+  const startQuickWorkout = () => {
+    const gameIds = me ? ['calc', 'odd', 'green'] : ['calc', 'flash', 'read'];
+    setQuickWorkout({ gameIds, index: 0 });
+    startGame(gameIds[0], 0);
+  };
+
+  const continueQuickWorkout = () => {
+    if (!quickWorkout) return;
+    const nextIndex = quickWorkout.index + 1;
+    if (nextIndex >= quickWorkout.gameIds.length) {
+      setQuickWorkout(null);
+      setView('games');
+      sfx.record();
+      return;
+    }
+    const nextGameId = quickWorkout.gameIds[nextIndex];
+    setQuickWorkout({ ...quickWorkout, index: nextIndex });
+    startGame(nextGameId, 0);
+  };
+
+  const handleSpecialWin = useCallback(
+    (kind: 'board' | 'duel') => {
+      setProgress((prev) => {
+        const { next, newBadges } = applySpecialWin(prev, best, kind);
+        saveProgress(me?.id ?? null, next);
+        if (newBadges.length > 0) {
+          sfx.badge();
+          setToastBadge(newBadges[0]);
+        }
+        return next;
+      });
+    },
+    [best, me]
+  );
+
+  const handleReadingResult = useCallback(
+    (res: ReadingResult, level: number) => {
+      setProgress((prev) => {
+        const { next, newBadges } = applyReadingResult(prev, best, { speed: res.speed, level });
+        saveProgress(me?.id ?? null, next);
+        if (newBadges.length > 0) {
+          sfx.badge();
+          setToastBadge(newBadges[0]);
+        }
+        return next;
+      });
+    },
+    [best, me]
+  );
+
+  // Provocarea zilei: salvează rezultatul oficial al zilei + marchează ziua activă.
+  const handleChallengeFinish = useCallback(
+    (r: LightningResult, official: boolean, key: string) => {
+      if (!official) return;
+      setChallengeData((prev) => {
+        const next = recordChallengePlay(prev, {
+          dateKey: key,
+          correct: r.correct,
+          total: r.total,
+          timeMs: r.timeMs,
+          at: Date.now(),
+          official: true,
+        });
+        saveChallenge(next);
+        return next;
+      });
+      setProgress((prev) => {
+        if (prev.activeDays.includes(key)) return prev;
+        const activeDays = [...prev.activeDays, key];
+        const next: ProgressData = {
+          ...prev,
+          activeDays,
+          bestStreak: Math.max(prev.bestStreak, getStreakInfo(activeDays).best),
+        };
+        saveProgress(me?.id ?? null, next);
+        return next;
+      });
+    },
+    [me]
+  );
+
+  // Duel cu link: înregistrează verdictul în statistici.
+  const handleDuelFinish = useCallback(
+    (r: LightningResult, ch: DuelChallenge, v: DuelVerdict) => {
+      setDuelStats((prev) => {
+        const next = recordDuel(prev, v, r.correct, ch.correct, ch.name);
+        saveDuelStats(next);
+        return next;
+      });
+    },
+    []
+  );
+
+  const clearIncoming = useCallback(() => {
+    setIncomingDuel(null);
+    setIncomingResult(null);
+  }, []);
+
+  const handleGameEnd = useCallback(
+    (score: number, meta: RoundMeta) => {
+      const game = GAME_MAP[activeGameId];
+      if (!game) return;
+      const key = `${game.id}_${activeLevel}`;
+      const oldBest = best[key] || 0;
+      const isRec = score > oldBest && score > 0;
+      const newBest = Math.max(oldBest, score);
+
+      const updatedBest = score > oldBest ? { ...best, [key]: score } : best;
+      if (score > oldBest) {
+        setBest(updatedBest);
+        if (!me) saveGuest(updatedBest);
+      }
+
+      if (score > (wk[key] || 0)) {
+        setWk((prev) => ({ ...prev, [key]: score }));
+      }
+
+      if (me && sb) {
+        sb.rpc('submit_score', {
+          g: game.id,
+          lv: activeLevel,
+          sc: Math.min(score, 2000),
+        }).then(
+          (r) => {
+            if (r.error) console.error(r.error);
+          },
+          () => {}
+        );
+      }
+
+      const progRes = applyRoundProgress(progress, updatedBest, {
+        gameId: game.id,
+        level: activeLevel,
+        score,
+        isRecord: isRec,
+        meta,
+        hasAccount: Boolean(me),
+      });
+      setProgress(progRes.next);
+      saveProgress(me?.id ?? null, progRes.next);
+
+      const messages =
+        isRec && !oldBest
+          ? [tr('Un început grozav! Primul tău rezultat la acest nivel e salvat. 🌟')]
+          : isRec
+          ? [tr('Bravo, campionule! Ai doborât recordul! 🎉'), tr('Uimitor! Devii tot mai rapid! 🚀')]
+          : score === 0
+          ? [tr('Nicio problemă, prima încercare e de încălzire. Mai încearcă! 🌈')]
+          : score >= oldBest * 0.8
+          ? [tr('Aproape! Încă puțin și bați recordul! 💪')]
+          : [tr('Bine jucat! Cu exercițiu devii tot mai rapid! ⭐'), tr('Ești pe drumul cel bun, continuă! 😊')];
+
+      if (progRes.newBadges.length > 0) sfx.badge();
+      else if (isRec) sfx.record();
+      else sfx.finish();
+
+      setResult({
+        game,
+        level: activeLevel,
+        score,
+        oldBest,
+        newBest,
+        stars: progRes.stars,
+        isRecord: isRec,
+        message: messages[rnd(0, messages.length - 1)],
+        meta,
+        newBadges: progRes.newBadges,
+        completedMissions: progRes.completedMissionsNow,
+      });
+      setView('res');
+    },
+    [activeGameId, activeLevel, best, me, progress, wk]
+  );
+
+  const searchResults = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return [];
+    const norm = (s: string) =>
+      s
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    const nq = norm(q);
+    return GAMES.filter((g) => [g.n, g.d, tr(g.n), tr(g.d)].some(text => norm(text).includes(nq)));
+  }, [search, lang]);
+
+  const activeGame = GAME_MAP[activeGameId] || GAMES[0];
+  const activeGroup = GROUPS.find((g) => g.id === activeGroupId) || GROUPS[0];
+
+  const nextStarHint = useMemo(() => {
+    if (!result || result.stars >= 3) return null;
+    const [s1, s2, s3] = getStarThresholds(result.game.id, result.level);
+    const needed = result.stars === 0 ? s1 : result.stars === 1 ? s2 : s3;
+    const diff = needed - result.score;
+    if (diff <= 0) return null;
+    return { diff, nextCount: result.stars + 1 };
+  }, [result]);
+
+  // Obiectul comun pentru ecrane (tip derivat automat — fără tipuri duplicate).
+  return {
+    lang,
+    waking,
+    setWaking,
+    soundOn,
+    setSoundOn,
+    launchDaily,
+    setLaunchDaily,
+    vibrateOn,
+    setVibrateOn,
+    prefs,
+    setPrefs,
+    quickWorkout,
+    setQuickWorkout,
+    view,
+    setView,
+    me,
+    setMe,
+    best,
+    setBest,
+    wk,
+    setWk,
+    progress,
+    setProgress,
+    toastBadge,
+    setToastBadge,
+    activeGroupId,
+    setActiveGroupId,
+    activeGameId,
+    setActiveGameId,
+    activeLevel,
+    setActiveLevel,
+    playNonce,
+    setPlayNonce,
+    result,
+    setResult,
+    resLocked,
+    setResLocked,
+    lbGame,
+    setLbGame,
+    lbLevel,
+    setLbLevel,
+    loginMsg,
+    setLoginMsg,
+    username,
+    setUsername,
+    password,
+    setPassword,
+    showPw,
+    setShowPw,
+    loginBusy,
+    setLoginBusy,
+    search,
+    setSearch,
+    loadUserProfile,
+    weeklyPoints,
+    freeLevelsDone,
+    earnedStars,
+    maxStars,
+    streak,
+    dailyMissions,
+    dailyMissionsDone,
+    featuredMission,
+    favoriteGames,
+    toggleSound,
+    toggleVibrate,
+    toggleCountdown,
+    toggleAccessibilityPref,
+    toggleFavorite,
+    openLogin,
+    handleSignOut,
+    handleLoginSubmit,
+    openLeaderboard,
+    openGroup,
+    openPick,
+    startGame,
+    startQuickWorkout,
+    continueQuickWorkout,
+    handleSpecialWin,
+    handleReadingResult,
+    handleGameEnd,
+    handleChallengeFinish,
+    handleDuelFinish,
+    clearIncoming,
+    challengeData,
+    duelStats,
+    incomingDuel,
+    incomingResult,
+    searchResults,
+    activeGame,
+    activeGroup,
+    nextStarHint,
+  };
+}
+
+export type AppApi = ReturnType<typeof useApp>;

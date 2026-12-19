@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><title>04 citire v2</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script src="fx.js"></script>
+<script>
+// 4. Teste de citire rapidă + cursuri (quiz real + pagina de cursuri)
+const T = { chip1: 0.35, chip2: 1.35 };
+window.EVENTS = [{ name: 's4.chip1', t: 8 + T.chip1 }, { name: 's4.chip2', t: 8 + T.chip2 }];
+window.TOTAL = 3.0;
+let quizClip = null, imgCursuri = null;
+function loadImg(src) {
+  return new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+}
+window.ready = (async () => {
+  imgCursuri = await loadImg('../footage-raw/cursuri.png');
+  const { openFootage } = await import('/__motlab/footage.js');
+  quizClip = await openFootage('../footage/quiz.mp4');
+  await document.fonts.ready;
+})();
+window.renderAt = async t => {
+  ctx.setTransform(S, 0, 0, S, 0, 0); ctx.globalAlpha = 1;
+  bgDeep(t, 265, 235, 190);
+  rays(t, 0.08);
+  sparkles(t, 22);
+  sweep(t, 3.6, 0.08);
+
+  // telefon cu QUIZ REAL (calcul-rapid)
+  const p = ease(prog(t, 0.05, 0.85));
+  const x = lerp(-760, 70, p);
+  ringPulse(x + 300, 950, 380, t, '120,190,255', 2);
+  if (quizClip) {
+    const f = await quizClip.frame(Math.min(quizClip.duration - 0.05, 0.3 + t));
+    if (f) phoneFrame(f, x, 320, 560, 1210, 50, '120,190,255');
+  } else phoneFrame(null, x, 320, 560, 1210, 50, '120,190,255');
+
+  // card cursuri (pagină reală)
+  const p2 = ease(prog(t, 0.35, 1.05));
+  const cy = lerp(H + 300, 620, p2);
+  if (imgCursuri) imgCard(imgCursuri, 680, cy, 330, 710, 0.05, '255,196,0');
+
+  // titlu sus
+  const ta = Math.min(1, prog(t, 0.15, 0.65) * 2);
+  ctx.globalAlpha = ta;
+  ctx.font = '800 58px ' + FONT; ctx.textAlign = 'center';
+  const g = ctx.createLinearGradient(0, 140, 0, 230);
+  g.addColorStop(0, '#fff'); g.addColorStop(1, '#ffd97a');
+  ctx.fillStyle = g;
+  ctx.fillText('Teste și cursuri pentru copii', W / 2, 225);
+  ctx.globalAlpha = 1;
+
+  flyCard(t, T.chip1, W - 400, 300, 320, 250, 0.06, icoBook, 'Cursuri', VIOLET);
+  flyCard(t, T.chip2, W - 430, H - 620, 320, 250, -0.05, icoMemory, 'Teste rapide', TEAL);
+  vignette();
+};
+</script></body></html>

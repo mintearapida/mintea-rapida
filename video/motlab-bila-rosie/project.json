@@ -1,0 +1,15 @@
+{
+  "fps": 30,
+  "scenes": [
+    "scenes/01-hook.html",
+    "scenes/02-camuflaj.html",
+    "scenes/03-memorie.html",
+    "scenes/04-viteza.html",
+    "scenes/05-reveal.html",
+    "scenes/06-nivele.html",
+    "scenes/07-cta.html"
+  ],
+  "audio": [
+    { "file": "audio/master.wav", "start": 0, "volume": 1 }
+  ]
+}

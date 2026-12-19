@@ -1,0 +1,465 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { tr } from '../lib/i18n';
+import { ArrowLeft, Flame, Pause, Play, RotateCcw } from 'lucide-react';
+import { LV, type GameDef } from '../lib/constants';
+import { TIMED_QUIZ_IDS } from '../lib/quizGenerators';
+import type { RoundMeta } from '../lib/progress';
+import { sfx } from '../lib/sound';
+import type { EngineCtx } from './gameModes/types';
+import { TimedQuizMode, CountMode, FlashSumMode, FastReadMode } from './gameModes/quizModes';
+import {
+  ReactMode,
+  OddMode,
+  GreenMode,
+  SizeMode,
+  HuntMode,
+  SimonMode,
+  SequenceTapMode,
+  PatternMode,
+  GoneMode,
+} from './gameModes/attentionModes';
+import { RedBallMode } from './gameModes/redBallMode';
+import { NBackMode, PairsMode, DigitsMode, RecallMode, WhereMode } from './gameModes/memoryModes';
+import { AnagramMode, SyllablesMode } from './gameModes/wordModes';
+
+interface SinglePlayerGameProps {
+  game: GameDef;
+  level: number;
+  useCountdown?: boolean;
+  onBack: () => void;
+  onRestart?: () => void;
+  onEnd: (score: number, meta: RoundMeta) => void;
+}
+
+interface ScoreBurst {
+  id: number;
+  text: string;
+  good: boolean;
+}
+
+const TIMED_30_IDS = new Set([
+  ...TIMED_QUIZ_IDS,
+  'count',
+  'react',
+  'odd',
+  'green',
+  'size',
+  'hunt',
+  'nback',
+]);
+
+/* -------------------- SHARED CHOICE WIDGET -------------------- */
+
+/* ==================== MAIN SINGLE-PLAYER WRAPPER ==================== */
+export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
+  game,
+  level,
+  useCountdown = false,
+  onBack,
+  onRestart,
+  onEnd,
+}) => {
+  const isTimed = TIMED_30_IDS.has(game.id);
+  const [countdown, setCountdown] = useState<number>(isTimed && useCountdown ? 3 : 0);
+  const [paused, setPaused] = useState(false);
+  const [score, setScore] = useState(0);
+  const [combo, setCombo] = useState(0);
+  const [burst, setBurst] = useState<ScoreBurst | null>(null);
+  const [barPct, setBarPct] = useState<number>(100);
+  const [secLeft, setSecLeft] = useState<number>(30);
+  const [progressLabel, setProgressLabel] = useState<string>('');
+
+  const scoreRef = useRef(0);
+  const comboRef = useRef(0);
+  const maxComboRef = useRef(0);
+  const correctRef = useRef(0);
+  const mistakesRef = useRef(0);
+  const pausedRef = useRef(false);
+  const burstIdRef = useRef(0);
+  const endedRef = useRef(false);
+  const overRef = useRef(false);
+  // Cronometru de joc efectiv (fără pauze) pentru scorurile bazate pe viteză
+  const clockRef = useRef({ start: Date.now(), pausedAcc: 0, pauseStart: 0 });
+  const onEndRef = useRef(onEnd);
+  onEndRef.current = onEnd;
+
+  // Pause flag mirrored for ChoiceView keyboard guard
+  useEffect(() => {
+    pausedRef.current = paused;
+    document.body.dataset.mrPaused = paused ? '1' : '0';
+    const clk = clockRef.current;
+    if (paused) clk.pauseStart = Date.now();
+    else if (clk.pauseStart) {
+      clk.pausedAcc += Date.now() - clk.pauseStart;
+      clk.pauseStart = 0;
+    }
+    return () => {
+      document.body.dataset.mrPaused = '0';
+    };
+  }, [paused]);
+
+  // Escape key toggles pause menu
+  useEffect(() => {
+    if (countdown > 0) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !endedRef.current) {
+        e.preventDefault();
+        sfx.tap();
+        setPaused((p) => !p);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [countdown]);
+
+  // Optional 3-2-1 start countdown for timed games
+  useEffect(() => {
+    if (countdown <= 0) return;
+    sfx.countdown(false);
+    const t = window.setTimeout(() => {
+      if (countdown === 1) sfx.countdown(true);
+      setCountdown((c) => Math.max(0, c - 1));
+    }, 700);
+    return () => window.clearTimeout(t);
+  }, [countdown]);
+
+  const triggerBurst = useCallback((text: string, good: boolean) => {
+    const id = ++burstIdRef.current;
+    setBurst({ id, text, good });
+  }, []);
+
+  const finish = useCallback((finalScore?: number) => {
+    if (endedRef.current) return;
+    endedRef.current = true;
+    overRef.current = true;
+    onEndRef.current(finalScore !== undefined ? finalScore : scoreRef.current, {
+      correct: correctRef.current,
+      mistakes: mistakesRef.current,
+      maxCombo: maxComboRef.current,
+    });
+  }, []);
+
+  // 30-second smooth pause-accurate timer for timed games
+  useEffect(() => {
+    if (!isTimed || countdown > 0) return;
+    const totalMs = 30_000;
+    let remMs = totalMs;
+    let lastTs = Date.now();
+    let rafId = 0;
+
+    const tick = () => {
+      if (endedRef.current) return;
+      const now = Date.now();
+      const dt = now - lastTs;
+      lastTs = now;
+      if (!pausedRef.current) {
+        remMs = Math.max(0, remMs - dt);
+        setBarPct((remMs / totalMs) * 100);
+        setSecLeft(Math.ceil(remMs / 1000));
+        if (remMs <= 0) {
+          overRef.current = true;
+          finish(scoreRef.current);
+          return;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isTimed, countdown, finish]);
+
+  const ctxRef = useRef<EngineCtx | null>(null);
+  if (!ctxRef.current) {
+    ctxRef.current = {
+      lv: level,
+      isTimedOver: () => overRef.current || endedRef.current,
+      isPaused: () => pausedRef.current,
+      activeElapsed: () => {
+        const c = clockRef.current;
+        const pausedNow = c.pauseStart ? Date.now() - c.pauseStart : 0;
+        return Date.now() - c.start - c.pausedAcc - pausedNow;
+      },
+      setProgress: (pct, label) => {
+        if (pct !== null) setBarPct(Math.max(4, Math.min(100, pct)));
+        else setBarPct(100);
+        if (label !== undefined) setProgressLabel(label);
+      },
+      setScoreDirect: (n, burstText) => {
+        scoreRef.current = n;
+        setScore(n);
+        if (burstText) triggerBurst(burstText, true);
+      },
+      noteResult: (ok) => {
+        if (ok) {
+          correctRef.current++;
+          comboRef.current++;
+          if (comboRef.current > maxComboRef.current) {
+            maxComboRef.current = comboRef.current;
+          }
+        } else {
+          mistakesRef.current++;
+          comboRef.current = 0;
+        }
+      },
+      hit: (base = 5, comboBonus = 3) => {
+        correctRef.current++;
+        const nextCombo = comboRef.current + 1;
+        comboRef.current = nextCombo;
+        if (nextCombo > maxComboRef.current) maxComboRef.current = nextCombo;
+        setCombo(nextCombo);
+        const bonus = comboBonus > 0 && nextCombo >= 3 ? comboBonus : 0;
+        const delta = base + bonus;
+        scoreRef.current += delta;
+        setScore(scoreRef.current);
+        if (bonus > 0) {
+          sfx.streak();
+          triggerBurst(`+${delta} 🔥`, true);
+        } else {
+          sfx.ok();
+          triggerBurst(`+${delta}`, true);
+        }
+        return scoreRef.current;
+      },
+      miss: (penalty = 3) => {
+        mistakesRef.current++;
+        comboRef.current = 0;
+        setCombo(0);
+        const prev = scoreRef.current;
+        scoreRef.current = Math.max(0, prev - penalty);
+        setScore(scoreRef.current);
+        sfx.bad();
+        if (prev > scoreRef.current) {
+          triggerBurst(`-${prev - scoreRef.current}`, false);
+        }
+        return scoreRef.current;
+      },
+      getScore: () => scoreRef.current,
+      finish,
+    };
+  }
+  ctxRef.current.lv = level;
+
+  const ctx = ctxRef.current;
+
+  const renderGame = () => {
+    if (TIMED_QUIZ_IDS.has(game.id)) return <TimedQuizMode id={game.id} ctx={ctx} />;
+    switch (game.id) {
+      case 'count':
+        return <CountMode ctx={ctx} />;
+      case 'react':
+        return <ReactMode ctx={ctx} />;
+      case 'odd':
+        return <OddMode ctx={ctx} />;
+      case 'green':
+        return <GreenMode ctx={ctx} />;
+      case 'redball':
+        return <RedBallMode ctx={ctx} />;
+      case 'size':
+        return <SizeMode ctx={ctx} />;
+      case 'hunt':
+        return <HuntMode ctx={ctx} />;
+      case 'nback':
+        return <NBackMode ctx={ctx} />;
+      case 'flash':
+        return <FlashSumMode ctx={ctx} />;
+      case 'read':
+        return <FastReadMode ctx={ctx} />;
+      case 'pairs':
+        return <PairsMode ctx={ctx} />;
+      case 'digits':
+        return <DigitsMode reverse={false} ctx={ctx} />;
+      case 'rev':
+        return <DigitsMode reverse ctx={ctx} />;
+      case 'simon':
+        return <SimonMode ctx={ctx} />;
+      case 'order':
+        return <SequenceTapMode isAbc={false} ctx={ctx} />;
+      case 'abc':
+        return <SequenceTapMode isAbc ctx={ctx} />;
+      case 'anag':
+        return <AnagramMode ctx={ctx} />;
+      case 'syl':
+        return <SyllablesMode ctx={ctx} />;
+      case 'recall':
+        return <RecallMode ctx={ctx} />;
+      case 'where':
+        return <WhereMode ctx={ctx} />;
+      case 'pat':
+        return <PatternMode ctx={ctx} />;
+      case 'gone':
+        return <GoneMode ctx={ctx} />;
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="anim-fade-up">
+      {/* Top Game HUD */}
+      <header className="flex items-center justify-between gap-2 mb-2.5">
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            className="toy-btn toy-icon-btn"
+            onClick={() => {
+              sfx.tap();
+              endedRef.current = true;
+              overRef.current = true;
+              onBack();
+            }}
+            aria-label={tr('Înapoi')}
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+          {countdown === 0 && (
+            <button
+              type="button"
+              className="toy-btn toy-icon-btn"
+              onClick={() => {
+                sfx.tap();
+                setPaused(true);
+              }}
+              aria-label={tr('Pauză')}
+              title={tr('Pauză (Esc)')}
+            >
+              <Pause className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        <div className="flex flex-col items-center min-w-0">
+          <div className="flex items-center gap-1.5 font-extrabold text-base sm:text-lg text-[var(--h-253358)] truncate max-w-[230px]">
+            <span>{game.e}</span>
+            <span className="truncate">{tr(game.n)}</span>
+            <span className="text-sm">{LV[level].e}</span>
+          </div>
+          {isTimed && combo >= 3 ? (
+            <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold bg-[var(--h-ffe470)] text-[var(--h-7a4b00)] px-2 py-0.5 rounded-full -mt-0.5">
+              <Flame className="w-3 h-3 fill-orange-500 text-orange-500" />
+              {tr('Serie x')}{combo} (+3 bonus)
+            </span>
+          ) : progressLabel ? (
+            <span className="text-[11px] font-body font-bold text-[var(--h-5b6a91)] -mt-0.5">
+              {progressLabel}
+            </span>
+          ) : null}
+        </div>
+
+        <div className="relative">
+          {burst && (
+            <span
+              key={burst.id}
+              className={`pointer-events-none absolute -top-2 right-0 text-sm font-extrabold whitespace-nowrap anim-score-rise ${
+                burst.good ? 'text-[var(--h-19a352)]' : 'text-[var(--h-d93c4b)]'
+              }`}
+            >
+              {burst.text}
+            </span>
+          )}
+          <div className="min-w-[54px] h-11 px-3 rounded-2xl bg-card border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] flex items-center justify-center font-extrabold text-xl text-[var(--h-253358)]">
+            {score}
+          </div>
+        </div>
+      </header>
+
+      {/* Progress / Timer Bar */}
+      <div className="flex items-center gap-2 mb-4">
+        <div className="flex-1 h-4 bg-card rounded-full border-2 border-[var(--h-bfe2f5)] overflow-hidden p-0.5">
+          <div
+            className="h-full w-full rounded-full transition-[clip-path] duration-75"
+            style={{
+              clipPath: `inset(0 ${100 - (barPct)}% 0 0)`,
+              background: isTimed
+                ? secLeft <= 6
+                  ? 'linear-gradient(90deg,var(--h-ff5d6c),var(--h-ff8787))'
+                  : 'linear-gradient(90deg,var(--h-26cc6b),var(--h-ffd43b),var(--h-e23b48))'
+                : 'linear-gradient(90deg,#54a0ff,#a78bfa,var(--h-e23b48))',
+            }}
+          />
+        </div>
+        {isTimed && (
+          <span
+            className={`min-w-[40px] text-right text-sm font-extrabold tabular-nums ${
+              secLeft <= 6 ? 'text-[var(--h-e03141)] scale-110' : 'text-[var(--h-5b6a91)]'
+            }`}
+          >
+            {secLeft}s
+          </span>
+        )}
+      </div>
+
+      {/* Active Game Area or optional 3-2-1 countdown */}
+      {countdown > 0 ? (
+        <div className="bg-card/95 rounded-3xl border-2 border-[var(--h-bfe2f5)] shadow-[0_6px_0_var(--h-8ec5e8)] p-10 text-center">
+          <p className="font-bold text-[var(--h-5b6a91)] text-base mb-1">{tr('Pregătește-te!')}</p>
+          <div
+            key={countdown}
+            className="text-8xl font-extrabold text-[var(--h-e23b48)] my-3 anim-big-pop"
+          >
+            {countdown}
+          </div>
+          <p className="font-body text-sm text-[var(--h-5b6a91)]">{tr(game.d)}</p>
+        </div>
+      ) : (
+        <div className={paused ? 'pointer-events-none blur-[3px] select-none transition' : ''}>
+          {renderGame()}
+        </div>
+      )}
+
+      {/* Pause modal */}
+      {paused && (
+        <div className="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50">
+          <div className="bg-card rounded-3xl p-6 w-full max-w-[340px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up">
+            <div className="text-4xl mb-1">{game.e}</div>
+            <h3 className="text-2xl font-extrabold text-[var(--h-253358)] mb-0.5">{tr('Pauză')}</h3>
+            <p className="font-body text-sm text-[var(--h-5b6a91)] mb-4">
+              {tr(game.n)} · {LV[level].e} {tr(LV[level].n)} · {tr('Scor:')} <b className="text-[var(--h-253358)]">{score}</b>
+            </p>
+            <div className="space-y-2.5">
+              <button
+                type="button"
+                className="toy-btn toy-pri w-full flex items-center justify-center gap-2"
+                onClick={() => {
+                  sfx.tap();
+                  setPaused(false);
+                }}
+              >
+                <Play className="w-5 h-5 fill-current" />
+                {tr('Continuă')}
+              </button>
+              {onRestart && (
+                <button
+                  type="button"
+                  className="toy-btn toy-sec w-full flex items-center justify-center gap-2"
+                  onClick={() => {
+                    sfx.tap();
+                    endedRef.current = true;
+                    overRef.current = true;
+                    onRestart();
+                  }}
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  {tr('Reîncepe')}
+                </button>
+              )}
+              <button
+                type="button"
+                className="toy-btn toy-sec w-full"
+                onClick={() => {
+                  sfx.tap();
+                  endedRef.current = true;
+                  overRef.current = true;
+                  onBack();
+                }}
+              >
+                {tr('Alt nivel')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+

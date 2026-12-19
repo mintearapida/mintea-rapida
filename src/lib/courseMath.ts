@@ -1,0 +1,85 @@
+// Curs: Matematică pentru clasele 1–4.
+// Conținutul este definit în RO (sursa de adevăr) și RU (rescris natural, alături).
+// Datele de conținut trăiesc în courseMathContent.ts; aici rămâne logica.
+
+import { storage } from './storage';
+
+export type {
+  LangText,
+  TheoryCard,
+  SolvedEx,
+  PracticeEx,
+  ChapterDef,
+  CourseDef,
+} from './courseMathContent';
+export { MATH_COURSE } from './courseMathContent';
+
+/** Mărimea unei runde de exerciții (trasă din bancă, fără repetiții). */
+export const PRACTICE_ROUND = 12;
+
+export interface CourseProgress {
+  scores: Record<string, number>;
+  seen: Record<string, number[]>;
+}
+
+export function loadCourseProgress(): CourseProgress {
+  try {
+    const raw = storage.getRaw('mr_course_math');
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<CourseProgress>;
+      if (parsed && typeof parsed.scores === 'object' && parsed.scores) {
+        const seen: Record<string, number[]> = {};
+        if (parsed.seen && typeof parsed.seen === 'object') {
+          for (const [k, v] of Object.entries(parsed.seen)) {
+            if (Array.isArray(v)) seen[k] = [...new Set(v.filter((n) => Number.isInteger(n)))].slice(-200);
+          }
+        }
+        return { scores: { ...parsed.scores }, seen };
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return { scores: {}, seen: {} };
+}
+
+export function saveCourseProgress(progress: CourseProgress): void {
+  try {
+    storage.setRaw('mr_course_math', JSON.stringify(progress));
+  } catch {
+    // ignore quota/private-mode errors
+  }
+}
+
+/**
+ * Trage o rundă de întrebări din bancă: întâi cele nevăzute, apoi repetări.
+ * Niciodată aceeași întrebare de două ori într-o rundă.
+ */
+export function pickPracticeRound(
+  seen: number[] | undefined,
+  poolSize: number,
+  roundSize = PRACTICE_ROUND,
+): number[] {
+  const n = Math.min(roundSize, poolSize);
+  const seenSet = new Set(seen ?? []);
+  const shuffle = (arr: number[]): number[] => {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const all = Array.from({ length: poolSize }, (_, i) => i);
+  const unseen = shuffle(all.filter((i) => !seenSet.has(i)));
+  const repeats = shuffle(all.filter((i) => seenSet.has(i)));
+  return [...unseen, ...repeats].slice(0, n);
+}
+
+export function starsFor(score: number, total: number): number {
+  const ratio = total > 0 ? score / total : 0;
+  if (ratio >= 0.83) return 3;
+  if (ratio >= 0.66) return 2;
+  if (ratio >= 0.5) return 1;
+  return 0;
+}

@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><title>01 hook</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script>
+// 1. Hook: trei bile colorate, titlul, prima schimbare lentă. VO1.
+const T = { title: 0.55, cap: 2.05, swap1: 2.7, swap2: 4.45 };
+window.EVENTS = [
+  { name: 's1.title', t: T.title }, { name: 's1.swap1', t: T.swap1 }, { name: 's1.swap2', t: T.swap2 },
+];
+const COLORS = ['#e23b48', '#2fd06a', '#3fa9f5']; // roșu țintă + decoy set nivel 1
+const slots0 = [0, null, null, null, 1, 2];        // mingea 0 (roșie) pe cap, 1 și 2 pe mâini
+const swaps = [{ t: T.swap1, a: 4, b: 5 }, { t: T.swap2, a: 0, b: 5 }];
+const colorOf = i => COLORS[i];
+
+scene(6.4, t => {
+  bg(t);
+  figure(t, ease(prog(t, 0, 0.7)));
+  drawBalls(t, slots0, swaps, colorOf, 52);
+  const [rx, ry] = ballPos(t, slots0, swaps, 0);
+  goldRing(rx, ry, 52, 0.55 + 0.35 * Math.sin(t * 2.2), t * 26);
+  riseText('BILA ROȘIE', t, T.title, W / 2, 420, 118, WHITE);
+  caption('Ține minte roșul.', 1560, t, T.cap, 54);
+  vignette(0.42);
+});
+</script></body></html>

@@ -1,0 +1,251 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { tr } from '../lib/i18n';
+import { ArrowLeft, RefreshCw } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
+import { GAMES, GROUPS, LV } from '../lib/constants';
+import { net, sb } from '../lib/supabase';
+import { sfx } from '../lib/sound';
+
+export interface UserProfile {
+  id: string;
+  name: string;
+  e: string;
+}
+
+interface LeaderboardRow {
+  name: string;
+  avatar: string;
+  score?: number;
+  points?: number;
+}
+
+interface LeaderboardViewProps {
+  me: UserProfile;
+  gameId: string;
+  level: number;
+  onChangeGame: (id: string) => void;
+  onChangeLevel: (lv: number) => void;
+  onBack: () => void;
+}
+
+export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
+  me,
+  gameId,
+  level,
+  onChangeGame,
+  onChangeLevel,
+  onBack,
+}) => {
+  const [rows, setRows] = useState<LeaderboardRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const reqId = useRef(0);
+
+  const load = useCallback(async () => {
+    if (!sb) {
+      setError(true);
+      setLoading(false);
+      return;
+    }
+    const id = ++reqId.current;
+    setLoading(true);
+    setError(false);
+    try {
+      const res = await net(
+        gameId
+          ? sb.rpc('leaderboard', { g: gameId, lv: level })
+          : sb.rpc('leaderboard_total')
+      );
+      if (id !== reqId.current) return;
+      if (res.error) {
+        setError(true);
+        setRows([]);
+      } else {
+        setRows((res.data as LeaderboardRow[]) || []);
+      }
+    } catch {
+      if (id === reqId.current) {
+        setError(true);
+        setRows([]);
+      }
+    } finally {
+      if (id === reqId.current) setLoading(false);
+    }
+  }, [gameId, level]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const optGroups = [
+    { id: 'free', n: 'Jocuri libere' },
+    ...GROUPS.filter((x) => x.id !== 'online').map((x) => ({ id: x.id, n: x.n })),
+  ];
+
+  const valOf = (r: LeaderboardRow) => r.score ?? r.points ?? 0;
+
+  return (
+    <div className="anim-fade-up max-w-[880px] mx-auto">
+      <header className="flex items-center justify-between gap-2 mb-3">
+        <button
+          type="button"
+          className="toy-btn toy-icon-btn"
+          onClick={() => {
+            sfx.tap();
+            onBack();
+          }}
+          aria-label={tr('Înapoi')}
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </button>
+        <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">{tr('🏆 Clasament săptămânal')}</h1>
+        <button
+          type="button"
+          className="toy-btn toy-icon-btn"
+          onClick={() => {
+            sfx.tap();
+            load();
+          }}
+          aria-label={tr('Reîmprospătează')}
+        >
+          <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+        </button>
+        <ThemeToggle />
+      </header>
+
+      <div className="bg-card/90 rounded-2xl p-3 border-2 border-[var(--h-bfe2f5)] shadow-[0_4px_0_var(--h-8ec5e8)] mb-4">
+        <select
+          value={gameId}
+          onChange={(e) => {
+            sfx.tap();
+            onChangeGame(e.target.value);
+          }}
+          className="w-full rounded-xl border-2 border-[var(--h-bfe2f5)] bg-[var(--h-f6fbff)] px-3.5 py-2.5 text-[var(--h-253358)] font-bold text-base focus:outline-none focus:border-[var(--h-e23b48)]"
+        >
+          <option value="">{tr('✨ Total – toate jocurile')}</option>
+          {optGroups.map((og) => (
+            <optgroup key={og.id} label={og.n}>
+              {GAMES.filter((g) => g.grp === og.id && g.id !== 'chess').map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.e} {tr(g.n)}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+
+        {gameId && (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5">
+            {LV.map((lv, i) => (
+              <button
+                key={tr(lv.n)}
+                type="button"
+                onClick={() => {
+                  sfx.tap();
+                  onChangeLevel(i);
+                }}
+                className={`toy-btn rounded-xl py-2 px-2.5 text-sm font-extrabold border-2 ${
+                  i === level
+                    ? 'bg-[var(--h-e23b48)] text-white border-[var(--h-e23b48)] shadow-[0_3px_0_var(--h-c9386b)]'
+                    : 'bg-card text-[var(--h-253358)] border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)]'
+                }`}
+              >
+                {lv.e} {tr(lv.n)}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {loading ? (
+        <div className="bg-card/80 rounded-3xl p-8 text-center border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
+          <div className="text-3xl mb-2 anim-fade-up">🏆</div>
+          <p className="font-bold">{tr('Se încarcă clasamentul…')}</p>
+        </div>
+      ) : error ? (
+        <div className="bg-card/90 rounded-3xl p-6 text-center border-2 border-[var(--h-ffc9cf)] text-[var(--h-5b6a91)]">
+          <p className="font-bold text-[var(--h-d93c4b)] mb-3">{tr('Nu s-a putut încărca clasamentul.')}</p>
+          <button type="button" className="toy-btn toy-sec px-5 py-2" onClick={load}>
+            {tr('Încearcă din nou')}
+          </button>
+        </div>
+      ) : rows.length === 0 ? (
+        <div className="bg-card/90 rounded-3xl p-8 text-center border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
+          <div className="text-4xl mb-2">🌟</div>
+          <p className="font-bold text-[var(--h-253358)]">{tr('Încă nimeni nu a jucat.')}</p>
+          <p className="text-sm font-body mt-1">{tr('Fii primul pe locul întâi în această săptămână!')}</p>
+        </div>
+      ) : (
+        <>
+          {/* Mini Podium for top 3 when at least 3 players */}
+          {rows.length >= 3 && (
+            <div className="grid grid-cols-3 gap-2 items-end mb-4 pt-2">
+              {[1, 0, 2].map((idx) => {
+                const r = rows[idx];
+                const isFirst = idx === 0;
+                const isMe = r.name === me.name;
+                return (
+                  <div
+                    key={`${r.name}-${idx}`}
+                    className={`rounded-2xl p-2.5 text-center border-2 flex flex-col items-center ${
+                      isFirst
+                        ? 'bg-[var(--h-fff4c2)] border-[var(--h-f5c542)] shadow-[0_5px_0_var(--h-d9a51e)] -mt-3 pb-4'
+                        : idx === 1
+                        ? 'bg-[var(--h-f1f5f9)] border-[var(--h-cbd5e1)] shadow-[0_4px_0_var(--h-94a3b8)]'
+                        : 'bg-[var(--h-ffedd5)] border-[var(--h-fdba74)] shadow-[0_4px_0_var(--h-e09142)]'
+                    } ${isMe ? 'ring-2 ring-[var(--h-e23b48)] ring-offset-1' : ''}`}
+                  >
+                    <span className="text-xl leading-none mb-1">{['🥇', '🥈', '🥉'][idx]}</span>
+                    <span className="text-2xl leading-none mb-1">{r.avatar}</span>
+                    <span className="text-xs font-extrabold text-[var(--h-253358)] truncate w-full">
+                      {r.name}
+                    </span>
+                    <span className="mt-1 inline-block bg-card/80 rounded-full px-2 py-0.5 text-xs font-extrabold text-[var(--h-e23b48)]">
+                      {valOf(r)}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          <ol className="space-y-2 list-none p-0 m-0">
+            {rows.map((r, i) => {
+              const isMe = r.name === me.name;
+              return (
+                <li
+                  key={`${r.name}-${i}`}
+                  className={`flex items-center gap-3 rounded-2xl px-3.5 py-2.5 bg-card border-2 transition-transform ${
+                    isMe
+                      ? 'border-[var(--h-e23b48)] shadow-[0_4px_0_var(--h-f29ab8)] bg-[var(--h-fff5f9)]'
+                      : 'border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)]'
+                  }`}
+                >
+                  <span className="w-8 text-center font-extrabold text-lg">
+                    {['🥇', '🥈', '🥉'][i] || <span className="text-sm text-[var(--h-5b6a91)]">{i + 1}</span>}
+                  </span>
+                  <span className="text-2xl leading-none">{r.avatar}</span>
+                  <span className="flex-1 font-extrabold text-[var(--h-253358)] truncate">
+                    {r.name}
+                    {isMe && (
+                      <span className="ml-1.5 text-[11px] bg-[var(--h-e23b48)] text-white px-2 py-0.5 rounded-full font-bold align-middle">
+                        {tr('tu')}
+                      </span>
+                    )}
+                  </span>
+                  <span className="font-extrabold text-lg text-[var(--h-253358)] bg-[var(--h-fff4d6)] px-3 py-0.5 rounded-xl">
+                    {valOf(r)}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </>
+      )}
+
+      <p className="font-body text-xs text-[var(--h-5b6a91)] leading-relaxed bg-card/60 rounded-2xl p-3.5 mt-4 border border-[var(--h-cfe8f8)]">
+        <b>{tr('Cum se calculează:')}</b> {tr('Totalul adună recordurile tale din săptămâna asta, înmulțite cu 1\n        (Ușor), 1,5 (Mediu), 2 (Greu) sau 3 (Avansat). Pe joc: cel mai bun scor la nivelul ales. Se\n        resetează în fiecare luni.')}
+      </p>
+    </div>
+  );
+};

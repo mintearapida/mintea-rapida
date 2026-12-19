@@ -1,0 +1,523 @@
+import React from 'react';
+import { tr, plural } from '../lib/i18n';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Flame,
+  Play,
+  SlidersHorizontal,
+  Smartphone,
+  Star,
+  Timer,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
+import { GAMES, GAME_MAP, LV } from '../lib/constants';
+import {
+  BADGES,
+  countAllStars,
+  getDailyMissions,
+  getStreakInfo,
+  type AppPrefs,
+  type ProgressData,
+} from '../lib/progress';
+import { sfx } from '../lib/sound';
+
+interface ProgressViewProps {
+  playerName: string;
+  playerEmoji: string;
+  hasAccount: boolean;
+  best: Record<string, number>;
+  progress: ProgressData;
+  soundOn: boolean;
+  vibrateOn: boolean;
+  prefs: AppPrefs;
+  onToggleSound: () => void;
+  onToggleVibrate: () => void;
+  onToggleCountdown: () => void;
+  onToggleLargeText: () => void;
+  onToggleHighContrast: () => void;
+  onToggleReducedMotion: () => void;
+  onPlayGame: (gameId: string, level: number) => void;
+  onBack: () => void;
+}
+
+const AccessibilitySwitch: React.FC<{
+  icon: string;
+  label: string;
+  description: string;
+  enabled: boolean;
+  onToggle: () => void;
+}> = ({ icon, label, description, enabled, onToggle }) => (
+  <button
+    type="button"
+    aria-pressed={enabled}
+    onClick={onToggle}
+    className="w-full flex items-center justify-between gap-3 bg-[var(--h-f6fbff)] rounded-2xl px-3.5 py-2.5 border border-[var(--h-d3eaf8)] cursor-pointer text-left"
+  >
+    <span className="flex items-center gap-2.5 font-bold text-[var(--h-253358)] min-w-0">
+      <span className="text-xl shrink-0" aria-hidden="true">{icon}</span>
+      <span>
+        {label}
+        <small className="block text-[11px] font-normal text-[var(--h-5b6a91)]">{description}</small>
+      </span>
+    </span>
+    <span
+      className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0 ${
+        enabled ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
+      }`}
+    >
+      {enabled ? tr('Pornit') : tr('Oprit')}
+    </span>
+  </button>
+);
+
+export const ProgressView: React.FC<ProgressViewProps> = ({
+  playerName,
+  playerEmoji,
+  hasAccount,
+  best,
+  progress,
+  soundOn,
+  vibrateOn,
+  prefs,
+  onToggleSound,
+  onToggleVibrate,
+  onToggleCountdown,
+  onToggleLargeText,
+  onToggleHighContrast,
+  onToggleReducedMotion,
+  onPlayGame,
+  onBack,
+}) => {
+  const streak = getStreakInfo(progress.activeDays, new Date(), progress.bestStreak);
+  const missions = getDailyMissions(progress, hasAccount);
+  const missionsDone = missions.filter((m) => m.done).length;
+  const totalStars = countAllStars(best, !hasAccount);
+  const maxStars = (hasAccount ? GAMES.filter((g) => g.grp !== 'online').length : 4) * 12;
+  const unlockedSet = new Set(progress.unlockedBadges);
+  const maxStreakForBadges = Math.max(streak.current, streak.best);
+
+  const unlockedCount = BADGES.filter(
+    (b) => unlockedSet.has(b.id) || b.check(progress, best, maxStreakForBadges)
+  ).length;
+
+  return (
+    <div className="anim-fade-up max-w-[920px] mx-auto pb-6">
+      <header className="flex items-center justify-between gap-2 mb-4">
+        <button
+          type="button"
+          className="toy-btn toy-icon-btn"
+          onClick={() => {
+            sfx.tap();
+            onBack();
+          }}
+          aria-label={tr('Înapoi')}
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </button>
+        <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">
+          {playerEmoji} {tr('Progres & Insigne')}
+        </h1>
+        <ThemeToggle />
+      </header>
+
+      {/* Streak + 7-day strip */}
+      <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-2.5">
+            <span className="w-12 h-12 rounded-2xl bg-[var(--h-ffe4b5)] border-2 border-[var(--h-f5a623)] flex items-center justify-center shadow-[0_3px_0_var(--h-d98b16)]">
+              <Flame
+                className={`w-7 h-7 ${
+                  streak.current > 0
+                    ? 'fill-[var(--h-ff6b2b)] text-[var(--h-e04800)]'
+                    : 'text-[var(--h-b59c7a)]'
+                }`}
+              />
+            </span>
+            <div>
+              <div className="text-xl font-extrabold text-[var(--h-253358)] leading-tight">
+                {streak.current} {plural(streak.current, ['zi', 'zile'], ['день', 'дня', 'дней'])} {tr('la rând')}
+              </div>
+              <p className="font-body text-xs text-[var(--h-5b6a91)] m-0">
+                {streak.playedToday
+                  ? tr('Bravo, {n}! Te-ai antrenat azi!').replace('{n}', playerName)
+                  : tr('Joacă o rundă azi ca să continui seria!')}
+              </p>
+            </div>
+          </div>
+          {streak.best > 0 && (
+            <span className="text-[11px] font-extrabold bg-[var(--h-fff4d6)] text-[var(--h-7a5200)] px-2.5 py-1 rounded-full border border-[var(--h-ffe099)]">
+              {tr('Max:')} {streak.best}
+            </span>
+          )}
+        </div>
+
+        <div className="grid grid-cols-7 gap-1.5">
+          {streak.week.map((day) => (
+            <div key={day.key} className="flex flex-col items-center gap-1">
+              <span
+                className={`text-[10px] font-extrabold ${
+                  day.isToday ? 'text-[var(--h-e23b48)]' : 'text-[var(--h-8397bb)]'
+                }`}
+              >
+                {day.label}
+              </span>
+              <span
+                className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-extrabold border-2 ${
+                  day.active
+                    ? 'bg-[var(--h-26cc6b)] border-[var(--h-19a352)] text-white shadow-[0_2px_0_var(--h-19a352)]'
+                    : day.isToday
+                    ? 'bg-[var(--h-fff0f6)] border-dashed border-[var(--h-e23b48)] text-[var(--h-e23b48)]'
+                    : 'bg-[var(--h-f2f7fc)] border-[var(--h-d6e2ee)] text-[var(--h-b8c2d2)]'
+                }`}
+              >
+                {day.active ? '✓' : day.isToday ? '•' : ''}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Quick stats grid */}
+      <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+        <div className="bg-[var(--h-fff4c2)] rounded-2xl p-3 text-center border-2 border-[var(--h-f5d056)] shadow-[0_4px_0_var(--h-dfb930)]">
+          <div className="text-2xl font-extrabold text-[var(--h-253358)] leading-tight">
+            ⭐ {totalStars}
+          </div>
+          <div className="font-body text-[11px] font-bold text-[var(--h-6e5200)]">
+            {tr('din')} {maxStars} {tr('stele')}
+          </div>
+        </div>
+        <div className="bg-[var(--h-e3f4ff)] rounded-2xl p-3 text-center border-2 border-[var(--h-a8d8fc)] shadow-[0_4px_0_var(--h-6aaee3)]">
+          <div className="text-2xl font-extrabold text-[var(--h-253358)] leading-tight">
+            🎮 {progress.plays}
+          </div>
+          <div className="font-body text-[11px] font-bold text-[var(--h-2b547e)]">{tr('runde jucate')}</div>
+        </div>
+        <div className="bg-[var(--h-ffe4f0)] rounded-2xl p-3 text-center border-2 border-[var(--h-ffb8d7)] shadow-[0_4px_0_var(--h-e173a1)]">
+          <div className="text-2xl font-extrabold text-[var(--h-253358)] leading-tight">
+            🏆 {progress.recordsBroken}
+          </div>
+          <div className="font-body text-[11px] font-bold text-[var(--h-7c274c)]">{tr('recorduri noi')}</div>
+        </div>
+        <div className="bg-[var(--h-dcfce7)] rounded-2xl p-3 text-center border-2 border-[var(--h-90e8b0)] shadow-[0_4px_0_var(--h-46bc70)]">
+          <div className="text-2xl font-extrabold text-[var(--h-253358)] leading-tight">
+            ⚡ {progress.bestCombo}
+          </div>
+          <div className="font-body text-[11px] font-bold text-[var(--h-155930)]">{tr('serie maximă')}</div>
+        </div>
+      </section>
+
+      {/* Viteza medie de citire */}
+      <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="w-12 h-12 rounded-2xl bg-[var(--h-dceeff)] border-2 border-[var(--h-78b5f0)] flex items-center justify-center shadow-[0_3px_0_var(--h-5c9bd6)] text-2xl leading-none">
+              📖
+            </span>
+            <div className="min-w-0">
+              <div className="text-[15px] font-extrabold text-[var(--h-253358)] leading-tight">
+                {tr('Viteza medie de citire')}
+              </div>
+              <p className="font-body text-xs text-[var(--h-5b6a91)] m-0">
+                {progress.readTests > 0
+                  ? tr('calculată din') + ` ${progress.readTests} ` + plural(progress.readTests, ['test finalizat', 'teste finalizate'], ['тест завершён', 'теста завершено', 'тестов завершено'])
+                  : tr('termină un test de citire ca să-ți afli viteza')}
+              </p>
+            </div>
+          </div>
+          <div className="text-right shrink-0">
+            <div className="text-2xl font-extrabold text-[var(--h-253358)] leading-tight tabular-nums">
+              {progress.readTests > 0 ? Math.round(progress.readSpeedSum / progress.readTests) : '—'}
+            </div>
+            <div className="font-body text-[11px] font-bold text-[var(--h-2b547e)]">{tr('cuvinte/min')}</div>
+          </div>
+        </div>
+        {progress.readTests > 0 && (
+          <div className="flex flex-wrap gap-2 mt-3">
+            <span className="text-[11px] font-extrabold bg-[var(--h-fff4c2)] text-[var(--h-6e5200)] px-2.5 py-1 rounded-full border border-[var(--h-f5d056)]">
+              {tr('⚡ Record:')} {progress.readBest} {tr('cuv/min')}
+            </span>
+            <span className="text-[11px] font-extrabold bg-[var(--h-e3f4ff)] text-[var(--h-2b547e)] px-2.5 py-1 rounded-full border border-[var(--h-a8d8fc)]">
+              {tr('🗺️ Nivele încercate:')} {progress.readLevels.length}/6
+            </span>
+          </div>
+        )}
+      </section>
+
+      {/* Daily Missions */}
+      <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-lg font-extrabold text-[var(--h-253358)] m-0">{tr('🎯 Misiunile zilei')}</h2>
+          <span
+            className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+              missionsDone === missions.length
+                ? 'bg-[var(--h-dcfce7)] text-[var(--h-145e32)] border border-[var(--h-86efac)]'
+                : 'bg-[var(--h-fff4d6)] text-[var(--h-7a5200)]'
+            }`}
+          >
+            {missionsDone}/{missions.length} {tr('gata')}
+          </span>
+        </div>
+
+        <div className="space-y-2.5">
+          {missions.map((m) => {
+            const pct = Math.min(100, Math.round((m.cur / Math.max(1, m.target)) * 100));
+            return (
+              <div
+                key={m.id}
+                className={`rounded-2xl p-3 border-2 ${
+                  m.done
+                    ? 'bg-[var(--h-ebfdf2)] border-[var(--h-7ce0a2)]'
+                    : 'bg-[var(--h-f6fbff)] border-[var(--h-d3eaf8)]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-xl leading-none shrink-0">{m.e}</span>
+                    <span className="text-sm font-extrabold text-[var(--h-253358)] truncate">
+                      {tr(m.title)}
+                    </span>
+                  </div>
+                  {m.done ? (
+                    <CheckCircle2 className="w-5 h-5 text-[var(--h-19a352)] shrink-0" />
+                  ) : m.gameId !== undefined ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sfx.tap();
+                        onPlayGame(m.gameId!, m.level ?? 0);
+                      }}
+                      className="toy-btn inline-flex items-center gap-1 bg-[var(--h-e23b48)] text-white text-xs font-extrabold px-3 py-1 rounded-xl shadow-[0_2px_0_var(--h-c9386b)] shrink-0"
+                    >
+                      <Play className="w-3 h-3 fill-current" />
+                      {tr('Joacă')}
+                    </button>
+                  ) : (
+                    <span className="text-xs font-extrabold text-[var(--h-5b6a91)] shrink-0">
+                      {m.cur}/{m.target}
+                    </span>
+                  )}
+                </div>
+                <div className="h-2 rounded-full bg-card overflow-hidden border border-[var(--h-f0dfc6)]">
+                  <div
+                    className="h-full w-full rounded-full transition-[clip-path] duration-300"
+                    style={{
+                      clipPath: `inset(0 ${100 - (pct)}% 0 0)`,
+                      background: m.done
+                        ? 'var(--h-26cc6b)'
+                        : 'linear-gradient(90deg,var(--h-ffd43b),var(--h-e23b48))',
+                    }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Badge collection */}
+      <section className="mb-4">
+        <div className="flex items-center justify-between px-1 mb-2">
+          <h2 className="text-lg font-extrabold text-[var(--h-253358)] m-0">{tr('🏅 Album de insigne')}</h2>
+          <span className="text-xs font-extrabold text-[var(--h-5b6a91)]">
+            {unlockedCount} / {BADGES.length}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2.5">
+          {BADGES.map((b) => {
+            const unlocked = unlockedSet.has(b.id) || b.check(progress, best, maxStreakForBadges);
+            const prog = !unlocked && b.progress ? b.progress(progress, best, maxStreakForBadges) : '';
+            return (
+              <div
+                key={b.id}
+                className={`rounded-2xl p-2.5 text-center border-2 flex flex-col items-center justify-between min-h-[118px] transition-transform ${
+                  unlocked ? '' : 'bg-card/65 border-[var(--h-cfdce9)] opacity-70 grayscale'
+                }`}
+                style={
+                  unlocked
+                    ? {
+                        backgroundColor: b.color,
+                        borderColor: b.lip,
+                        boxShadow: `0 4px 0 ${b.lip}`,
+                      }
+                    : undefined
+                }
+              >
+                <span className="text-3xl leading-none mt-0.5">{b.e}</span>
+                <b className="text-xs font-extrabold text-[var(--h-253358)] leading-tight mt-1">{tr(b.n)}</b>
+                <small className="font-body text-[10px] leading-tight text-[var(--h-3d3161)]/85 mt-0.5">
+                  {tr(b.d)}
+                </small>
+                <span className="mt-1.5 text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-card/75 text-[var(--h-253358)]">
+                  {unlocked ? tr('✨ Deblocat') : prog || tr('Blocat')}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Recent plays */}
+      {progress.recent.length > 0 && (
+        <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">
+          <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-2.5">{tr('🕒 Ultimele runde')}</h2>
+          <div className="space-y-2">
+            {progress.recent.slice(0, 6).map((item, idx) => {
+              const g = GAME_MAP[item.gameId];
+              if (!g) return null;
+              return (
+                <div
+                  key={`${item.at}-${idx}`}
+                  className="flex items-center justify-between gap-2 bg-[var(--h-f6fbff)] rounded-xl px-3 py-2 border border-[var(--h-d3eaf8)]"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-xl leading-none">{g.e}</span>
+                    <div className="min-w-0">
+                      <div className="text-sm font-extrabold text-[var(--h-253358)] truncate leading-tight">
+                        {tr(g.n)}{' '}
+                        <span className="text-xs font-bold">{LV[item.level]?.e}</span>
+                      </div>
+                      <div className="flex items-center gap-0.5 mt-0.5">
+                        {[1, 2, 3].map((s) => (
+                          <Star
+                            key={s}
+                            className={`w-3 h-3 ${
+                              s <= item.stars
+                                ? 'fill-amber-400 text-amber-500'
+                                : 'text-[var(--h-ddd2c0)]'
+                            }`}
+                          />
+                        ))}
+                        {item.isRecord && (
+                          <span className="ml-1 text-[10px] font-extrabold text-[var(--h-e23b48)]">
+                            {tr('Record!')}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="font-extrabold text-base text-[var(--h-253358)] bg-card px-2.5 py-0.5 rounded-lg border border-[var(--h-bfe2f5)]">
+                    {item.score}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Quick preferences */}
+      <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-3 flex items-center gap-1.5">
+          <SlidersHorizontal className="w-4 h-4 text-[var(--h-e23b48)]" />
+          {tr('Setări rapide')}
+        </h2>
+
+        <div className="space-y-2.5 font-body text-sm">
+          <button
+            type="button"
+            onClick={onToggleSound}
+            className="w-full flex items-center justify-between bg-[var(--h-f6fbff)] rounded-2xl px-3.5 py-2.5 border border-[var(--h-d3eaf8)] cursor-pointer text-left"
+          >
+            <span className="flex items-center gap-2.5 font-bold text-[var(--h-253358)]">
+              {soundOn ? (
+                <Volume2 className="w-4 h-4 text-[var(--h-19a352)]" />
+              ) : (
+                <VolumeX className="w-4 h-4 text-[var(--h-93a3c4)]" />
+              )}
+              {tr('Efecte sonore')}
+            </span>
+            <span
+              className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+                soundOn ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
+              }`}
+            >
+              {soundOn ? tr('Pornit') : tr('Oprit')}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleVibrate}
+            className="w-full flex items-center justify-between bg-[var(--h-f6fbff)] rounded-2xl px-3.5 py-2.5 border border-[var(--h-d3eaf8)] cursor-pointer text-left"
+          >
+            <span className="flex items-center gap-2.5 font-bold text-[var(--h-253358)]">
+              <Smartphone className="w-4 h-4 text-[var(--h-f0a12c)]" />
+              {tr('Vibrații discrete pe telefon')}
+            </span>
+            <span
+              className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+                vibrateOn ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
+              }`}
+            >
+              {vibrateOn ? tr('Pornit') : tr('Oprit')}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleCountdown}
+            className="w-full flex items-center justify-between bg-[var(--h-f6fbff)] rounded-2xl px-3.5 py-2.5 border border-[var(--h-d3eaf8)] cursor-pointer text-left"
+          >
+            <span className="flex items-center gap-2.5 font-bold text-[var(--h-253358)]">
+              <Timer className="w-4 h-4 text-[var(--h-3b82f6)]" />
+              <span>
+                {tr('Numărătoare')} <b>3-2-1</b> {tr('la start')}
+                <small className="block text-[11px] font-normal text-[var(--h-5b6a91)]">
+                  {tr('Pentru jocurile pe timp de 30 s')}
+                </small>
+              </span>
+            </span>
+            <span
+              className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0 ${
+                prefs.countdown ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
+              }`}
+            >
+              {prefs.countdown ? tr('Pornit') : tr('Oprit')}
+            </span>
+          </button>
+        </div>
+
+        <p className="font-body text-[11.5px] text-[var(--h-8397bb)] mt-3 mb-0 text-center">
+          {tr('Insignele, seria zilnică și setările se păstrează pe acest dispozitiv.')}
+        </p>
+      </section>
+
+      <section aria-labelledby="accessibility-settings" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-b9aaf0)] shadow-[0_5px_0_var(--h-9282dc)]">
+        <h2 id="accessibility-settings" className="text-base font-extrabold text-[var(--h-253358)] mb-3 flex items-center gap-1.5">
+          <span aria-hidden="true">♿</span> {tr('Setări de accesibilitate')}
+        </h2>
+        <div className="space-y-2.5 font-body text-sm">
+          <AccessibilitySwitch
+            icon="🔎"
+            label={tr('Text mai mare')}
+            description={tr('Mărește elementele de text ale interfeței')}
+            enabled={prefs.largeText}
+            onToggle={onToggleLargeText}
+          />
+          <AccessibilitySwitch
+            icon="◐"
+            label={tr('Contrast accentuat')}
+            description={tr('Întărește diferențele vizuale dintre elemente')}
+            enabled={prefs.highContrast}
+            onToggle={onToggleHighContrast}
+          />
+          <AccessibilitySwitch
+            icon="〰️"
+            label={tr('Redu animațiile')}
+            description={tr('Limitează mișcarea și tranzițiile decorative')}
+            enabled={prefs.reducedMotion}
+            onToggle={onToggleReducedMotion}
+          />
+        </div>
+        <p className="font-body text-[11.5px] text-[var(--h-5b6a91)] mt-3 mb-0 text-center">
+          {tr('Setările se salvează pe acest dispozitiv. Preferința de mișcare redusă a sistemului este respectată automat.')}
+        </p>
+      </section>
+    </div>
+  );
+};

@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>02 jocuri</title></head><body style="margin:0"><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script>
+// 2. Carduri: puzzle, memorie, cronometru + textul. VO: „Descoperă jocuri de logică, memorie și atenție."
+const T = { cards: [0.25, 0.55, 0.85], text: 1.35 };
+window.EVENTS = [
+  ...T.cards.map((t, i) => ({ name: `s2.card${i + 1}`, t })), { name: 's2.text', t: T.text },
+];
+scene(3.0, t => {
+  bgGrad(t, BLUE, TEAL, '#0b3a66');
+  confetti(t, 0.5);
+  flyCard(t, T.cards[0], 250, 700, 330, 420, -0.07, icoPuzzle, 'Logică', VIOLET);
+  flyCard(t, T.cards[1], 830, 700, 330, 420, 0.07, icoMemory, 'Memorie', PINK);
+  flyCard(t, T.cards[2], 540, 1140, 330, 420, -0.03, icoTimer, 'Atenție', ORANGE);
+  chip('Jocuri de logică, memorie și atenție', t, T.text, W / 2, 1560, WHITE, INK, 42);
+});
+</script></body></html>
