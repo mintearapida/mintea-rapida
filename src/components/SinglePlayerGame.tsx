@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { GameIcon } from "./Glyph";
 import { tr } from '../lib/i18n';
-import { ArrowLeft, Flame, Pause, Play, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Flame, HelpCircle, Pause, Play, RotateCcw } from 'lucide-react';
 import { LV, type GameDef } from '../lib/constants';
 import { TIMED_QUIZ_IDS } from '../lib/quizGenerators';
 import type { RoundMeta } from '../lib/progress';
+import { hasSeenRule, markRuleSeen, needsRuleCard } from '../lib/gameRules';
 import { sfx } from '../lib/sound';
+import { RulesModal } from './RulesModal';
 import type { EngineCtx } from './gameModes/types';
 import { TimedQuizMode, CountMode, FlashSumMode, FastReadMode } from './gameModes/quizModes';
 import {
@@ -63,6 +65,10 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
   const isTimed = TIMED_30_IDS.has(game.id);
   const [countdown, setCountdown] = useState<number>(isTimed && useCountdown ? 3 : 0);
   const [paused, setPaused] = useState(false);
+  // P0-3: la prima pornire a unui joc, regulile se afișează înainte de rundă.
+  const [rulesOpen, setRulesOpen] = useState(
+    () => needsRuleCard(game.id) && !hasSeenRule(game.id),
+  );
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
   const [burst, setBurst] = useState<ScoreBurst | null>(null);
@@ -89,12 +95,13 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
     onEndRef.current = onEnd;
   }, [onEnd]);
 
-  // Pause flag mirrored for ChoiceView keyboard guard
+  // Pause flag mirrored for ChoiceView keyboard guard (și în timpul cardului de reguli)
   useEffect(() => {
-    pausedRef.current = paused;
-    document.body.dataset.mrPaused = paused ? '1' : '0';
+    const frozen = paused || rulesOpen;
+    pausedRef.current = frozen;
+    document.body.dataset.mrPaused = frozen ? '1' : '0';
     const clk = clockRef.current;
-    if (paused) clk.pauseStart = Date.now();
+    if (frozen) clk.pauseStart = Date.now();
     else if (clk.pauseStart) {
       clk.pausedAcc += Date.now() - clk.pauseStart;
       clk.pauseStart = 0;
@@ -102,11 +109,11 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
     return () => {
       document.body.dataset.mrPaused = '0';
     };
-  }, [paused, clockRef]);
+  }, [paused, rulesOpen, clockRef]);
 
-  // Escape key toggles pause menu
+  // Escape key toggles pause menu (nu și când cardul de reguli e deschis — îl închide RulesModal)
   useEffect(() => {
-    if (countdown > 0) return;
+    if (countdown > 0 || rulesOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !endedRef.current) {
         e.preventDefault();
@@ -116,18 +123,18 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [countdown]);
+  }, [countdown, rulesOpen]);
 
-  // Optional 3-2-1 start countdown for timed games
+  // Optional 3-2-1 start countdown for timed games (așteaptă închiderea regulilor)
   useEffect(() => {
-    if (countdown <= 0) return;
+    if (countdown <= 0 || rulesOpen) return;
     sfx.countdown(false);
     const t = window.setTimeout(() => {
       if (countdown === 1) sfx.countdown(true);
       setCountdown((c) => Math.max(0, c - 1));
     }, 700);
     return () => window.clearTimeout(t);
-  }, [countdown]);
+  }, [countdown, rulesOpen]);
 
   const triggerBurst = useCallback((text: string, good: boolean) => {
     const id = ++burstIdRef.current;
@@ -331,6 +338,20 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
               <Pause className="w-4 h-4" />
             </button>
           )}
+          {needsRuleCard(game.id) && (
+            <button
+              type="button"
+              className="toy-btn toy-icon-btn"
+              onClick={() => {
+                sfx.tap();
+                setRulesOpen(true);
+              }}
+              aria-label={tr('Cum se joacă')}
+              title={tr('Cum se joacă')}
+            >
+              <HelpCircle className="w-4 h-4" />
+            </button>
+          )}
         </div>
 
         <div className="flex flex-col items-center min-w-0">
@@ -408,13 +429,13 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
           <p className="font-body text-sm text-[var(--h-5b6a91)]">{tr(game.d)}</p>
         </div>
       ) : (
-        <div className={paused ? 'pointer-events-none blur-[3px] select-none transition' : ''}>
+        <div className={paused || rulesOpen ? 'pointer-events-none blur-[3px] select-none transition' : ''}>
           {renderGame()}
         </div>
       )}
 
       {/* Pause modal */}
-      {paused && (
+      {paused && !rulesOpen && (
         <div className="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50">
           <div className="bg-card rounded-3xl p-6 w-full max-w-[340px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up">
             <div className="text-4xl mb-1 flex justify-center"><GameIcon id={game.id} size={40} /></div>
@@ -467,6 +488,17 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {/* P0-3: cardul de reguli (o dată la prima pornire + butonul „?”) */}
+      {rulesOpen && (
+        <RulesModal
+          gameId={game.id}
+          onClose={() => {
+            markRuleSeen(game.id);
+            setRulesOpen(false);
+          }}
+        />
       )}
     </div>
   );

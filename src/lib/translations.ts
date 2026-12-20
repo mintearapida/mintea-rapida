@@ -1021,4 +1021,94 @@ export const RU: Record<string, string> = {
   'Ascunde parola': 'Скрыть пароль',
   'Arată parola': 'Показать пароль',
   'Un prieten': 'Друг',
+  'Cum se joacă': 'Как играть',
+  'Am înțeles': 'Понятно',
+  'Alege răspunsul corect la cât mai multe calcule. Ai 30 de secunde — răspunsurile corecte la rând îți aduc puncte în plus!':
+    'Выбери правильный ответ к как можно большему числу примеров. У тебя 30 секунд — верные ответы подряд дают бонусные очки!',
+  'Urmărește numerele care apar pe rând și adună-le în minte. Scrie suma când se termină șirul.':
+    'Следи за числами, которые появляются по очереди, и складывай их в уме. Запиши сумму, когда ряд закончится.',
+  'Citește cuvântul care apare o clipă, apoi alege-l dintre variante. Cuvântul dispare repede — fii pe fază!':
+    'Прочитай слово, которое мелькнёт, и выбери его из вариантов. Слово исчезает быстро — будь начеку!',
+  'Întoarce câte două cărți și găsește toate perechile la fel. Cu cât folosești mai puține încercări, cu atât scorul e mai mare.':
+    'Переворачивай по две карточки и найди все одинаковые пары. Чем меньше попыток, тем больше очков.',
+  'Cuvântul spune o culoare, dar e scris în altă culoare. Alege culoarea în care e SCRIS cuvântul, nu ce spune. Ai 30 de secunde!':
+    'Слово называет цвет, но написано другим. Выбери цвет, которым НАПИСАНО слово, а не тот, что оно называет. 30 секунд!',
+  'Memorează șirul de cifre, apoi scrie-l la loc. Fiecare nivel adaugă încă o cifră.':
+    'Запомни ряд цифр, затем воспроизведи его. Каждый уровень добавляет ещё одну цифру.',
+  'Atinge forma care apare cât mai repede poți. Ai 30 de secunde — viteza îți aduce punctele!':
+    'Нажми на появившуюся фигуру как можно быстрее. 30 секунд — скорость даёт очки!',
+  'Printre litere se ascunde una diferită. Găsește-o rapid — ai 30 de secunde!':
+    'Среди букв спряталась одна другая. Найди её быстро — 30 секунд!',
+  'Atinge numerele în ordine crescătoare, cât mai repede. Dacă greșești, încearcă din nou ordinea.':
+    'Нажимай числа по возрастанию, как можно быстрее. Ошибся — начни порядок заново.',
+  'Compară cele două calcule și alege care dă mai mult. Ai 30 de secunde să răspunzi la cât mai multe!':
+    'Сравни два примера и выбери, где больше. 30 секунд, чтобы ответить как можно больше раз!',
+  'Privește ordinea luminilor colorate, apoi repet-o atingând. Fiecare tură adaugă încă o lumină.':
+    'Посмотри порядок цветных огней и повтори его, нажимая. Каждый круг добавляет ещё один огонь.',
+  'Numără obiectele dintr-o privire și alege răspunsul. Ai 30 de secunde!':
+    'Посчитай объекты с одного взгляда и выбери ответ. 30 секунд!',
+  'Completează numărul lipsă din calcul. Ai 30 de secunde!': 'Вставь пропущенное число в пример. 30 секунд!',
+  'Atinge DOAR cercurile verzi și evită-le pe celelalte. Ai 30 de secunde — atenția face toată treaba!':
+    'Нажимай ТОЛЬКО зелёные круги и избегай остальных. 30 секунд — внимание решает всё!',
+  'Găsește regula șirului de numere și alege ce urmează. Ai 30 de secunde!':
+    'Найди правило ряда чисел и выбери, что идёт дальше. 30 секунд!',
+  'Spune dacă numărul e par, impar sau multiplu al numărului cerut. Ai 30 de secunde!':
+    'Скажи, чётное число, нечётное или кратное нужному. 30 секунд!',
+  'Răspunde rapid la înmulțiri din tabla înmulțirii. Ai 30 de secunde!':
+    'Быстро отвечай на умножение из таблицы умножения. 30 секунд!',
+  'Verifică dacă calculul afișat e corect și alege „Adevărat” sau „Fals”. Ai 30 de secunde!':
+    'Проверь, верен ли пример, и выбери «Правда» или «Ложь». 30 секунд!',
+  'Găsește numărul cerut (cel mai mare, cel mai mic…) dintre variante. Ai 30 de secunde!':
+    'Найди нужное число (самое большое, самое маленькое…) среди вариантов. 30 секунд!',
+  'Cuvântul are o literă lipsă. Completează-l alegând litera potrivită. Ai 30 de secunde!':
+    'В слове не хватает буквы. Вставь подходящую. 30 секунд!',
+  'Un singur cuvânt e scris corect. Găsește-l pe acela. Ai 30 de secunde!':
+    'Только одно слово написано верно. Найди его. 30 секунд!',
+  'Alege dacă litera afișată e vocală sau consoană. Ai 30 de secunde!':
+    'Выбери, гласная или согласная показана буква. 30 секунд!',
+  'Atinge literele în ordine alfabetică, de la A la Z, cât mai repede.':
+    'Нажимай буквы по алфавиту, от А до Я, как можно быстрее.',
+  'Memorează lista de cuvinte, apoi scrie câte îți amintești. Ai timp să te gândești — fără cronometru.':
+    'Запомни список слов, затем напиши, сколько помнишь. Можно думать — без таймера.',
+  'Atinge cercul cel mai mare dintre cele afișate. Ai 30 de secunde!':
+    'Нажми на самый большой круг из показанных. 30 секунд!',
+  'Adună punctele de pe zaruri și alege suma corectă. Ai 30 de secunde!':
+    'Сложи очки на костях и выбери верную сумму. 30 секунд!',
+  'O imagine nu se potrivește cu celelalte. Găsește-o pe aceea. Ai 30 de secunde!':
+    'Одна картинка не подходит к остальным. Найди её. 30 секунд!',
+  'Rotunjește repede și alege răspunsul cel mai apropiat. Ai 30 de secunde!':
+    'Быстро округли и выбери ближайший ответ. 30 секунд!',
+  'Scrie cifrele afișate în ordine inversă, de la ultima la prima.':
+    'Напиши показанные цифры в обратном порядке, от последней к первой.',
+  'Literele unui cuvânt sunt amestecate. Pune-le la loc, în ordinea bună.':
+    'Буквы слова перепутаны. Поставь их по местам, в верном порядке.',
+  'Privește imaginea și alege cuvântul potrivit. Ai 30 de secunde!':
+    'Посмотри на картинку и выбери подходящее слово. 30 секунд!',
+  'Pune silabele în ordinea corectă ca să formezi cuvântul.': 'Поставь слоги в верном порядке, чтобы получилось слово.',
+  'Numără literele din cuvânt și alege cifra corectă. Ai 30 de secunde!':
+    'Посчитай буквы в слове и выбери верную цифру. 30 секунд!',
+  'Citește cuvântul de la coadă la cap și alege ce iese. Ai 30 de secunde!':
+    'Прочитай слово с конца и выбери, что получится. 30 секунд!',
+  'Ține minte unde sunt obiectele, apoi alege unde se află cel cerut.':
+    'Запомни, где находятся предметы, затем выбери, где нужный.',
+  'Privește modelul din pătrățele și repetă-l exact.': 'Посмотри узор из квадратиков и повтори его точно.',
+  'Urmărește literele pe rând și spune dacă litera curentă e la fel ca cea de dinainte. Ai 30 de secunde!':
+    'Следи за буквами по очереди и скажи, совпадает ли текущая с предыдущей. 30 секунд!',
+  'Ține minte obiectele afișate, apoi alege care a dispărut.':
+    'Запомни показанные предметы, затем выбери, какой исчез.',
+  'Găsește toate literele cerute printre celelalte. Ai 30 de secunde!':
+    'Найди все нужные буквы среди остальных. 30 секунд!',
+  'Privește ceasul și alege ora corectă. Ai 30 de secunde!': 'Посмотри на часы и выбери верное время. 30 секунд!',
+  'Completează cuvântul lipsă din propoziție. Ai 30 de secunde!':
+    'Вставь пропущенное слово в предложение. 30 секунд!',
+  'Alege cuvântul care înseamnă la fel ca cel afișat. Ai 30 de secunde!':
+    'Выбери слово, которое означает то же, что показанное. 30 секунд!',
+  'Găsește regula din șirul de forme și alege ce urmează. Ai 30 de secunde!':
+    'Найди правило в ряду фигур и выбери, что идёт дальше. 30 секунд!',
+  'Calculează prețul și restul, ca la magazin. Ai 30 de secunde!':
+    'Посчитай цену и сдачу, как в магазине. 30 секунд!',
+  'Răspunde la întrebări despre zile, luni și date. Ai 30 de secunde!':
+    'Отвечай на вопросы о днях, месяцах и датах. 30 секунд!',
+  'Urmărește biluța roșie printre schimbări și rămâi cu ochii pe ea. Se amestecă repede — fii atent!':
+    'Следи за красным шариком среди перестановок и не теряй его. Он быстро перемешивается — будь внимателен!',
 };

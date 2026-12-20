@@ -1,10 +1,13 @@
 import { LV } from '../lib/constants';
 import { GameIcon } from "../components/Glyph";
+import { RulesModal } from '../components/RulesModal';
+import { needsRuleCard } from '../lib/gameRules';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { tr } from '../lib/i18n';
 import { getStars } from '../lib/progress';
-import { Heart, Star } from 'lucide-react';
-import React from 'react';
+import { sfx } from '../lib/sound';
+import { HelpCircle, Heart, Star } from 'lucide-react';
+import React, { useState } from 'react';
 
 import type { AppApi } from '../useApp';
 
@@ -18,6 +21,7 @@ export function PickView({ api }: { api: AppApi }) {
     startGame,
     toggleFavorite,
   } = api;
+  const [rulesOpen, setRulesOpen] = useState(false);
   return (
           <div className="anim-fade-up">
             <ScreenHeader
@@ -74,6 +78,20 @@ export function PickView({ api }: { api: AppApi }) {
               </div>
             </div>
 
+            {needsRuleCard(activeGame.id) && (
+              <button
+                type="button"
+                className="toy-btn toy-sec w-full flex items-center justify-center gap-2 mb-4"
+                onClick={() => {
+                  sfx.tap();
+                  setRulesOpen(true);
+                }}
+              >
+                <HelpCircle className="w-4 h-4" />
+                {tr('Cum se joacă')}
+              </button>
+            )}
+
             <div className="grid gap-3 lg:grid-cols-2">
               {LV.map((lv, i) => {
                 const rec = best[`${activeGame.id}_${i}`] || 0;
@@ -120,6 +138,10 @@ export function PickView({ api }: { api: AppApi }) {
               {tr('💡 Sfat pe calculator: poți folosi tastele')} <b>1–6</b> {tr('pentru răspunsuri,')} <b>{tr('Space')}</b>{' '}
               la reflexe și <b>{tr('Esc')}</b> {tr('pentru pauză.')}
             </p>
+
+            {rulesOpen && (
+              <RulesModal gameId={activeGame.id} onClose={() => setRulesOpen(false)} />
+            )}
           </div>
   );
 }
