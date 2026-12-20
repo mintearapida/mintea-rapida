@@ -12,6 +12,7 @@ export function TestsHubView({ api }: { api: AppApi }) {
       <header className="flex items-center gap-4 mb-6">
         <button
           aria-label={tr("Înapoi")}
+          title={tr("Înapoi")}
           className="toy-btn toy-icon-btn"
           onClick={() => setView("home")}
         >

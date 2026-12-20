@@ -308,12 +308,12 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
             type="button"
             className="toy-btn toy-icon-btn"
             onClick={() => {
+              // „Înapoi” deschide meniul de pauză: runda nu se pierde dintr-o apăsare greșită.
               sfx.tap();
-              endedRef.current = true;
-              overRef.current = true;
-              onBack();
+              setPaused(true);
             }}
             aria-label={tr('Înapoi')}
+            title={tr('Înapoi')}
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -449,6 +449,9 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
                   {tr('Reîncepe')}
                 </button>
               )}
+              <p className="font-body text-xs text-[var(--h-5b6a91)] m-0">
+                {tr('Runda curentă nu se salvează.')}
+              </p>
               <button
                 type="button"
                 className="toy-btn toy-sec w-full"
@@ -459,7 +462,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
                   onBack();
                 }}
               >
-                {tr('Alt nivel')}
+                {tr('Renunță la rundă')}
               </button>
             </div>
           </div>
