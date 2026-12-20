@@ -25,6 +25,7 @@ import {
   type ProgressData,
 } from '../lib/progress';
 import { sfx } from '../lib/sound';
+import { relDay } from '../lib/format';
 import { Emoji, GameIcon, Glyph } from "./Glyph";
 
 interface ProgressViewProps {
@@ -45,17 +46,10 @@ interface ProgressViewProps {
   onPlayGame: (gameId: string, level: number) => void;
   onGames: () => void;
   onBack: () => void;
+  onParentReport: () => void;
 }
 
-/** Data unui rezultat salvat, pe scurt: „Astăzi” / „Ieri” / zz.ll. */
-function relDay(at: number): string {
-  const day0 = (t: number) => new Date(t).setHours(0, 0, 0, 0);
-  const days = Math.round((day0(Date.now()) - day0(at)) / 86400000);
-  if (days <= 0) return tr('Astăzi');
-  if (days === 1) return tr('Ieri');
-  const d = new Date(at);
-  return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
-}
+/** Data unui rezultat salvat, pe scurt: „Astăzi” / „Ieri” / zz.ll. — vezi lib/format. */
 
 const AccessibilitySwitch: React.FC<{
   icon: string;
@@ -105,6 +99,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
   onPlayGame,
   onGames,
   onBack,
+  onParentReport,
 }) => {
   const streak = getStreakInfo(progress.activeDays, new Date(), progress.bestStreak);
   const missions = getDailyMissions(progress, hasAccount);
@@ -615,6 +610,26 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         <p className="font-body text-[11.5px] text-[var(--h-5b6a91)] mt-3 mb-0 text-center">
           {tr('Setările se salvează pe acest dispozitiv. Preferința de mișcare redusă a sistemului este respectată automat.')}
         </p>
+      </section>
+
+      {/* P0-4: Zona Părintelui — intrare protejată de o întrebare de adult */}
+      <section aria-labelledby="parent-zone" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
+        <h2 id="parent-zone" className="text-base font-extrabold text-[var(--h-253358)] mb-1.5 flex items-center gap-1.5">
+          <span aria-hidden="true">👤</span> {tr('Pentru părinți')}
+        </h2>
+        <p className="font-body text-xs text-[var(--h-5b6a91)] mb-3 m-0">
+          {tr('Raport cu activitatea și progresul copilului — doar vizualizare, fără modificarea rezultatelor.')}
+        </p>
+        <button
+          type="button"
+          className="toy-btn toy-sec w-full flex items-center justify-center gap-2"
+          onClick={() => {
+            sfx.tap();
+            onParentReport();
+          }}
+        >
+          {tr('Zona părintelui')}
+        </button>
       </section>
     </div>
   );

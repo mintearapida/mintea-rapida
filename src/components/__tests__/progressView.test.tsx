@@ -35,6 +35,7 @@ function mount(over: Partial<Parameters<typeof ProgressView>[0]> = {}): { root: 
         onPlayGame={play}
         onGames={games}
         onBack={() => {}}
+        onParentReport={() => {}}
         {...over}
       />,
     );
