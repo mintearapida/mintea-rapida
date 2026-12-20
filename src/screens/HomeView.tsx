@@ -30,6 +30,7 @@ import {
   QUESTION_TIME_MS,
 } from "../lib/dailyChallenge";
 import { sfx } from "../lib/sound";
+import { gameSummary } from "../lib/progress";
 import { useDayKey } from "./useDayKey";
 import type { AppApi } from "../useApp";
 
@@ -55,6 +56,8 @@ export function HomeView({ api }: { api: AppApi }) {
     openPick,
     openLeaderboard,
     handleSignOut,
+    best,
+    progress: progressData,
   } = api;
   const [dark, setDark] = useState(isDarkTheme);
   const [menu, show] = useState("");
@@ -118,7 +121,8 @@ export function HomeView({ api }: { api: AppApi }) {
       <header className="topbar">
         <div className="wrap bar-inner">
           <button className="brand" onClick={() => window.scrollTo(0, 0)}>
-            <Art index={8} />
+            {/* toy3 e singura ilustrație nefolosită de carduri (free: 4–7, secțiuni: 0–2) */}
+            <Art index={3} />
             <span>
               <BrandName />
             </span>
@@ -268,18 +272,31 @@ export function HomeView({ api }: { api: AppApi }) {
           </button>
         </div>
         <div className="free-games">
-          {FREE_IDS.map((id, i) => (
-            <button key={id} onClick={() => openPick(id)}>
-              <span className="game-art">
-                <Art index={i + 4} />
-              </span>
-              <span>
-                <strong>{tr(GAME_MAP[id].n)}</strong>
-                <small>{freeLabels[i]}</small>
-              </span>
-              <ChevronRight />
-            </button>
-          ))}
+          {FREE_IDS.map((id, i) => {
+            const s = gameSummary(best, id);
+            const played = progressData.gamesPlayed.includes(id) || s.maxRecord > 0;
+            return (
+              <button key={id} onClick={() => openPick(id)}>
+                <span className="game-art">
+                  <Art index={i + 4} />
+                </span>
+                <span>
+                  <strong>{tr(GAME_MAP[id].n)}</strong>
+                  <small>{freeLabels[i]}</small>
+                  {played && (
+                    <small className="free-status">
+                      {s.stars > 0
+                        ? `⭐ ${s.stars} · ${tr('Record:')} ${s.maxRecord}`
+                        : `✓ ${tr('Jucat')}`}
+                      {' · '}
+                      {tr('Joacă din nou')}
+                    </small>
+                  )}
+                </span>
+                <ChevronRight />
+              </button>
+            );
+          })}
         </div>
         <div className="section-title">
           <h2>

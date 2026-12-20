@@ -1,0 +1,33 @@
+[1702ms] S1.A | Încărcare / — profil nou (fără stocare locală)
+[3353ms] S1.A | acțiune 1 — clic „Alege un joc gratuit” (vizibil în erou)
+[4279ms] S1.A | acțiune 2 — clic primul joc gratuit (Calculează rapid) → ecran de nivel
+[4279ms] S1.A | FINAL — succes; acțiuni=2; timp=4132ms
+[5761ms] S1.B | acțiune 1 — clic nivelul „Ușor” → jocul pornește (întrebarea 1 vizibilă)
+[36412ms] S1.B | FINAL — succes=true; întrebări=26; acțiuni=27; timp=31896ms
+[36883ms] S1.C | FINAL — rezultat vizibil automat=true; acțiuni=0; timp=2ms (localizare pe ecran)
+[37093ms] S1.C | butoane ecran rezultat — ["Insignă nouă deblocată!Primul ","Joacă din nou","Vezi progresul","Alt nivel","Acasă"]
+[38626ms] S2 | revenire / — același profil, progres salvat din S1
+[39710ms] S2 | acțiune 1 — clic „Progres” (etichetă vizibilă în bara de sus)
+[40037ms] S2 | verificare — rezultatul salvat (joc + record) e identificabil în „Progres”=true
+[40497ms] S2 | acțiune 2 — clic rândul recordului (buton „Joacă”) → jocul reia direct
+[40497ms] S2 | FINAL — succes=true; găsire + reluare; acțiuni=2; timp=1661ms
+[71162ms] S2 | spot-check RO/RU — captură după deschiderea meniului de limbă
+[106136ms] S1b | FINAL — 390px; acțiuni până la rezultat=29 (din care 26 răspunsuri); timp=34906ms
+[107791ms] KB | Tab 1 — a“Sari la conținut”
+[107797ms] KB | Tab 2 — button“Mintea Rapidă”
+[107802ms] KB | Tab 3 — button“Acasă”
+[107806ms] KB | Tab 4 — button“Jocuri”
+[107809ms] KB | Tab 5 — button“Teste”
+[107811ms] KB | Tab 6 — button“Cursuri”
+[107814ms] KB | Tab 7 — button“Progres”
+[107818ms] KB | Tab 8 — button“Sunet”
+[107821ms] KB | Tab 9 — button“Tema”
+[107824ms] KB | Tab 10 — button“Limba”
+[107827ms] KB | Tab 11 — button“Intră în cont”
+[107830ms] KB | Tab 12 — button“Începe provocarea”
+[107833ms] KB | Tab 13 — a“Alege un joc gratuit”
+[107836ms] KB | Tab 14 — button“Toate jocurile”
+[107838ms] KB | Tab 15 — button“Calcul rapidMatematică”
+[107841ms] KB | Tab 16 — button“Suma fulgerCalcul mintal”
+[107843ms] KB | Tab 17 — button“Citire rapidăCitire”
+[107845ms] KB | Tab 18 — button“PerechiMemorie”

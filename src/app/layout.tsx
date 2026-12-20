@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     images: ["/orbit.jpg"],
   },
   robots: { index: true, follow: true },
+  icons: { icon: "/icon.png" },
 };
 
 export default function Layout({ children }: { children: ReactNode }) {

@@ -217,7 +217,7 @@ export function ResultView({ api }: { api: AppApi }) {
                       aria-hidden="true"
                     />
                   )}
-                  <span className="relative">{tr('🔄 Din nou')}</span>
+                  <span className="relative">{tr('🔄 Joacă din nou')}</span>
                 </button>
 
                 {result.stars >= 2 && result.level < 3 && (
@@ -235,6 +235,18 @@ export function ResultView({ api }: { api: AppApi }) {
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 )}
+
+                <button
+                  type="button"
+                  disabled={resLocked}
+                  onClick={() => {
+                    sfx.tap();
+                    setView('prog');
+                  }}
+                  className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
+                >
+                  {tr('Vezi progresul')}
+                </button>
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <button

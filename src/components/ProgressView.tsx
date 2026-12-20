@@ -16,7 +16,9 @@ import ThemeToggle from './ThemeToggle';
 import { GAMES, GAME_MAP, LV } from '../lib/constants';
 import {
   BADGES,
+  bestLevelOf,
   countAllStars,
+  gameSummary,
   getDailyMissions,
   getStreakInfo,
   type AppPrefs,
@@ -41,7 +43,18 @@ interface ProgressViewProps {
   onToggleHighContrast: () => void;
   onToggleReducedMotion: () => void;
   onPlayGame: (gameId: string, level: number) => void;
+  onGames: () => void;
   onBack: () => void;
+}
+
+/** Data unui rezultat salvat, pe scurt: „Astăzi” / „Ieri” / zz.ll. */
+function relDay(at: number): string {
+  const day0 = (t: number) => new Date(t).setHours(0, 0, 0, 0);
+  const days = Math.round((day0(Date.now()) - day0(at)) / 86400000);
+  if (days <= 0) return tr('Astăzi');
+  if (days === 1) return tr('Ieri');
+  const d = new Date(at);
+  return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
 }
 
 const AccessibilitySwitch: React.FC<{
@@ -90,6 +103,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
   onToggleHighContrast,
   onToggleReducedMotion,
   onPlayGame,
+  onGames,
   onBack,
 }) => {
   const streak = getStreakInfo(progress.activeDays, new Date(), progress.bestStreak);
@@ -104,6 +118,13 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
     (b) => unlockedSet.has(b.id) || b.check(progress, best, maxStreakForBadges)
   ).length;
 
+  // Jocurile cu activitate salvată (rundă jucată sau record) — „Rezultatele tale”.
+  const myGames = GAMES.filter(
+    (g) =>
+      g.grp !== 'online' &&
+      (progress.gamesPlayed.includes(g.id) || gameSummary(best, g.id).maxRecord > 0)
+  );
+
   return (
     <div className="anim-fade-up max-w-[920px] mx-auto pb-6">
       <header className="flex items-center justify-between gap-2 mb-4">
@@ -115,6 +136,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             onBack();
           }}
           aria-label={tr('Înapoi')}
+          title={tr('Înapoi')}
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
@@ -123,6 +145,9 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         </h1>
         <ThemeToggle />
       </header>
+
+      {/* Progres general (seria, statisticile, viteza) — separat de rezultatele individuale */}
+      <h2 className="text-lg font-extrabold text-[var(--h-253358)] m-0 mb-2.5">{tr('📈 Progresul tău')}</h2>
 
       {/* Streak + 7-day strip */}
       <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">
@@ -319,6 +344,126 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         </div>
       </section>
 
+      {/* Rezultate individuale: recorduri personale + ultimele rezultate (acces direct la joc) */}
+      <h2 className="text-lg font-extrabold text-[var(--h-253358)] m-0 mb-2.5">{tr('🏆 Rezultatele tale')}</h2>
+
+      <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">
+        <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-2.5">{tr('🏆 Recordurile mele')}</h2>
+        {myGames.length === 0 ? (
+          <div className="text-center py-1.5">
+            <p className="font-body text-sm text-[var(--h-5b6a91)] m-0 mb-3">
+              {tr('Joacă o rundă și recordurile tale vor apărea aici.')}
+            </p>
+            <button
+              type="button"
+              className="toy-btn toy-pri inline-flex items-center gap-1.5"
+              onClick={() => {
+                sfx.tap();
+                onGames();
+              }}
+            >
+              <Play className="w-4 h-4 fill-current" />
+              {tr('Vezi jocurile')}
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {myGames.map((g) => {
+              const s = gameSummary(best, g.id);
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => {
+                    sfx.tap();
+                    onPlayGame(g.id, bestLevelOf(best, g.id));
+                  }}
+                  className="w-full flex items-center justify-between gap-2 bg-[var(--h-f6fbff)] rounded-xl px-3 py-2 border border-[var(--h-d3eaf8)] cursor-pointer text-left hover:border-[var(--h-78b5f0)]"
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <GameIcon id={g.id} size={18} />
+                    <span className="text-sm font-extrabold text-[var(--h-253358)] truncate">{tr(g.n)}</span>
+                    {s.stars > 0 && (
+                      <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold text-[var(--h-7a5200)]">
+                        <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
+                        {s.stars}
+                      </span>
+                    )}
+                  </span>
+                  <span className="flex items-center gap-1.5 shrink-0">
+                    <span className="text-xs font-extrabold bg-card px-2.5 py-0.5 rounded-full border border-[var(--h-bfe2f5)] text-[var(--h-253358)]">
+                      {tr('Record:')} {s.maxRecord}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-extrabold bg-[var(--h-83eba6)] text-[var(--h-124a28)] px-2.5 py-1 rounded-full">
+                      <Play className="w-3 h-3 fill-current" />
+                      {tr('Joacă')}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {progress.recent.length > 0 && (
+        <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">
+          <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-2.5">{tr('🕒 Ultimele rezultate')}</h2>
+          <div className="space-y-2">
+            {progress.recent.slice(0, 6).map((item, idx) => {
+              const g = GAME_MAP[item.gameId];
+              if (!g) return null;
+              return (
+                <button
+                  key={`${item.at}-${idx}`}
+                  type="button"
+                  onClick={() => {
+                    sfx.tap();
+                    onPlayGame(item.gameId, item.level);
+                  }}
+                  className="w-full flex items-center justify-between gap-2 bg-[var(--h-f6fbff)] rounded-xl px-3 py-2 border border-[var(--h-d3eaf8)] cursor-pointer text-left hover:border-[var(--h-78b5f0)]"
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <span className="inline-flex items-center"><GameIcon id={g.id} size={18} /></span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-extrabold text-[var(--h-253358)] truncate leading-tight">
+                        {tr(g.n)}{' '}
+                        <span className="inline-block w-2.5 h-2.5 rounded-full border-2 border-[rgba(43,34,80,0.25)] align-middle" style={{ background: LV[item.level]?.color }} />
+                        <span className="ml-1.5 text-[10px] font-bold text-[var(--h-5b6a91)]">{relDay(item.at)}</span>
+                      </span>
+                      <span className="flex items-center gap-0.5 mt-0.5">
+                        {[1, 2, 3].map((s) => (
+                          <Star
+                            key={s}
+                            className={`w-3 h-3 ${
+                              s <= item.stars
+                                ? 'fill-amber-400 text-amber-500'
+                                : 'text-[var(--h-ddd2c0)]'
+                            }`}
+                          />
+                        ))}
+                        {item.isRecord && (
+                          <span className="ml-1 text-[10px] font-extrabold text-[var(--h-e23b48)]">
+                            {tr('Record!')}
+                          </span>
+                        )}
+                        <span className="ml-1.5 inline-flex items-center gap-0.5 text-[10px] font-extrabold text-[var(--h-124a28)]">
+                          <Play className="w-2.5 h-2.5 fill-current" />
+                          {tr('Joacă')}
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                  <span className="font-extrabold text-base text-[var(--h-253358)] bg-card px-2.5 py-0.5 rounded-lg border border-[var(--h-bfe2f5)]">
+                    {item.score}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Badge collection */}
       <section className="mb-4">
         <div className="flex items-center justify-between px-1 mb-2">
@@ -362,54 +507,6 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         </div>
       </section>
 
-      {/* Recent plays */}
-      {progress.recent.length > 0 && (
-        <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">
-          <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-2.5">{tr('🕒 Ultimele runde')}</h2>
-          <div className="space-y-2">
-            {progress.recent.slice(0, 6).map((item, idx) => {
-              const g = GAME_MAP[item.gameId];
-              if (!g) return null;
-              return (
-                <div
-                  key={`${item.at}-${idx}`}
-                  className="flex items-center justify-between gap-2 bg-[var(--h-f6fbff)] rounded-xl px-3 py-2 border border-[var(--h-d3eaf8)]"
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="inline-flex items-center"><GameIcon id={g.id} size={18} /></span>
-                    <div className="min-w-0">
-                      <div className="text-sm font-extrabold text-[var(--h-253358)] truncate leading-tight">
-                        {tr(g.n)}{' '}
-                        <span className="inline-block w-2.5 h-2.5 rounded-full border-2 border-[rgba(43,34,80,0.25)]" style={{ background: LV[item.level]?.color }} />
-                      </div>
-                      <div className="flex items-center gap-0.5 mt-0.5">
-                        {[1, 2, 3].map((s) => (
-                          <Star
-                            key={s}
-                            className={`w-3 h-3 ${
-                              s <= item.stars
-                                ? 'fill-amber-400 text-amber-500'
-                                : 'text-[var(--h-ddd2c0)]'
-                            }`}
-                          />
-                        ))}
-                        {item.isRecord && (
-                          <span className="ml-1 text-[10px] font-extrabold text-[var(--h-e23b48)]">
-                            {tr('Record!')}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                  <span className="font-extrabold text-base text-[var(--h-253358)] bg-card px-2.5 py-0.5 rounded-lg border border-[var(--h-bfe2f5)]">
-                    {item.score}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
 
       {/* Quick preferences */}
       <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">

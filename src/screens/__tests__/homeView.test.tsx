@@ -24,6 +24,8 @@ function mockApi(lang: 'ro' | 'ru'): AppApi {
     clearIncoming: () => {},
     setLaunchDaily: () => {},
     freeLevelsDone: 0,
+    best: {},
+    progress: { gamesPlayed: [], favorites: [] },
   } as unknown as AppApi;
 }
 

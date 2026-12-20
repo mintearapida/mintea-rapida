@@ -30,6 +30,7 @@ export function ScreenHeader({
           onBack();
         }}
         aria-label={tr('Înapoi')}
+        title={tr('Înapoi')}
       >
         <ArrowLeft className="w-5 h-5" />
       </button>
