@@ -13,6 +13,7 @@ export function ChessView({ api }: { api: AppApi }) {
   } = api;
   return (
           <BoardGames
+            key={view === 'chess' ? 'chess' : 'checkers'}
             kind={view === 'chess' ? 'chess' : 'checkers'}
             onExitToOnline={() => {
               setActiveGroupId('online');

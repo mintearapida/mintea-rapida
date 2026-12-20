@@ -110,18 +110,36 @@ export function useApp() {
     root.classList.toggle('mr-reduced-motion', prefs.reducedMotion);
   }, [prefs.largeText, prefs.highContrast, prefs.reducedMotion]);
 
+  // Resetarea lui launchDaily la schimbarea navigării = ajustare de randare
+  // (stare derivată), nu sincronizare în efect.
+  const navKeyNow = `${view}|${activeGroupId}|${activeGameId}`;
+  const [navKey, setNavKey] = useState(navKeyNow);
+  if (navKey !== navKeyNow) {
+    setNavKey(navKeyNow);
+    if (view !== 'challenge') setLaunchDaily(false);
+  }
+
   // Scroll to top on major view change
   useEffect(() => {
-    if(view !== 'challenge') setLaunchDaily(false);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [view, activeGroupId, activeGameId]);
 
   // Safety unlock timer on result screen (1.5s like original)
   useEffect(() => {
     if (view !== 'res') return;
-    setResLocked(true);
-    const t = window.setTimeout(() => setResLocked(false), 1500);
-    return () => window.clearTimeout(t);
+    let alive = true;
+    let t = 0;
+    // Lanț asincron: blocarea se setează din callback (înainte de pictură), nu
+    // din corpul efectului. Deblocarea automată după 1500ms rămâne identică.
+    queueMicrotask(() => {
+      if (!alive) return;
+      setResLocked(true);
+      t = window.setTimeout(() => setResLocked(false), 1500);
+    });
+    return () => {
+      alive = false;
+      window.clearTimeout(t);
+    };
   }, [view, result]);
 
   // Auto-hide floating badge toast
@@ -650,6 +668,9 @@ export function useApp() {
         .replace(/[\u0300-\u036f]/g, '');
     const nq = norm(q);
     return GAMES.filter((g) => [g.n, g.d, tr(g.n), tr(g.d)].some(text => norm(text).includes(nq)));
+    // `tr` citește limba din stare de modul (invizibil pentru regulă); `lang`
+    // invalidată memo-ul la schimbarea limbii — dependință intenționată.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search, lang]);
 
   const activeGame = GAME_MAP[activeGameId] || GAMES[0];

@@ -93,13 +93,17 @@ Setul „înainte" rămâne în `audit-ui/capturi/` (același profil de test: 39
 
 | Problemă | Motiv |
 |---|---|
-| Butonul „Record nou!" nu apare în toate capturile finale | Condiția de afișare = runda depășește recordul; rulările finale au nimerit scoruri fără record. Stilul neutru e verificat în captura anterioară și în cod. |
-| Butonul-pastilă „Record nou!" și restul | — |
-| `toy-pri` violet pe butoanele de start din BoardGames/DuelGame (7+3 utilizări) | Familia de jocuri de masă nu a făcut obiectul auditului; schimbarea orbește a 10 butoane cu semantici mixte (start/navigație) riscă regresii. Clasa `.toy-start` e gata de adoptat — propunere pentru o rundă dedicată. |
-| Datorie de lint pre-existentă (24 probleme) | Refactorul motoarelor de joc (`Date.now` în render etc.) e o schimbare de arhitectură cu risc propriu; merită un PR separat, testat cu jocurile efective. |
-| Numele brandului în topbar rămâne „Mintea Rapidă" și în RU (textele din jur se traduc „Быстрый Уm") | Decizie de produs privind localizarea logo-ului; blocul de loading păstrează comportamentul existent (tradus), dar în noul lockup. |
 | LoadingView există doar la boot | Comportament de design confirmat (tranziția pick→joc e instantanee; fallbackul lazy acoperă așteptarea reală). |
 | Verificarea pe domeniul public (`mintea-rapida.vercel.app`) | Egresul sandbox-ului e blocat spre domeniu; verificarea s-a făcut pe buildul local identic + re-audit. Deployul de producție se lansează la „dă-i merge". |
+
+### Rezolvate în runda 2026-12-20 (acest raport, §9)
+
+| Problemă inițială | Rezolvare |
+|---|---|
+| Pilula „Record nou!" nu era dovedită în capturi | **Dovadă completă** `audit-ui/dovada-record/` — record 20 → 330 pct, pilula „Record nou! (+310)" + „Bravo, campionule! Ai doborât recordul!"; RU: „Новый рекорд!" |
+| `toy-pri` violet pe butoanele de start din BoardGames/DuelGame | `.toy-start` adoptat pe cele 6 CTA-uri de pornire (4 în BoardGames: online + 3 alegeri de culoare; 2 în DuelGame: căutare online + duel antrenament) |
+| Datorie de lint (24 probleme) | **0 probleme** — tipare conforme regulilor (vezi §9) |
+| Brandul „Mintea Rapidă" hardcodat în topbar și la boot | Lockup două culori localizat RO/RU în `HomeView.tsx` + `Client.tsx` (modelul LoadingView) |
 
 ## 7. Inventarul modificărilor
 
@@ -122,4 +126,56 @@ Setul „înainte" rămâne în `audit-ui/capturi/` (același profil de test: 39
 ## 8. Pașii următori
 
 1. La cererea „dă-i merge": PR → merge în `main` → deploy Vercel (manual, auto-deploy dezactivat) → verificare live.
-2. Opțional (rundă separată): adoptarea `.toy-start` în BoardGames/DuelGame + curățarea datoriei de lint.
+
+## 9. Runda de închidere 2026-12-20 — lint 0, `.toy-start`, brand RU, dovada recordului
+
+### 9.1 Lint: 24 → 0 (fără schimbări de comportament)
+
+| Problemă | Soluție (tiparul) |
+|---|---|
+| `jsx-key` ×4 (mapări fără `key`) | `key={i}` pe element |
+| `eslint-disable` neutilizat (`duel.ts`, `useApp.ts`) | directiva eliminată / justificată unde regula nu vede reactivitatea |
+| latest-ref în render (`onWinRef.current = onWin` etc.) | `useEffect(..., [dep])` |
+| auto-apel recursiv în `useCallback` (`launchBotRound`, `spawn`, `scheduleNext`) | ref-holder `xxxRef.current` + efect de sincronizare |
+| efect de reset la schimbarea prop-ului (`BoardGames`, `[kind]`) | remount pe `key={kind}` în `ChessView` — resetul devine inițializare curată |
+| inițializare aleatoare în corp de efect (`quizModes.startRound`) | `queueMicrotask(() => ...)` — aceeași cadru, înainte de pictură |
+| `setState` sincron în efect (`LeaderboardView`, `useApp` ×2) | derivare (`settled.key !== key`), ajustare de randare (`navKey`) sau lanț microtask (`resLocked`) |
+| `Date.now()` în `useRef(...)` (render impur) | cutie mutabilă `useState(() => ({current: ...}))` |
+| context de motor creat în render (`ctxRef` lazy + `lv` sincronizat) | `useState<EngineCtx>(() => ...)`; `lv` constant pe montare (remount pe `key` în GameView) |
+| `useMemo` cu dependință „inutilă" (`lang` peste `tr` din stare de modul) | disable justificat |
+| `<img>` local (`CourseMath` ×2) | `next/image` (1080×432/388) |
+| `useMemo` dependent de zi (`ChallengeView` streak) | re-evaluare directă (memo eliminat intenționat) |
+
+**Verificare:** `npm run lint` = 0 probleme; `npm run typecheck` = 0 erori; `npx vitest run` = 17 fișiere / 167 teste verzi.
+
+### 9.2 `.toy-start` pe start-CTA-uri
+
+Galbenul rămâne semantic și global: singura acțiune care pornește o rundă. Adoptat pe: BoardGames „Joc online" + „Albe/Negre/Întâmplare" (4) și DuelGame „Caută adversar online" + „Pornește duelul de antrenament" (2). Cardurile de selecție (Robot, nivel, viteză) rămân pe culorile proprii.
+
+### 9.3 Brand localizat RO/RU
+
+Lockup două culori (ultimul cuvânt accentuat) calculat din `tr('Mintea Rapidă')` → „Mintea **Rapidă**" / „Быстрый **Ум**" — în `HomeView.tsx` (topbar) și `Client.tsx` (fallback boot), identic cu LoadingView.
+
+### 9.4 Dovada pilulei „Record nou!"
+
+`scripts/audit-record.mjs` + `audit-ui/dovada-record/` (3 capturi): record de start 20 pct injectat în `mr_guest`, rulare perfectă „Calcul rapid · Ușor" (răspunsurile calculate din promptul aritmetic) → **330 pct**:
+- RO mobil + desktop: pilula **„Record nou! (+310)"**, mesaj „Bravo, campionule! Ai doborât recordul!" — `record-mobil-record-batut.png`, `record-desktop-record-batut.png`
+- RU mobil: pilula **„Новый рекорд!"** — `record-mobil-ru-record-batut.png`
+
+### 9.5 Inventarul rundei
+
+| Fișier | Schimbare |
+|---|---|
+| `src/lib/quizGenerators.tsx`, `curiosities.tsx`, `duel.ts` | `jsx-key`, directivă nefolositoare |
+| `src/components/gameModes/attentionModes.tsx` | `jsx-key`; ref-holdere `spawn`/`scheduleNext`; porniri în microtask |
+| `src/components/gameModes/quizModes.tsx` | inițializare rundă în microtask |
+| `src/components/ChallengeView.tsx` | streak re-evaluat direct |
+| `src/components/CourseMath.tsx` | `<img>` → `next/image` |
+| `src/components/DuelGame.tsx` | `onWinRef` în efect; `launchBotRoundRef` + efect de sincronizare |
+| `src/components/BoardGames.tsx` | `onWinRef` în efect; efect de reset `[kind]` eliminat |
+| `src/screens/ChessView.tsx` | `key={kind}` pe `<BoardGames>` |
+| `src/components/LeaderboardView.tsx` | apel `load` în lanț microtask |
+| `src/components/SinglePlayerGame.tsx` | ceas + context de motor în `useState` lazy; `onEndRef` în efect |
+| `src/useApp.tsx` | `navKey` (ajustare de randare); `resLocked` în microtask; disable justificat |
+| `src/screens/HomeView.tsx`, `src/app/Client.tsx` | brand lockup localizat RO/RU |
+| `scripts/audit-record.mjs`, `audit-ui/dovada-record/` | **nou** — dovada pilulei „Record nou!" |

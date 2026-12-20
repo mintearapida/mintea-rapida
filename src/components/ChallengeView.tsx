@@ -111,7 +111,9 @@ export function ChallengeView({ api }: { api: AppApi }) {
 
   const [roundDay, setRoundDay] = useState(challengeKey);
   const todayKey = phase === 'home' ? challengeKey() : roundDay;
-  const streak = useMemo(() => getChallengeStreak(challengeData.history), [challengeData.history, todayKey]);
+  // Streakul depinde și de ziua curentă (getChallengeStreak folosește data);
+  // se recalculează la randare (istoricul e mic) — fără memo inutil.
+  const streak = getChallengeStreak(challengeData.history);
   const todayPlay = challengeData.history[todayKey];
   const myName = sanitizeName(me?.name || '');
 

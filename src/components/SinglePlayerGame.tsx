@@ -79,10 +79,15 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
   const burstIdRef = useRef(0);
   const endedRef = useRef(false);
   const overRef = useRef(false);
-  // Cronometru de joc efectiv (fără pauze) pentru scorurile bazate pe viteză
-  const clockRef = useRef({ start: Date.now(), pausedAcc: 0, pauseStart: 0 });
+  // Cronometru de joc efectiv (fără pauze) pentru scorurile bazate pe viteză.
+  // Cutie mutabilă creată o dată (lazy) — Date.now() nu se re-evaluează la randări.
+  const [clockRef] = useState(() => ({
+    current: { start: Date.now(), pausedAcc: 0, pauseStart: 0 },
+  }));
   const onEndRef = useRef(onEnd);
-  onEndRef.current = onEnd;
+  useEffect(() => {
+    onEndRef.current = onEnd;
+  }, [onEnd]);
 
   // Pause flag mirrored for ChoiceView keyboard guard
   useEffect(() => {
@@ -97,7 +102,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
     return () => {
       document.body.dataset.mrPaused = '0';
     };
-  }, [paused]);
+  }, [paused, clockRef]);
 
   // Escape key toggles pause menu
   useEffect(() => {
@@ -170,9 +175,10 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
     return () => cancelAnimationFrame(rafId);
   }, [isTimed, countdown, finish]);
 
-  const ctxRef = useRef<EngineCtx | null>(null);
-  if (!ctxRef.current) {
-    ctxRef.current = {
+  // Contextul motorului: creat o dată, lazy (inițializator useState — impur doar
+  // la prima randare, nu repetat). La schimbarea jocului/nivelului componenta se
+  // remontează prin key, deci contextul e mereu potrivit.
+  const [ctx] = useState<EngineCtx>(() => ({
       lv: level,
       isTimedOver: () => overRef.current || endedRef.current,
       isPaused: () => pausedRef.current,
@@ -237,11 +243,9 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
       },
       getScore: () => scoreRef.current,
       finish,
-    };
-  }
-  ctxRef.current.lv = level;
-
-  const ctx = ctxRef.current;
+    }));
+  // Notă: ctx.lv nu are nevoie de resincronizare — `level` e constant pe
+  // montare (GameView remontează prin key la schimbarea nivelului/jocului).
 
   const renderGame = () => {
     if (TIMED_QUIZ_IDS.has(game.id)) return <TimedQuizMode id={game.id} ctx={ctx} />;

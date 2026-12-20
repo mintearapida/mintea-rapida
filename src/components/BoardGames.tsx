@@ -220,7 +220,9 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
   const [busy, setBusy] = useState(false);
 
   const onWinRef = useRef(onWin);
-  onWinRef.current = onWin;
+  useEffect(() => {
+    onWinRef.current = onWin;
+  }, [onWin]);
 
   const [onlineView, setOnlineView] = useState<OnlinePayload | null>(null);
   const [leftSec, setLeftSec] = useState<number>(300);
@@ -246,22 +248,8 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
     busyRef.current = busy;
   }, [busy]);
 
-  // Reset when switching between chess and checkers
-  useEffect(() => {
-    sessionIdRef.current++;
-    setScreen('menu');
-    setDlg(null);
-    setNote('');
-    setSel(-1);
-    setHl(new Set());
-    setPre([]);
-    setLastSq(null);
-    setHintSq(null);
-    setBotHistory([]);
-    setMoveLog([]);
-    setOnlineView(null);
-    gameIdRef.current = null;
-  }, [kind]);
+  // Reset când se comută între șah și dame: părintele (ChessView) remontează
+  // componenta cu key={kind} — starea pornește curată, fără efect de reset.
 
   // Cleanup on unmount (obiectul ref e stabil — evităm citirea ref.current în cleanup)
   useEffect(() => {
@@ -923,8 +911,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
 
           <button
             type="button"
-            className="toy-btn level-btn"
-            style={{ '--lv-bg': 'var(--h-94c8ff)', '--lv-lip': 'var(--h-5796de)' } as React.CSSProperties}
+            className="toy-btn toy-start"
             onClick={startOnline}
           >
             <span className="flex items-center gap-3 text-left">
@@ -1111,8 +1098,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
         <div className="space-y-3">
           <button
             type="button"
-            className="toy-btn level-btn border-2 border-[var(--h-c9d8e6)]"
-            style={{ '--lv-bg': 'var(--h-ffffff)', '--lv-lip': 'var(--h-d9cbb3)' } as React.CSSProperties}
+            className="toy-btn toy-start border-2 border-[var(--h-c9d8e6)]"
             onClick={() => startBotGame('w')}
           >
             <span className="flex items-center gap-3">
@@ -1128,8 +1114,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
 
           <button
             type="button"
-            className="toy-btn level-btn"
-            style={{ '--lv-bg': 'var(--h-dcd5ec)', '--lv-lip': 'var(--h-b0a6c7)' } as React.CSSProperties}
+            className="toy-btn toy-start"
             onClick={() => startBotGame('b')}
           >
             <span className="flex items-center gap-3">
@@ -1145,8 +1130,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
 
           <button
             type="button"
-            className="toy-btn level-btn"
-            style={{ '--lv-bg': 'var(--h-ffe470)', '--lv-lip': 'var(--h-dfb930)' } as React.CSSProperties}
+            className="toy-btn toy-start"
             onClick={() => startBotGame(Math.random() < 0.5 ? 'w' : 'b')}
           >
             <span className="flex items-center gap-3">

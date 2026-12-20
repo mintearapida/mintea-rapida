@@ -4,6 +4,7 @@
 // Conținutul (RO+RU) vine din courseMath.ts; UI-ul are tr() + dicționar.
 // ─────────────────────────────────────────────────────────────────
 import { useCallback, useState } from 'react';
+import Image from 'next/image';
 import {
   ArrowLeft,
   BookOpen,
@@ -223,7 +224,13 @@ export function CourseMath({ onHome }: CourseMathProps) {
           <div
             className="bg-card/95 rounded-3xl overflow-hidden border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]"
           >
-            <img src={course.img} alt="" className="w-full h-44 sm:h-52 object-cover" />
+            <Image
+              src={course.img}
+              alt=""
+              width={1080}
+              height={432}
+              className="w-full h-44 sm:h-52 object-cover"
+            />
             <div className="p-6 pt-5 text-center">
               <h2 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">
                 <Emoji code={course.icon} size={22} /> {pick(course.title)}
@@ -295,7 +302,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
             className="rounded-3xl overflow-hidden border-2"
             style={{ borderColor: ch.lip, boxShadow: `0 5px 0 ${ch.lip}` }}
           >
-            <img src={ch.img} alt="" className="w-full h-36 object-cover" />
+            <Image src={ch.img} alt="" width={1080} height={388} className="w-full h-36 object-cover" />
             <div className="p-5" style={{ background: ch.color }}>
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="inline-flex items-center"><Emoji code={ch.icon} size={28} /></span>

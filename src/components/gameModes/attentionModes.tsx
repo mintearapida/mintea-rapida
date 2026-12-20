@@ -20,6 +20,7 @@ export const ReactMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const [pop, setPop] = useState<{ x: number; y: number; key: number } | null>(null);
   const timerRef = useRef<number | null>(null);
 
+  const spawnRef = useRef<(sc: number) => void>(() => {});
   const spawn = useCallback(
     (sc: number) => {
       if (timerRef.current) window.clearTimeout(timerRef.current);
@@ -34,17 +35,24 @@ export const ReactMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
       timerRef.current = window.setTimeout(() => {
         // În pauză ținta rămâne pe loc (se reia după)
         if (ctx.isPaused()) {
-          timerRef.current = window.setTimeout(() => spawn(ctx.getScore()), 200);
+          timerRef.current = window.setTimeout(() => spawnRef.current(ctx.getScore()), 200);
           return;
         }
-        spawn(ctx.getScore());
+        spawnRef.current(ctx.getScore());
       }, Math.max(im, i0 - sc * 6));
     },
     [ctx, i0, im]
   );
+  useEffect(() => {
+    spawnRef.current = spawn;
+  }, [spawn]);
 
   useEffect(() => {
-    spawn(0);
+    // Pornire în lanț asincron (nu corp de efect): spawn setează starea din
+    // callback-uri; la prima pictură comportamentul e identic.
+    queueMicrotask(() => {
+      spawnRef.current(0);
+    });
     return () => {
       if (timerRef.current) window.clearTimeout(timerRef.current);
     };
@@ -217,12 +225,13 @@ export const GreenMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
   const [feedback, setFeedback] = useState<'ok' | 'bad' | null>(null);
   const timerRef = useRef<number | null>(null);
 
+  const scheduleNextRef = useRef<() => void>(() => {});
   const scheduleNext = useCallback(() => {
     if (timerRef.current) window.clearTimeout(timerRef.current);
     if (ctx.isTimedOver()) return;
     if (ctx.isPaused()) {
       setDot({ on: false, good: false, color: 'transparent' });
-      timerRef.current = window.setTimeout(scheduleNext, 200);
+      timerRef.current = window.setTimeout(scheduleNextRef.current, 200);
       return;
     }
     const good = Math.random() < pg;
@@ -231,13 +240,19 @@ export const GreenMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     const stay = Math.max(tm, t0 - ctx.getScore() * 4);
     timerRef.current = window.setTimeout(() => {
       setDot({ on: false, good: false, color: 'transparent' });
-      timerRef.current = window.setTimeout(scheduleNext, 250);
+      timerRef.current = window.setTimeout(scheduleNextRef.current, 250);
     }, stay);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ctx, pg, t0, tm]);
+  useEffect(() => {
+    scheduleNextRef.current = scheduleNext;
+  }, [scheduleNext]);
 
   useEffect(() => {
-    scheduleNext();
+    // Pornire în lanț asincron (nu corp de efect) — ca la spawn.
+    queueMicrotask(() => {
+      scheduleNextRef.current();
+    });
     return () => {
       if (timerRef.current) window.clearTimeout(timerRef.current);
     };
@@ -890,7 +905,11 @@ export const GoneMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
             </div>
           </div>
         }
-        options={question.opts.map((em) => <span className="text-4xl leading-none">{em}</span>)}
+        options={question.opts.map((em, i) => (
+          <span key={i} className="text-4xl leading-none">
+            {em}
+          </span>
+        ))}
         correctIdx={question.ci}
         onPick={(ok) => resolverRef.current?.(ok)}
       />

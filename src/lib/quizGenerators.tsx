@@ -851,7 +851,11 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
             </div>
           </div>
         ),
-        options: opts.map((s) => <span className="text-4xl leading-none">{s}</span>),
+        options: opts.map((s, i) => (
+          <span key={i} className="text-4xl leading-none">
+            {s}
+          </span>
+        )),
         correctIdx: opts.indexOf(next),
         compactCard: true,
       };
@@ -1179,7 +1183,11 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
             <small className="block text-sm font-body font-bold text-[var(--h-5b6a91)] mt-1">{tr('O imagine e din altă categorie')}</small>
           </div>
         ),
-        options: opts.map((em) => <span className="text-4xl leading-none">{em}</span>),
+        options: opts.map((em, i) => (
+          <span key={i} className="text-4xl leading-none">
+            {em}
+          </span>
+        )),
         correctIdx: opts.indexOf(odd),
         cols: n >= 5 ? 3 : 2,
       };

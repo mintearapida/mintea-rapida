@@ -68,7 +68,6 @@ function checksum(payload: unknown): number {
 /** Curăță numele afișat: fără control-chars, max 24 caractere, sigur de afișat. */
 export function sanitizeName(raw: string): string {
   const cleaned = (raw || '')
-    // eslint-disable-next-line no-control-regex
     .replace(/[\u0000-\u001f\u007f]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
