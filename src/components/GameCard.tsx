@@ -1,7 +1,7 @@
 import React from 'react';
 import { tr } from '../lib/i18n';
 import type { GameDef } from '../lib/constants';
-import { getStars } from '../lib/progress';
+import { gameSummary } from '../lib/progress';
 import { Heart, Lock, Star } from 'lucide-react';
 import { GameIcon } from './Glyph';
 
@@ -14,11 +14,7 @@ export const GameCard: React.FC<{
 }> = ({ game, best, locked = false, isFav = false, onClick }) => {
   const isBoard = game.id === 'chess' || game.id === 'dame';
   const isDuel = game.id === 'duel';
-  const doneLevels = [0, 1, 2, 3].filter((l) => (best[`${game.id}_${l}`] || 0) > 0);
-  const starSum =
-    isBoard || isDuel
-      ? 0
-      : [0, 1, 2, 3].reduce((sum, l) => sum + getStars(game.id, best[`${game.id}_${l}`] || 0, l), 0);
+  const { stars: starSum, doneLevels } = gameSummary(best, game.id);
 
   return (
     <button

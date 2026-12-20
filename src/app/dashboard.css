@@ -453,6 +453,13 @@ html.dark body::after {
   margin-top: 4px;
   line-height: 1.38;
 }
+/* Linia de stare „jucat / record” de pe cardurile jocurilor gratuite. */
+.free-games small.free-status {
+  font-size: 0.78rem;
+  font-weight: 850;
+  color: #5b6a91;
+  margin-top: 3px;
+}
 .category b {
   display: grid;
   place-items: center;

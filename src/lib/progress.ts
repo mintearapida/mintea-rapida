@@ -86,7 +86,7 @@ export function todayKey(date = new Date()): string {
   return `${y}-${m}-${d}`;
 }
 
-function emptyProgress(): ProgressData {
+export function emptyProgress(): ProgressData {
   return {
     plays: 0,
     totalPoints: 0,
@@ -245,6 +245,40 @@ export function countAllStars(best: Record<string, number>, onlyFree = false): n
     }
   }
   return total;
+}
+
+/** Rezumatul unui joc derivat EXCLUSIV din recordurile salvate (best), fără date noi. */
+export interface GameSummary {
+  stars: number;
+  maxRecord: number;
+  doneLevels: number[];
+}
+
+export function gameSummary(best: Record<string, number>, gameId: string): GameSummary {
+  const doneLevels: number[] = [];
+  let stars = 0;
+  let maxRecord = 0;
+  for (let lv = 0; lv < 4; lv++) {
+    const rec = best[`${gameId}_${lv}`] || 0;
+    if (rec > 0) doneLevels.push(lv);
+    stars += getStars(gameId, rec, lv);
+    if (rec > maxRecord) maxRecord = rec;
+  }
+  return { stars, maxRecord, doneLevels };
+}
+
+/** Nivelul cu cel mai bun record al unui joc (0 dacă nu există date) — pentru „Joacă” direct. */
+export function bestLevelOf(best: Record<string, number>, gameId: string): number {
+  let argmax = 0;
+  let max = -1;
+  for (let lv = 0; lv < 4; lv++) {
+    const rec = best[`${gameId}_${lv}`] || 0;
+    if (rec > max) {
+      max = rec;
+      argmax = lv;
+    }
+  }
+  return argmax;
 }
 
 export interface StreakDay {
