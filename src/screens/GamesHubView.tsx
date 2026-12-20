@@ -1,7 +1,8 @@
-import { FREE_IDS, GAMES, GROUPS, WA_ACCESS_URL, isFreeGame } from '../lib/constants';
+import { FREE_IDS, GAMES, GROUPS, isFreeGame } from '../lib/constants';
+import { WaCta } from '../components/WaCta';
 import { plural, tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
-import { ArrowLeft, CheckCircle2, Heart, Lock, MessageCircle, Play, Search, Unlock, X } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Heart, Lock, Play, Search, Unlock, X } from 'lucide-react';
 import React from 'react';
 
 import type { AppApi } from '../useApp';
@@ -132,15 +133,9 @@ export function GamesHubView({ api }: { api: AppApi }) {
 
             {/* WhatsApp Access CTA for guests */}
             {!me && (
-              <a
-                href={WA_ACCESS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="toy-wa flex items-center justify-center gap-2 py-3.5 px-4 text-[15px] mb-5"
-              >
-                <MessageCircle className="w-5 h-5 shrink-0" />
-                <span>{tr('Vrei acces la toate jocurile? Scrie-mi pe WhatsApp')}</span>
-              </a>
+              <WaCta className="gap-2 text-[15px] mb-5">
+                {tr('Vrei acces la toate jocurile? Scrie-mi pe WhatsApp')}
+              </WaCta>
             )}
 
             {/* Quick Search for logged-in accounts (43 games!) */}

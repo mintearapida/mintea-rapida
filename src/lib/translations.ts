@@ -929,7 +929,7 @@ export const RU: Record<string, string> = {
   '🤝 Propune remiză': '🤝 Предложить ничью',
   '🤝 Remiză': '🤝 Ничья',
 
-  // ── Provocarea zilei + duel cu link (ChallengeView / LightningQuiz / ChallengeCard) ──
+  // ── Provocarea zilei + duel cu link (ChallengeView / LightningQuiz) ──
   '⚡ Am făcut {n}/5 la Provocarea zilei pe Mintea Rapidă! Poți să mă bați? 🔥':
     '⚡ Я набрал {n}/5 в Ежедневном испытании Быстрого Ума! Сможешь побить меня? 🔥',
   '⚔️ Te provoc la un duel de minte pe Mintea Rapidă! Bate-mi scorul: {n}/5. Link: {u}':

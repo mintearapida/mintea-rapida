@@ -1,10 +1,10 @@
 import LangToggle from '../components/LangToggle';
 import { FooterLinks } from '../components/LegalPages';
 import ThemeToggle from '../components/ThemeToggle';
-import { WA_ACCESS_URL } from '../lib/constants';
+import { WaCta } from '../components/WaCta';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
-import { ArrowLeft, MessageCircle } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 import type { AppApi } from '../useApp';
 import { CourseMath } from '../components/lazyScreens';
@@ -34,15 +34,9 @@ export function CoursesHubView({ api }: { api: AppApi }) {
 
             <CourseMath onHome={() => setView('home')} />
 
-            <a
-              href={WA_ACCESS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="toy-wa flex items-center justify-center gap-2 py-3.5 px-4 mt-4 text-[15px]"
-            >
-              <MessageCircle className="w-5 h-5 shrink-0" />
-              <span>{tr('Ai o idee pentru un curs nou? Scrie-mi pe WhatsApp')}</span>
-            </a>
+            <WaCta className="gap-2 text-[15px] mt-4">
+              {tr('Ai o idee pentru un curs nou? Scrie-mi pe WhatsApp')}
+            </WaCta>
 
             <FooterLinks
               onTerms={() => setView('terms')}

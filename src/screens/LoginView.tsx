@@ -3,6 +3,7 @@ import { FooterLinks } from '../components/LegalPages';
 import { BrainMascot } from '../components/Mascot';
 import ThemeToggle from '../components/ThemeToggle';
 import { WA_ACCESS_URL } from '../lib/constants';
+import { WaCta } from '../components/WaCta';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import { ArrowLeft, Eye, EyeOff, MessageCircle } from 'lucide-react';
@@ -164,15 +165,9 @@ export function LoginView({ api }: { api: AppApi }) {
               </p>
             </div>
 
-            <a
-              href={WA_ACCESS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="toy-wa flex items-center justify-center gap-2 py-3.5 px-4 mt-4 text-[15px]"
-            >
-              <MessageCircle className="w-5 h-5 shrink-0" />
-              <span>{tr('Nu ai cont? Contactează-mă pe WhatsApp')}</span>
-            </a>
+            <WaCta className="gap-2 text-[15px] mt-4">
+              {tr('Nu ai cont? Contactează-mă pe WhatsApp')}
+            </WaCta>
 
             <FooterLinks
               onTerms={() => setView('terms')}

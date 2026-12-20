@@ -1,12 +1,12 @@
 import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 import { READING_LOCKMSG, WA_ACCESS_URL } from "../lib/constants";
-import { tr } from "../lib/i18n";
+import { tr, useBi } from "../lib/i18n";
 import { sfx } from "../lib/sound";
 import type { AppApi } from "../useApp";
 
 export function TestsHubView({ api }: { api: AppApi }) {
-  const { lang, me, setView, openLogin } = api;
-  const text = (ro: string, ru: string) => (lang === "ro" ? ro : ru);
+  const { me, setView, openLogin } = api;
+  const text = useBi();
   return (
     <div className="max-w-[760px] mx-auto anim-fade-up">
       <header className="flex items-center gap-4 mb-6">

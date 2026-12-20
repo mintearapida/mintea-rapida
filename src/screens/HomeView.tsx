@@ -23,7 +23,8 @@ import {
 import { FooterLinks } from "../components/LegalPages";
 import { applyTheme, isDarkTheme } from "../components/ThemeToggle";
 import { FREE_IDS, GAME_MAP, GAMES, LV } from "../lib/constants";
-import { setLang, stripEmoji, tr } from "../lib/i18n";
+import { setLang, tr, useBi } from "../lib/i18n";
+import { BrandName } from "../components/BrandName";
 import {
   CHALLENGE_SIZE,
   QUESTION_TIME_MS,
@@ -74,8 +75,7 @@ export function HomeView({ api }: { api: AppApi }) {
     };
   }, []);
   const result = challengeData.history[day];
-  const txt = (ro: string, ru: string) =>
-    stripEmoji(lang === "ro" ? ro : ru);
+  const txt = useBi();
   const go = (screen: Parameters<typeof setView>[0]) => {
     sfx.tap();
     setView(screen);
@@ -113,9 +113,6 @@ export function HomeView({ api }: { api: AppApi }) {
     txt("Citire", "Чтение"),
     txt("Memorie", "Память"),
   ];
-  // Lockup de brand în două culori, localizat (RO „Mintea Rapidă" / RU „Быстрый Ум")
-  const brandName = tr('Mintea Rapidă');
-  const brandCut = brandName.lastIndexOf(' ');
   return (
     <>
       <header className="topbar">
@@ -123,13 +120,7 @@ export function HomeView({ api }: { api: AppApi }) {
           <button className="brand" onClick={() => window.scrollTo(0, 0)}>
             <Art index={8} />
             <span>
-              {brandCut > 0 ? (
-                <>
-                  {brandName.slice(0, brandCut)} <em>{brandName.slice(brandCut + 1)}</em>
-                </>
-              ) : (
-                brandName
-              )}
+              <BrandName />
             </span>
           </button>
           <nav aria-label={txt("Navigare", "Навигация")}>

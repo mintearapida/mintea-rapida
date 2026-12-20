@@ -1,8 +1,9 @@
 import React from 'react';
 import { tr } from '../lib/i18n';
-import { ArrowLeft, MessageCircle } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
-import { WA_ACCESS_URL, WA_REPORT_URL } from '../lib/constants';
+import { WA_REPORT_URL } from '../lib/constants';
+import { WaCta } from './WaCta';
 import {
   OPERATOR_NAME,
   OPERATOR_IDNO,
@@ -158,15 +159,9 @@ export const ReportPage: React.FC<LegalNavProps> = ({ onBack, onTerms, onPrivacy
         {tr('Ai găsit o eroare, o greșeală de scris sau un joc care nu merge bine? Scrie-mi pe WhatsApp\n        și o rezolv cât mai repede.')}
       </p>
 
-      <a
-        href={WA_REPORT_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="toy-wa flex items-center justify-center gap-2.5 py-3.5 px-4 text-base"
-      >
-        <MessageCircle className="w-5 h-5" />
+      <WaCta href={WA_REPORT_URL} className="gap-2.5 text-base">
         {tr('Scrie-mi pe WhatsApp')}
-      </a>
+      </WaCta>
 
       <div className="bg-[var(--h-f2f9ff)] rounded-2xl p-4 border border-[var(--h-cfe8f8)]">
         <p className="font-bold text-[var(--h-253358)] mb-2">{tr('Ca să pot repara mai repede, spune-mi:')}</p>
@@ -551,15 +546,9 @@ export const TermsPage: React.FC<{ onBack: () => void; onPrivacy: () => void; on
       </Sec>
     </LegalCard>
 
-    <a
-      href={WA_ACCESS_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="toy-wa flex items-center justify-center gap-2.5 py-3.5 px-4 mt-4 text-base"
-    >
-      <MessageCircle className="w-5 h-5" />
+    <WaCta className="gap-2.5 text-base mt-4">
       {tr('Contactează-mă pe WhatsApp')}
-    </a>
+    </WaCta>
 
     <LegalFooterNav current="terms" onTerms={() => {}} onPrivacy={onPrivacy} onReport={onReport} />
   </div>
