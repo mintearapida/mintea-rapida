@@ -6,7 +6,8 @@ import { WA_ACCESS_URL } from '../lib/constants';
 import { WaCta } from '../components/WaCta';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
-import { ArrowLeft, Eye, EyeOff, MessageCircle } from 'lucide-react';
+import { Eye, EyeOff, MessageCircle } from 'lucide-react';
+import { ScreenHeader } from '../components/ScreenHeader';
 
 import type { AppApi } from '../useApp';
 
@@ -25,22 +26,18 @@ export function LoginView({ api }: { api: AppApi }) {
   } = api;
   return (
           <div className="anim-fade-up max-w-[460px] mx-auto">
-            <header className="flex items-center justify-between gap-2 mb-3">
-              <button
-                type="button"
-                className="toy-btn toy-icon-btn"
-                onClick={() => {
-                  sfx.tap();
-                  setView('home');
-                }}
-                aria-label={tr('Înapoi')}
-              >
-                <ArrowLeft className="w-5 h-5" />
-              </button>
-              <span className="font-extrabold text-[var(--h-253358)]">{tr('Conectare')}</span>
-              <LangToggle />
-                <ThemeToggle />
-            </header>
+            <ScreenHeader
+              onBack={() => setView('home')}
+              title={tr('Conectare')}
+              titleTag="span"
+              titleClass="font-extrabold text-[var(--h-253358)]"
+              right={
+                <>
+                  <LangToggle />
+                  <ThemeToggle />
+                </>
+              }
+            />
 
             <div className="bg-card/95 rounded-[28px] p-6 border-2 border-[var(--h-bfe2f5)] shadow-[0_6px_0_var(--h-8ec5e8)]">
               <div className="flex flex-col items-center text-center mb-4">

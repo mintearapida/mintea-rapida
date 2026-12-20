@@ -2,7 +2,8 @@ import { FREE_IDS, GAMES, GROUPS, isFreeGame } from '../lib/constants';
 import { WaCta } from '../components/WaCta';
 import { plural, tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
-import { ArrowLeft, CheckCircle2, Heart, Lock, Play, Search, Unlock, X } from 'lucide-react';
+import { CheckCircle2, Heart, Lock, Play, Search, Unlock, X } from 'lucide-react';
+import { ScreenHeader } from '../components/ScreenHeader';
 import React from 'react';
 
 import type { AppApi } from '../useApp';
@@ -29,23 +30,15 @@ export function GamesHubView({ api }: { api: AppApi }) {
   } = api;
   return (
           <div className="anim-fade-up">
-            <header className="flex items-center justify-between gap-2 mb-3">
-              <button
-                type="button"
-                className="toy-btn toy-icon-btn"
-                onClick={() => {
-                  sfx.tap();
-                  setView('home');
-                }}
-                aria-label={tr('Înapoi')}
-              >
-                <ArrowLeft className="w-5 h-5" />
-              </button>
-              <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0">{tr('🎮 Jocuri')}</h1>
-              <span className="text-xs font-extrabold bg-card px-2.5 py-1.5 rounded-xl border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
-                {GAMES.length}
-              </span>
-            </header>
+            <ScreenHeader
+              onBack={() => setView('home')}
+              title={tr('🎮 Jocuri')}
+              right={
+                <span className="text-xs font-extrabold bg-card px-2.5 py-1.5 rounded-xl border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
+                  {GAMES.length}
+                </span>
+              }
+            />
 
             {/* Compact Daily Challenge Card */}
             {featuredMission && (
