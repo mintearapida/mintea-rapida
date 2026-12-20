@@ -1,0 +1,18 @@
+a“Sari la conținut”
+button“Mintea Rapidă”
+button“Acasă”
+button“Jocuri”
+button“Teste”
+button“Cursuri”
+button“Progres”
+button“Sunet”
+button“Tema”
+button“Limba”
+button“Intră în cont”
+button“Începe provocarea”
+a“Alege un joc gratuit”
+button“Toate jocurile”
+button“Calcul rapidMatematică”
+button“Suma fulgerCalcul mintal”
+button“Citire rapidăCitire”
+button“PerechiMemorie”

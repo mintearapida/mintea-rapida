@@ -1,0 +1,9 @@
+[5117ms] S3 | joc pornit — rundă 30s cu răspunsuri corecte (evaluate din prompt)
+[36529ms] S3 | FINAL — rundă încheiată; acțiuni=59; răspunsuri calculate corect=59; timp=36398ms
+[39345ms] S3.S2 | acțiune 1 — clic „Progres” — căutarea rezultatului salvat
+[39713ms] S3.S2 | verificare — rezultatul salvat (joc + record) e identificabil în „Progres”=true
+[40183ms] S3.S2 | acțiune 2 — clic rândul recordului → jocul reia direct (nivelul cu recordul)
+[40183ms] S3.S2 | FINAL — găsire + reluare; acțiuni=2; timp=1724ms
+
+=== CERERI EȘUATE/404 ===
+(niciuna)

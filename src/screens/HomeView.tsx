@@ -274,7 +274,7 @@ export function HomeView({ api }: { api: AppApi }) {
         <div className="free-games">
           {FREE_IDS.map((id, i) => {
             const s = gameSummary(best, id);
-            const played = progressData.gamesPlayed.includes(id);
+            const played = progressData.gamesPlayed.includes(id) || s.maxRecord > 0;
             return (
               <button key={id} onClick={() => openPick(id)}>
                 <span className="game-art">

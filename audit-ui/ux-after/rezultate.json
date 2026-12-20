@@ -1,0 +1,203 @@
+{
+  "log": [
+    {
+      "t": 1702,
+      "phase": "S1.A",
+      "what": "Încărcare /",
+      "detail": "profil nou (fără stocare locală)"
+    },
+    {
+      "t": 3353,
+      "phase": "S1.A",
+      "what": "acțiune 1",
+      "detail": "clic „Alege un joc gratuit” (vizibil în erou)"
+    },
+    {
+      "t": 4279,
+      "phase": "S1.A",
+      "what": "acțiune 2",
+      "detail": "clic primul joc gratuit (Calculează rapid) → ecran de nivel"
+    },
+    {
+      "t": 4279,
+      "phase": "S1.A",
+      "what": "FINAL",
+      "detail": "succes; acțiuni=2; timp=4132ms"
+    },
+    {
+      "t": 5761,
+      "phase": "S1.B",
+      "what": "acțiune 1",
+      "detail": "clic nivelul „Ușor” → jocul pornește (întrebarea 1 vizibilă)"
+    },
+    {
+      "t": 36412,
+      "phase": "S1.B",
+      "what": "FINAL",
+      "detail": "succes=true; întrebări=26; acțiuni=27; timp=31896ms"
+    },
+    {
+      "t": 36883,
+      "phase": "S1.C",
+      "what": "FINAL",
+      "detail": "rezultat vizibil automat=true; acțiuni=0; timp=2ms (localizare pe ecran)"
+    },
+    {
+      "t": 37093,
+      "phase": "S1.C",
+      "what": "butoane ecran rezultat",
+      "detail": "[\"Insignă nouă deblocată!Primul \",\"Joacă din nou\",\"Vezi progresul\",\"Alt nivel\",\"Acasă\"]"
+    },
+    {
+      "t": 38626,
+      "phase": "S2",
+      "what": "revenire /",
+      "detail": "același profil, progres salvat din S1"
+    },
+    {
+      "t": 39710,
+      "phase": "S2",
+      "what": "acțiune 1",
+      "detail": "clic „Progres” (etichetă vizibilă în bara de sus)"
+    },
+    {
+      "t": 40037,
+      "phase": "S2",
+      "what": "verificare",
+      "detail": "rezultatul salvat (joc + record) e identificabil în „Progres”=true"
+    },
+    {
+      "t": 40497,
+      "phase": "S2",
+      "what": "acțiune 2",
+      "detail": "clic rândul recordului (buton „Joacă”) → jocul reia direct"
+    },
+    {
+      "t": 40497,
+      "phase": "S2",
+      "what": "FINAL",
+      "detail": "succes=true; găsire + reluare; acțiuni=2; timp=1661ms"
+    },
+    {
+      "t": 71162,
+      "phase": "S2",
+      "what": "spot-check RO/RU",
+      "detail": "captură după deschiderea meniului de limbă"
+    },
+    {
+      "t": 106136,
+      "phase": "S1b",
+      "what": "FINAL",
+      "detail": "390px; acțiuni până la rezultat=29 (din care 26 răspunsuri); timp=34906ms"
+    },
+    {
+      "t": 107791,
+      "phase": "KB",
+      "what": "Tab 1",
+      "detail": "a“Sari la conținut”"
+    },
+    {
+      "t": 107797,
+      "phase": "KB",
+      "what": "Tab 2",
+      "detail": "button“Mintea Rapidă”"
+    },
+    {
+      "t": 107802,
+      "phase": "KB",
+      "what": "Tab 3",
+      "detail": "button“Acasă”"
+    },
+    {
+      "t": 107806,
+      "phase": "KB",
+      "what": "Tab 4",
+      "detail": "button“Jocuri”"
+    },
+    {
+      "t": 107809,
+      "phase": "KB",
+      "what": "Tab 5",
+      "detail": "button“Teste”"
+    },
+    {
+      "t": 107811,
+      "phase": "KB",
+      "what": "Tab 6",
+      "detail": "button“Cursuri”"
+    },
+    {
+      "t": 107814,
+      "phase": "KB",
+      "what": "Tab 7",
+      "detail": "button“Progres”"
+    },
+    {
+      "t": 107818,
+      "phase": "KB",
+      "what": "Tab 8",
+      "detail": "button“Sunet”"
+    },
+    {
+      "t": 107821,
+      "phase": "KB",
+      "what": "Tab 9",
+      "detail": "button“Tema”"
+    },
+    {
+      "t": 107824,
+      "phase": "KB",
+      "what": "Tab 10",
+      "detail": "button“Limba”"
+    },
+    {
+      "t": 107827,
+      "phase": "KB",
+      "what": "Tab 11",
+      "detail": "button“Intră în cont”"
+    },
+    {
+      "t": 107830,
+      "phase": "KB",
+      "what": "Tab 12",
+      "detail": "button“Începe provocarea”"
+    },
+    {
+      "t": 107833,
+      "phase": "KB",
+      "what": "Tab 13",
+      "detail": "a“Alege un joc gratuit”"
+    },
+    {
+      "t": 107836,
+      "phase": "KB",
+      "what": "Tab 14",
+      "detail": "button“Toate jocurile”"
+    },
+    {
+      "t": 107838,
+      "phase": "KB",
+      "what": "Tab 15",
+      "detail": "button“Calcul rapidMatematică”"
+    },
+    {
+      "t": 107841,
+      "phase": "KB",
+      "what": "Tab 16",
+      "detail": "button“Suma fulgerCalcul mintal”"
+    },
+    {
+      "t": 107843,
+      "phase": "KB",
+      "what": "Tab 17",
+      "detail": "button“Citire rapidăCitire”"
+    },
+    {
+      "t": 107845,
+      "phase": "KB",
+      "what": "Tab 18",
+      "detail": "button“PerechiMemorie”"
+    }
+  ],
+  "errors": []
+}

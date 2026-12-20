@@ -5,7 +5,7 @@ import { chromium as pw } from 'playwright-core';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const BASE = 'http://localhost:3000';
-const OUT = 'audit-ui/ux';
+const OUT = process.argv[2] || 'audit-ui/ux';
 mkdirSync(OUT, { recursive: true });
 const log = [];
 const t0 = Date.now();
@@ -99,27 +99,20 @@ const t2 = Date.now();
 a2 += 1;
 await page.locator('header button, nav button').filter({ hasText: /progres/i }).first().click();
 await page.waitForTimeout(800);
-line('S3.S2', 'acțiune 1', 'clic „Progres” — prima încercare de a găsi rezultatul salvat');
+line('S3.S2', 'acțiune 1', 'clic „Progres” — căutarea rezultatului salvat');
 await page.screenshot({ path: `${OUT}/s3-04-progres.png` });
 const progText = await page.locator('body').innerText();
-const recordInProgres = /recorduri noi/.test(progText) && /[1-9]/.test(progText.match(/(\d+)\s*recorduri noi/)?.[1] || '0');
-line('S3.S2', 'verificare', `„Progres” arată numărul de recorduri noi=${recordInProgres}; scorul rundei NU e afișat aici=${!/Recordul tău|record:\s*\d+\/\d+/.test(progText)}`);
+const gasitInProgres = /Calcul rapid/.test(progText) && /Record/.test(progText);
+line('S3.S2', 'verificare', `rezultatul salvat (joc + record) e identificabil în „Progres”=${gasitInProgres}`);
 
-// Întoarcere prin butonul iconiță (aria-label „Înapoi") — ghicit pentru utilizator?
+// Reluare directă din rândul recordului (buton „Joacă”).
 a2 += 1;
-await page.locator('button[aria-label="Înapoi"]').first().click();
-await page.waitForTimeout(600);
-line('S3.S2', 'acțiune 2', 'buton „înapoi” (doar iconiță, aria-label „Înapoi”) → acasă');
-a2 += 1;
-await page.locator('.free-games button').first().click();
-await page.waitForSelector('.level-btn', { timeout: 20000 });
-await page.waitForTimeout(500);
-line('S3.S2', 'acțiune 3', 'clic cardul jocului → ecranul de nivel');
-await page.screenshot({ path: `${OUT}/s3-05-pick-record.png` });
-const pickText = await page.locator('body').innerText();
-const stele = (pickText.match(/★/g) || []).length;
-const recM = pickText.match(/Record[^0-9]*(\d+)/);
-line('S3.S2', 'FINAL', `rezultat salvat găsit pe ecranul de nivel; acțiuni=${a2}; timp=${Date.now() - t2}ms; record=${recM ? recM[1] : '?'}`);
+await page.locator('button').filter({ hasText: 'Record:' }).first().click();
+await page.waitForSelector('button.opt-btn', { timeout: 20000 });
+await page.waitForTimeout(400);
+line('S3.S2', 'acțiune 2', 'clic rândul recordului → jocul reia direct (nivelul cu recordul)');
+line('S3.S2', 'FINAL', `găsire + reluare; acțiuni=${a2}; timp=${Date.now() - t2}ms`);
+await page.screenshot({ path: `${OUT}/s3-05-reluare.png` });
 writeFileSync(`${OUT}/s3-jurnal.txt`, log.map((e) => `[${e.t}ms] ${e.phase} | ${e.what}${e.detail ? ' — ' + e.detail : ''}`).join('\n') + '\n\n=== CERERI EȘUATE/404 ===\n' + (failed.length ? [...new Set(failed)].join('\n') : '(niciuna)'));
 console.log('\n=== CERERI EȘUATE/404 ===');
 console.log(failed.length ? [...new Set(failed)].join('\n') : '(niciuna)');

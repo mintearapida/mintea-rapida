@@ -9,7 +9,7 @@ import { chromium as pw } from 'playwright-core';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const BASE = 'http://localhost:3000';
-const OUT = 'audit-ui/ux';
+const OUT = process.argv[2] || 'audit-ui/ux';
 mkdirSync(OUT, { recursive: true });
 
 const log = [];
@@ -108,7 +108,7 @@ function wire(page, tag) {
   line('S1.C', 'butoane ecran rezultat', JSON.stringify(btns.filter((b) => b.trim()).map((b) => b.trim().slice(0, 30))));
 
   // ============================== S2 — rundă salvată (același profil) ==============================
-  // Revenire „a doua zi”: utilizatorul caută rezultatul salvat.
+  // Revenire „a doua zi”: utilizatorul caută rezultatul salvat și îl reia.
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle', timeout: 45000 });
   await page.waitForTimeout(700);
   line('S2', 'revenire /', 'același profil, progres salvat din S1');
@@ -120,36 +120,22 @@ function wire(page, tag) {
   a2 += 1;
   await page.locator('header button, nav button').filter({ hasText: /progres|Progres/i }).first().click();
   await page.waitForTimeout(800);
-  line('S2', 'acțiune 1', 'clic „Progres” (etichetă vizibilă în bara de sus) — prima încercare de a găsi rezultatul');
+  line('S2', 'acțiune 1', 'clic „Progres” (etichetă vizibilă în bara de sus)');
   await page.screenshot({ path: `${OUT}/s2-02-progres.png` });
 
-  const progText = (await page.locator('body').innerText()).slice(0, 1500);
-  const gasitInProgres = /\b(calc_0|Calculează rapid|Ușor)\b/.test(progText) && /\d+\s*\/\s*\d+|\d+%/.test(progText);
-  line('S2', 'verificare', `rezultatul rundei vizibil în „Progres”=${gasitInProgres}`);
+  const progText = await page.locator('body').innerText();
+  const gasitInProgres = /Calcul rapid/.test(progText) && /Record/.test(progText);
+  line('S2', 'verificare', `rezultatul salvat (joc + record) e identificabil în „Progres”=${gasitInProgres}`);
 
-  // Încercarea 2: cardul jocului → ecranul de nivel (stele + record).
+  // Reluare directă: rândul recordului e buton („Joacă”) → jocul pornește.
   a2 += 1;
-  await page.locator('header button, nav button').filter({ hasText: /înapoi|home|acasa|⌂/i }).first().click().catch(() => {});
-  await page.waitForTimeout(500);
-  if (await page.locator('.free-games button').count()) {
-    // suntem deja acasă
-  } else {
-    await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(500);
-    a2 += 1;
-    line('S2', 'acțiune suplimentară', 'butonul „înapoi” nu a fost identificat clar — întoarcere prin URL');
-  }
-  await page.locator('.free-games button').first().click();
-  await page.waitForSelector('.level-btn', { timeout: 20000 });
-  await page.waitForTimeout(500);
-  a2 += 1;
-  line('S2', 'acțiune', 'clic cardul jocului → stelele și recordul sunt pe ecranul de nivel');
-  await page.screenshot({ path: `${OUT}/s2-03-pick-record.png` });
-
-  const pickText = await page.locator('body').innerText();
-  const recordVizibil = /record|Record|⭐|stele|din 3/.test(pickText);
+  await page.locator('button').filter({ hasText: 'Record:' }).first().click();
+  await page.waitForSelector('button.opt-btn', { timeout: 20000 });
+  await page.waitForTimeout(400);
   const t2tot = Date.now() - t2;
-  line('S2', 'FINAL', `succes=${recordVizibil}; acțiuni=${a2}; timp=${t2tot}ms`);
+  line('S2', 'acțiune 2', 'clic rândul recordului (buton „Joacă”) → jocul reia direct');
+  line('S2', 'FINAL', `succes=${gasitInProgres}; găsire + reluare; acțiuni=${a2}; timp=${t2tot}ms`);
+  await page.screenshot({ path: `${OUT}/s2-03-reluare.png` });
 
   // Spot-check RO/RU: comutarea limbii pe același ecran.
   await page.locator('header button, nav button').filter({ hasText: /RO|RU|🌐|limbă|limba/i }).first().click().catch(() => {});
