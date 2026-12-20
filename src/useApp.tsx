@@ -396,6 +396,17 @@ export function useApp() {
     setView('login');
   }, []);
 
+  // Revenirea la modul oaspete: identitate + toate datele derivate din sesiune
+  // (o singură sursă de adevăr — evită desincronizarea useApp ↔ Supabase ↔ localStorage).
+  const clearSessionState = useCallback(() => {
+    setMe(null);
+    setBest(loadGuest().best);
+    setWk({});
+    setProgress(loadProgress(null));
+    setQuickWorkout(null);
+    setSearch('');
+  }, []);
+
   const handleSignOut = async () => {
     sfx.tap();
     try {
@@ -403,14 +414,27 @@ export function useApp() {
     } catch {
       // ignore
     }
-    setMe(null);
-    setBest(loadGuest().best);
-    setWk({});
-    setProgress(loadProgress(null));
-    setQuickWorkout(null);
-    setSearch('');
+    clearSessionState();
     setView('home');
   };
+
+  // Sesiune expirată sau închisă din altă filă: revino la modul oaspete, ca la
+  // deconectare. Reacționăm doar dacă aplicația chiar avea o sesiune (evită
+  // evenimentele de boot fără sesiune).
+  const hadSessionRef = useRef(false);
+  useEffect(() => {
+    hadSessionRef.current = Boolean(me);
+  }, [me]);
+  useEffect(() => {
+    if (!sb) return;
+    const { data } = sb.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_OUT' && hadSessionRef.current) {
+        clearSessionState();
+        setView('home');
+      }
+    });
+    return () => data.subscription.unsubscribe();
+  }, [clearSessionState]);
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -427,14 +451,22 @@ export function useApp() {
     try {
       const email = u.includes('@') ? u : u.toLowerCase() + MAIL_DOMAIN;
       const { data, error } = await net(sb.auth.signInWithPassword({ email, password: p }));
-      if (error || !data.user) throw error || new Error('Invalid credentials');
+      if (error || !data.user) {
+        throw error || Object.assign(new Error('Invalid credentials'), { status: 400 });
+      }
       await net(loadUserProfile(data.user.id));
       setPassword('');
       sfx.record();
       setView('home');
-    } catch {
+    } catch (err) {
       sfx.bad();
-      setLoginMsg(tr('Nume sau parolă greșite.'));
+      // Eroare de rețea ≠ credențiale greșite: mesaj distinct, tradus în ambele limbi.
+      const status = (err as { status?: number } | null)?.status;
+      setLoginMsg(
+        typeof status === 'number'
+          ? tr('Nume sau parolă greșite.')
+          : tr('Conexiunea a eșuat. Verifică internetul și încearcă din nou.')
+      );
       setLoginBusy(false);
     }
   };
