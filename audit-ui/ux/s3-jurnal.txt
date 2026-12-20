@@ -1,0 +1,10 @@
+[5116ms] S3 | joc pornit — rundă 30s cu răspunsuri corecte (evaluate din prompt)
+[35352ms] S3 | FINAL — rundă încheiată; acțiuni=60; răspunsuri calculate corect=60; timp=35224ms
+[38521ms] S3.S2 | acțiune 1 — clic „Progres” — prima încercare de a găsi rezultatul salvat
+[38907ms] S3.S2 | verificare — „Progres” arată numărul de recorduri noi=true; scorul rundei NU e afișat aici=true
+[39553ms] S3.S2 | acțiune 2 — buton „înapoi” (doar iconiță, aria-label „Înapoi”) → acasă
+[40104ms] S3.S2 | acțiune 3 — clic cardul jocului → ecranul de nivel
+[40597ms] S3.S2 | FINAL — rezultat salvat găsit pe ecranul de nivel; acțiuni=3; timp=2936ms; record=9
+
+=== CERERI EȘUATE/404 ===
+404 http://localhost:3000/toy8.webp

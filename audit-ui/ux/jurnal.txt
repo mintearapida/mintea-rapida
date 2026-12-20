@@ -1,0 +1,34 @@
+[1750ms] S1.A | Încărcare / — profil nou (fără stocare locală)
+[3609ms] S1.A | acțiune 1 — clic „Alege un joc gratuit” (vizibil în erou)
+[4552ms] S1.A | acțiune 2 — clic primul joc gratuit (Calculează rapid) → ecran de nivel
+[4552ms] S1.A | FINAL — succes; acțiuni=2; timp=4393ms
+[6039ms] S1.B | acțiune 1 — clic nivelul „Ușor” → jocul pornește (întrebarea 1 vizibilă)
+[36670ms] S1.B | FINAL — succes=true; întrebări=26; acțiuni=27; timp=31871ms
+[37186ms] S1.C | FINAL — rezultat vizibil automat=true; acțiuni=0; timp=2ms (localizare pe ecran)
+[37385ms] S1.C | butoane ecran rezultat — ["Insignă nouă deblocată!Primul ","Din nou","Alt nivel","Acasă"]
+[38941ms] S2 | revenire / — același profil, progres salvat din S1
+[40040ms] S2 | acțiune 1 — clic „Progres” (etichetă vizibilă în bara de sus) — prima încercare de a găsi rezultatul
+[40561ms] S2 | verificare — rezultatul rundei vizibil în „Progres”=false
+[72417ms] S2 | acțiune suplimentară — butonul „înapoi” nu a fost identificat clar — întoarcere prin URL
+[73008ms] S2 | acțiune — clic cardul jocului → stelele și recordul sunt pe ecranul de nivel
+[73172ms] S2 | FINAL — succes=true; acțiuni=4; timp=34018ms
+[103633ms] S2 | spot-check RO/RU — captură după deschiderea meniului de limbă
+[138550ms] S1b | FINAL — 390px; acțiuni până la rezultat=29 (din care 26 răspunsuri); timp=34857ms
+[140213ms] KB | Tab 1 — a“Sari la conținut”
+[140217ms] KB | Tab 2 — button“Mintea Rapidă”
+[140220ms] KB | Tab 3 — button“Acasă”
+[140224ms] KB | Tab 4 — button“Jocuri”
+[140227ms] KB | Tab 5 — button“Teste”
+[140230ms] KB | Tab 6 — button“Cursuri”
+[140233ms] KB | Tab 7 — button“Progres”
+[140243ms] KB | Tab 8 — button“Sunet”
+[140247ms] KB | Tab 9 — button“Tema”
+[140250ms] KB | Tab 10 — button“Limba”
+[140254ms] KB | Tab 11 — button“Intră în cont”
+[140259ms] KB | Tab 12 — button“Începe provocarea”
+[140261ms] KB | Tab 13 — a“Alege un joc gratuit”
+[140264ms] KB | Tab 14 — button“Toate jocurile”
+[140266ms] KB | Tab 15 — button“Calcul rapidMatematică”
+[140271ms] KB | Tab 16 — button“Suma fulgerCalcul mintal”
+[140276ms] KB | Tab 17 — button“Citire rapidăCitire”
+[140279ms] KB | Tab 18 — button“PerechiMemorie”

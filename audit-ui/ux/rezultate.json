@@ -1,0 +1,215 @@
+{
+  "log": [
+    {
+      "t": 1750,
+      "phase": "S1.A",
+      "what": "Încărcare /",
+      "detail": "profil nou (fără stocare locală)"
+    },
+    {
+      "t": 3609,
+      "phase": "S1.A",
+      "what": "acțiune 1",
+      "detail": "clic „Alege un joc gratuit” (vizibil în erou)"
+    },
+    {
+      "t": 4552,
+      "phase": "S1.A",
+      "what": "acțiune 2",
+      "detail": "clic primul joc gratuit (Calculează rapid) → ecran de nivel"
+    },
+    {
+      "t": 4552,
+      "phase": "S1.A",
+      "what": "FINAL",
+      "detail": "succes; acțiuni=2; timp=4393ms"
+    },
+    {
+      "t": 6039,
+      "phase": "S1.B",
+      "what": "acțiune 1",
+      "detail": "clic nivelul „Ușor” → jocul pornește (întrebarea 1 vizibilă)"
+    },
+    {
+      "t": 36670,
+      "phase": "S1.B",
+      "what": "FINAL",
+      "detail": "succes=true; întrebări=26; acțiuni=27; timp=31871ms"
+    },
+    {
+      "t": 37186,
+      "phase": "S1.C",
+      "what": "FINAL",
+      "detail": "rezultat vizibil automat=true; acțiuni=0; timp=2ms (localizare pe ecran)"
+    },
+    {
+      "t": 37385,
+      "phase": "S1.C",
+      "what": "butoane ecran rezultat",
+      "detail": "[\"Insignă nouă deblocată!Primul \",\"Din nou\",\"Alt nivel\",\"Acasă\"]"
+    },
+    {
+      "t": 38941,
+      "phase": "S2",
+      "what": "revenire /",
+      "detail": "același profil, progres salvat din S1"
+    },
+    {
+      "t": 40040,
+      "phase": "S2",
+      "what": "acțiune 1",
+      "detail": "clic „Progres” (etichetă vizibilă în bara de sus) — prima încercare de a găsi rezultatul"
+    },
+    {
+      "t": 40561,
+      "phase": "S2",
+      "what": "verificare",
+      "detail": "rezultatul rundei vizibil în „Progres”=false"
+    },
+    {
+      "t": 72417,
+      "phase": "S2",
+      "what": "acțiune suplimentară",
+      "detail": "butonul „înapoi” nu a fost identificat clar — întoarcere prin URL"
+    },
+    {
+      "t": 73008,
+      "phase": "S2",
+      "what": "acțiune",
+      "detail": "clic cardul jocului → stelele și recordul sunt pe ecranul de nivel"
+    },
+    {
+      "t": 73172,
+      "phase": "S2",
+      "what": "FINAL",
+      "detail": "succes=true; acțiuni=4; timp=34018ms"
+    },
+    {
+      "t": 103633,
+      "phase": "S2",
+      "what": "spot-check RO/RU",
+      "detail": "captură după deschiderea meniului de limbă"
+    },
+    {
+      "t": 138550,
+      "phase": "S1b",
+      "what": "FINAL",
+      "detail": "390px; acțiuni până la rezultat=29 (din care 26 răspunsuri); timp=34857ms"
+    },
+    {
+      "t": 140213,
+      "phase": "KB",
+      "what": "Tab 1",
+      "detail": "a“Sari la conținut”"
+    },
+    {
+      "t": 140217,
+      "phase": "KB",
+      "what": "Tab 2",
+      "detail": "button“Mintea Rapidă”"
+    },
+    {
+      "t": 140220,
+      "phase": "KB",
+      "what": "Tab 3",
+      "detail": "button“Acasă”"
+    },
+    {
+      "t": 140224,
+      "phase": "KB",
+      "what": "Tab 4",
+      "detail": "button“Jocuri”"
+    },
+    {
+      "t": 140227,
+      "phase": "KB",
+      "what": "Tab 5",
+      "detail": "button“Teste”"
+    },
+    {
+      "t": 140230,
+      "phase": "KB",
+      "what": "Tab 6",
+      "detail": "button“Cursuri”"
+    },
+    {
+      "t": 140233,
+      "phase": "KB",
+      "what": "Tab 7",
+      "detail": "button“Progres”"
+    },
+    {
+      "t": 140243,
+      "phase": "KB",
+      "what": "Tab 8",
+      "detail": "button“Sunet”"
+    },
+    {
+      "t": 140247,
+      "phase": "KB",
+      "what": "Tab 9",
+      "detail": "button“Tema”"
+    },
+    {
+      "t": 140250,
+      "phase": "KB",
+      "what": "Tab 10",
+      "detail": "button“Limba”"
+    },
+    {
+      "t": 140254,
+      "phase": "KB",
+      "what": "Tab 11",
+      "detail": "button“Intră în cont”"
+    },
+    {
+      "t": 140259,
+      "phase": "KB",
+      "what": "Tab 12",
+      "detail": "button“Începe provocarea”"
+    },
+    {
+      "t": 140261,
+      "phase": "KB",
+      "what": "Tab 13",
+      "detail": "a“Alege un joc gratuit”"
+    },
+    {
+      "t": 140264,
+      "phase": "KB",
+      "what": "Tab 14",
+      "detail": "button“Toate jocurile”"
+    },
+    {
+      "t": 140266,
+      "phase": "KB",
+      "what": "Tab 15",
+      "detail": "button“Calcul rapidMatematică”"
+    },
+    {
+      "t": 140271,
+      "phase": "KB",
+      "what": "Tab 16",
+      "detail": "button“Suma fulgerCalcul mintal”"
+    },
+    {
+      "t": 140276,
+      "phase": "KB",
+      "what": "Tab 17",
+      "detail": "button“Citire rapidăCitire”"
+    },
+    {
+      "t": 140279,
+      "phase": "KB",
+      "what": "Tab 18",
+      "detail": "button“PerechiMemorie”"
+    }
+  ],
+  "errors": [
+    "S1 console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "S1 console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "S1 console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "S1b console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "KB console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}
