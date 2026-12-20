@@ -314,8 +314,10 @@ export const SYN: Array<[string, string, string[], number]> = [
 export const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
 export const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
 export const MAIL_DOMAIN = '@mintea.example';
-export const LOCKMSG = 'Acest joc e doar pentru conturi. Conectează-te.';
-export const READING_LOCKMSG = 'Testul de viteză de citire e doar pentru conturi. Conectează-te.';
+export const LOCKMSG =
+  'Acest joc e doar pentru conturi. Conectează-te, joacă un joc gratuit sau cere contul de la un adult.';
+export const READING_LOCKMSG =
+  'Testul de viteză de citire e doar pentru conturi. Conectează-te sau cere contul de la un adult.';
 
 export const WA_ACCESS_URL =
   'https://wa.me/37367385931?text=' +

@@ -1,4 +1,4 @@
-import { GAMES, WA_ACCESS_URL } from '../lib/constants';
+import { GAMES, LOCKMSG, WA_ACCESS_URL } from '../lib/constants';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import { MessageCircle } from 'lucide-react';
@@ -36,7 +36,7 @@ export function GroupView({ api }: { api: AppApi }) {
             {!me && (
               <div className="bg-card/95 rounded-2xl p-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_4px_0_var(--h-8ec5e8)] mb-4 flex flex-col gap-2.5">
                 <p className="font-body text-xs sm:text-sm text-[var(--h-3c4c73)] m-0 text-center">
-                  {tr('🔒 Aceste jocuri sunt disponibile doar cu cont. Conectează-te sau cere acces pe\n                  WhatsApp!')}
+                  {tr(LOCKMSG)}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <button

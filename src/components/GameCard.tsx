@@ -1,6 +1,6 @@
 import React from 'react';
 import { tr } from '../lib/i18n';
-import type { GameDef } from '../lib/constants';
+import { isFreeGame, type GameDef } from '../lib/constants';
 import { gameSummary } from '../lib/progress';
 import { Heart, Lock, Star } from 'lucide-react';
 import { GameIcon } from './Glyph';
@@ -65,6 +65,11 @@ export const GameCard: React.FC<{
           </span>
         ) : (
           <>
+            {isFreeGame(game.id) && (
+              <span className="inline-flex items-center gap-1 text-[11px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2 py-0.5 rounded-full">
+                {tr('✨ Gratuit')}
+              </span>
+            )}
             <span className="inline-flex items-center gap-1 text-[11px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2 py-0.5 rounded-full">
               <span>{doneLevels.length}/4</span>
               <span className="inline-flex gap-0.5" aria-hidden="true">

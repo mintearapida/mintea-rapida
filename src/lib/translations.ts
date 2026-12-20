@@ -45,7 +45,9 @@ export const RU: Record<string, string> = {
   'Abonamentul NU se reînnoiește automat, decât dacă reînnoirea automată este expres menționată și acceptată de tine la achiziție. Dacă alegi reînnoirea automată, poți anula oricând (din cont, pe email sau pe WhatsApp), iar anularea oprește facturarea viitoare; accesul rămâne până la sfârșitul perioadei plătite.': 'Подписка НЕ продлевается автоматически, если автоматическое продление прямо не указано и не принято тобой при покупке. Если ты выбрал автопродление, отменить его можно в любой момент (в аккаунте, по email или в WhatsApp), и отмена останавливает будущие списания; доступ сохраняется до конца оплаченного периода.',
   'Acceptarea termenilor. Încheierea contractului': 'Принятие условий. Заключение договора',
   'Accepți?': 'Принимаете?',
-  'Acest joc e doar pentru conturi. Conectează-te.': 'Эта игра только для аккаунтов. Войди.',
+  'Acest joc e doar pentru conturi. Conectează-te, joacă un joc gratuit sau cere contul de la un adult.':
+    'Эта игра только для аккаунтов. Войди, сыграй в бесплатную игру или попроси взрослого завести аккаунт.',
+  '✨ Gratuit': '✨ Бесплатно',
   'Acești Termeni sunt guvernați de legislația Republicii Moldova. Încercăm întâi soluționarea\n          amiabilă (scrie-ne la': 'Настоящие Условия регулируются законодательством Республики Молдова. Сначала мы пытаемся решить спор мирно (напишите нам на',
   'Acești Termeni și condiții („Termenii") formează contractul dintre tine (sau, pentru un copil,\n          Reprezentantul său legal) și Operator. Prin crearea sau cererea unui cont, prin conectare, prin\n          achiziționarea unui Abonament sau prin folosirea Platformei, confirmi că ai citit, ai înțeles și\n          accepți Termenii.': 'Настоящие Условия («Условия») составляют договор между вами (или, для ребёнка, Законным представителем) и Оператором платформы «Быстрый Ум».',
   'Acești Termeni, împreună cu Politica de confidențialitate și cu detaliile achiziției tale,\n            formează întregul contract dintre părți.': 'Настоящие Условия вместе с Политикой конфиденциальности и деталями покупки составляют весь договор между вами и Оператором.',
@@ -606,7 +608,8 @@ export const RU: Record<string, string> = {
   'Teste': 'Тесты',
   'Teste de viteză de citire': 'Тесты скорости чтения',
   'Teste de viteză de citire și alte surprize · răsfoiește gratuit': 'Тесты скорости чтения и другие сюрпризы · смотрите бесплатно',
-  'Testul de viteză de citire e doar pentru conturi. Conectează-te.': 'Тест скорости чтения — только для аккаунтов. Войди.',
+  'Testul de viteză de citire e doar pentru conturi. Conectează-te sau cere contul de la un adult.':
+    'Тест скорости чтения — только для аккаунтов. Войди или попроси взрослого завести аккаунт.',
   'Text mai mare': 'Крупнее текст',
   'Textele în rusă se traduc treptat. Deocamdată se afișează originalul în română.': 'Тексты на русском переводятся постепенно. Пока показывается оригинал на румынском.',
   'Toate capitolele': 'Все главы',
