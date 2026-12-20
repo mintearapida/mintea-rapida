@@ -75,7 +75,11 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
   }, [gameId, level]);
 
   useEffect(() => {
-    load();
+    // Lanț asincron (nu corp de efect): load își setează starea din callback-urile
+    // promise proprii — sincronizarea nu mai modifică starea direct.
+    queueMicrotask(() => {
+      load();
+    });
   }, [load]);
 
   const optGroups = [

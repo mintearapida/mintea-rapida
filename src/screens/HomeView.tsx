@@ -113,6 +113,9 @@ export function HomeView({ api }: { api: AppApi }) {
     txt("Citire", "Чтение"),
     txt("Memorie", "Память"),
   ];
+  // Lockup de brand în două culori, localizat (RO „Mintea Rapidă" / RU „Быстрый Ум")
+  const brandName = tr('Mintea Rapidă');
+  const brandCut = brandName.lastIndexOf(' ');
   return (
     <>
       <header className="topbar">
@@ -120,7 +123,13 @@ export function HomeView({ api }: { api: AppApi }) {
           <button className="brand" onClick={() => window.scrollTo(0, 0)}>
             <Art index={8} />
             <span>
-              Mintea <em>Rapidă</em>
+              {brandCut > 0 ? (
+                <>
+                  {brandName.slice(0, brandCut)} <em>{brandName.slice(brandCut + 1)}</em>
+                </>
+              ) : (
+                brandName
+              )}
             </span>
           </button>
           <nav aria-label={txt("Navigare", "Навигация")}>

@@ -255,7 +255,11 @@ export function makeCuriosityQuestion(fact: Curiosity): QuizQuestion {
         <span className="text-xl sm:text-2xl font-extrabold">{pickText(fact.q)}</span>
       </div>
     ),
-    options: mixed.map((o) => <span className="text-lg sm:text-xl font-bold leading-snug">{o.text}</span>),
+    options: mixed.map((o, i) => (
+      <span key={i} className="text-lg sm:text-xl font-bold leading-snug">
+        {o.text}
+      </span>
+    )),
     correctIdx: mixed.findIndex((o) => o.ok),
   };
 }

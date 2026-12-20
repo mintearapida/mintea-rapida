@@ -111,7 +111,9 @@ export function ChallengeView({ api }: { api: AppApi }) {
 
   const [roundDay, setRoundDay] = useState(challengeKey);
   const todayKey = phase === 'home' ? challengeKey() : roundDay;
-  const streak = useMemo(() => getChallengeStreak(challengeData.history), [challengeData.history, todayKey]);
+  // Streakul depinde și de ziua curentă (getChallengeStreak folosește data);
+  // se recalculează la randare (istoricul e mic) — fără memo inutil.
+  const streak = getChallengeStreak(challengeData.history);
   const todayPlay = challengeData.history[todayKey];
   const myName = sanitizeName(me?.name || '');
 
@@ -483,7 +485,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
               <button
                 type="button"
                 onClick={() => startDaily(true)}
-                className="w-full rounded-2xl bg-[var(--h-e23b48)] text-white font-extrabold py-4 text-lg shadow-[0_5px_0_var(--h-b32733)] active:translate-y-0.5 cursor-pointer"
+                className="toy-btn toy-start w-full"
               >
                 <Glyph name="bolt" size={18} /> {tr('Joacă provocarea')}
               </button>

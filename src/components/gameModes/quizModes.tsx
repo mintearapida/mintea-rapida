@@ -66,9 +66,15 @@ export const CountMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
 
   useEffect(() => {
     let alive = true;
-    const dur = startRound();
-    waitMs(ctx, dur).then(() => {
-      if (alive && !ctx.isTimedOver()) setPhase('ask');
+    // Inițializarea rundei (conține valori aleatoare) rulează într-un
+    // callback asincron, nu în corpul efectului — setările ajung în aceeași
+    // micro-sarcină, înainte de pictură (identic vizual).
+    queueMicrotask(() => {
+      if (!alive) return;
+      const dur = startRound();
+      waitMs(ctx, dur).then(() => {
+        if (alive && !ctx.isTimedOver()) setPhase('ask');
+      });
     });
     return () => {
       alive = false;

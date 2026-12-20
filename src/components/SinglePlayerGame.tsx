@@ -79,10 +79,15 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
   const burstIdRef = useRef(0);
   const endedRef = useRef(false);
   const overRef = useRef(false);
-  // Cronometru de joc efectiv (fără pauze) pentru scorurile bazate pe viteză
-  const clockRef = useRef({ start: Date.now(), pausedAcc: 0, pauseStart: 0 });
+  // Cronometru de joc efectiv (fără pauze) pentru scorurile bazate pe viteză.
+  // Cutie mutabilă creată o dată (lazy) — Date.now() nu se re-evaluează la randări.
+  const [clockRef] = useState(() => ({
+    current: { start: Date.now(), pausedAcc: 0, pauseStart: 0 },
+  }));
   const onEndRef = useRef(onEnd);
-  onEndRef.current = onEnd;
+  useEffect(() => {
+    onEndRef.current = onEnd;
+  }, [onEnd]);
 
   // Pause flag mirrored for ChoiceView keyboard guard
   useEffect(() => {
@@ -97,7 +102,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
     return () => {
       document.body.dataset.mrPaused = '0';
     };
-  }, [paused]);
+  }, [paused, clockRef]);
 
   // Escape key toggles pause menu
   useEffect(() => {
@@ -170,9 +175,10 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
     return () => cancelAnimationFrame(rafId);
   }, [isTimed, countdown, finish]);
 
-  const ctxRef = useRef<EngineCtx | null>(null);
-  if (!ctxRef.current) {
-    ctxRef.current = {
+  // Contextul motorului: creat o dată, lazy (inițializator useState — impur doar
+  // la prima randare, nu repetat). La schimbarea jocului/nivelului componenta se
+  // remontează prin key, deci contextul e mereu potrivit.
+  const [ctx] = useState<EngineCtx>(() => ({
       lv: level,
       isTimedOver: () => overRef.current || endedRef.current,
       isPaused: () => pausedRef.current,
@@ -237,11 +243,9 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
       },
       getScore: () => scoreRef.current,
       finish,
-    };
-  }
-  ctxRef.current.lv = level;
-
-  const ctx = ctxRef.current;
+    }));
+  // Notă: ctx.lv nu are nevoie de resincronizare — `level` e constant pe
+  // montare (GameView remontează prin key la schimbarea nivelului/jocului).
 
   const renderGame = () => {
     if (TIMED_QUIZ_IDS.has(game.id)) return <TimedQuizMode id={game.id} ctx={ctx} />;
@@ -366,17 +370,18 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
 
       {/* Progress / Timer Bar */}
       <div className="flex items-center gap-2 mb-4">
-        <div className="flex-1 h-4 bg-card rounded-full border-2 border-[var(--h-bfe2f5)] overflow-hidden p-0.5">
+        <div className="timebar-track">
           <div
-            className="h-full w-full rounded-full transition-[clip-path] duration-75"
-            style={{
-              clipPath: `inset(0 ${100 - (barPct)}% 0 0)`,
-              background: isTimed
+            className={`timebar-fill ${
+              isTimed
                 ? secLeft <= 6
-                  ? 'linear-gradient(90deg,var(--h-ff5d6c),var(--h-ff8787))'
-                  : 'linear-gradient(90deg,var(--h-26cc6b),var(--h-ffd43b),var(--h-e23b48))'
-                : 'linear-gradient(90deg,#54a0ff,#a78bfa,var(--h-e23b48))',
-            }}
+                  ? 'is-low'
+                  : secLeft <= 15
+                    ? 'is-mid'
+                    : ''
+                : 'is-progress'
+            }`}
+            style={{ clipPath: `inset(0 ${100 - barPct}% 0 0)` }}
           />
         </div>
         {isTimed && (

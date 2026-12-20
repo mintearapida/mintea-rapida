@@ -19,6 +19,19 @@ import { LbView } from './screens/LbView';
 import { ChessView } from './screens/ChessView';
 import { Emoji, Glyph } from "./components/Glyph";
 
+/** Ecranele fluxului de joc (pick → joc → rezultat + ecranele de joc propriu-zise):
+ *  o singură lățime de conținut, centrată vertical (vezi .game-shell). */
+const GAME_SHELL_VIEWS = new Set([
+  'pick',
+  'game',
+  'res',
+  'chess',
+  'dame',
+  'duel',
+  'challenge',
+  'readtest',
+]);
+
 export function App() {
   const api = useApp();
   const {
@@ -79,7 +92,17 @@ export function App() {
         </div>
       )}
 
-      <main id="continut" tabIndex={-1} className={view === 'home' ? 'landing' : "max-w-[600px] lg:max-w-[1080px] mx-auto px-3.5 py-3.5 sm:py-5 lg:px-8 lg:py-7"}>
+      <main
+        id="continut"
+        tabIndex={-1}
+        className={
+          view === 'home'
+            ? 'landing'
+            : GAME_SHELL_VIEWS.has(view)
+              ? 'game-shell'
+              : 'hub-shell'
+        }
+      >
         {/* ==================== LOADING ==================== */}
         {view === 'loading' && <LoadingView api={api} />}
 

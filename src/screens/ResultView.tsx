@@ -21,7 +21,7 @@ export function ResultView({ api }: { api: AppApi }) {
   } = api;
   if (!result) return null;
   return (
-          <div className="anim-fade-up relative pt-3 pb-6 max-w-[640px] mx-auto">
+          <div className="anim-fade-up relative pt-3 pb-6">
             {(result.isRecord || result.stars === 3 || result.newBadges.length > 0) && (
               <ConfettiBurst />
             )}
@@ -58,13 +58,13 @@ export function ResultView({ api }: { api: AppApi }) {
                 </span>
               </div>
 
-              <h2 className="text-6xl font-extrabold text-[var(--h-e23b48)] my-1 leading-none">
+              <h2 className="text-6xl font-extrabold text-[var(--h-253358)] my-1 leading-none">
                 {result.score}
               </h2>
 
               <div className="flex items-center justify-center flex-wrap gap-1.5 mt-1.5 mb-2">
                 {result.isRecord && (
-                  <span className="inline-flex items-center gap-1 bg-[var(--h-ffe470)] text-[var(--h-704700)] text-xs font-extrabold px-3 py-1 rounded-full">
+                  <span className="inline-flex items-center gap-1 bg-[var(--h-f2f9ff)] text-[var(--h-3c4c73)] border border-[var(--h-cfe8f8)] text-xs font-extrabold px-3 py-1 rounded-full">
                     {tr('✨ Record nou!')}
                     {result.oldBest > 0 ? ` (+${result.score - result.oldBest})` : ''}
                   </span>
@@ -162,10 +162,10 @@ export function ResultView({ api }: { api: AppApi }) {
                       ? `${tr('Urmează:')} ${tr(GAME_MAP[quickWorkout.gameIds[quickWorkout.index + 1]].n)}`
                       : tr('Ultimul joc! După acesta, antrenamentul este gata.')}
                   </p>
-                  <div className="h-2 rounded-full bg-card mt-2 overflow-hidden">
+                  <div className="timebar-track mt-2">
                     <div
-                      className="h-full bg-[var(--h-3478c9)] transition-[width]"
-                      style={{ width: `${((quickWorkout.index + 1) / quickWorkout.gameIds.length) * 100}%` }}
+                      className="timebar-fill is-progress"
+                      style={{ clipPath: `inset(0 ${100 - ((quickWorkout.index + 1) / quickWorkout.gameIds.length) * 100}% 0 0)` }}
                     />
                   </div>
                 </section>
@@ -173,7 +173,9 @@ export function ResultView({ api }: { api: AppApi }) {
                   type="button"
                   disabled={resLocked}
                   onClick={continueQuickWorkout}
-                  className={`toy-btn toy-pri w-full ${resLocked ? 'opacity-50' : ''}`}
+                  className={`toy-btn w-full ${
+                    quickWorkout.index + 1 < quickWorkout.gameIds.length ? 'toy-start' : 'toy-pri'
+                  } ${resLocked ? 'opacity-50' : ''}`}
                 >
                   {quickWorkout.index + 1 < quickWorkout.gameIds.length
                     ? tr('➡️ Următorul joc')
@@ -205,7 +207,7 @@ export function ResultView({ api }: { api: AppApi }) {
                   type="button"
                   disabled={resLocked}
                   onClick={() => startGame(result.game.id, result.level)}
-                  className={`toy-btn toy-pri w-full relative overflow-hidden ${
+                  className={`toy-btn toy-start w-full relative overflow-hidden ${
                     resLocked ? 'opacity-65' : ''
                   }`}
                 >

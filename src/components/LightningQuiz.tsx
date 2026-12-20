@@ -191,21 +191,10 @@ export function LightningQuiz({
       </div>
 
       {/* Cronometrul întrebării */}
-      <div
-        className="h-2.5 rounded-full bg-[var(--h-eaf4fd)] overflow-hidden mb-4"
-        aria-hidden="true"
-      >
+      <div className="timebar-track mb-4" aria-hidden="true">
         <div
-          className="h-full w-full rounded-full transition-[clip-path] duration-100 ease-linear"
-          style={{
-            clipPath: `inset(0 ${100 - pct * 100}% 0 0)`,
-            backgroundColor:
-              pct > 0.5
-                ? "var(--h-43ac67)"
-                : pct > 0.22
-                  ? "var(--h-dd9a3f)"
-                  : "var(--h-d96a6a)",
-          }}
+          className={`timebar-fill ${pct > 0.5 ? "" : pct > 0.22 ? "is-mid" : "is-low"}`}
+          style={{ clipPath: `inset(0 ${100 - pct * 100}% 0 0)` }}
         />
       </div>
 
@@ -239,15 +228,9 @@ export function LightningQuiz({
               data-answer={i}
               onClick={() => choose(i)}
               disabled={phase === "feedback"}
-              className={`rounded-2xl border-2 px-3 py-4 min-h-[68px] font-extrabold text-[var(--h-253358)] shadow-[0_4px_0_rgba(37,51,88,0.18)] transition-transform active:translate-y-0.5 cursor-pointer ${
-                isOk
-                  ? "anim-match-pop bg-[var(--h-d8fae6)] border-[var(--h-65d191)]"
-                  : isBad
-                    ? "anim-try-again bg-[var(--h-f7a3a3)] border-[var(--h-d96a6a)]"
-                    : "bg-card border-[var(--h-bfe2f5)] hover:-translate-y-0.5"
-              }`}
+              className={`toy-btn opt-btn ${isOk ? "is-ok" : isBad ? "is-bad" : ""}`}
             >
-              <span className="flex items-center justify-center gap-2 text-xl sm:text-2xl">
+              <span className="flex items-center justify-center gap-2">
                 {isOk && <Glyph name="check" size={22} />}
                 {isBad && <Glyph name="multiply" size={22} />}
                 {opt}

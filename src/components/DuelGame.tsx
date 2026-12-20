@@ -102,7 +102,9 @@ export const DuelGame: React.FC<DuelGameProps> = ({
   const lastDoneRef = useRef<boolean>(false);
   const endPlayedRef = useRef<boolean>(false);
   const onWinRef = useRef(onWin);
-  onWinRef.current = onWin;
+  useEffect(() => {
+    onWinRef.current = onWin;
+  }, [onWin]);
 
   // Refs for local bot duel engine
   const botTimersRef = useRef<number[]>([]);
@@ -206,6 +208,9 @@ export const DuelGame: React.FC<DuelGameProps> = ({
     [clearBotTimers, sync]
   );
 
+  const launchBotRoundRef = useRef<(sid: number, idx: number, withCountdown: boolean) => void>(
+    () => {},
+  );
   const launchBotRound = useCallback(
     (sid: number, idx: number, withCountdown: boolean) => {
       if (sessionRef.current !== sid) return;
@@ -251,7 +256,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
         pushView(0, 0, winner);
         const nxt = window.setTimeout(() => {
           if (idx + 1 >= qs.length) finishBotDuel(sid);
-          else launchBotRound(sid, idx + 1, false);
+          else launchBotRoundRef.current(sid, idx + 1, false);
         }, 1400);
         botTimersRef.current.push(nxt);
       };
@@ -302,6 +307,9 @@ export const DuelGame: React.FC<DuelGameProps> = ({
     },
     [clearBotTimers, finishBotDuel, sync]
   );
+  useEffect(() => {
+    launchBotRoundRef.current = launchBotRound;
+  }, [launchBotRound]);
 
   const startBotDuel = () => {
     sfx.tap();
@@ -589,7 +597,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
           </div>
         </div>
 
-        <button type="button" className="toy-btn toy-pri w-full text-lg mb-4" onClick={startSearch}>
+        <button type="button" className="toy-btn toy-start w-full text-lg mb-4" onClick={startSearch}>
           {tr('🌐 Caută adversar online')}
         </button>
 
@@ -626,7 +634,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
           </div>
           <button
             type="button"
-            className="toy-btn toy-sec w-full min-h-[46px] text-sm font-extrabold"
+            className="toy-btn toy-start w-full"
             onClick={startBotDuel}
           >
             {tr('⚔️ Pornește duelul de antrenament')}
