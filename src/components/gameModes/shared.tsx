@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { sl } from '../../lib/constants';
+import { Glyph } from '../Glyph';
 import type { EngineCtx } from './types';
 
 /**
@@ -85,7 +86,11 @@ export const ChoiceView: React.FC<{
                   {i + 1}
                 </span>
               )}
-              {opt}
+              <span className="flex items-center justify-center gap-2">
+                {isOk && <Glyph name="check" size={22} />}
+                {isBad && <Glyph name="multiply" size={22} />}
+                {opt}
+              </span>
             </button>
           );
         })}

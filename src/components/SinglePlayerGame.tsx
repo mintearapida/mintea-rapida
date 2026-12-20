@@ -366,17 +366,18 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
 
       {/* Progress / Timer Bar */}
       <div className="flex items-center gap-2 mb-4">
-        <div className="flex-1 h-4 bg-card rounded-full border-2 border-[var(--h-bfe2f5)] overflow-hidden p-0.5">
+        <div className="timebar-track">
           <div
-            className="h-full w-full rounded-full transition-[clip-path] duration-75"
-            style={{
-              clipPath: `inset(0 ${100 - (barPct)}% 0 0)`,
-              background: isTimed
+            className={`timebar-fill ${
+              isTimed
                 ? secLeft <= 6
-                  ? 'linear-gradient(90deg,var(--h-ff5d6c),var(--h-ff8787))'
-                  : 'linear-gradient(90deg,var(--h-26cc6b),var(--h-ffd43b),var(--h-e23b48))'
-                : 'linear-gradient(90deg,#54a0ff,#a78bfa,var(--h-e23b48))',
-            }}
+                  ? 'is-low'
+                  : secLeft <= 15
+                    ? 'is-mid'
+                    : ''
+                : 'is-progress'
+            }`}
+            style={{ clipPath: `inset(0 ${100 - barPct}% 0 0)` }}
           />
         </div>
         {isTimed && (

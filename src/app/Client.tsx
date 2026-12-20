@@ -5,7 +5,7 @@ const App = dynamic(() => import("@/App"), {
   ssr: false,
   loading: () => (
     <div role="status" className="loading-brand">
-      Mintea Rapidă
+      Mintea <em>Rapidă</em>
     </div>
   ),
 });

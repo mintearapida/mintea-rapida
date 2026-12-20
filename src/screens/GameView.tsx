@@ -16,7 +16,7 @@ export function GameView({ api }: { api: AppApi }) {
     startGame,
   } = api;
   return (
-    <div className="max-w-[780px] mx-auto">
+    <div>
 
           <SinglePlayerGame
             key={`${activeGame.id}-${activeLevel}-${playNonce}`}

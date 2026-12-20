@@ -28,6 +28,11 @@
   --pri-1: #7c5cf5;
   --pri-2: #9a63ef;
   --pri-lip: #5636c9;
+  /* Galbenul: rezervat exclusiv pornirii rundei (vezi .toy-start / .landing .launch). */
+  --start-1: #ffe566;
+  --start-2: #ffd43b;
+  --start-lip: #eca721;
+  --start-ink: #2b2150;
   --ok: #26cc6b;
   --ok-dark: #19a352;
   --ok-lip: #19a352;
@@ -278,6 +283,49 @@ main :is(h1, h2) {
   box-shadow: 0 2px 0 var(--pri-lip);
 }
 
+/* Pornirea rundei — singura acțiune care folosește galbenul
+   (aceleași tokenuri cu .landing .launch din dashboard.css). */
+.toy-start {
+  background: linear-gradient(95deg, var(--start-1) 0%, var(--start-2) 100%);
+  color: var(--start-ink);
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 5px 0 var(--start-lip);
+  min-height: 54px;
+  font-weight: 800;
+  font-size: 18px;
+}
+.toy-start:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--start-lip);
+}
+
+/* Bară unificată de timp/progres (jocuri + provocarea zilei):
+   pistă fixă, umplere semantică: verde → chihlimbar → roșu. */
+.timebar-track {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--h-eaf4fd);
+  border: 2px solid var(--h-bfe2f5);
+  overflow: hidden;
+}
+.timebar-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--h-43ac67);
+  transition: clip-path 100ms linear;
+}
+.timebar-fill.is-mid {
+  background: var(--h-dd9a3f);
+}
+.timebar-fill.is-low {
+  background: var(--h-d96a6a);
+}
+.timebar-fill.is-progress {
+  background: var(--h-3478c9);
+}
+
 .toy-sec {
   background: var(--card);
   color: var(--ink);
@@ -383,18 +431,21 @@ main :is(h1, h2) {
   transform: translateY(2px);
   box-shadow: 0 1px 0 var(--bd-lip);
 }
+/* Feedbackul răspunsurilor: aceeași limbă vizuală în jocuri și în
+   Provocarea zilei (LightningQuiz) — nuanțe pale + contur saturat +
+   glifă ✓/✗ în buton (nu semnaliza doar prin culoare). */
 .opt-btn.is-ok {
-  background: var(--ok);
-  border-color: var(--ok);
-  box-shadow: 0 5px 0 var(--ok-dark);
-  color: var(--on-ok);
+  background: var(--h-d8fae6);
+  border-color: var(--h-65d191);
+  box-shadow: 0 5px 0 var(--h-65d191);
+  color: var(--ink);
   animation: popOk 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .opt-btn.is-bad {
-  background: var(--bad);
-  border-color: var(--bad);
-  box-shadow: 0 5px 0 var(--bad-dark);
-  color: var(--on-bad);
+  background: var(--h-f7a3a3);
+  border-color: var(--h-d96a6a);
+  box-shadow: 0 5px 0 var(--h-d96a6a);
+  color: var(--ink);
   animation: softPress 240ms ease;
 }
 

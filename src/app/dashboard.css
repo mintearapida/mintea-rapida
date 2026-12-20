@@ -30,10 +30,14 @@ html.dark body::after {
 }
 .loading-brand {
   text-align: center;
-  color: var(--violet);
+  color: var(--type);
   padding: 38vh 0;
   font-weight: 1000;
   font-size: 2rem;
+}
+.loading-brand em {
+  font-style: normal;
+  color: var(--violet);
 }
 .landing {
   color: var(--type);
@@ -71,6 +75,35 @@ html.dark body::after {
 .wrap {
   width: min(1140px, 92%);
   margin-inline: auto;
+}
+/* Shell-urile de conținut: hub-urile împart coloana paginii de start,
+   fluxul de joc are o singură lățime (pick → joc → rezultat), centrată
+   vertical — fără salturi laterale între ecrane. */
+.hub-shell {
+  width: min(1140px, 92%);
+  margin-inline: auto;
+  padding-block: 14px;
+}
+.game-shell {
+  width: min(780px, 100% - 28px);
+  margin-inline: auto;
+  padding-block: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  min-height: 85vh;
+}
+@media (min-width: 640px) {
+  .hub-shell,
+  .game-shell {
+    padding-block: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  .hub-shell,
+  .game-shell {
+    padding-block: 28px;
+  }
 }
 .topbar {
   background: var(--surface);
@@ -272,10 +305,10 @@ html.dark body::after {
 }
 /* Galbenul este rezervat unei singure acțiuni: pornirea rundei. */
 .landing .launch {
-  background: linear-gradient(#ffe566, #ffd43b);
-  color: #2b2150;
+  background: linear-gradient(var(--start-1), var(--start-2));
+  color: var(--start-ink);
   box-shadow:
-    0 5px 0 #eca721,
+    0 5px 0 var(--start-lip),
     0 10px 18px #2b106743;
   font-size: 1.13rem;
   font-weight: 950;
