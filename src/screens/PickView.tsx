@@ -1,9 +1,9 @@
 import { LV } from '../lib/constants';
 import { GameIcon } from "../components/Glyph";
+import { ScreenHeader } from '../components/ScreenHeader';
 import { tr } from '../lib/i18n';
 import { getStars } from '../lib/progress';
-import { sfx } from '../lib/sound';
-import { ArrowLeft, Heart, Star } from 'lucide-react';
+import { Heart, Star } from 'lucide-react';
 import React from 'react';
 
 import type { AppApi } from '../useApp';
@@ -20,46 +20,44 @@ export function PickView({ api }: { api: AppApi }) {
   } = api;
   return (
           <div className="anim-fade-up">
-            <header className="flex items-center justify-between gap-2 mb-4">
-              <button
-                type="button"
-                className="toy-btn toy-icon-btn"
-                onClick={() => {
-                  sfx.tap();
-                  if (activeGame.grp === 'free') {
-                    setView('games');
-                  } else {
-                    setActiveGroupId(activeGame.grp);
-                    setView('grp');
-                  }
-                }}
-                aria-label={tr('Înapoi')}
-              >
-                <ArrowLeft className="w-5 h-5" />
-              </button>
-              <h1 className="text-xl font-extrabold text-[var(--h-253358)] m-0 truncate">
-                <GameIcon id={activeGame.id} size={22} /> {tr(activeGame.n)}
-              </h1>
-              <button
-                type="button"
-                className="toy-btn toy-icon-btn"
-                onClick={() => toggleFavorite(activeGame.id)}
-                aria-label={tr('Adaugă la favorite')}
-                title={
-                  progress.favorites.includes(activeGame.id)
-                    ? tr('Scoate din favorite')
-                    : tr('Adaugă la favorite')
+            <ScreenHeader
+              onBack={() => {
+                if (activeGame.grp === 'free') {
+                  setView('games');
+                } else {
+                  setActiveGroupId(activeGame.grp);
+                  setView('grp');
                 }
-              >
-                <Heart
-                  className={`w-5 h-5 ${
+              }}
+              title={
+                <>
+                  <GameIcon id={activeGame.id} size={22} /> {tr(activeGame.n)}
+                </>
+              }
+              titleClass="text-xl font-extrabold text-[var(--h-253358)] m-0 truncate"
+              headerClass="flex items-center justify-between gap-2 mb-4"
+              right={
+                <button
+                  type="button"
+                  className="toy-btn toy-icon-btn"
+                  onClick={() => toggleFavorite(activeGame.id)}
+                  aria-label={tr('Adaugă la favorite')}
+                  title={
                     progress.favorites.includes(activeGame.id)
-                      ? 'fill-[var(--h-e2485c)] text-[var(--h-e2485c)]'
-                      : 'text-[var(--h-8397bb)]'
-                  }`}
-                />
-              </button>
-            </header>
+                      ? tr('Scoate din favorite')
+                      : tr('Adaugă la favorite')
+                  }
+                >
+                  <Heart
+                    className={`w-5 h-5 ${
+                      progress.favorites.includes(activeGame.id)
+                        ? 'fill-[var(--h-e2485c)] text-[var(--h-e2485c)]'
+                        : 'text-[var(--h-8397bb)]'
+                    }`}
+                  />
+                </button>
+              }
+            />
 
             <div
               className="rounded-3xl p-4 mb-4 flex items-center gap-3.5 shadow-[0_5px_0_rgba(43,34,80,0.14)]"

@@ -1,6 +1,7 @@
 import { tr } from './lib/i18n';
 import { X } from 'lucide-react';
 import { useApp } from './useApp';
+import { isViewAllowed } from './lib/viewPolicy';
 import { ChallengeView, DuelGame } from './components/lazyScreens';
 import { PrivacyPage, ReportPage, TermsPage } from './components/LegalPages';
 import { HomeView } from './screens/HomeView';
@@ -42,11 +43,15 @@ export function App() {
     result,
     view,
     me,
+    activeGameId,
     setActiveGroupId,
     setView,
     openLogin,
     handleSpecialWin,
   } = api;
+  // Poarta de acces: aceeași regulă pentru butoane și pentru URL (vezi lib/viewPolicy).
+  // Fără cont peste o vedere restricționată se afișează LoginView (ca la readtest/lb).
+  const canSeeView = isViewAllowed(view, Boolean(me), activeGameId);
 
   return (
     <div data-lang={lang} className="min-h-screen relative">
@@ -122,10 +127,10 @@ export function App() {
         {view === 'grp' && <GroupView api={api} />}
 
         {/* ==================== LEVEL PICKER ==================== */}
-        {view === 'pick' && <PickView api={api} />}
+        {view === 'pick' && canSeeView && <PickView api={api} />}
 
         {/* ==================== SINGLE-PLAYER GAME ==================== */}
-        {view === 'game' && <GameView api={api} />}
+        {view === 'game' && canSeeView && <GameView api={api} />}
 
         {/* ==================== RESULT SCREEN ==================== */}
         {view === 'res' && result && <ResultView api={api} />}
@@ -134,19 +139,19 @@ export function App() {
         {view === 'prog' && <ProgView api={api} />}
 
         {/* ==================== TEST DE VITEZĂ DE CITIRE ==================== */}
-        {view === 'readtest' && me && <ReadTestView api={api} />}
+        {view === 'readtest' && canSeeView && <ReadTestView api={api} />}
 
-        {/* ==================== LOGIN ==================== */}
-        {(view === 'login' || (!me && (view === 'readtest' || view === 'lb'))) && <LoginView api={api} />}
+        {/* ==================== LOGIN (sau poarta pentru vizitatori) ==================== */}
+        {(view === 'login' || !canSeeView) && <LoginView api={api} />}
 
         {/* ==================== LEADERBOARD ==================== */}
-        {view === 'lb' && me && <LbView api={api} />}
+        {view === 'lb' && canSeeView && <LbView api={api} />}
 
         {/* ==================== CHESS & CHECKERS ==================== */}
-        {(view === 'chess' || view === 'dame') && <ChessView api={api} />}
+        {(view === 'chess' || view === 'dame') && canSeeView && <ChessView api={api} />}
 
         {/* ==================== DUELUL MINTII ==================== */}
-        {view === 'duel' && (
+        {view === 'duel' && canSeeView && (
           <DuelGame
             myName={me?.name || 'Tu'}
             onExitToOnline={() => {

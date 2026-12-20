@@ -63,6 +63,17 @@ export function useLang(): Lang {
   return useSyncExternalStore(subscribe, getLang, () => 'ro');
 }
 
+/**
+ * Alegător bilingv reactiv pentru șiruri care nu trec prin dicționar:
+ * `const bi = useBi(); bi('Salut', 'Привет')`. Se re-randează la schimbarea
+ * limbii (folosește useLang) și respectă politica „interfața nu afișează emoji"
+ * (stripEmoji, ca la `tr`). Înlocuiește helperii inline `txt`/`text` din ecrane.
+ */
+export function useBi(): (ro: string, ru: string) => string {
+  const lang = useLang();
+  return (ro: string, ru: string) => stripEmoji(lang === 'ru' ? ru : ro);
+}
+
 /** Traduce un text literal: RU din dicționar, altfel originalul (RO). */
 let RU_NORM: Record<string, string> | null = null;
 const normKey = (x: string): string => x.replace(/\\n/g, '\n').replace(/\s+/g, ' ').trim();

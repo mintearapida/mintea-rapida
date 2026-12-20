@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { HomeView } from '../HomeView';
+import { setLang } from '../../lib/i18n';
 import type { AppApi } from '../../useApp';
 
 // act() în React 19 cere mediul de test marcat explicit
@@ -41,6 +42,7 @@ describe('HomeView (pasul 2: structură și UX — ghid V2.0)', () => {
     act(() => {
       document.body.innerHTML = '';
     });
+    setLang('ro'); // izolarea testelor: limba reală se comută prin setLang (ca LangToggle)
   });
 
   it('jocurile gratuite sunt în față: #free-games înainte de Explorează, cu tabindex=-1', () => {
@@ -71,6 +73,7 @@ describe('HomeView (pasul 2: structură și UX — ghid V2.0)', () => {
   });
 
   it('aceeași comportare în rusă', () => {
+    setLang('ru'); // mecanismul real de comutare a limbii (ca LangToggle)
     const root = mount('ru');
     const link = document.querySelector('a.secondary') as HTMLAnchorElement;
     expect(link.textContent).toContain('Выбрать бесплатную игру');

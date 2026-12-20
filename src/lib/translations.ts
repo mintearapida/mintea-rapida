@@ -442,6 +442,8 @@ export const RU: Record<string, string> = {
   'Nu îți trimitem reclame fără acordul tău expres. Dacă te abonezi la noutăți, îți poți retrage\n          consimțământul oricând, din email sau printr-un mesaj la': 'Мы не отправляем вам рекламу без вашего прямого согласия. Если вы подпишетесь на новости, вы можете отозвать согласие в любой момент, по email или сообщением на',
   'Nu-i nimic! Încearcă din nou — vei reuși! 🤗': 'Ничего страшного! Попробуй ещё раз — получится! 🤗',
   'Nume sau parolă greșite.': 'Неверное имя или пароль.',
+  'Conexiunea a eșuat. Verifică internetul și încearcă din nou.':
+    'Не удалось установить соединение. Проверьте интернет и попробуйте ещё раз.',
   'Nume utilizator': 'Имя пользователя',
   'Numele tău afișat (poreclă sau prenume), avatarul și scorurile pot apărea în clasamentele vizibile\n          utilizatorilor cu cont. Nu folosi nume sau avatare care dezvăluie date personale reale ale copiilor\n          (adresă, școală, telefon). Poți schimba oricând numele afișat sau poți cere retragerea din clasament\n          odată cu ștergerea contului.': 'Ваше отображаемое имя (псевдоним или имя), аватар и результаты могут появляться в таблицах лидеров, видимых пользователям с аккаунтом.',
   'Numele și prenumele: ______________________': 'Имя и фамилия: ______________________',
@@ -927,7 +929,7 @@ export const RU: Record<string, string> = {
   '🤝 Propune remiză': '🤝 Предложить ничью',
   '🤝 Remiză': '🤝 Ничья',
 
-  // ── Provocarea zilei + duel cu link (ChallengeView / LightningQuiz / ChallengeCard) ──
+  // ── Provocarea zilei + duel cu link (ChallengeView / LightningQuiz) ──
   '⚡ Am făcut {n}/5 la Provocarea zilei pe Mintea Rapidă! Poți să mă bați? 🔥':
     '⚡ Я набрал {n}/5 в Ежедневном испытании Быстрого Ума! Сможешь побить меня? 🔥',
   '⚔️ Te provoc la un duel de minte pe Mintea Rapidă! Bate-mi scorul: {n}/5. Link: {u}':
