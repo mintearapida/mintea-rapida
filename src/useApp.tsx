@@ -24,8 +24,10 @@ import {
   getStreakInfo,
   loadPrefs,
   loadProgress,
+  mergeProgress,
   savePrefs,
   saveProgress,
+  serverProgressToData,
   type AppPrefs,
   type BadgeDef,
   type ProgressData,
@@ -202,9 +204,43 @@ export function useApp() {
       // ignore fetch error
     }
     setMe({ id: userId, name: p?.name || 'Elev', e: p?.avatar || '🦊' });
+    // P0-1: progresul bogat de pe server (mr_get_progress) se fuzionează cu
+    // cel local — fără pierderi, idempotent (vezi mergeProgress).
+    let merged = loadProgress(userId);
+    try {
+      const { data: sp } = await sb.rpc('mr_get_progress');
+      merged = mergeProgress(merged, serverProgressToData(sp));
+    } catch {
+      // server indisponibil — rămân datele locale
+    }
+    // P0-2: transferul progresului de invitat în cont. Istoricul își păstrează
+    // datele reale (doar local), iar recordurile se trimit ca valori
+    // (submit_score nu fabrică momente din trecut). Re-rulabil fără efecte.
+    const guestP = loadProgress(null);
+    const guestBest = loadGuest().best;
+    const hasGuest =
+      guestP.plays > 0 || guestP.recent.length > 0 || Object.keys(guestBest).length > 0;
+    if (hasGuest) {
+      merged = mergeProgress(merged, guestP);
+      for (const [key, val] of Object.entries(guestBest)) {
+        if (val > 0 && val > (nextBest[key] || 0)) {
+          const cut = key.lastIndexOf('_');
+          const g = key.slice(0, cut);
+          const lv = Number(key.slice(cut + 1));
+          if (GAME_MAP[g] && Number.isInteger(lv)) {
+            sb.rpc('submit_score', { g, lv, sc: Math.min(val, 2000) }).then(
+              () => {},
+              () => {},
+            );
+          }
+          nextBest[key] = val;
+        }
+      }
+    }
     setBest(nextBest);
     setWk(nextWk);
-    setProgress(loadProgress(userId));
+    setProgress(merged);
+    saveProgress(userId, merged);
   }, []);
 
   // Restore existing Supabase session on boot
@@ -642,6 +678,20 @@ export function useApp() {
           (r) => {
             if (r.error) console.error(r.error);
           },
+          () => {}
+        );
+        // P0-1: runda se înregistrează și în progresul bogat (istoric,
+        // statistici zilnice, insigne) — funcții existente în baza de date.
+        sb.rpc('mr_record_round', {
+          p_game: game.id,
+          p_level: activeLevel,
+          p_score: Math.min(score, 2000),
+          p_is_record: isRec,
+          p_correct: meta.correct,
+          p_mistakes: meta.mistakes,
+          p_max_combo: meta.maxCombo,
+        }).then(
+          () => {},
           () => {}
         );
       }
