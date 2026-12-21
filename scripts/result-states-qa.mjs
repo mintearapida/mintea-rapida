@@ -15,12 +15,22 @@ function env() {
   return { ...process.env, LD_LIBRARY_PATH: '/tmp/al2023/lib' };
 }
 
+async function openGame(page) {
+  await page.goto(GAME_URL, { waitUntil: 'networkidle', timeout: 45000 });
+  // intro „Cum se joacă” („Am înțeles”/„Понятно”) acoperă altfel opțiunile
+  await page
+    .getByRole('button', { name: /Am înțeles|Понятно/ })
+    .first()
+    .click({ timeout: 4000 })
+    .catch(() => {});
+}
+
 async function answerRound(page, mode) {
   // mode: 'corect' | 'gresit' | 'alternant'
   let i = 0;
-  for (;;) {
+  for (let guard = 0; guard < 200; guard++) {
     if (await page.locator('h2.text-6xl').count()) break;
-    const opts = page.locator('button.opt-btn');
+    const opts = page.locator('button.opt-btn:visible:enabled');
     const n = await opts.count();
     if (!n) {
       await page.waitForTimeout(400);
@@ -117,7 +127,7 @@ page.on('response', async (r) => {
 async function playCase(name, mode, seed) {
   if (seed) await setBest(page, seed);
   else {
-    await page.goto(GAME_URL, { waitUntil: 'networkidle', timeout: 45000 });
+    await openGame(page);
   }
   const rulesBtn = page.locator('button:has-text("Am înțeles")');
   if (await rulesBtn.count()) await rulesBtn.first().click({ timeout: 5000 }).catch(() => {});
@@ -135,7 +145,7 @@ async function playCase(name, mode, seed) {
 }
 
 // 1) profil proaspăt, 0 puncte + insignă nouă → deblocare
-await page.goto(GAME_URL, { waitUntil: 'networkidle', timeout: 45000 });
+await openGame(page);
 const r1 = await playCase('deblocare', 'gresit', null);
 
 // 2) fără insignă nouă, 0 puncte → modest
@@ -162,11 +172,11 @@ globalThis.__page2 = page2;
 page = page2;
 
 // 3) record mare + rundă perfectă → excelent (3 stele, fără record)
-await page.goto(GAME_URL, { waitUntil: 'networkidle', timeout: 45000 });
+await openGame(page);
 const r3 = await playCase('excelent', 'corect', { calc_1: 999, calc_2: 999 });
 
 // 4) runda mixtă (fără evenimente posibile) → finalizat (1–2 stele)
-await page.goto(GAME_URL, { waitUntil: 'networkidle', timeout: 45000 });
+await openGame(page);
 const rb2 = page.locator('button:has-text("Am înțeles")');
 if (await rb2.count()) await rb2.first().click({ timeout: 5000 }).catch(() => {});
 await page.waitForSelector('button.opt-btn', { timeout: 20000 });
