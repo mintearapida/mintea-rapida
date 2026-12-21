@@ -9,7 +9,7 @@ import { GAME_MAP, LV } from '../lib/constants';
 import { relDay } from '../lib/format';
 import { printReportArea } from '../lib/print';
 import { gameBestSeries, lastVsRecord, sparkPoints, type DayPoint } from '../lib/charts';
-import { deriveHighlights, gameSummary, getStreakInfo, type ProgressData } from '../lib/progress';
+import { deriveHighlights, emptyProgress, gameSummary, getStreakInfo, mergeProgress, serverProgressToData, type ProgressData } from '../lib/progress';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 
@@ -31,6 +31,48 @@ export interface ReportData {
   progress: ProgressData;
   best: Record<string, number>;
   recentRows: RecentRow[];
+}
+
+/**
+ * Construiește ReportData din răspunsul server al lui mr_report_for /
+ * mr_resolve_view_code / mr_child_report (aceeași formă jsonb).
+ */
+export function reportDataFromServer(
+  j: {
+    name?: unknown;
+    best?: unknown;
+    recent20?: unknown;
+    [key: string]: unknown;
+  },
+  sourceLabel: string,
+): ReportData {
+  const progress = mergeProgress(emptyProgress(), serverProgressToData(j));
+  progress.badgeDates = (j.badgeDates as Record<string, string>) ?? {};
+  const best: Record<string, number> = {};
+  for (const [k, v] of Object.entries((j.best ?? {}) as Record<string, unknown>)) {
+    const n = Number(v);
+    if (Number.isFinite(n)) best[k] = n;
+  }
+  const recentRows: RecentRow[] = (
+    Array.isArray(j.recent20) && j.recent20.length > 0
+      ? (j.recent20 as Array<Record<string, unknown>>)
+      : progress.recent
+  )
+    .map((r) => ({
+      at: Number(r.at),
+      gameId: String(r.gameId),
+      level: Number(r.level),
+      score: Number(r.score),
+      isRecord: Boolean(r.isRecord),
+    }))
+    .slice(0, 20);
+  return {
+    name: typeof j.name === 'string' && j.name ? j.name : tr('copilul'),
+    sourceLabel,
+    progress,
+    best,
+    recentRows,
+  };
 }
 
 export const Section: React.FC<{ id: string; title: string; tone: string; children: React.ReactNode }> = ({

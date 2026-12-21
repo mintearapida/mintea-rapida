@@ -8,9 +8,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import type { AppApi } from '../useApp';
 import { isGateUnlocked, ParentGate } from '../components/ParentGate';
-import { ChildReportBody, type RecentRow, type ReportData } from '../components/ChildReportBody';
+import { ChildReportBody, reportDataFromServer, type RecentRow, type ReportData } from '../components/ChildReportBody';
 import { Glyph } from '../components/Glyph';
 import { relDay } from '../lib/format';
+import { childReport, linkChild, listChildren, unlinkChild, type ChildBrief } from '../lib/family';
 import { emptyProgress, saveProgress } from '../lib/progress';
 import { saveGuest } from '../lib/storage';
 import { tr } from '../lib/i18n';
@@ -19,6 +20,7 @@ import { sb } from '../lib/supabase';
 import {
   generateViewCode,
   loadViewCodeState,
+  normalizeCode,
   revokeViewCode,
   saveViewCode,
   VIEW_CODE_TTL_DAYS,
@@ -49,6 +51,18 @@ export function ParentReportView({ api }: { api: AppApi }) {
   const [pwBusy, setPwBusy] = useState(false);
   const [delOpen, setDelOpen] = useState(false);
   const [delText, setDelText] = useState('');
+  // P2-1: familia — copiii asociați contului de părinte (1-N)
+  const [children, setChildren] = useState<ChildBrief[]>([]);
+  const [linkCode, setLinkCode] = useState('');
+  const [linkMsg, setLinkMsg] = useState('');
+  const [activeChild, setActiveChild] = useState<{ id: string; name: string; report: ReportData } | null>(null);
+
+  useEffect(() => {
+    if (!unlocked) return;
+    listChildren()
+      .then(setChildren)
+      .catch(() => setChildren([]));
+  }, [unlocked]);
 
   useEffect(() => {
     if (!unlocked || !me || !sb) return;
@@ -110,6 +124,42 @@ export function ParentReportView({ api }: { api: AppApi }) {
     }),
     [me, progress, best, recent],
   );
+
+  const openChild = async (child: ChildBrief) => {
+    const j = await childReport(child.id).catch(() => null);
+    if (!j) {
+      setLinkMsg(tr('Raport indisponibil — verifică legătura.'));
+      sfx.bad();
+      return;
+    }
+    const name = typeof j.name === 'string' && j.name ? j.name : child.name || tr('copilul');
+    setActiveChild({
+      id: child.id,
+      name,
+      report: reportDataFromServer(j, tr('Raportul copilului asociat.')),
+    });
+    sfx.ok();
+  };
+
+  const handleLink = async () => {
+    const linked = await linkChild(linkCode).catch(() => null);
+    if (!linked) {
+      setLinkMsg(tr('Cod invalid sau expirat.'));
+      sfx.bad();
+      return;
+    }
+    setChildren((prev) => (prev.some((c) => c.id === linked.id) ? prev : [...prev, linked]));
+    setLinkCode('');
+    setLinkMsg(tr('Legătura a fost creată.'));
+    sfx.ok();
+  };
+
+  const handleUnlink = async (child: ChildBrief) => {
+    await unlinkChild(child.id).catch(() => {});
+    setChildren((prev) => prev.filter((c) => c.id !== child.id));
+    if (activeChild && activeChild.id === child.id) setActiveChild(null);
+    sfx.tap();
+  };
 
   if (!unlocked) {
     return (
@@ -236,7 +286,75 @@ export function ParentReportView({ api }: { api: AppApi }) {
           </div>
         </header>
 
-        <ChildReportBody data={reportData} />
+        {activeChild ? (
+          <>
+            <div className="mb-2 rounded-[18px] p-3 border-2 border-[var(--h-b9aaf0)] bg-[#EEF2FF]">
+              <p className="m-0 mb-2 font-body text-xs text-[var(--h-253358)]">
+                {tr('Raportul copilului asociat:')} <strong>{activeChild.name}</strong>
+              </p>
+              <button className="btn ghost sm" onClick={() => setActiveChild(null)}>
+                {tr('Revino la raportul dispozitivului')}
+              </button>
+            </div>
+            <ChildReportBody data={activeChild.report} />
+          </>
+        ) : (
+          <ChildReportBody data={reportData} />
+        )}
+
+        {/* P2-1: familia — copiii asociați (1-N), legătură persistentă pe cod */}
+        {me && (
+          <section aria-labelledby="family-title" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-b9aaf0)] shadow-[0_5px_0_var(--h-9282dc)]">
+            <h2 id="family-title" className="text-base font-extrabold text-[var(--h-253358)] mb-1.5">
+              👨‍👩‍👧 {tr('Familie — copiii asociați')}
+            </h2>
+            <p className="m-0 mb-2 font-body text-xs text-[var(--h-5b6a91)]">
+              {tr('Asociază un copil cu codul lui de vizualizare (legătura rămâne până o elimini).')}
+            </p>
+            {children.length === 0 && (
+              <p className="m-0 mb-2 font-body text-xs text-[var(--h-5b6a91)]">
+                {tr('Niciun copil asociat momentan.')}
+              </p>
+            )}
+            <div className="flex flex-wrap gap-2 mb-2">
+              {children.map((c) => (
+                <div key={c.id} className="flex items-center gap-2 rounded-[14px] border-2 border-[var(--h-b9aaf0)] px-2.5 py-1.5">
+                  <button className="btn ghost sm" onClick={() => void openChild(c)}>
+                    {tr('Vezi raportul')}
+                    {c.name ? `: ${c.name}` : ''}
+                  </button>
+                  <button
+                    className="btn ghost sm"
+                    onClick={() => void handleUnlink(c)}
+                    aria-label={tr('Elimină legătura')}
+                    title={tr('Elimină legătura')}
+                  >
+                    <Glyph name="close" size={14} />
+                  </button>
+                </div>
+              ))}
+            </div>
+            <label className="block font-body text-xs text-[var(--h-5b6a91)] mb-1">
+              {tr('Codul copilului')}
+              <input
+                className="input w-full mt-1"
+                value={linkCode}
+                onChange={(e) => setLinkCode(e.target.value.toUpperCase())}
+                placeholder="XXXX-XXXX-XXXX"
+                autoComplete="off"
+                spellCheck={false}
+              />
+            </label>
+            <button
+              className="btn primary sm"
+              disabled={normalizeCode(linkCode).length < 12}
+              onClick={() => void handleLink()}
+            >
+              {tr('Asociază')}
+            </button>
+            {linkMsg && <p className="m-0 mt-1.5 font-body text-xs text-[var(--h-5b6a91)]">{linkMsg}</p>}
+          </section>
+        )}
 
         {/* P1-4: cod de vizualizare — părintele vede raportul fără parola copilului */}
         <section aria-labelledby="viewcode-title" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-b9aaf0)] shadow-[0_5px_0_var(--h-9282dc)]">

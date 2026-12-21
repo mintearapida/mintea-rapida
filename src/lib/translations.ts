@@ -1214,4 +1214,18 @@ export const RU: Record<string, string> = {
   'Tipărește / Salvează PDF': 'Печать / Сохранить PDF',
   'Ultima rundă a fost grea — încearcă mai ușor:': 'Последний раунд дался трудно — попробуй полегче:',
   'Ultima rundă a fost ușoară — poți încerca mai greu:': 'Последний раунд дался легко — попробуй сложнее:',
+  'Raportul copilului asociat:': 'Отчёт связанного ребёнка:',
+  'Revino la raportul dispozitivului': 'Вернуться к отчёту этого устройства',
+  'Raportul copilului asociat.': 'Отчёт связанного ребёнка.',
+  'Familie — copiii asociați': 'Семья — связанные дети',
+  'Asociază un copil cu codul lui de vizualizare (legătura rămâne până o elimini).':
+    'Свяжи ребёнка по его коду доступа (связь останется, пока не удалишь её).',
+  'Niciun copil asociat momentan.': 'Связанных детей пока нет.',
+  'Vezi raportul': 'Смотреть отчёт',
+  'Elimină legătura': 'Удалить связь',
+  'Codul copilului': 'Код ребёнка',
+  'Asociază': 'Связать',
+  'Cod invalid sau expirat.': 'Неверный код или истёкший.',
+  'Legătura a fost creată.': 'Связь создана.',
+  'Raport indisponibil — verifică legătura.': 'Отчёт недоступен — проверь связь.',
 };

@@ -5,9 +5,8 @@
  */
 import React, { useState } from 'react';
 import type { AppApi } from '../useApp';
-import { ChildReportBody, type RecentRow, type ReportData } from '../components/ChildReportBody';
+import { ChildReportBody, reportDataFromServer, type ReportData } from '../components/ChildReportBody';
 import { ScreenHeader } from '../components/ScreenHeader';
-import { emptyProgress, mergeProgress, serverProgressToData } from '../lib/progress';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import { normalizeCode, resolveViewCode } from '../lib/viewCode';
@@ -31,33 +30,7 @@ export function ParentCodeView({ api }: { api: AppApi }) {
         setError(tr(INVALID_MSG));
         sfx.bad();
       } else {
-        const progress = mergeProgress(emptyProgress(), serverProgressToData(j));
-        progress.badgeDates = (j.badgeDates as Record<string, string>) ?? {};
-        const best: Record<string, number> = {};
-        for (const [k, v] of Object.entries((j.best ?? {}) as Record<string, unknown>)) {
-          const n = Number(v);
-          if (Number.isFinite(n)) best[k] = n;
-        }
-        const rows: RecentRow[] = (
-          Array.isArray(j.recent20) && j.recent20.length > 0
-            ? (j.recent20 as Array<Record<string, unknown>>)
-            : progress.recent
-        )
-          .map((r) => ({
-            at: Number(r.at),
-            gameId: String(r.gameId),
-            level: Number(r.level),
-            score: Number(r.score),
-            isRecord: Boolean(r.isRecord),
-          }))
-          .slice(0, 20);
-        setReport({
-          name: typeof j.name === 'string' && j.name ? j.name : tr('copilul'),
-          sourceLabel: tr('Raport deschis cu cod de vizualizare.'),
-          progress,
-          best,
-          recentRows: rows,
-        });
+        setReport(reportDataFromServer(j, tr('Raport deschis cu cod de vizualizare.')));
         sfx.ok();
       }
     } catch {
