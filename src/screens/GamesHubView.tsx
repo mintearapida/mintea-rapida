@@ -1,4 +1,5 @@
-import { FREE_IDS, GAMES, GROUPS, isFreeGame } from '../lib/constants';
+import { FREE_IDS, GAMES, GROUPS, artIndexForGroup, isFreeGame } from '../lib/constants';
+import { Art } from '../components/Art';
 import { WaCta } from '../components/WaCta';
 import { plural, tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
@@ -267,7 +268,10 @@ export function GamesHubView({ api }: { api: AppApi }) {
                           aria-hidden="true"
                         />
                         <div className="flex items-start justify-between w-full mb-1 relative">
-                          <span className="inline-flex items-center justify-center"><GameIcon id={grp.id} size={32} /></span>
+                          <span className="inline-flex items-center justify-center">
+                            {/* PR5: categoriile primesc ilustrația familiei (toy8–12/3) */}
+                            <Art index={artIndexForGroup(grp.id)} size={52} radius={12} />
+                          </span>
                           {!me && (
                             <span className="w-7 h-7 rounded-full bg-card/80 flex items-center justify-center text-[var(--h-4a5a82)] shadow-sm">
                               <Lock className="w-3.5 h-3.5" />

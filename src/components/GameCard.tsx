@@ -3,7 +3,8 @@ import { tr } from '../lib/i18n';
 import { isFreeGame, type GameDef } from '../lib/constants';
 import { gameSummary } from '../lib/progress';
 import { Heart, Lock, Star } from 'lucide-react';
-import { GameIcon } from './Glyph';
+import { Art } from './Art';
+import { artIndexForGame } from '../lib/constants';
 
 export const GameCard: React.FC<{
   game: GameDef;
@@ -29,8 +30,9 @@ export const GameCard: React.FC<{
       />
 
       <div className="flex items-start justify-between w-full mb-0.5 relative">
-        <span className="text-[var(--h-253358)] drop-shadow-[0_2px_0_rgba(0,0,0,0.08)]">
-          <GameIcon id={game.id} size={34} />
+        <span className="drop-shadow-[0_2px_0_rgba(0,0,0,0.08)]">
+          {/* PR5: aceeași activitate = aceeași ilustrație ca în HomeView */}
+          <Art index={artIndexForGame(game.id)} size={52} radius={12} />
         </span>
         {locked ? (
           <span className="w-7 h-7 rounded-full bg-card/80 flex items-center justify-center text-[var(--h-4a5a82)] shadow-sm">
