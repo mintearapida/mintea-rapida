@@ -141,13 +141,46 @@ export const FREE_IDS = ['calc', 'flash', 'read', 'pairs'] as const;
 export const isFreeGame = (id: string) => (FREE_IDS as readonly string[]).includes(id);
 
 /**
- * Remediere vizuală (audit 3229b40): ilustrația cardului de joc se alege
- * STABIL după identificatorul jocului — nu după poziția în listă (recomandările
- * „Încearcă și asta" sunt dinamice și se pot reordona). Jocurile gratuite își
- * păstrează ilustrațiile proprii (toy4–7); restul primesc ilustrația grupei
- * (toy8–12). „online" nu apare în sugestii; toy3 rămâne refugiu neutru.
+ * Sistemul centralizat de asociere activitate ↔ ilustrație (etapa 4).
+ * Un singur punct de adevăr pentru HomeView, huburi și componentele conexe.
+ * Prioritate: identificatorul jocului > conceptul educativ > familia vizuală.
+ * NICIODATĂ poziția în listă (recomandările sunt dinamice și se reordonează).
+ *
+ * Familii (indici toy): 2=carte+diplomă · 3=bare (refugiu/online) ·
+ * 4=blocuri calcule · 5=fulger · 6=carte+cuvinte · 7=perechi (Perechi) ·
+ * 8=abac (numere) · 9=blocuri litere · 10=plăci memorie · 11=țintă (atenție) ·
+ * 12=zaruri · 13=trofeu · 14=coroană · 15=mascotă-sărbătoare · 16=plantă ·
+ * 17=cutie-surpriză · 18=mascotă-încurajare · 19=puzzle (logică) · 21=ceas ·
+ * 22=magazin · 23=calendar.
+ * Reutilizarea e permisă doar cu justificare semantică reală (aceeași idee =
+ * aceeași imagine, ex. „record" = coroană în rezultate ȘI la insignă).
  */
-const ART_BY_GAME: Record<string, number> = { calc: 4, flash: 5, read: 6, pairs: 7 };
+const ART_BY_GAME: Record<string, number> = {
+  // jocuri-reper gratuite — identitate proprie
+  calc: 4,
+  flash: 5,
+  read: 6,
+  pairs: 7,
+  // numere: calcule → blocuri; logică de șiruri → puzzle; numărare → obiecte
+  tbl: 4,
+  tf: 4,
+  cmp: 4,
+  pattern: 19,
+  count: 24,
+  est: 24,
+  // cuvinte/propoziții → carte; mecanică pe litere → blocuri litere
+  anag: 6,
+  sent: 6,
+  syn: 6,
+  syl: 6,
+  pic: 6,
+  hunt: 9,
+  // speciale: concepte proprii (nu zaruri generice)
+  logic: 19,
+  clock: 21,
+  money: 22,
+  cal: 23,
+};
 const ART_BY_GROUP: Record<string, number> = {
   num: 8,
   let: 9,
@@ -164,6 +197,39 @@ export function artIndexForGame(id: string): number {
   const byGroup = grp !== undefined ? ART_BY_GROUP[grp] : undefined;
   return byGroup !== undefined ? byGroup : 3;
 }
+export function artIndexForGroup(grp: string): number {
+  return ART_BY_GROUP[grp] ?? 3;
+}
+
+/** Momentul vizual al ecranului de rezultate (o singură ilustrație principală). */
+export type ResultMoment = 'record' | 'excelent' | 'deblocare' | 'finalizat' | 'modest';
+export const RESULT_MOMENT_ART: Record<ResultMoment, number> = {
+  record: 14, // coroană — doar când recordul chiar s-a obținut
+  excelent: 13, // trofeu
+  deblocare: 17, // cutie-surpriză
+  finalizat: 15, // mascotă care sărbătorește
+  modest: 18, // mascotă care încurajează (niciodată expresii negative)
+};
+/** Prioritate la situații simultane: record > excelent > deblocare > finalizat > modest. */
+export function resultMoment(s: {
+  isRecord?: boolean;
+  stars?: number;
+  newBadges?: readonly unknown[];
+}): ResultMoment {
+  if (s.isRecord) return 'record';
+  if ((s.stars ?? 0) >= 3) return 'excelent';
+  if (s.newBadges && s.newBadges.length > 0) return 'deblocare';
+  if ((s.stars ?? 0) >= 1) return 'finalizat';
+  return 'modest';
+}
+
+/** Insigne-ilustrații (PR2): doar realizările importante; restul rămân Glyph. */
+export const BADGE_ART: Record<string, number> = {
+  marathon_30: 2, // Super elev → carte+diplomă
+  record_hunter: 14, // Vânător de recorduri → coroană (ca recordul)
+  combo_5: 5, // Fulger → fulger (ca Suma fulger)
+  advanced_hero: 13, // Campion Avansat → trofeu
+};
 
 export const LV: LevelDef[] = [
   { n: 'Ușor', e: '🟢', m: 1, sub: 'Încălzire · ×1 pct', color: 'var(--h-83eba6)', lip: 'var(--h-46bc70)' },

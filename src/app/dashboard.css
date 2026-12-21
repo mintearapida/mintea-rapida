@@ -132,6 +132,8 @@ html.dark body::after {
   background-position: center;
   background-size: contain;
   background-repeat: no-repeat;
+  /* dacă imaginea nu se poate încărca, rămâne o pastilă calmă — fără gol */
+  background-color: #eef4fb;
   flex: none;
 }
 .landing .brand {
