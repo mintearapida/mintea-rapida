@@ -28,6 +28,7 @@ import {
   savePrefs,
   saveProgress,
   serverProgressToData,
+  todayKey,
   type AppPrefs,
   type BadgeDef,
   type ProgressData,
@@ -35,6 +36,7 @@ import {
 } from './lib/progress';
 import type { ReadingResult } from './lib/reading';
 import { startSessionClock } from './lib/sessionTime';
+import { flushQueue, sendOrQueue, startOfflineSync } from './lib/offlineQueue';
 import { sfx } from './lib/sound';
 import { net, sb, subscribeWake } from './lib/supabase';
 import type { UserProfile } from './components/LeaderboardView';
@@ -264,6 +266,16 @@ export function useApp() {
     });
     return stop;
   }, []);
+
+  // P2-5: coada offline — retrimite rundele jucate fără rețea la reconectare
+  // și după fiecare autentificare (doar operațiile acelui utilizator).
+  useEffect(() => {
+    const stop = startOfflineSync(() => meIdRef.current);
+    return stop;
+  }, []);
+  useEffect(() => {
+    if (me) void flushQueue(me.id);
+  }, [me]);
 
   // Restore existing Supabase session on boot
   useEffect(() => {
@@ -692,19 +704,16 @@ export function useApp() {
       }
 
       if (me && sb) {
-        sb.rpc('submit_score', {
+        // P2-5: dacă nu există rețea, operațiile se pun în coadă și se
+        // retrimite la reconectare — nicio rundă nu se pierde.
+        sendOrQueue(me.id, 'score', {
           g: game.id,
           lv: activeLevel,
           sc: Math.min(score, 2000),
-        }).then(
-          (r) => {
-            if (r.error) console.error(r.error);
-          },
-          () => {}
-        );
+        });
         // P0-1: runda se înregistrează și în progresul bogat (istoric,
         // statistici zilnice, insigne) — funcții existente în baza de date.
-        sb.rpc('mr_record_round', {
+        sendOrQueue(me.id, 'round', {
           p_game: game.id,
           p_level: activeLevel,
           p_score: Math.min(score, 2000),
@@ -712,10 +721,8 @@ export function useApp() {
           p_correct: meta.correct,
           p_mistakes: meta.mistakes,
           p_max_combo: meta.maxCombo,
-        }).then(
-          () => {},
-          () => {}
-        );
+          p_day: todayKey(new Date()),
+        });
       }
 
       const progRes = applyRoundProgress(progress, updatedBest, {
