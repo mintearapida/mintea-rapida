@@ -94,7 +94,7 @@
 |---|---|---|---|---|---|
 | G1 | Întrebările/opțiunile răspund la atingere; cronometru vizibil | Feedback corect la fiecare răspuns | ✅ / ✅ / ✅ / ✅ | 2026-12-21 | sonda (runde complete răspunzând la opțiuni) |
 | G2 | Ecranul de rezultat apare la finalul rundei | Titlu + scor + salvare | ✅ / ✅ / ✅ / ✅ | 2026-12-21 | sonda `runda-*-finalizata` + capturi `rezultat-*.jpg` |
-| G3 | Sub-stările de rezultat (record, stele, badge-uri, fără badge) | Fiecare stare afișată corect | ⚠️ / ⚠️ / ⚠️ / ⚠️ NEVALIDAT (stări separate) — pragurile de stele au 7 teste unitare (`starThresholds`) și paritate client↔DB; **stările vizuale separate nu s-au reverificat azi** (sonda `result-states-qa.mjs` a fost remediată ulterior — vezi §5 — și poate fi rulată pentru închiderea acestui punct) | 2026-12-21 | `starThresholds.test.ts`; PR #51 |
+| G3 | Sub-stările de rezultat (record, stele, badge-uri, fără badge) | Fiecare stare afișată corect | ✅ RO-390 / ⚠️ RU-T, RO-D, RU-D — **cele 6 stări verificate separat** cu sonda remediată: record (toy14, 3 stele), excelent (toy13, 3 stele), modest (toy18), deblocare (toy17), finalizat (toy15), fără-badge + transfer ilustrații; RU/desktop = aceleași componente, de repetat la sesiunea pe dispozitive reale (I3) | 2026-12-21 | `result-states-qa.mjs` (remediat): „TOATE STĂRILE CORECTE”; `audit-ui/visual-qa/stari-rezultat-verificat/`; `starThresholds.test.ts` |
 
 ### H. Schimbarea limbii și a temei
 
@@ -174,8 +174,9 @@
    rundele lungi fiindcă nu închidea intro-ul „Cum se joacă” („Am înțeles”/„Понятно”) și apăsa
    butoane moștenite/ascunse din întrebări anterioare. **Remediat 2026-12-21** (PR #55):
    helper `openGame` cu închiderea intro-ului + selectori `:visible:enabled` + plafon de 200 de
-   clickuri anti-buclă; verificat că produsul finalizează rundele corect (sonda nouă a trecut
-   8/8 runde înainte de remediere). Nu s-a modificat nimic în produs.
+   clickuri anti-buclă; verificat prin rulare completă după remediere:
+   **„TOATE STĂRILE CORECTE”** (cele 6 stări de rezultat + transferul ilustrațiilor). Nu s-a
+   modificat nimic în produs.
 2. **De produs:** niciun defect blocant găsit. Observație de marketing/oneste: conceptul de
    „jocuri premium” NU există în produs — nu trebuie comunicat public înainte de implementare.
 3. Decalaje mici de documentație (N-3 imaginile, N-4 micro-copy) — rămân pe lista „necesare”,
