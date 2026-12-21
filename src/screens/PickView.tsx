@@ -4,7 +4,7 @@ import { RulesModal } from '../components/RulesModal';
 import { needsRuleCard } from '../lib/gameRules';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { tr } from '../lib/i18n';
-import { getStars } from '../lib/progress';
+import { getStars, levelAdvice } from '../lib/progress';
 import { sfx } from '../lib/sound';
 import { HelpCircle, Heart, Star } from 'lucide-react';
 import React, { useState } from 'react';
@@ -91,6 +91,23 @@ export function PickView({ api }: { api: AppApi }) {
                 {tr('Cum se joacă')}
               </button>
             )}
+
+            {/* P2-4: recomandare de nivel după ultima rundă (anti-frustrare) */}
+            {(() => {
+              const advice = levelAdvice(progress, best, activeGame.id);
+              if (advice.kind === 'none') return null;
+              return (
+                <div className="mb-4 rounded-2xl border-2 border-[var(--h-ffe28a)] bg-[var(--h-fff4c2)] p-2.5 text-center">
+                  <p className="m-0 font-body text-xs font-bold text-[var(--h-6e5200)]">
+                    💡{' '}
+                    {advice.kind === 'easier'
+                      ? tr('Ultima rundă a fost grea — încearcă mai ușor:')
+                      : tr('Ultima rundă a fost ușoară — poți încerca mai greu:')}{' '}
+                    <strong>{LV[advice.level]?.n ?? advice.level + 1}</strong>
+                  </p>
+                </div>
+              );
+            })()}
 
             <div className="grid gap-3 lg:grid-cols-2">
               {LV.map((lv, i) => {

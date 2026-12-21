@@ -1211,4 +1211,7 @@ export const RU: Record<string, string> = {
   'Această acțiune este permanentă. Scrie ȘTERGE pentru a confirma.': 'Это действие необратимо. Напиши УДАЛИ для подтверждения.',
   'Șterge definitiv': 'Удалить навсегда',
   'Scrie ȘTERGE pentru a confirma.': 'Напиши УДАЛИ для подтверждения.',
+  'Tipărește / Salvează PDF': 'Печать / Сохранить PDF',
+  'Ultima rundă a fost grea — încearcă mai ușor:': 'Последний раунд дался трудно — попробуй полегче:',
+  'Ultima rundă a fost ușoară — poți încerca mai greu:': 'Последний раунд дался легко — попробуй сложнее:',
 };

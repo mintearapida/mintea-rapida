@@ -515,6 +515,24 @@ export function suggestGames(
   return out;
 }
 
+export interface LevelAdvice {
+  level: number;
+  kind: 'easier' | 'harder' | 'none';
+}
+
+/**
+ * P2-4: recomandare de nivel după ultima rundă la acest joc — anti-frustrare.
+ * Reguli simple din rezultat (stelele sunt proxy-ul de acuratețe disponibil
+ * local): 0 stele → „mai ușor puțin”; 3 stele → „poți încerca mai greu”.
+ */
+export function levelAdvice(progress: ProgressData, best: Record<string, number>, gameId: string): LevelAdvice {
+  const last = progress.recent.find((r) => r.gameId === gameId);
+  if (!last) return { level: 0, kind: 'none' };
+  if (last.stars === 0) return { level: Math.max(0, last.level - 1), kind: 'easier' };
+  if (last.stars >= 3) return { level: Math.min(3, last.level + 1), kind: 'harder' };
+  return { level: last.level, kind: 'none' };
+}
+
 /** Nivelul cu cel mai bun record al unui joc (0 dacă nu există date) — pentru „Joacă” direct. */
 export function bestLevelOf(best: Record<string, number>, gameId: string): number {
   let argmax = 0;

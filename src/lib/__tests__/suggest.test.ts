@@ -39,3 +39,28 @@ describe('suggestGames (P1-5)', () => {
     expect(suggestGames([], {}, true, 2)).toHaveLength(2);
   });
 });
+
+// P2-4: recomandarea de nivel după ultima rundă (anti-frustrare).
+import { emptyProgress, levelAdvice } from '../progress';
+
+describe('levelAdvice (P2-4)', () => {
+  const withRecent = (stars: number, level: number) => ({
+    ...emptyProgress(),
+    recent: [{ gameId: 'cal', level, score: 10, stars, isRecord: false, at: 1 }],
+  });
+
+  it('0 stele → „mai ușor puțin” (un nivel mai jos)', () => {
+    expect(levelAdvice(withRecent(0, 2), {}, 'cal')).toEqual({ level: 1, kind: 'easier' });
+    expect(levelAdvice(withRecent(0, 0), {}, 'cal')).toEqual({ level: 0, kind: 'easier' });
+  });
+
+  it('3 stele → „poți încerca mai greu” (un nivel mai sus)', () => {
+    expect(levelAdvice(withRecent(3, 1), {}, 'cal')).toEqual({ level: 2, kind: 'harder' });
+    expect(levelAdvice(withRecent(3, 3), {}, 'cal')).toEqual({ level: 3, kind: 'harder' });
+  });
+
+  it('1–2 stele sau fără istoric → fără recomandare', () => {
+    expect(levelAdvice(withRecent(2, 1), {}, 'cal').kind).toBe('none');
+    expect(levelAdvice(emptyProgress(), {}, 'cal').kind).toBe('none');
+  });
+});

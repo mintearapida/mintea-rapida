@@ -7,9 +7,11 @@
 import React, { useMemo } from 'react';
 import { GAME_MAP, LV } from '../lib/constants';
 import { relDay } from '../lib/format';
+import { printReportArea } from '../lib/print';
 import { gameBestSeries, lastVsRecord, sparkPoints, type DayPoint } from '../lib/charts';
 import { deriveHighlights, gameSummary, getStreakInfo, type ProgressData } from '../lib/progress';
 import { tr } from '../lib/i18n';
+import { sfx } from '../lib/sound';
 
 /** Minute per rundă pentru estimarea timpului — aproximare descriptivă. */
 export const ESTIMATED_MIN_PER_ROUND = 2;
@@ -70,6 +72,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
   const { progress, best, recentRows } = data;
   // Momentul referință: inițializator pur din perspectiva React (fără apeluri impure la randare).
   const [now] = React.useState(() => Date.now());
+  const rootRef = React.useRef<HTMLDivElement>(null);
 
   const stats = useMemo(() => {
     const streak = getStreakInfo(progress.activeDays);
@@ -94,11 +97,28 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
     .reduce((acc, id) => acc + gameSummary(best, id).doneLevels.length, 0);
 
   return (
-    <div className="mx-auto max-w-[640px]">
-      <p className="mt-3 mb-0 rounded-2xl border-2 border-[var(--h-9be3b2)] bg-white/80 p-2.5 font-body text-xs text-[var(--h-253358)]">
-        <strong className="mr-1.5">{data.name}</strong>
-        {data.sourceLabel}
-      </p>
+    <div ref={rootRef} className="mx-auto max-w-[640px]">
+      {/* Titlu doar la tipărire (P2-3). */}
+      <h1 className="mr-print-only mt-2 text-xl font-extrabold text-[var(--h-253358)]">
+        {tr('Raportul copilului')} — {data.name}
+      </h1>
+      <div className="mt-3 mb-0 flex items-center justify-between gap-2 rounded-2xl border-2 border-[var(--h-9be3b2)] bg-white/80 p-2.5 font-body text-xs text-[var(--h-253358)]">
+        <span>
+          <strong className="mr-1.5">{data.name}</strong>
+          {data.sourceLabel}
+        </span>
+        {/* P2-3: export PDF — dialogul de tipărire al browserului */}
+        <button
+          type="button"
+          className="toy-btn toy-sec shrink-0 !py-1 !px-2.5 !text-xs"
+          onClick={() => {
+            sfx.tap();
+            printReportArea(rootRef.current);
+          }}
+        >
+          🖨 {tr('Tipărește / Salvează PDF')}
+        </button>
+      </div>
 
       <Section id="freq-title" title={`📊 ${tr('Frecvența activității')}`} tone="border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
         <div className="flex flex-wrap gap-2">
