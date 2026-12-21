@@ -37,6 +37,7 @@ export function ProgView({ api }: { api: AppApi }) {
             onPlayGame={(gid, lv) => startGame(gid, lv)}
             onGames={() => setView('games')}
             onBack={() => setView('home')}
+            onParentReport={() => setView('parent')}
           />
   );
 }

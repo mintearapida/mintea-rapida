@@ -78,6 +78,8 @@ export const SECTION_PATHS = {
   lb: '/clasament',
   prog: '/progres',
   login: '/cont',
+  parent: '/parinte',
+  parentcode: '/parinte/cod',
   terms: '/termeni',
   privacy: '/confidentialitate',
   report: '/raporteaza',
@@ -121,6 +123,8 @@ export function pathForState(s: RouteState): string | null {
   if (v === 'cursuri') return SECTION_PATHS.cursuri;
   if (v === 'prog') return SECTION_PATHS.prog;
   if (v === 'login') return SECTION_PATHS.login;
+  if (v === 'parent') return SECTION_PATHS.parent;
+  if (v === 'parentcode') return SECTION_PATHS.parentcode;
   if (v === 'terms') return SECTION_PATHS.terms;
   if (v === 'privacy') return SECTION_PATHS.privacy;
   if (v === 'report') return SECTION_PATHS.report;
@@ -166,6 +170,10 @@ export function parsePath(pathname: string): RouteState | null {
   if (s0 === 'cursuri') return { view: 'cursuri' };
   if (s0 === 'progres') return { view: 'prog' };
   if (s0 === 'cont') return { view: 'login' };
+  if (s0 === 'parinte') {
+    if (seg.length > 1 && seg[1] === 'cod') return { view: 'parentcode' };
+    return { view: 'parent' };
+  }
   if (s0 === 'termeni') return { view: 'terms' };
   if (s0 === 'confidentialitate') return { view: 'privacy' };
   if (s0 === 'raporteaza') return { view: 'report' };
@@ -232,6 +240,7 @@ export function metaFor(pathname: string): PageMeta {
     clasament: { title: `Clasament | ${SITE_NAME}`, description: 'Cei mai rapizi jucători. Urcă în clasament și câștigă insigne!' },
     progres: { title: `Progresul tău | ${SITE_NAME}`, description: 'Niveluri, stele și insigne — urmărește-ți evoluția!' },
     cont: { title: `Intră în cont | ${SITE_NAME}`, description: 'Conectează-te cu datele primite pentru a accesa toate jocurile.' },
+    parinte: { title: `Zona părintelui | ${SITE_NAME}`, description: 'Raport pentru părinți: activitatea și progresul copilului, doar vizualizare.' },
     termeni: { title: `Termeni și condiții | ${SITE_NAME}`, description: 'Termenii și condițiile de utilizare ale platformei Mintea Rapidă.' },
     confidentialitate: { title: `Confidențialitate | ${SITE_NAME}`, description: 'Politica de confidențialitate Mintea Rapidă.' },
     raporteaza: { title: `Raportează o problemă | ${SITE_NAME}`, description: 'Semnalează o problemă sau o greșeală. Mulțumim!' },

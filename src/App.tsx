@@ -15,6 +15,8 @@ import { LoginView } from './screens/LoginView';
 import { GameView } from './screens/GameView';
 import { LoadingView } from './screens/LoadingView';
 import { ProgView } from './screens/ProgView';
+import { ParentReportView } from './screens/ParentReportView';
+import { ParentCodeView } from './screens/ParentCodeView';
 import { ReadTestView } from './screens/ReadTestView';
 import { LbView } from './screens/LbView';
 import { ChessView } from './screens/ChessView';
@@ -138,6 +140,9 @@ export function App() {
         {/* ==================== PROGRESS & BADGES ==================== */}
         {view === 'prog' && <ProgView api={api} />}
 
+        {/* ==================== ZONA PĂRINTELUI (P0-4/P0-5) ==================== */}
+        {view === 'parent' && <ParentReportView api={api} />}
+        {view === 'parentcode' && <ParentCodeView api={api} />}
         {/* ==================== TEST DE VITEZĂ DE CITIRE ==================== */}
         {view === 'readtest' && canSeeView && <ReadTestView api={api} />}
 

@@ -21,10 +21,13 @@ import {
   gameSummary,
   getDailyMissions,
   getStreakInfo,
+  suggestGames,
   type AppPrefs,
   type ProgressData,
 } from '../lib/progress';
 import { sfx } from '../lib/sound';
+import { relDay } from '../lib/format';
+import { starsPerDay } from '../lib/charts';
 import { Emoji, GameIcon, Glyph } from "./Glyph";
 
 interface ProgressViewProps {
@@ -45,17 +48,10 @@ interface ProgressViewProps {
   onPlayGame: (gameId: string, level: number) => void;
   onGames: () => void;
   onBack: () => void;
+  onParentReport: () => void;
 }
 
-/** Data unui rezultat salvat, pe scurt: „Astăzi” / „Ieri” / zz.ll. */
-function relDay(at: number): string {
-  const day0 = (t: number) => new Date(t).setHours(0, 0, 0, 0);
-  const days = Math.round((day0(Date.now()) - day0(at)) / 86400000);
-  if (days <= 0) return tr('Astăzi');
-  if (days === 1) return tr('Ieri');
-  const d = new Date(at);
-  return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
-}
+/** Data unui rezultat salvat, pe scurt: „Astăzi” / „Ieri” / zz.ll. — vezi lib/format. */
 
 const AccessibilitySwitch: React.FC<{
   icon: string;
@@ -105,6 +101,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
   onPlayGame,
   onGames,
   onBack,
+  onParentReport,
 }) => {
   const streak = getStreakInfo(progress.activeDays, new Date(), progress.bestStreak);
   const missions = getDailyMissions(progress, hasAccount);
@@ -235,6 +232,76 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           <div className="font-body text-[11px] font-bold text-[var(--h-155930)]">{tr('serie maximă')}</div>
         </div>
       </section>
+
+      {/* P1-7: mini-grafic — stele câștigate pe zile (ultimele 14 zile) */}
+      {(() => {
+        const days = starsPerDay(progress.daily, 14);
+        const maxDay = Math.max(1, ...days.map((d) => d.value));
+        const anyStars = days.some((d) => d.value > 0);
+        return (
+          <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-ffe28a)] shadow-[0_5px_0_var(--h-f5c951)] mb-4">
+            <h2 className="text-base font-extrabold text-[var(--h-253358)] m-0 mb-2">
+              <span aria-hidden="true">⭐</span> {tr('Stele pe zile')}
+            </h2>
+            {anyStars ? (
+              <>
+                <div className="flex items-end gap-[3px] h-16" role="img" aria-label={tr('Stele pe zile')}>
+                  {days.map((d) => (
+                    <div
+                      key={d.day}
+                      title={`${d.day}: ${d.value} ⭐`}
+                      className="flex-1 rounded-t-[4px] bg-[var(--h-f5c951)] transition-[height]"
+                      style={{ height: Math.max(3, Math.round((d.value / maxDay) * 60)) }}
+                    />
+                  ))}
+                </div>
+                <div className="flex justify-between mt-1 font-body text-[9px] font-bold text-[var(--h-5b6a91)]">
+                  <span>{tr('acum 14 zile')}</span>
+                  <span>{tr('Astăzi')}</span>
+                </div>
+              </>
+            ) : (
+              <p className="m-0 font-body text-xs text-[var(--h-5b6a91)]">
+                {tr('Stelele câștigate vor apărea aici după primele runde.')}
+              </p>
+            )}
+          </section>
+        );
+      })()}
+
+      {/* P1-5: „Încearcă și asta” — sugestii ghidate din progres */}
+      {(() => {
+        const sugestii = suggestGames(progress.gamesPlayed, best, hasAccount);
+        if (sugestii.length === 0) return null;
+        return (
+          <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-9be3b2)] shadow-[0_5px_0_var(--h-63c991)] mb-4">
+            <h2 className="text-base font-extrabold text-[var(--h-253358)] m-0 mb-2">
+              <span aria-hidden="true">💡</span> {tr('Încearcă și asta')}
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {sugestii.map((sug) => (
+                <button
+                  key={sug.id}
+                  type="button"
+                  className="toy-btn toy-sec !py-1.5 !px-3 !text-sm flex items-center gap-1.5"
+                  onClick={() => {
+                    sfx.tap();
+                    onPlayGame(sug.id, bestLevelOf(best, sug.id));
+                  }}
+                >
+                  <GameIcon id={sug.id} size={16} />
+                  {GAME_MAP[sug.id]?.n ?? sug.id}
+                  {sug.isNew && (
+                    <span className="ml-0.5 rounded-full border-2 border-[var(--h-f5c951)] bg-[var(--h-ffe28a)] px-1.5 py-0.5 text-[9px] font-extrabold text-[var(--h-253358)]">
+                      {tr('Nou')}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Viteza medie de citire */}
       <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">
@@ -499,7 +566,11 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   {tr(b.d)}
                 </small>
                 <span className="mt-1.5 text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-card/75 text-[var(--h-253358)]">
-                  {unlocked ? tr('✨ Deblocat') : prog || tr('Blocat')}
+                  {unlocked
+                    ? progress.badgeDates?.[b.id]
+                      ? `${tr('✨ Deblocat')} · ${progress.badgeDates[b.id].slice(8, 10)}.${progress.badgeDates[b.id].slice(5, 7)}`
+                      : tr('✨ Deblocat')
+                    : prog || tr('Blocat')}
                 </span>
               </div>
             );
@@ -615,6 +686,26 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         <p className="font-body text-[11.5px] text-[var(--h-5b6a91)] mt-3 mb-0 text-center">
           {tr('Setările se salvează pe acest dispozitiv. Preferința de mișcare redusă a sistemului este respectată automat.')}
         </p>
+      </section>
+
+      {/* P0-4: Zona Părintelui — intrare protejată de o întrebare de adult */}
+      <section aria-labelledby="parent-zone" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
+        <h2 id="parent-zone" className="text-base font-extrabold text-[var(--h-253358)] mb-1.5 flex items-center gap-1.5">
+          <span aria-hidden="true">👤</span> {tr('Pentru părinți')}
+        </h2>
+        <p className="font-body text-xs text-[var(--h-5b6a91)] mb-3 m-0">
+          {tr('Raport cu activitatea și progresul copilului — doar vizualizare, fără modificarea rezultatelor.')}
+        </p>
+        <button
+          type="button"
+          className="toy-btn toy-sec w-full flex items-center justify-center gap-2"
+          onClick={() => {
+            sfx.tap();
+            onParentReport();
+          }}
+        >
+          {tr('Zona părintelui')}
+        </button>
       </section>
     </div>
   );

@@ -1,0 +1,589 @@
+/**
+ * Zona Părintelui (P0-4) + Raportul copilului (P0-5) + Cod de vizualizare (P1-4).
+ *
+ * Raport DESCRIVITIV, DOAR-CITIRE (corpul e în ChildReportBody, comun cu
+ * accesul cu cod). Accesul trece prin poarta de adult (ParentGate); codul de
+ * vizualizare permite părintelui să vadă raportul fără parola copilului.
+ */
+import React, { useEffect, useMemo, useState } from 'react';
+import type { AppApi } from '../useApp';
+import { isGateUnlocked, ParentGate } from '../components/ParentGate';
+import { ChildReportBody, reportDataFromServer, type RecentRow, type ReportData } from '../components/ChildReportBody';
+import { Glyph } from '../components/Glyph';
+import { relDay } from '../lib/format';
+import { childReport, linkChild, listChildren, unlinkChild, type ChildBrief } from '../lib/family';
+import { emptyProgress, saveProgress } from '../lib/progress';
+import { saveGuest } from '../lib/storage';
+import { buildDigest } from '../lib/weeklyDigest';
+import { tr } from '../lib/i18n';
+import { GAME_MAP } from '../lib/constants';
+import { sfx } from '../lib/sound';
+import { sb } from '../lib/supabase';
+import {
+  generateViewCode,
+  loadViewCodeState,
+  normalizeCode,
+  revokeViewCode,
+  saveViewCode,
+  VIEW_CODE_TTL_DAYS,
+  type ViewCodeState,
+} from '../lib/viewCode';
+
+export function ParentReportView({ api }: { api: AppApi }) {
+  const { me, best, progress, setView, handleSignOut } = api;
+  const [unlocked, setUnlocked] = useState(isGateUnlocked);
+  // Istoricul ultimelor activități: rândurile locale (mereu disponibile) și, când
+  // există cont, cele din user_recent_plays (până la 20). Fără rețea → locale.
+  const localRows = useMemo<RecentRow[]>(
+    () =>
+      progress.recent
+        .map((r) => ({ at: r.at, gameId: r.gameId, level: r.level, score: r.score, isRecord: r.isRecord }))
+        .slice(0, 20),
+    [progress.recent],
+  );
+  const [serverRows, setServerRows] = useState<RecentRow[] | null>(null);
+  // P1-4: codul de vizualizare (doar cu cont)
+  const [codeState, setCodeState] = useState<ViewCodeState | null>(me ? null : { active: false, expiresAt: null });
+  const [codeShown, setCodeShown] = useState<string | null>(null);
+  const [codeBusy, setCodeBusy] = useState(false);
+  // P1-8: setări parentale — parolă, GDPR, ștergere cont
+  const [pw1, setPw1] = useState('');
+  const [pw2, setPw2] = useState('');
+  const [pwMsg, setPwMsg] = useState<string | null>(null);
+  const [pwBusy, setPwBusy] = useState(false);
+  const [delOpen, setDelOpen] = useState(false);
+  const [delText, setDelText] = useState('');
+  // P2-2: digest săptămânal + opțiunea de email (dezactivată implicit)
+  const [optIn, setOptIn] = useState<boolean | null>(null);
+  const [optMsg, setOptMsg] = useState('');
+  // P2-1: familia — copiii asociați contului de părinte (1-N)
+  const [children, setChildren] = useState<ChildBrief[]>([]);
+  const [linkCode, setLinkCode] = useState('');
+  const [linkMsg, setLinkMsg] = useState('');
+  const [activeChild, setActiveChild] = useState<{ id: string; name: string; report: ReportData } | null>(null);
+
+  useEffect(() => {
+    if (!unlocked) return;
+    listChildren()
+      .then(setChildren)
+      .catch(() => setChildren([]));
+  }, [unlocked]);
+
+  useEffect(() => {
+    if (!unlocked || !me || !sb) return;
+    let alive = true;
+    (async () => {
+      try {
+        const r = (await sb.rpc('mr_parent_settings')) as {
+          data?: { weekly_email_opt_in?: boolean } | null;
+        };
+        if (alive) setOptIn(Boolean(r.data?.weekly_email_opt_in));
+      } catch {
+        if (alive) setOptIn(false);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [unlocked, me]);
+
+  const toggleOptIn = async (next: boolean) => {
+    if (!sb) return;
+    setOptIn(next);
+    try {
+      const r = await sb.rpc('mr_set_parent_settings', { p_opt_in: next });
+      if (r.error) {
+        setOptIn(!next);
+        setOptMsg(tr('Setarea nu a putut fi salvată.'));
+      } else {
+        setOptMsg('');
+      }
+    } catch {
+      setOptIn(!next);
+      setOptMsg(tr('Setarea nu a putut fi salvată.'));
+    }
+  };
+
+  useEffect(() => {
+    if (!unlocked || !me || !sb) return;
+    let alive = true;
+    (async () => {
+      try {
+        const { data, error } = await sb
+          .from('user_recent_plays')
+          .select('game_id, level, score, is_record, played_at')
+          .order('played_at', { ascending: false })
+          .limit(20);
+        if (!alive) return;
+        setServerRows(
+          !error && data && data.length > 0
+            ? data.map((r: { game_id: string; level: number; score: number; is_record: boolean; played_at: string }) => ({
+                at: new Date(r.played_at).getTime(),
+                gameId: r.game_id,
+                level: r.level,
+                score: r.score,
+                isRecord: Boolean(r.is_record),
+              }))
+            : null,
+        );
+      } catch {
+        if (alive) setServerRows(null);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [unlocked, me]);
+
+  useEffect(() => {
+    if (!unlocked || !me) return;
+    let alive = true;
+    loadViewCodeState()
+      .then((s) => {
+        if (alive) setCodeState(s);
+      })
+      .catch(() => {
+        if (alive) setCodeState({ active: false, expiresAt: null });
+      });
+    return () => {
+      alive = false;
+    };
+  }, [unlocked, me]);
+
+  const recent = me && serverRows ? serverRows : localRows;
+
+  const reportData: ReportData = useMemo(
+    () => ({
+      name: me ? me.name : tr('copilul'),
+      sourceLabel: me
+        ? tr('Date din cont și de pe acest dispozitiv.')
+        : tr('Date salvate doar pe acest dispozitiv (fără cont conectat).'),
+      progress,
+      best,
+      recentRows: recent,
+    }),
+    [me, progress, best, recent],
+  );
+
+  const openChild = async (child: ChildBrief) => {
+    const j = await childReport(child.id).catch(() => null);
+    if (!j) {
+      setLinkMsg(tr('Raport indisponibil — verifică legătura.'));
+      sfx.bad();
+      return;
+    }
+    const name = typeof j.name === 'string' && j.name ? j.name : child.name || tr('copilul');
+    setActiveChild({
+      id: child.id,
+      name,
+      report: reportDataFromServer(j, tr('Raportul copilului asociat.')),
+    });
+    sfx.ok();
+  };
+
+  const handleLink = async () => {
+    const linked = await linkChild(linkCode).catch(() => null);
+    if (!linked) {
+      setLinkMsg(tr('Cod invalid sau expirat.'));
+      sfx.bad();
+      return;
+    }
+    setChildren((prev) => (prev.some((c) => c.id === linked.id) ? prev : [...prev, linked]));
+    setLinkCode('');
+    setLinkMsg(tr('Legătura a fost creată.'));
+    sfx.ok();
+  };
+
+  const handleUnlink = async (child: ChildBrief) => {
+    await unlinkChild(child.id).catch(() => {});
+    setChildren((prev) => prev.filter((c) => c.id !== child.id));
+    if (activeChild && activeChild.id === child.id) setActiveChild(null);
+    sfx.tap();
+  };
+
+  if (!unlocked) {
+    return (
+      <div className="min-h-dvh bg-[linear-gradient(180deg,#c3e9ff_0%,#f3f1ff_45%,#fde7f3_100%)] p-3 pb-24">
+        <ParentGate onUnlock={() => setUnlocked(true)} />
+        <div className="mt-24 text-center">
+          <button type="button" className="toy-btn toy-sec" onClick={() => setView('prog')}>
+            {tr('Înapoi la progres')}
+          </button>
+          <div className="mt-3">
+            <button
+              type="button"
+              className="w-full cursor-pointer border-0 bg-transparent text-[14px] font-bold text-[var(--h-e23b48)] underline"
+              onClick={() => setView('parentcode')}
+            >
+              {tr('Am un cod de vizualizare')}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const generateCode = async () => {
+    setCodeBusy(true);
+    try {
+      const code = generateViewCode();
+      await saveViewCode(code);
+      setCodeShown(code);
+      setCodeState({ active: true, expiresAt: new Date(Date.now() + VIEW_CODE_TTL_DAYS * 86_400_000).toISOString() });
+      sfx.ok();
+    } catch {
+      sfx.bad();
+    } finally {
+      setCodeBusy(false);
+    }
+  };
+
+  const revokeCode = async () => {
+    setCodeBusy(true);
+    try {
+      await revokeViewCode();
+      setCodeShown(null);
+      setCodeState({ active: false, expiresAt: null });
+      sfx.ok();
+    } catch {
+      sfx.bad();
+    } finally {
+      setCodeBusy(false);
+    }
+  };
+
+  // P1-8: schimbarea parolei (contul copilului, cerută de adult din Zona Părintelui).
+  const changePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (pw1.length < 6) {
+      setPwMsg(tr('Parola trebuie să aibă minim 6 caractere.'));
+      return;
+    }
+    if (pw1 !== pw2) {
+      setPwMsg(tr('Parolele nu coincid.'));
+      return;
+    }
+    setPwBusy(true);
+    setPwMsg(null);
+    try {
+      if (!sb) throw new Error('offline');
+      const { error } = await sb.auth.updateUser({ password: pw1 });
+      if (error) throw new Error(error.message);
+      setPw1('');
+      setPw2('');
+      setPwMsg(tr('Parola a fost schimbată.'));
+      sfx.ok();
+    } catch {
+      setPwMsg(tr('Nu am putut schimba parola. Încearcă din nou.'));
+      sfx.bad();
+    } finally {
+      setPwBusy(false);
+    }
+  };
+
+  // P1-8: ștergerea contului — dublă confirmare, apoi ștergere definitivă.
+  const deleteAccount = async () => {
+    const word = delText.trim().toUpperCase();
+    if (word !== 'ȘTERGE' && word !== 'STERGE' && word !== 'УДАЛИ') return;
+    setPwBusy(true);
+    try {
+      if (!sb) throw new Error('offline');
+      const { error } = await sb.rpc('mr_delete_account');
+      if (error) throw new Error(error.message);
+      // Ștergerea e cerută explicit de adult: curățăm și datele locale ale dispozitivului.
+      saveGuest({});
+      saveProgress(null, emptyProgress());
+      if (me) saveProgress(me.id, emptyProgress());
+      await handleSignOut();
+    } catch {
+      sfx.bad();
+      setPwBusy(false);
+    }
+  };
+
+  return (
+    <div className="min-h-dvh bg-[linear-gradient(180deg,#c3e9ff_0%,#f3f1ff_45%,#fde7f3_100%)] p-3 pb-24">
+      <div className="mx-auto max-w-[640px]">
+        <header className="rounded-[26px] bg-[linear-gradient(180deg,#8e5df7,#6c3ce0)] p-4 text-white shadow-[0_5px_0_var(--h-253358)]">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h1 className="m-0 text-[22px] font-extrabold">👤 {tr('Raportul copilului')}</h1>
+              <p className="mt-1 mb-0 text-[12px] font-bold opacity-90">
+                {tr('Mod vizualizare — datele nu pot fi modificate de aici.')}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="toy-icon-btn !bg-white/20 !border-white/40 !text-white"
+              aria-label={tr('Înapoi la progres')}
+              onClick={() => {
+                sfx.tap();
+                setView('prog');
+              }}
+            >
+              <Glyph name="backarrow" size={18} />
+            </button>
+          </div>
+        </header>
+
+        {activeChild ? (
+          <>
+            <div className="mb-2 rounded-[18px] p-3 border-2 border-[var(--h-b9aaf0)] bg-[#EEF2FF]">
+              <p className="m-0 mb-2 font-body text-xs text-[var(--h-253358)]">
+                {tr('Raportul copilului asociat:')} <strong>{activeChild.name}</strong>
+              </p>
+              <button className="btn ghost sm" onClick={() => setActiveChild(null)}>
+                {tr('Revino la raportul dispozitivului')}
+              </button>
+            </div>
+            <ChildReportBody data={activeChild.report} />
+          </>
+        ) : (
+          <ChildReportBody data={reportData} />
+        )}
+
+        {/* P2-2: sumarul săptămânii — declarativ, fără interpretare */}
+        <section aria-labelledby="digest-title" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-b9aaf0)] shadow-[0_5px_0_var(--h-9282dc)]">
+          <h2 id="digest-title" className="text-base font-extrabold text-[var(--h-253358)] mb-1.5">
+            📅 {tr('Sumarul săptămânii')}
+          </h2>
+          {(() => {
+            const shown = activeChild ? activeChild.report : reportData;
+            const summary = buildDigest({ daily: shown.progress.daily, recent: shown.recentRows }, tr);
+            return (
+              <>
+                <p className="m-0 mb-1 font-body text-xs text-[var(--h-5b6a91)]">{summary.periodLabel}</p>
+                {summary.lines.map((line) => (
+                  <p key={line} className="m-0 mb-0.5 font-body text-sm text-[var(--h-253358)]">{line}</p>
+                ))}
+                {summary.topGame && (
+                  <p className="m-0 mb-0.5 font-body text-sm text-[var(--h-253358)]">
+                    {tr('Cel mai jucat joc:')} {GAME_MAP[summary.topGame]?.n ?? summary.topGame}
+                  </p>
+                )}
+                <p className="m-0 mt-1.5 font-body text-[11px] text-[var(--h-5b6a91)]">
+                  {tr('Date, fără interpretare.')}
+                </p>
+              </>
+            );
+          })()}
+        </section>
+
+        {/* P2-1: familia — copiii asociați (1-N), legătură persistentă pe cod */}
+        {me && (
+          <section aria-labelledby="family-title" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-b9aaf0)] shadow-[0_5px_0_var(--h-9282dc)]">
+            <h2 id="family-title" className="text-base font-extrabold text-[var(--h-253358)] mb-1.5">
+              👨‍👩‍👧 {tr('Familie — copiii asociați')}
+            </h2>
+            <p className="m-0 mb-2 font-body text-xs text-[var(--h-5b6a91)]">
+              {tr('Asociază un copil cu codul lui de vizualizare (legătura rămâne până o elimini).')}
+            </p>
+            {children.length === 0 && (
+              <p className="m-0 mb-2 font-body text-xs text-[var(--h-5b6a91)]">
+                {tr('Niciun copil asociat momentan.')}
+              </p>
+            )}
+            <div className="flex flex-wrap gap-2 mb-2">
+              {children.map((c) => (
+                <div key={c.id} className="flex items-center gap-2 rounded-[14px] border-2 border-[var(--h-b9aaf0)] px-2.5 py-1.5">
+                  <button className="btn ghost sm" onClick={() => void openChild(c)}>
+                    {tr('Vezi raportul')}
+                    {c.name ? `: ${c.name}` : ''}
+                  </button>
+                  <button
+                    className="btn ghost sm"
+                    onClick={() => void handleUnlink(c)}
+                    aria-label={tr('Elimină legătura')}
+                    title={tr('Elimină legătura')}
+                  >
+                    <Glyph name="close" size={14} />
+                  </button>
+                </div>
+              ))}
+            </div>
+            <label className="block font-body text-xs text-[var(--h-5b6a91)] mb-1">
+              {tr('Codul copilului')}
+              <input
+                className="input w-full mt-1"
+                value={linkCode}
+                onChange={(e) => setLinkCode(e.target.value.toUpperCase())}
+                placeholder="XXXX-XXXX-XXXX"
+                autoComplete="off"
+                spellCheck={false}
+              />
+            </label>
+            <button
+              className="btn primary sm"
+              disabled={normalizeCode(linkCode).length < 12}
+              onClick={() => void handleLink()}
+            >
+              {tr('Asociază')}
+            </button>
+            {linkMsg && <p className="m-0 mt-1.5 font-body text-xs text-[var(--h-5b6a91)]">{linkMsg}</p>}
+          </section>
+        )}
+
+        {/* P1-4: cod de vizualizare — părintele vede raportul fără parola copilului */}
+        <section aria-labelledby="viewcode-title" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-b9aaf0)] shadow-[0_5px_0_var(--h-9282dc)]">
+          <h2 id="viewcode-title" className="text-base font-extrabold text-[var(--h-253358)] mb-1.5">
+            🔑 {tr('Cod de vizualizare pentru părinte')}
+          </h2>
+          {!me ? (
+            <p className="m-0 font-body text-xs text-[var(--h-5b6a91)]">
+              {tr('Codul de vizualizare este disponibil pentru conturi. Conectează-te pentru a genera unul.')}
+            </p>
+          ) : (
+            <>
+              <p className="mt-0 mb-2 font-body text-xs text-[var(--h-5b6a91)]">
+                {tr('Părintele introduce codul pe pagina „Cod de vizualizare” — fără parola copilului. Codul expiră în 30 de zile și poate fi revocat oricând.')}
+              </p>
+              {codeShown ? (
+                <div className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white p-3 text-center">
+                  <div className="text-xl font-extrabold tracking-[0.2em] text-[var(--h-253358)]">{codeShown}</div>
+                  <div className="mt-2 flex flex-wrap justify-center gap-2">
+                    <button
+                      type="button"
+                      className="toy-btn toy-sec !py-1.5 !px-3 !text-sm"
+                      onClick={() => {
+                        void navigator.clipboard?.writeText(codeShown);
+                        sfx.tap();
+                      }}
+                    >
+                      {tr('Copiază codul')}
+                    </button>
+                    <button type="button" className="toy-btn toy-sec !py-1.5 !px-3 !text-sm" disabled={codeBusy} onClick={revokeCode}>
+                      {tr('Revocă codul')}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-wrap items-center gap-2">
+                  <button type="button" className="toy-btn toy-primary !py-1.5 !px-3 !text-sm" disabled={codeBusy} onClick={generateCode}>
+                    {codeState?.active ? tr('Generează cod nou') : tr('Generează cod')}
+                  </button>
+                  {codeState?.active && (
+                    <button type="button" className="toy-btn toy-sec !py-1.5 !px-3 !text-sm" disabled={codeBusy} onClick={revokeCode}>
+                      {tr('Revocă codul')}
+                    </button>
+                  )}
+                  {codeState?.active && codeState.expiresAt && (
+                    <span className="font-body text-[11px] text-[var(--h-5b6a91)]">
+                      {tr('activ până la')} {relDay(new Date(codeState.expiresAt).getTime())}
+                    </span>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </section>
+
+        {/* P1-8: setări parentale — parolă, GDPR, ștergere cont (doar cu cont) */}
+        {me && (
+          <section aria-labelledby="parent-settings" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-9be3b2)] shadow-[0_5px_0_var(--h-63c991)]">
+            <h2 id="parent-settings" className="text-base font-extrabold text-[var(--h-253358)] mb-2">
+              ⚙️ {tr('Setări parentale')}
+            </h2>
+
+            {/* P2-2: emailul săptămânal — opțional, dezactivat implicit */}
+            <div className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white p-3 mb-3">
+              <label className="flex items-start gap-2 text-sm text-[var(--h-253358)]">
+                <input
+                  type="checkbox"
+                  className="mt-0.5"
+                  checked={optIn === true}
+                  onChange={(e) => void toggleOptIn(e.target.checked)}
+                />
+                <span>
+                  {tr('Trimite-mi sumarul săptămânal pe email (opțional, poți opri oricând).')}
+                  <span className="block text-[11px] text-[var(--h-5b6a91)]">{tr('Emailul săptămânal este dezactivat implicit.')}</span>
+                </span>
+              </label>
+              {optMsg && <p className="m-0 mt-1.5 font-body text-xs text-red-600">{optMsg}</p>}
+            </div>
+
+            <form onSubmit={changePassword} className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white p-3">
+              <h3 className="m-0 mb-2 text-[13px] font-extrabold text-[var(--h-253358)]">{tr('Schimbă parola copilului')}</h3>
+              <div className="flex flex-wrap gap-2">
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  aria-label={tr('Parola nouă')}
+                  placeholder={tr('Parola nouă')}
+                  value={pw1}
+                  onChange={(e) => setPw1(e.target.value)}
+                  className="min-w-[150px] flex-1 rounded-xl border-2 border-[var(--h-253358)] bg-white px-2.5 py-1.5 text-sm outline-none focus:border-[#9fe49f]"
+                />
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  aria-label={tr('Confirmă parola')}
+                  placeholder={tr('Confirmă parola')}
+                  value={pw2}
+                  onChange={(e) => setPw2(e.target.value)}
+                  className="min-w-[150px] flex-1 rounded-xl border-2 border-[var(--h-253358)] bg-white px-2.5 py-1.5 text-sm outline-none focus:border-[#9fe49f]"
+                />
+                <button type="submit" className="toy-btn toy-primary !py-1.5 !px-3 !text-sm" disabled={pwBusy}>
+                  {tr('Schimbă parola')}
+                </button>
+              </div>
+              {pwMsg && (
+                <p role="status" className="mt-2 mb-0 font-body text-xs font-bold text-[var(--h-253358)]">
+                  {pwMsg}
+                </p>
+              )}
+            </form>
+
+            <div className="mt-3 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white p-3">
+              <h3 className="m-0 mb-1 text-[13px] font-extrabold text-[var(--h-253358)]">{tr('Date și confidențialitate (GDPR)')}</h3>
+              <p className="m-0 font-body text-xs text-[var(--h-5b6a91)]">
+                {tr('Datele copilului sunt stocate în cont. Poți șterge oricând contul împreună cu toate datele — mai jos. Detalii în Politica de confidențialitate.')}
+              </p>
+              <button
+                type="button"
+                className="mt-1.5 cursor-pointer border-0 bg-transparent p-0 text-xs font-bold text-[var(--h-e23b48)] underline"
+                onClick={() => setView('privacy')}
+              >
+                {tr('Politica de confidențialitate')}
+              </button>
+            </div>
+
+            <div className="mt-3 rounded-2xl border-2 border-red-300 bg-red-50 p-3">
+              <h3 className="m-0 mb-1 text-[13px] font-extrabold text-red-700">{tr('Șterge contul și toate datele')}</h3>
+              <p className="m-0 font-body text-xs text-red-700">
+                {tr('Această acțiune este permanentă. Scrie ȘTERGE pentru a confirma.')}
+              </p>
+              {!delOpen ? (
+                <button type="button" className="toy-btn toy-sec mt-2 !py-1.5 !px-3 !text-sm" onClick={() => setDelOpen(true)}>
+                  {tr('Șterge contul și toate datele')}
+                </button>
+              ) : (
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <input
+                    type="text"
+                    autoComplete="off"
+                    aria-label={tr('Scrie ȘTERGE pentru a confirma.')}
+                    placeholder="ȘTERGE"
+                    value={delText}
+                    onChange={(e) => setDelText(e.target.value)}
+                    className="w-[130px] rounded-xl border-2 border-red-400 bg-white px-2.5 py-1.5 text-sm outline-none"
+                  />
+                  <button
+                    type="button"
+                    className="toy-btn !py-1.5 !px-3 !text-sm !bg-red-600 !border-red-800 !text-white"
+                    disabled={pwBusy || (delText.trim().toUpperCase() !== 'ȘTERGE' && delText.trim().toUpperCase() !== 'STERGE' && delText.trim().toUpperCase() !== 'УДАЛИ')}
+                    onClick={deleteAccount}
+                  >
+                    {tr('Șterge definitiv')}
+                  </button>
+                  <button type="button" className="toy-btn toy-sec !py-1.5 !px-3 !text-sm" onClick={() => { setDelOpen(false); setDelText(''); }}>
+                    {tr('Anulează')}
+                  </button>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  );
+}

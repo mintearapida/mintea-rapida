@@ -14,8 +14,8 @@ const SRC_ROOT = path.resolve(__dirname, '../..');
 
 // Nume proprii și termeni tehnici care rămân în latină și în textul RU.
 const LATIN_ALLOWED = new Set([
-  'CNPDCP', 'Chrome', 'Email', 'Esc', 'GDPR', 'HTTPS', 'IDNO', 'IP', 'MDL',
-  'Meta', 'Safari', 'Supabase', 'WhatsApp', 'andrei', 'cookie', 'email', 'hash',
+  'ABCD', 'CNPDCP', 'Chrome', 'EFGH', 'Email', 'Esc', 'GDPR', 'HTTPS', 'IDNO', 'IP',
+  'JKMN', 'MDL', 'Meta', 'PDF', 'Safari', 'Supabase', 'WhatsApp', 'andrei', 'cookie', 'email', 'hash',
 ]);
 
 function collectTsFiles(dir: string, out: string[] = []): string[] {

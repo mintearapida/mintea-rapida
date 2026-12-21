@@ -48,6 +48,10 @@ export interface ProgressData {
   readBest: number;
   /** Nivelele (1-6) la care s-a dat cel puțin un test. */
   readLevels: number[];
+  /** Data primei observări a fiecărei insigne ('YYYY-MM-DD') — local, decorativ. */
+  badgeDates: Record<string, string>;
+  /** Timp real de activitate măsurat (ms, sesiuni cu fila vizibilă) — local (P1-3). */
+  activeTimeMs: number;
 }
 
 export interface AppPrefs {
@@ -107,6 +111,8 @@ export function emptyProgress(): ProgressData {
     readSpeedSum: 0,
     readBest: 0,
     readLevels: [],
+    badgeDates: {},
+    activeTimeMs: 0,
   };
 }
 
@@ -167,6 +173,16 @@ export function loadProgress(userId: string | null): ProgressData {
     readLevels: Array.isArray(raw.readLevels)
       ? raw.readLevels.filter((n) => typeof n === 'number' && n >= 1 && n <= 6)
       : [],
+    badgeDates:
+      raw.badgeDates && typeof raw.badgeDates === 'object'
+        ? Object.fromEntries(
+            Object.entries(raw.badgeDates).filter(([k, v]) => typeof k === 'string' && typeof v === 'string'),
+          )
+        : {},
+    activeTimeMs:
+      typeof raw.activeTimeMs === 'number' && Number.isFinite(raw.activeTimeMs)
+        ? Math.max(0, raw.activeTimeMs)
+        : 0,
   };
 }
 
@@ -265,6 +281,256 @@ export function gameSummary(best: Record<string, number>, gameId: string): GameS
     if (rec > maxRecord) maxRecord = rec;
   }
   return { stars, maxRecord, doneLevels };
+}
+
+/**
+ * Estimarea timpului de antrenament: ~1 minut per rundă (rundele cronometrate
+ * durează 30 s, restul timpului fiind interfața și gândirea). Folosită DOAR
+ * cu eticheta „(estimat)” în UI — timpul real de joc nu se măsoară în P0.
+ */
+export const ESTIMATED_MIN_PER_ROUND = 1;
+
+export function estimateTrainingMinutes(plays: number): number {
+  return Math.max(0, Math.round(plays * ESTIMATED_MIN_PER_ROUND));
+}
+
+/**
+ * Fuzionează două seturi de progres fără a pierde nimic (P0-1/P0-2).
+ * Semantici: numărători = maxim (evită dubla-numărare a acelorași runde),
+ * seturi = reuniune, `recent` = reuniune deduplicată (maxim 8, ca la salvare),
+ * `daily` = maxim pe zi și pe joc. Comutativă și idempotentă — re-rularea la
+ * fiecare autentificare e inofensivă.
+ */
+export function mergeProgress(
+  a: ProgressData,
+  b: Partial<ProgressData> | null | undefined,
+): ProgressData {
+  if (!b) return a;
+  const max = (x: number, y: number | undefined) =>
+    typeof y === 'number' && y > x ? y : x;
+  const union = <T,>(x: T[], y: T[] | undefined): T[] =>
+    Array.from(new Set([...x, ...(y ?? [])]));
+  const recent = [...a.recent, ...(b.recent ?? [])];
+  const seen = new Set<string>();
+  const mergedRecent: RecentPlay[] = [];
+  for (const r of recent) {
+    const key = `${r.gameId}|${r.level}|${r.score}|${r.at}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    mergedRecent.push(r);
+  }
+  mergedRecent.sort((x, y) => y.at - x.at);
+  const daily: Record<string, DailyBucket> = { ...a.daily };
+  for (const [day, bucket] of Object.entries(b.daily ?? {})) {
+    const prev = daily[day];
+    if (!prev) {
+      daily[day] = {
+        plays: bucket.plays,
+        records: bucket.records,
+        starsEarned: bucket.starsEarned,
+        bestByGame: { ...bucket.bestByGame },
+      };
+      continue;
+    }
+    const bestByGame: Record<string, number> = { ...prev.bestByGame };
+    for (const [g, sc] of Object.entries(bucket.bestByGame ?? {})) {
+      bestByGame[g] = Math.max(bestByGame[g] ?? 0, sc);
+    }
+    daily[day] = {
+      plays: Math.max(prev.plays, bucket.plays),
+      records: Math.max(prev.records, bucket.records),
+      starsEarned: Math.max(prev.starsEarned, bucket.starsEarned),
+      bestByGame,
+    };
+  }
+  const badgeDates: Record<string, string> = { ...(a.badgeDates ?? {}) };
+  for (const [id, day] of Object.entries(b.badgeDates ?? {})) {
+    if (!badgeDates[id] || day < badgeDates[id]) badgeDates[id] = day;
+  }
+  return {
+    plays: max(a.plays, b.plays),
+    totalPoints: max(a.totalPoints, b.totalPoints),
+    recordsBroken: max(a.recordsBroken, b.recordsBroken),
+    perfectRounds: max(a.perfectRounds, b.perfectRounds),
+    effortRounds: max(a.effortRounds, b.effortRounds),
+    bestCombo: max(a.bestCombo, b.bestCombo),
+    boardWins: max(a.boardWins, b.boardWins),
+    duelWins: max(a.duelWins, b.duelWins),
+    bestStreak: max(a.bestStreak, b.bestStreak),
+    readTests: max(a.readTests, b.readTests),
+    readSpeedSum: max(a.readSpeedSum, b.readSpeedSum),
+    readBest: max(a.readBest, b.readBest),
+    gamesPlayed: union(a.gamesPlayed, b.gamesPlayed),
+    unlockedBadges: union(a.unlockedBadges, b.unlockedBadges),
+    favorites: union(a.favorites, b.favorites),
+    readLevels: union(a.readLevels, b.readLevels),
+    activeDays: union(a.activeDays, b.activeDays),
+    recent: mergedRecent.slice(0, 8),
+    daily,
+    badgeDates,
+    activeTimeMs: max(a.activeTimeMs, b.activeTimeMs),
+  };
+}
+
+/**
+ * Transformă răspunsul `mr_get_progress()` (jsonb din Supabase) într-un
+ * progres parțial, ignorând necunoscutele. `effortRounds`/citirea nu există
+ * pe server — rămân doar locale (onest, fără completări inventate).
+ */
+export function serverProgressToData(p: unknown): Partial<ProgressData> | null {
+  if (!p || typeof p !== 'object') return null;
+  const raw = p as Record<string, unknown>;
+  const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+  const strArr = (v: unknown) =>
+    Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+  const recent: RecentPlay[] = Array.isArray(raw.recent)
+    ? (raw.recent as unknown[])
+        .map((r) => {
+          const rr = r as Record<string, unknown>;
+          if (typeof rr?.gameId !== 'string' || typeof rr?.at !== 'number') return null;
+          return {
+            gameId: rr.gameId,
+            level: num(rr.level),
+            score: num(rr.score),
+            stars: num(rr.stars),
+            isRecord: Boolean(rr.isRecord),
+            at: rr.at,
+          } satisfies RecentPlay;
+        })
+        .filter((r): r is RecentPlay => r !== null)
+    : [];
+  const daily: Record<string, DailyBucket> = {};
+  if (raw.daily && typeof raw.daily === 'object') {
+    for (const [day, d] of Object.entries(raw.daily as Record<string, unknown>)) {
+      const dd = d as Record<string, unknown>;
+      const bestByGame: Record<string, number> = {};
+      if (dd?.bestByGame && typeof dd.bestByGame === 'object') {
+        for (const [g, sc] of Object.entries(dd.bestByGame as Record<string, unknown>)) {
+          if (typeof sc === 'number') bestByGame[g] = sc;
+        }
+      }
+      daily[day] = {
+        plays: num(dd?.plays),
+        records: num(dd?.records),
+        starsEarned: num(dd?.starsEarned),
+        bestByGame,
+      };
+    }
+  }
+  return {
+    plays: num(raw.plays),
+    totalPoints: num(raw.totalPoints),
+    recordsBroken: num(raw.recordsBroken),
+    perfectRounds: num(raw.perfectRounds),
+    bestCombo: num(raw.bestCombo),
+    boardWins: num(raw.boardWins),
+    duelWins: num(raw.duelWins),
+    bestStreak: num(raw.bestStreak),
+    gamesPlayed: strArr(raw.gamesPlayed),
+    unlockedBadges: strArr(raw.unlockedBadges),
+    favorites: strArr(raw.favorites),
+    activeDays: strArr(raw.activeDays),
+    recent,
+    daily,
+  };
+}
+
+/** Puncte tari / de exersat — DERIVATE EXCLUSIV din recorduri (stele), fără etichete de inteligență. */
+export interface ChildHighlights {
+  /** Jocuri cu ≥ 2 niveluri la care s-au obținut ≥ 2 stele. */
+  strengths: string[];
+  /** Jocuri încercate, dar fără niciun nivel la ≥ 2 stele („de exersat”). */
+  practice: string[];
+}
+
+export function deriveHighlights(
+  best: Record<string, number>,
+  gamesPlayed: string[],
+): ChildHighlights {
+  const perGame = gamesPlayed
+    .filter((id) => Boolean(GAME_MAP[id]))
+    .map((id) => {
+      const s = gameSummary(best, id);
+      let strongLevels = 0;
+      for (let lv = 0; lv < 4; lv++) {
+        if (getStars(id, best[`${id}_${lv}`] || 0, lv) >= 2) strongLevels += 1;
+      }
+      return { id, stars: s.stars, maxRecord: s.maxRecord, doneLevels: s.doneLevels.length, strongLevels };
+    });
+  const strengths = perGame
+    .filter((g) => g.strongLevels >= 2)
+    .sort((a, b) => b.stars - a.stars || b.maxRecord - a.maxRecord)
+    .slice(0, 5)
+    .map((g) => g.id);
+  const practice = perGame
+    .filter((g) => g.strongLevels === 0 && g.doneLevels > 0)
+    .sort((a, b) => a.maxRecord - b.maxRecord)
+    .slice(0, 5)
+    .map((g) => g.id);
+  return { strengths, practice };
+}
+
+export interface GameSuggestion {
+  id: string;
+  /** Niciodată jucat → se afișează cu badge „Nou”. */
+  isNew: boolean;
+}
+
+/**
+ * P1-5: sugestii „Încearcă și asta” — jocuri noi (niciodată jucate) sau jocate
+ * fără niciun nivel cu 2+ stele. Pentru vizitatori se sugerează doar jocurile
+ * gratuite (celelalte s-ar bloca). Determinist, derivat din datele reale.
+ */
+export function suggestGames(
+  gamesPlayed: string[],
+  best: Record<string, number>,
+  hasAccount: boolean,
+  limit = 3,
+): GameSuggestion[] {
+  const played = new Set(gamesPlayed);
+  const fresh: string[] = [];
+  const weak: string[] = [];
+  for (const g of GAMES) {
+    if (g.id === 'chess' || g.id === 'dame' || g.id === 'duel') continue; // au tutorial dedicat
+    if (!hasAccount && !isFreeGame(g.id)) continue;
+    if (!played.has(g.id)) {
+      fresh.push(g.id);
+      continue;
+    }
+    let strong = 0;
+    for (let lv = 0; lv < 4; lv++) {
+      if (getStars(g.id, best[`${g.id}_${lv}`] || 0, lv) >= 2) strong += 1;
+    }
+    if (strong === 0) weak.push(g.id);
+  }
+  const out: GameSuggestion[] = [];
+  for (const id of fresh) {
+    out.push({ id, isNew: true });
+    if (out.length >= limit) return out;
+  }
+  for (const id of weak) {
+    out.push({ id, isNew: false });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+export interface LevelAdvice {
+  level: number;
+  kind: 'easier' | 'harder' | 'none';
+}
+
+/**
+ * P2-4: recomandare de nivel după ultima rundă la acest joc — anti-frustrare.
+ * Reguli simple din rezultat (stelele sunt proxy-ul de acuratețe disponibil
+ * local): 0 stele → „mai ușor puțin”; 3 stele → „poți încerca mai greu”.
+ */
+export function levelAdvice(progress: ProgressData, best: Record<string, number>, gameId: string): LevelAdvice {
+  const last = progress.recent.find((r) => r.gameId === gameId);
+  if (!last) return { level: 0, kind: 'none' };
+  if (last.stars === 0) return { level: Math.max(0, last.level - 1), kind: 'easier' };
+  if (last.stars >= 3) return { level: Math.min(3, last.level + 1), kind: 'harder' };
+  return { level: last.level, kind: 'none' };
 }
 
 /** Nivelul cu cel mai bun record al unui joc (0 dacă nu există date) — pentru „Joacă” direct. */
@@ -723,6 +989,12 @@ export function applyRoundProgress(
     }
   }
   next.unlockedBadges = [...unlockedSet];
+  if (newBadges.length > 0) {
+    // P1-7: data primei observări a insignei (local, decorativ).
+    const dates = { ...next.badgeDates };
+    for (const nb of newBadges) if (!dates[nb.id]) dates[nb.id] = key;
+    next.badgeDates = dates;
+  }
 
   const afterMissions = getDailyMissions(next, params.hasAccount, now);
   const completedMissionsNow = afterMissions.filter((m) => m.done && !prevDoneIds.has(m.id));
@@ -759,6 +1031,12 @@ export function applySpecialWin(
     }
   }
   next.unlockedBadges = [...unlockedSet];
+  if (newBadges.length > 0) {
+    // P1-7: data primei observări a insignei (local, decorativ).
+    const dates = { ...next.badgeDates };
+    for (const nb of newBadges) if (!dates[nb.id]) dates[nb.id] = key;
+    next.badgeDates = dates;
+  }
   return { next, newBadges };
 }
 
@@ -799,5 +1077,11 @@ export function applyReadingResult(
     }
   }
   next.unlockedBadges = [...unlockedSet];
+  if (newBadges.length > 0) {
+    // P1-7: data primei observări a insignei (local, decorativ).
+    const dates = { ...next.badgeDates };
+    for (const nb of newBadges) if (!dates[nb.id]) dates[nb.id] = key;
+    next.badgeDates = dates;
+  }
   return { next, newBadges };
 }

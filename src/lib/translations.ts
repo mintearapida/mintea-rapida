@@ -45,7 +45,9 @@ export const RU: Record<string, string> = {
   'Abonamentul NU se reînnoiește automat, decât dacă reînnoirea automată este expres menționată și acceptată de tine la achiziție. Dacă alegi reînnoirea automată, poți anula oricând (din cont, pe email sau pe WhatsApp), iar anularea oprește facturarea viitoare; accesul rămâne până la sfârșitul perioadei plătite.': 'Подписка НЕ продлевается автоматически, если автоматическое продление прямо не указано и не принято тобой при покупке. Если ты выбрал автопродление, отменить его можно в любой момент (в аккаунте, по email или в WhatsApp), и отмена останавливает будущие списания; доступ сохраняется до конца оплаченного периода.',
   'Acceptarea termenilor. Încheierea contractului': 'Принятие условий. Заключение договора',
   'Accepți?': 'Принимаете?',
-  'Acest joc e doar pentru conturi. Conectează-te.': 'Эта игра только для аккаунтов. Войди.',
+  'Acest joc e doar pentru conturi. Conectează-te, joacă un joc gratuit sau cere contul de la un adult.':
+    'Эта игра только для аккаунтов. Войди, сыграй в бесплатную игру или попроси взрослого завести аккаунт.',
+  '✨ Gratuit': '✨ Бесплатно',
   'Acești Termeni sunt guvernați de legislația Republicii Moldova. Încercăm întâi soluționarea\n          amiabilă (scrie-ne la': 'Настоящие Условия регулируются законодательством Республики Молдова. Сначала мы пытаемся решить спор мирно (напишите нам на',
   'Acești Termeni și condiții („Termenii") formează contractul dintre tine (sau, pentru un copil,\n          Reprezentantul său legal) și Operator. Prin crearea sau cererea unui cont, prin conectare, prin\n          achiziționarea unui Abonament sau prin folosirea Platformei, confirmi că ai citit, ai înțeles și\n          accepți Termenii.': 'Настоящие Условия («Условия») составляют договор между вами (или, для ребёнка, Законным представителем) и Оператором платформы «Быстрый Ум».',
   'Acești Termeni, împreună cu Politica de confidențialitate și cu detaliile achiziției tale,\n            formează întregul contract dintre părți.': 'Настоящие Условия вместе с Политикой конфиденциальности и деталями покупки составляют весь договор между вами и Оператором.',
@@ -606,7 +608,8 @@ export const RU: Record<string, string> = {
   'Teste': 'Тесты',
   'Teste de viteză de citire': 'Тесты скорости чтения',
   'Teste de viteză de citire și alte surprize · răsfoiește gratuit': 'Тесты скорости чтения и другие сюрпризы · смотрите бесплатно',
-  'Testul de viteză de citire e doar pentru conturi. Conectează-te.': 'Тест скорости чтения — только для аккаунтов. Войди.',
+  'Testul de viteză de citire e doar pentru conturi. Conectează-te sau cere contul de la un adult.':
+    'Тест скорости чтения — только для аккаунтов. Войди или попроси взрослого завести аккаунт.',
   'Text mai mare': 'Крупнее текст',
   'Textele în rusă se traduc treptat. Deocamdată se afișează originalul în română.': 'Тексты на русском переводятся постепенно. Пока показывается оригинал на румынском.',
   'Toate capitolele': 'Все главы',
@@ -1021,4 +1024,220 @@ export const RU: Record<string, string> = {
   'Ascunde parola': 'Скрыть пароль',
   'Arată parola': 'Показать пароль',
   'Un prieten': 'Друг',
+  'Cum se joacă': 'Как играть',
+  'Am înțeles': 'Понятно',
+  'Alege răspunsul corect la cât mai multe calcule. Ai 30 de secunde — răspunsurile corecte la rând îți aduc puncte în plus!':
+    'Выбери правильный ответ к как можно большему числу примеров. У тебя 30 секунд — верные ответы подряд дают бонусные очки!',
+  'Urmărește numerele care apar pe rând și adună-le în minte. Scrie suma când se termină șirul.':
+    'Следи за числами, которые появляются по очереди, и складывай их в уме. Запиши сумму, когда ряд закончится.',
+  'Citește cuvântul care apare o clipă, apoi alege-l dintre variante. Cuvântul dispare repede — fii pe fază!':
+    'Прочитай слово, которое мелькнёт, и выбери его из вариантов. Слово исчезает быстро — будь начеку!',
+  'Întoarce câte două cărți și găsește toate perechile la fel. Cu cât folosești mai puține încercări, cu atât scorul e mai mare.':
+    'Переворачивай по две карточки и найди все одинаковые пары. Чем меньше попыток, тем больше очков.',
+  'Cuvântul spune o culoare, dar e scris în altă culoare. Alege culoarea în care e SCRIS cuvântul, nu ce spune. Ai 30 de secunde!':
+    'Слово называет цвет, но написано другим. Выбери цвет, которым НАПИСАНО слово, а не тот, что оно называет. 30 секунд!',
+  'Memorează șirul de cifre, apoi scrie-l la loc. Fiecare nivel adaugă încă o cifră.':
+    'Запомни ряд цифр, затем воспроизведи его. Каждый уровень добавляет ещё одну цифру.',
+  'Atinge forma care apare cât mai repede poți. Ai 30 de secunde — viteza îți aduce punctele!':
+    'Нажми на появившуюся фигуру как можно быстрее. 30 секунд — скорость даёт очки!',
+  'Printre litere se ascunde una diferită. Găsește-o rapid — ai 30 de secunde!':
+    'Среди букв спряталась одна другая. Найди её быстро — 30 секунд!',
+  'Atinge numerele în ordine crescătoare, cât mai repede. Dacă greșești, încearcă din nou ordinea.':
+    'Нажимай числа по возрастанию, как можно быстрее. Ошибся — начни порядок заново.',
+  'Compară cele două calcule și alege care dă mai mult. Ai 30 de secunde să răspunzi la cât mai multe!':
+    'Сравни два примера и выбери, где больше. 30 секунд, чтобы ответить как можно больше раз!',
+  'Privește ordinea luminilor colorate, apoi repet-o atingând. Fiecare tură adaugă încă o lumină.':
+    'Посмотри порядок цветных огней и повтори его, нажимая. Каждый круг добавляет ещё один огонь.',
+  'Numără obiectele dintr-o privire și alege răspunsul. Ai 30 de secunde!':
+    'Посчитай объекты с одного взгляда и выбери ответ. 30 секунд!',
+  'Completează numărul lipsă din calcul. Ai 30 de secunde!': 'Вставь пропущенное число в пример. 30 секунд!',
+  'Atinge DOAR cercurile verzi și evită-le pe celelalte. Ai 30 de secunde — atenția face toată treaba!':
+    'Нажимай ТОЛЬКО зелёные круги и избегай остальных. 30 секунд — внимание решает всё!',
+  'Găsește regula șirului de numere și alege ce urmează. Ai 30 de secunde!':
+    'Найди правило ряда чисел и выбери, что идёт дальше. 30 секунд!',
+  'Spune dacă numărul e par, impar sau multiplu al numărului cerut. Ai 30 de secunde!':
+    'Скажи, чётное число, нечётное или кратное нужному. 30 секунд!',
+  'Răspunde rapid la înmulțiri din tabla înmulțirii. Ai 30 de secunde!':
+    'Быстро отвечай на умножение из таблицы умножения. 30 секунд!',
+  'Verifică dacă calculul afișat e corect și alege „Adevărat” sau „Fals”. Ai 30 de secunde!':
+    'Проверь, верен ли пример, и выбери «Правда» или «Ложь». 30 секунд!',
+  'Găsește numărul cerut (cel mai mare, cel mai mic…) dintre variante. Ai 30 de secunde!':
+    'Найди нужное число (самое большое, самое маленькое…) среди вариантов. 30 секунд!',
+  'Cuvântul are o literă lipsă. Completează-l alegând litera potrivită. Ai 30 de secunde!':
+    'В слове не хватает буквы. Вставь подходящую. 30 секунд!',
+  'Un singur cuvânt e scris corect. Găsește-l pe acela. Ai 30 de secunde!':
+    'Только одно слово написано верно. Найди его. 30 секунд!',
+  'Alege dacă litera afișată e vocală sau consoană. Ai 30 de secunde!':
+    'Выбери, гласная или согласная показана буква. 30 секунд!',
+  'Atinge literele în ordine alfabetică, de la A la Z, cât mai repede.':
+    'Нажимай буквы по алфавиту, от А до Я, как можно быстрее.',
+  'Memorează lista de cuvinte, apoi scrie câte îți amintești. Ai timp să te gândești — fără cronometru.':
+    'Запомни список слов, затем напиши, сколько помнишь. Можно думать — без таймера.',
+  'Atinge cercul cel mai mare dintre cele afișate. Ai 30 de secunde!':
+    'Нажми на самый большой круг из показанных. 30 секунд!',
+  'Adună punctele de pe zaruri și alege suma corectă. Ai 30 de secunde!':
+    'Сложи очки на костях и выбери верную сумму. 30 секунд!',
+  'O imagine nu se potrivește cu celelalte. Găsește-o pe aceea. Ai 30 de secunde!':
+    'Одна картинка не подходит к остальным. Найди её. 30 секунд!',
+  'Rotunjește repede și alege răspunsul cel mai apropiat. Ai 30 de secunde!':
+    'Быстро округли и выбери ближайший ответ. 30 секунд!',
+  'Scrie cifrele afișate în ordine inversă, de la ultima la prima.':
+    'Напиши показанные цифры в обратном порядке, от последней к первой.',
+  'Literele unui cuvânt sunt amestecate. Pune-le la loc, în ordinea bună.':
+    'Буквы слова перепутаны. Поставь их по местам, в верном порядке.',
+  'Privește imaginea și alege cuvântul potrivit. Ai 30 de secunde!':
+    'Посмотри на картинку и выбери подходящее слово. 30 секунд!',
+  'Pune silabele în ordinea corectă ca să formezi cuvântul.': 'Поставь слоги в верном порядке, чтобы получилось слово.',
+  'Numără literele din cuvânt și alege cifra corectă. Ai 30 de secunde!':
+    'Посчитай буквы в слове и выбери верную цифру. 30 секунд!',
+  'Citește cuvântul de la coadă la cap și alege ce iese. Ai 30 de secunde!':
+    'Прочитай слово с конца и выбери, что получится. 30 секунд!',
+  'Ține minte unde sunt obiectele, apoi alege unde se află cel cerut.':
+    'Запомни, где находятся предметы, затем выбери, где нужный.',
+  'Privește modelul din pătrățele și repetă-l exact.': 'Посмотри узор из квадратиков и повтори его точно.',
+  'Urmărește literele pe rând și spune dacă litera curentă e la fel ca cea de dinainte. Ai 30 de secunde!':
+    'Следи за буквами по очереди и скажи, совпадает ли текущая с предыдущей. 30 секунд!',
+  'Ține minte obiectele afișate, apoi alege care a dispărut.':
+    'Запомни показанные предметы, затем выбери, какой исчез.',
+  'Găsește toate literele cerute printre celelalte. Ai 30 de secunde!':
+    'Найди все нужные буквы среди остальных. 30 секунд!',
+  'Privește ceasul și alege ora corectă. Ai 30 de secunde!': 'Посмотри на часы и выбери верное время. 30 секунд!',
+  'Completează cuvântul lipsă din propoziție. Ai 30 de secunde!':
+    'Вставь пропущенное слово в предложение. 30 секунд!',
+  'Alege cuvântul care înseamnă la fel ca cel afișat. Ai 30 de secunde!':
+    'Выбери слово, которое означает то же, что показанное. 30 секунд!',
+  'Găsește regula din șirul de forme și alege ce urmează. Ai 30 de secunde!':
+    'Найди правило в ряду фигур и выбери, что идёт дальше. 30 секунд!',
+  'Calculează prețul și restul, ca la magazin. Ai 30 de secunde!':
+    'Посчитай цену и сдачу, как в магазине. 30 секунд!',
+  'Răspunde la întrebări despre zile, luni și date. Ai 30 de secunde!':
+    'Отвечай на вопросы о днях, месяцах и датах. 30 секунд!',
+  'Urmărește biluța roșie printre schimbări și rămâi cu ochii pe ea. Se amestecă repede — fii atent!':
+    'Следи за красным шариком среди перестановок и не теряй его. Он быстро перемешивается — будь внимателен!',
+  'Pentru părinți': 'Для родителей',
+  'Raport cu activitatea și progresul copilului — doar vizualizare, fără modificarea rezultatelor.': 'Отчёт о занятиях и прогрессе ребёнка — только просмотр, без изменения результатов.',
+  'Zona părintelui': 'Родительская зона',
+  'Verificare pentru părinți': 'Проверка для родителей',
+  'Răspunde pentru a deschide Zona Părintelui.': 'Ответь, чтобы открыть Родительскую зону.',
+  'Răspunsul': 'Ответ',
+  'Răspuns greșit. Încearcă din nou.': 'Неверный ответ. Попробуй ещё раз.',
+  'Deschide': 'Открыть',
+  'Accesul rămâne deschis 5 minute pe acest dispozitiv.': 'Доступ остаётся открытым 5 минут на этом устройстве.',
+  'Raportul copilului': 'Отчёт по ребёнку',
+  'Mod vizualizare — datele nu pot fi modificate de aici.': 'Режим просмотра — данные здесь нельзя изменить.',
+  'Înapoi la progres': 'Назад к прогрессу',
+  'Date din cont și de pe acest dispozitiv.': 'Данные из аккаунта и с этого устройства.',
+  'Date salvate doar pe acest dispozitiv (fără cont conectat).': 'Данные сохранены только на этом устройстве (без аккаунта).',
+  'Frecvența activității': 'Частота занятий',
+  'zile active': 'активных дней',
+  'serie zile la rând': 'дней подряд',
+  'recorduri doborâte': 'побитых рекордов',
+  'niveluri jucate': 'пройденных уровней',
+  'Timp de lucru': 'Время занятий',
+  'minute': 'минут',
+  '(estimat)': '(оценка)',
+  'Calculat din numărul de runde (aproximativ 2 minute per rundă), nu măsurat exact.': 'Рассчитано по числу раундов (примерно 2 минуты на раунд), не измерено точно.',
+  'Evoluție comparativă': 'Сравнение по неделям',
+  'A jucat mai multe runde decât săptămâna trecută.': 'На этой неделе раундов больше, чем на прошлой.',
+  'A jucat mai puține runde decât săptămâna trecută.': 'На этой неделе раундов меньше, чем на прошлой.',
+  'La fel ca săptămâna trecută.': 'Как и на прошлой неделе.',
+  'Încă nu sunt date suficiente pentru comparație.': 'Пока недостаточно данных для сравнения.',
+  'Puncte tari și de exersat': 'Сильные стороны и что повторить',
+  'Puncte tari observate': 'Замеченные сильные стороны',
+  'Apar după primele niveluri jucate.': 'Появятся после первых пройденных уровней.',
+  'niveluri cu 2 stele sau mai mult': 'уровней с 2 звёздами или больше',
+  'De exersat': 'Что повторить',
+  'Nimic de semnalat momentan.': 'Пока нечего отмечать.',
+  'A fost jucat, dar fără niveluri cu 2 stele sau mai mult până acum.': 'Играли, но пока без уровней с 2 звёздами или больше.',
+  'Se bazează doar pe stelele din jocuri, nu pe o evaluare a copilului.': 'Основано только на звёздах в играх, а не на оценке ребёнка.',
+  'Recorduri pe jocuri': 'Рекорды по играм',
+  'max': 'макс',
+  'Ultimele activități': 'Последние занятия',
+  'Nu există încă activitate înregistrată.': 'Занятий пока нет.',
+  'Record': 'Рекорд',
+  'Acest raport descrie activitatea din aplicație. Nu este o evaluare a inteligenței și nici o concluzie educațională.': 'Этот отчёт описывает занятия в приложении. Это не оценка интеллекта и не образовательный вывод.',
+  'copilul': 'ребёнок',
+  'Săptămâna aceasta': 'На этой неделе',
+  'săptămâna trecută': 'на прошлой неделе',
+  'runde': 'раундов',
+  'Ultimul scor față de record': 'Последний результат и рекорд',
+  'ultimul scor': 'последний результат',
+  'record': 'рекорд',
+  'la nivelul recordului!': 'на уровне рекорда!',
+  'mai sunt': 'ещё',
+  'puncte până la record': 'очков до рекорда',
+  'Evoluție în timp': 'Динамика',
+  'Recordul zilnic al jocurilor, din ultimele 30 de zile.': 'Ежедневный рекорд игр за последние 30 дней.',
+  'Graficele apar după primele zile cu runde jucate.': 'Графики появятся после первых дней с сыгранными раундами.',
+  'Stele pe zile': 'Звёзды по дням',
+  'acum 14 zile': '14 дней назад',
+  'Stelele câștigate vor apărea aici după primele runde.': 'Заработанные звёзды появятся здесь после первых раундов.',
+  'Încearcă și asta': 'Попробуй и это',
+  'Sunt părinte — ce oferă platforma?': 'Я родитель — что предлагает платформа?',
+  'Pentru părinți: contul copilului adună progresul real — runde, recorduri, evoluție.': 'Для родителей: аккаунт ребёнка собирает реальный прогресс — раунды, рекорды, динамику.',
+  'Raport de progres doar-citire (Zona Părintelui).': 'Отчёт о прогрессе — только просмотр (Родительская зона).',
+  'Etichete clare pentru jocurile gratuite și cu cont, fără costuri ascunse.': 'Понятные метки для бесплатных игр и игр с аккаунтом, без скрытых платежей.',
+  'Conturile se creează prin WhatsApp — un adult le administrează.': 'Аккаунты создаются через WhatsApp — ими управляет взрослый.',
+  'Scrie-mi pe WhatsApp pentru detalii': 'Напиши мне в WhatsApp за подробностями',
+  'Timp real de activitate': 'Реальное время занятий',
+  '(măsurat)': '(измерено)',
+  'Timp estimat din runde': 'Оценка по раундам',
+  'Am un cod de vizualizare': 'У меня есть код для просмотра',
+  'Cod de vizualizare pentru părinte': 'Код доступа для родителя',
+  'Codul de vizualizare este disponibil pentru conturi. Conectează-te pentru a genera unul.': 'Код доступа доступен для аккаунтов. Войди, чтобы создать код.',
+  'Părintele introduce codul pe pagina „Cod de vizualizare” — fără parola copilului. Codul expiră în 30 de zile și poate fi revocat oricând.': 'Родитель вводит код на странице «Код доступа» — без пароля ребёнка. Код действует 30 дней и может быть отозван в любой момент.',
+  'Copiază codul': 'Скопировать код',
+  'Revocă codul': 'Отозвать код',
+  'Generează cod': 'Создать код',
+  'Generează cod nou': 'Создать новый код',
+  'activ până la': 'действует до',
+  'Cod invalid, expirat sau revocat. Verifică literele și cifrele.': 'Неверный код, истёкший или отозванный. Проверь буквы и цифры.',
+  'Raport deschis cu cod de vizualizare.': 'Отчёт открыт по коду доступа.',
+  'Cod de vizualizare': 'Код доступа',
+  'Introdu codul primit de la copil (de exemplu ABCD-EFGH-JKMN).': 'Введи код, полученный от ребёнка (например ABCD-EFGH-JKMN).',
+  'Deschide raportul': 'Открыть отчёт',
+  'Setări parentale': 'Родительские настройки',
+  'Schimbă parola copilului': 'Смени пароль ребёнка',
+  'Parola nouă': 'Новый пароль',
+  'Confirmă parola': 'Подтверди пароль',
+  'Schimbă parola': 'Сменить пароль',
+  'Parola a fost schimbată.': 'Пароль изменён.',
+  'Parolele nu coincid.': 'Пароли не совпадают.',
+  'Parola trebuie să aibă minim 6 caractere.': 'Пароль должен быть не короче 6 символов.',
+  'Nu am putut schimba parola. Încearcă din nou.': 'Не удалось сменить пароль. Попробуй ещё раз.',
+  'Date și confidențialitate (GDPR)': 'Данные и конфиденциальность (GDPR)',
+  'Datele copilului sunt stocate în cont. Poți șterge oricând contul împreună cu toate datele — mai jos. Detalii în Politica de confidențialitate.': 'Данные ребёнка хранятся в аккаунте. Ты можешь в любой момент удалить аккаунт вместе со всеми данными — ниже. Подробности в Политике конфиденциальности.',
+  'Șterge contul și toate datele': 'Удалить аккаунт и все данные',
+  'Această acțiune este permanentă. Scrie ȘTERGE pentru a confirma.': 'Это действие необратимо. Напиши УДАЛИ для подтверждения.',
+  'Șterge definitiv': 'Удалить навсегда',
+  'Scrie ȘTERGE pentru a confirma.': 'Напиши УДАЛИ для подтверждения.',
+  'Tipărește / Salvează PDF': 'Печать / Сохранить PDF',
+  'Ultima rundă a fost grea — încearcă mai ușor:': 'Последний раунд дался трудно — попробуй полегче:',
+  'Ultima rundă a fost ușoară — poți încerca mai greu:': 'Последний раунд дался легко — попробуй сложнее:',
+  'Raportul copilului asociat:': 'Отчёт связанного ребёнка:',
+  'Revino la raportul dispozitivului': 'Вернуться к отчёту этого устройства',
+  'Raportul copilului asociat.': 'Отчёт связанного ребёнка.',
+  'Familie — copiii asociați': 'Семья — связанные дети',
+  'Asociază un copil cu codul lui de vizualizare (legătura rămâne până o elimini).':
+    'Свяжи ребёнка по его коду доступа (связь останется, пока не удалишь её).',
+  'Niciun copil asociat momentan.': 'Связанных детей пока нет.',
+  'Vezi raportul': 'Смотреть отчёт',
+  'Elimină legătura': 'Удалить связь',
+  'Codul copilului': 'Код ребёнка',
+  'Asociază': 'Связать',
+  'Cod invalid sau expirat.': 'Неверный код или истёкший.',
+  'Legătura a fost creată.': 'Связь создана.',
+  'Raport indisponibil — verifică legătura.': 'Отчёт недоступен — проверь связь.',
+  'Sumarul săptămânii': 'Итоги недели',
+  'Perioada:': 'Период:',
+  'Runde jucate:': 'Сыграно раундов:',
+  'Recorduri doborâte:': 'Побито рекордов:',
+  'Stele câștigate:': 'Заработано звёзд:',
+  'Cel mai jucat joc:': 'Самая играемая игра:',
+  'Fără date pentru această săptămână.': 'За эту неделю данных нет.',
+  'Date, fără interpretare.': 'Данные без интерпретации.',
+  'Trimite-mi sumarul săptămânal pe email (opțional, poți opri oricând).':
+    'Отправлять мне недельную сводку на email (по желанию, можно выключить в любой момент).',
+  'Emailul săptămânal este dezactivat implicit.': 'Еженедельное письмо по умолчанию выключено.',
+  'Setarea nu a putut fi salvată.': 'Настройку не удалось сохранить.',
 };

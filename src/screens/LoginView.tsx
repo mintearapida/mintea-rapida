@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import LangToggle from '../components/LangToggle';
 import { FooterLinks } from '../components/LegalPages';
 import { BrainMascot } from '../components/Mascot';
@@ -24,6 +25,7 @@ export function LoginView({ api }: { api: AppApi }) {
     showPw,
     username,
   } = api;
+  const [parentInfo, setParentInfo] = useState(false);
   return (
           <div className="anim-fade-up max-w-[460px] mx-auto">
             <ScreenHeader
@@ -165,6 +167,33 @@ export function LoginView({ api }: { api: AppApi }) {
             <WaCta className="gap-2 text-[15px] mt-4">
               {tr('Nu ai cont? Contactează-mă pe WhatsApp')}
             </WaCta>
+
+            {/* P1-9: „Zona părintelui” din LoginView — pentru părinții noi, fără cont */}
+            <div className="mt-3">
+              <button
+                type="button"
+                onClick={() => setParentInfo((v) => !v)}
+                aria-expanded={parentInfo}
+                className="w-full cursor-pointer border-0 bg-transparent text-[14px] font-bold text-[var(--h-e23b48)] underline"
+              >
+                {tr('Sunt părinte — ce oferă platforma?')}
+              </button>
+              {parentInfo && (
+                <div className="mt-2 rounded-[22px] border-2 border-[var(--h-bfe2f5)] bg-white/85 p-3 text-left">
+                  <p className="m-0 font-body text-[13px] text-[var(--h-253358)]">
+                    {tr('Pentru părinți: contul copilului adună progresul real — runde, recorduri, evoluție.')}
+                  </p>
+                  <ul className="mt-2 mb-0 list-disc pl-4 font-body text-[12.5px] text-[var(--h-253358)]">
+                    <li>{tr('Raport de progres doar-citire (Zona Părintelui).')}</li>
+                    <li>{tr('Etichete clare pentru jocurile gratuite și cu cont, fără costuri ascunse.')}</li>
+                    <li>{tr('Conturile se creează prin WhatsApp — un adult le administrează.')}</li>
+                  </ul>
+                  <WaCta className="mt-2 gap-2 text-[13px]">
+                    {tr('Scrie-mi pe WhatsApp pentru detalii')}
+                  </WaCta>
+                </div>
+              )}
+            </div>
 
             <FooterLinks
               onTerms={() => setView('terms')}

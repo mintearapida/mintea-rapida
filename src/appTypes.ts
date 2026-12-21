@@ -13,6 +13,8 @@ export type ViewName =
   | 'lb'
   | 'prog'
   | 'login'
+  | 'parent'
+  | 'parentcode'
   | 'terms'
   | 'privacy'
   | 'report'

@@ -1544,3 +1544,22 @@ h2 {
 .anim-match-pop {
   animation: matchPop 0.45s ease-out 1;
 }
+
+/* P2-3: tipărirea raportului („Tipărește / Salvează PDF”) — doar zona raportului. */
+.mr-print-only {
+  display: none;
+}
+.mr-print-root {
+  display: none;
+}
+@media print {
+  body.mr-printing > *:not(.mr-print-root) {
+    display: none !important;
+  }
+  body.mr-printing > .mr-print-root {
+    display: block !important;
+  }
+  .mr-print-only {
+    display: block !important;
+  }
+}

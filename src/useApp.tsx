@@ -24,14 +24,19 @@ import {
   getStreakInfo,
   loadPrefs,
   loadProgress,
+  mergeProgress,
   savePrefs,
   saveProgress,
+  serverProgressToData,
+  todayKey,
   type AppPrefs,
   type BadgeDef,
   type ProgressData,
   type RoundMeta,
 } from './lib/progress';
 import type { ReadingResult } from './lib/reading';
+import { startSessionClock } from './lib/sessionTime';
+import { flushQueue, sendOrQueue, startOfflineSync } from './lib/offlineQueue';
 import { sfx } from './lib/sound';
 import { net, sb, subscribeWake } from './lib/supabase';
 import type { UserProfile } from './components/LeaderboardView';
@@ -202,10 +207,75 @@ export function useApp() {
       // ignore fetch error
     }
     setMe({ id: userId, name: p?.name || 'Elev', e: p?.avatar || '🦊' });
+    // P0-1: progresul bogat de pe server (mr_get_progress) se fuzionează cu
+    // cel local — fără pierderi, idempotent (vezi mergeProgress).
+    let merged = loadProgress(userId);
+    try {
+      const { data: sp } = await sb.rpc('mr_get_progress');
+      merged = mergeProgress(merged, serverProgressToData(sp));
+    } catch {
+      // server indisponibil — rămân datele locale
+    }
+    // P0-2: transferul progresului de invitat în cont. Istoricul își păstrează
+    // datele reale (doar local), iar recordurile se trimit ca valori
+    // (submit_score nu fabrică momente din trecut). Re-rulabil fără efecte.
+    const guestP = loadProgress(null);
+    const guestBest = loadGuest().best;
+    const hasGuest =
+      guestP.plays > 0 || guestP.recent.length > 0 || Object.keys(guestBest).length > 0;
+    if (hasGuest) {
+      merged = mergeProgress(merged, guestP);
+      for (const [key, val] of Object.entries(guestBest)) {
+        if (val > 0 && val > (nextBest[key] || 0)) {
+          const cut = key.lastIndexOf('_');
+          const g = key.slice(0, cut);
+          const lv = Number(key.slice(cut + 1));
+          if (GAME_MAP[g] && Number.isInteger(lv)) {
+            sb.rpc('submit_score', { g, lv, sc: Math.min(val, 2000) }).then(
+              () => {},
+              () => {},
+            );
+          }
+          nextBest[key] = val;
+        }
+      }
+    }
     setBest(nextBest);
     setWk(nextWk);
-    setProgress(loadProgress(userId));
+    setProgress(merged);
+    saveProgress(userId, merged);
   }, []);
+
+  // P1-3: timp real de activitate — evenimente sesiune (local; sincronizarea pe
+  // cont ar necesita o coloană de bază de date, opțională și separată).
+  const progressRef = useRef(progress);
+  useEffect(() => {
+    progressRef.current = progress;
+  }, [progress]);
+  const meIdRef = useRef(me?.id ?? null);
+  useEffect(() => {
+    meIdRef.current = me?.id ?? null;
+  }, [me]);
+  useEffect(() => {
+    const stop = startSessionClock((deltaMs) => {
+      const prev = progressRef.current;
+      const next: ProgressData = { ...prev, activeTimeMs: (prev.activeTimeMs || 0) + deltaMs };
+      progressRef.current = next;
+      setProgress(next);
+      saveProgress(meIdRef.current, next);
+    });
+    return stop;
+  }, []);
+
+  // P2-5: coada offline — retrimite rundele jucate fără rețea la reconectare
+  // și după fiecare autentificare (doar operațiile acelui utilizator).
+  useEffect(() => {
+    const stop = startOfflineSync(() => meIdRef.current);
+    return stop;
+  }, []);
+  useEffect(() => {
+    if (me) void flushQueue(me.id);
+  }, [me]);
 
   // Restore existing Supabase session on boot
   useEffect(() => {
@@ -634,16 +704,25 @@ export function useApp() {
       }
 
       if (me && sb) {
-        sb.rpc('submit_score', {
+        // P2-5: dacă nu există rețea, operațiile se pun în coadă și se
+        // retrimite la reconectare — nicio rundă nu se pierde.
+        sendOrQueue(me.id, 'score', {
           g: game.id,
           lv: activeLevel,
           sc: Math.min(score, 2000),
-        }).then(
-          (r) => {
-            if (r.error) console.error(r.error);
-          },
-          () => {}
-        );
+        });
+        // P0-1: runda se înregistrează și în progresul bogat (istoric,
+        // statistici zilnice, insigne) — funcții existente în baza de date.
+        sendOrQueue(me.id, 'round', {
+          p_game: game.id,
+          p_level: activeLevel,
+          p_score: Math.min(score, 2000),
+          p_is_record: isRec,
+          p_correct: meta.correct,
+          p_mistakes: meta.mistakes,
+          p_max_combo: meta.maxCombo,
+          p_day: todayKey(new Date()),
+        });
       }
 
       const progRes = applyRoundProgress(progress, updatedBest, {
