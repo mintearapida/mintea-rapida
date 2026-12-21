@@ -52,7 +52,7 @@ spre utilizatori înainte de validare cu oameni reali.
 > | BL-6 | ⏳ **logică acoperită** | teste: coadă+re-trimite, retry, izolare pe cont, limită coadă + dedup demonstrat în DB; testul LIVE 1h→reconectare = de făcut pe cont real |
 > | BL-7 | ✅ **rezolvat** | notă onestă în Progres pentru invitați + test (vizibilă fără cont, absentă cu cont) |
 > | BL-8 | ✅ **rezolvat** | sugestia „mai ușor puțin” după 5 greșeli consecutive (lv≥1), opțională, blândă — `easierHint.ts` + banner în rundă + 4 teste; **fără atingerea mecanicii** |
-> | BL-9 | ⏳ **măsurat + propunere (vezi mai jos)** | orice schimbare de praguri/viteză = **aprobare explicită**; matricea cu ≥5 copii = umană |
+> | BL-9 | ✅ **rezolvat (aprobat „Hai cu BL-9”)** | praguri pe nivel 15/40/75→10/28/50 + FastRead 90→150 ms implementate (client + DB sincron, contract verde); matricea cu ≥5 copii = re-validare umană |
 > | BL-10 | ✅ **rezolvat** | re-verificat la final: smoke + sonda de consolă pe buildul nou, suite completă verde |
 
 ### 2.1 Protecția minorilor (întâi)
@@ -99,6 +99,17 @@ spre utilizatori înainte de validare cu oameni reali.
 
 Oricare variantă se validează cu matricea stele×nivel la ≥5 copii (testul de închidere BL-9)
 și numai apoi se implementează. **Până la aprobare: nimic nu se schimbă la scor/stele/viteză.**
+
+**UPDATE (2026-12-21, aprobat de proprietar „Hai cu BL-9”): AMBELE implementate.**
+- Praguri pe nivel (familia 30s, neschimbat la nivelul 0): `15/40/75 · 14/36/65 · 12/32/58 · 10/28/50`
+  — client `progress.ts` + DB `mr_calc_stars` (regenerat prin `scripts/sync-catalog.ts`, contract
+  client/server verde); `user_best_stars` era goală (0 rânduri de migrat). Stelele existente nu
+  scad niciodată; la nevoie se recalculează în sus.
+- Citire rapidă nivel maxim: afișare minimă **90 ms → 150 ms** (`quizModes.tsx`).
+- Teste noi: `starThresholds.test.ts` (7 cazuri, paritate client=DB verificată la migrare:
+  calc 50/lv3 = 3★, calc 50/lv0 = 2★, granițe exacte 10/28/50; jocurile cu formulă proprie
+  neschimbate). Suite: 286/286.
+- ⚠️ Rămâne umană: matricea stele×nivel la ≥5 copii (re-validare finală).
 
 ---
 

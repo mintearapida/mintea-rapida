@@ -244,7 +244,9 @@ export const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
     [1000, 500, 3],
     [700, 200, 2],
     [500, 120, 1],
-    [350, 90, 1],
+    // BL-9 (2026-12-21): minim 150 ms la nivelul maxim (90 ms era sub pragul de
+    // recunoaștere pentru vârsta țintă); vezi ROADMAP-CONSTATARI.md.
+    [350, 150, 1],
   ][ctx.lv];
 
   const [shown, setShown] = useState<string>('…');
