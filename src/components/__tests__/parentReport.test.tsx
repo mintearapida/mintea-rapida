@@ -125,6 +125,20 @@ describe('Zona Părintelui — poartă + raport', () => {
     answerGate(true);
     const text = document.body.textContent || '';
     expect(text).toContain('Date salvate doar pe acest dispozitiv');
+    // setările parentale cer cont
+    expect(text).not.toContain('Șterge contul și toate datele');
+    act(() => root.unmount());
+  });
+
+  it('cu cont: setările parentale apar (parolă, GDPR, ștergere cu dublă confirmare)', () => {
+    const root = mount(fixtureApi({ me: { id: 'u-1', name: 'Ana', e: '🌟' } }));
+    answerGate(true);
+    const text = document.body.textContent || '';
+    expect(text).toContain('Setări parentale');
+    expect(text).toContain('Schimbă parola copilului');
+    expect(text).toContain('Date și confidențialitate (GDPR)');
+    expect(text).toContain('Șterge contul și toate datele');
+    expect(text).toContain('Scrie ȘTERGE pentru a confirma');
     act(() => root.unmount());
   });
 });

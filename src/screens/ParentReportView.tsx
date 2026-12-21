@@ -11,6 +11,8 @@ import { isGateUnlocked, ParentGate } from '../components/ParentGate';
 import { ChildReportBody, type RecentRow, type ReportData } from '../components/ChildReportBody';
 import { Glyph } from '../components/Glyph';
 import { relDay } from '../lib/format';
+import { emptyProgress, saveProgress } from '../lib/progress';
+import { saveGuest } from '../lib/storage';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import { sb } from '../lib/supabase';
@@ -24,7 +26,7 @@ import {
 } from '../lib/viewCode';
 
 export function ParentReportView({ api }: { api: AppApi }) {
-  const { me, best, progress, setView } = api;
+  const { me, best, progress, setView, handleSignOut } = api;
   const [unlocked, setUnlocked] = useState(isGateUnlocked);
   // Istoricul ultimelor activități: rândurile locale (mereu disponibile) și, când
   // există cont, cele din user_recent_plays (până la 20). Fără rețea → locale.
@@ -40,6 +42,13 @@ export function ParentReportView({ api }: { api: AppApi }) {
   const [codeState, setCodeState] = useState<ViewCodeState | null>(me ? null : { active: false, expiresAt: null });
   const [codeShown, setCodeShown] = useState<string | null>(null);
   const [codeBusy, setCodeBusy] = useState(false);
+  // P1-8: setări parentale — parolă, GDPR, ștergere cont
+  const [pw1, setPw1] = useState('');
+  const [pw2, setPw2] = useState('');
+  const [pwMsg, setPwMsg] = useState<string | null>(null);
+  const [pwBusy, setPwBusy] = useState(false);
+  const [delOpen, setDelOpen] = useState(false);
+  const [delText, setDelText] = useState('');
 
   useEffect(() => {
     if (!unlocked || !me || !sb) return;
@@ -153,6 +162,55 @@ export function ParentReportView({ api }: { api: AppApi }) {
     }
   };
 
+  // P1-8: schimbarea parolei (contul copilului, cerută de adult din Zona Părintelui).
+  const changePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (pw1.length < 6) {
+      setPwMsg(tr('Parola trebuie să aibă minim 6 caractere.'));
+      return;
+    }
+    if (pw1 !== pw2) {
+      setPwMsg(tr('Parolele nu coincid.'));
+      return;
+    }
+    setPwBusy(true);
+    setPwMsg(null);
+    try {
+      if (!sb) throw new Error('offline');
+      const { error } = await sb.auth.updateUser({ password: pw1 });
+      if (error) throw new Error(error.message);
+      setPw1('');
+      setPw2('');
+      setPwMsg(tr('Parola a fost schimbată.'));
+      sfx.ok();
+    } catch {
+      setPwMsg(tr('Nu am putut schimba parola. Încearcă din nou.'));
+      sfx.bad();
+    } finally {
+      setPwBusy(false);
+    }
+  };
+
+  // P1-8: ștergerea contului — dublă confirmare, apoi ștergere definitivă.
+  const deleteAccount = async () => {
+    const word = delText.trim().toUpperCase();
+    if (word !== 'ȘTERGE' && word !== 'STERGE' && word !== 'УДАЛИ') return;
+    setPwBusy(true);
+    try {
+      if (!sb) throw new Error('offline');
+      const { error } = await sb.rpc('mr_delete_account');
+      if (error) throw new Error(error.message);
+      // Ștergerea e cerută explicit de adult: curățăm și datele locale ale dispozitivului.
+      saveGuest({});
+      saveProgress(null, emptyProgress());
+      if (me) saveProgress(me.id, emptyProgress());
+      await handleSignOut();
+    } catch {
+      sfx.bad();
+      setPwBusy(false);
+    }
+  };
+
   return (
     <div className="min-h-dvh bg-[linear-gradient(180deg,#c3e9ff_0%,#f3f1ff_45%,#fde7f3_100%)] p-3 pb-24">
       <div className="mx-auto max-w-[640px]">
@@ -233,6 +291,96 @@ export function ParentReportView({ api }: { api: AppApi }) {
             </>
           )}
         </section>
+
+        {/* P1-8: setări parentale — parolă, GDPR, ștergere cont (doar cu cont) */}
+        {me && (
+          <section aria-labelledby="parent-settings" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-9be3b2)] shadow-[0_5px_0_var(--h-63c991)]">
+            <h2 id="parent-settings" className="text-base font-extrabold text-[var(--h-253358)] mb-2">
+              ⚙️ {tr('Setări parentale')}
+            </h2>
+
+            <form onSubmit={changePassword} className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white p-3">
+              <h3 className="m-0 mb-2 text-[13px] font-extrabold text-[var(--h-253358)]">{tr('Schimbă parola copilului')}</h3>
+              <div className="flex flex-wrap gap-2">
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  aria-label={tr('Parola nouă')}
+                  placeholder={tr('Parola nouă')}
+                  value={pw1}
+                  onChange={(e) => setPw1(e.target.value)}
+                  className="min-w-[150px] flex-1 rounded-xl border-2 border-[var(--h-253358)] bg-white px-2.5 py-1.5 text-sm outline-none focus:border-[#9fe49f]"
+                />
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  aria-label={tr('Confirmă parola')}
+                  placeholder={tr('Confirmă parola')}
+                  value={pw2}
+                  onChange={(e) => setPw2(e.target.value)}
+                  className="min-w-[150px] flex-1 rounded-xl border-2 border-[var(--h-253358)] bg-white px-2.5 py-1.5 text-sm outline-none focus:border-[#9fe49f]"
+                />
+                <button type="submit" className="toy-btn toy-primary !py-1.5 !px-3 !text-sm" disabled={pwBusy}>
+                  {tr('Schimbă parola')}
+                </button>
+              </div>
+              {pwMsg && (
+                <p role="status" className="mt-2 mb-0 font-body text-xs font-bold text-[var(--h-253358)]">
+                  {pwMsg}
+                </p>
+              )}
+            </form>
+
+            <div className="mt-3 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white p-3">
+              <h3 className="m-0 mb-1 text-[13px] font-extrabold text-[var(--h-253358)]">{tr('Date și confidențialitate (GDPR)')}</h3>
+              <p className="m-0 font-body text-xs text-[var(--h-5b6a91)]">
+                {tr('Datele copilului sunt stocate în cont. Poți șterge oricând contul împreună cu toate datele — mai jos. Detalii în Politica de confidențialitate.')}
+              </p>
+              <button
+                type="button"
+                className="mt-1.5 cursor-pointer border-0 bg-transparent p-0 text-xs font-bold text-[var(--h-e23b48)] underline"
+                onClick={() => setView('privacy')}
+              >
+                {tr('Politica de confidențialitate')}
+              </button>
+            </div>
+
+            <div className="mt-3 rounded-2xl border-2 border-red-300 bg-red-50 p-3">
+              <h3 className="m-0 mb-1 text-[13px] font-extrabold text-red-700">{tr('Șterge contul și toate datele')}</h3>
+              <p className="m-0 font-body text-xs text-red-700">
+                {tr('Această acțiune este permanentă. Scrie ȘTERGE pentru a confirma.')}
+              </p>
+              {!delOpen ? (
+                <button type="button" className="toy-btn toy-sec mt-2 !py-1.5 !px-3 !text-sm" onClick={() => setDelOpen(true)}>
+                  {tr('Șterge contul și toate datele')}
+                </button>
+              ) : (
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <input
+                    type="text"
+                    autoComplete="off"
+                    aria-label={tr('Scrie ȘTERGE pentru a confirma.')}
+                    placeholder="ȘTERGE"
+                    value={delText}
+                    onChange={(e) => setDelText(e.target.value)}
+                    className="w-[130px] rounded-xl border-2 border-red-400 bg-white px-2.5 py-1.5 text-sm outline-none"
+                  />
+                  <button
+                    type="button"
+                    className="toy-btn !py-1.5 !px-3 !text-sm !bg-red-600 !border-red-800 !text-white"
+                    disabled={pwBusy || (delText.trim().toUpperCase() !== 'ȘTERGE' && delText.trim().toUpperCase() !== 'STERGE' && delText.trim().toUpperCase() !== 'УДАЛИ')}
+                    onClick={deleteAccount}
+                  >
+                    {tr('Șterge definitiv')}
+                  </button>
+                  <button type="button" className="toy-btn toy-sec !py-1.5 !px-3 !text-sm" onClick={() => { setDelOpen(false); setDelText(''); }}>
+                    {tr('Anulează')}
+                  </button>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );
