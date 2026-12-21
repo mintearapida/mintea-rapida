@@ -100,4 +100,16 @@ describe('ProgressView — rezultate și recorduri', () => {
     expect(play).toHaveBeenCalledWith('calc', 1);
     act(() => root.unmount());
   });
+
+  it('BL-7: invitatul vede nota onestă despre unde stă progresul; contul — nu', () => {
+    const guest = mount();
+    expect(document.body.textContent || '').toContain('Progresul de invitat stă pe acest dispozitiv');
+    act(() => {
+      guest.root.unmount();
+      document.body.innerHTML = '';
+    });
+    const user = mount({ hasAccount: true });
+    expect(document.body.textContent || '').not.toContain('Progresul de invitat stă pe acest dispozitiv');
+    act(() => user.root.unmount());
+  });
 });

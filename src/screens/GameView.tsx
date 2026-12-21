@@ -32,6 +32,7 @@ export function GameView({ api }: { api: AppApi }) {
               }
             }}
             onRestart={() => startGame(activeGame.id, activeLevel)}
+            onEasier={() => startGame(activeGame.id, Math.max(0, activeLevel - 1))}
             onEnd={handleGameEnd}
           />
     </div>

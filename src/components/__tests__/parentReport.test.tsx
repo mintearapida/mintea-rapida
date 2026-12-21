@@ -7,6 +7,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
 // Rețeaua nu se atinge în teste: sb e mockuit complet.
+const rpcMock = vi.fn();
 vi.mock('../../lib/supabase', () => ({
   sb: {
     from: () => ({
@@ -14,6 +15,11 @@ vi.mock('../../lib/supabase', () => ({
         order: () => ({ limit: () => Promise.resolve({ data: [], error: null }) }),
       }),
     }),
+    rpc: (...args: unknown[]) => rpcMock(...args),
+    auth: {
+      updateUser: () => Promise.resolve({ error: null }),
+      signOut: () => Promise.resolve({ error: null }),
+    },
   },
   net: (p: Promise<unknown>) => p,
   subscribeWake: () => () => {},
@@ -65,6 +71,8 @@ function answerGate(correct: boolean) {
 describe('Zona Părintelui — poartă + raport', () => {
   beforeEach(() => {
     localStorage.clear();
+    rpcMock.mockReset();
+    rpcMock.mockResolvedValue({ data: [], error: null });
   });
   afterEach(() => {
     act(() => {
@@ -139,6 +147,21 @@ describe('Zona Părintelui — poartă + raport', () => {
     expect(text).toContain('Date și confidențialitate (GDPR)');
     expect(text).toContain('Șterge contul și toate datele');
     expect(text).toContain('Scrie ȘTERGE pentru a confirma');
+    act(() => root.unmount());
+  });
+
+  it('BL-1: nota despre istoricul copilului e vizibilă; zona nu scrie niciodată în progres', () => {
+    const root = mount(fixtureApi({ me: { id: 'u1', name: 'Ana', e: '🦊' } }));
+    answerGate(true);
+    const text = document.body.textContent || '';
+    expect(text).toContain('Rundele jucate de tine apar în istoricul copilului');
+    expect(text).toContain('Mod vizualizare');
+    // BL-4: recomandarea despre parolă și recuperare.
+    expect(text).toContain('Parola e pentru copil');
+    // Doar-citire garantat automat: niciun RPC de scriere a rundelor/recordurilor.
+    const names = rpcMock.mock.calls.map((c) => c[0]);
+    expect(names).not.toContain('mr_record_round');
+    expect(names).not.toContain('submit_score');
     act(() => root.unmount());
   });
 });

@@ -147,6 +147,13 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
       {/* Progres general (seria, statisticile, viteza) — separat de rezultatele individuale */}
       <h2 className="text-lg font-extrabold text-[var(--h-253358)] m-0 mb-2.5">{tr('📈 Progresul tău')}</h2>
 
+      {/* BL-7: onest despre unde stă progresul de invitat (fără promisiuni false). */}
+      {!hasAccount && (
+        <p className="m-0 mb-2.5 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white/70 p-2.5 font-body text-xs text-[var(--h-5b6a91)]">
+          {tr('Progresul de invitat stă pe acest dispozitiv. Cu un cont, nu se pierde când schimbi dispozitivul.')}
+        </p>
+      )}
+
       {/* Streak + 7-day strip */}
       <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">
         <div className="flex items-center justify-between mb-3">

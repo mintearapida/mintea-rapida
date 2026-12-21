@@ -80,6 +80,12 @@ describe('ParentCodeView (P1-4)', () => {
     expect(text).toContain('Frecvența activității');
     expect(text).toContain('12'); // runde
     expect(text).toContain('Nu este o evaluare a inteligenței');
+    // BL-1: garanția doar-citire — singurul RPC e cel de rezolvare a codului.
+    const names = rpcMock.mock.calls.map((c) => c[0]);
+    expect(names.length).toBeGreaterThan(0);
+    expect(names.every((n) => n === 'mr_resolve_view_code')).toBe(true);
+    expect(names).not.toContain('mr_record_round');
+    expect(names).not.toContain('submit_score');
     act(() => root.unmount());
   });
 
