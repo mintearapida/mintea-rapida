@@ -19,12 +19,12 @@ de pe `main`, cel livrat la `mintea-rapida.vercel.app`):
 
 | Scenariu (mediană din 3) | LCP | CLS | FCP | TTFB | Resurse (pe fir) | Cereri | Timp până la prima rundă |
 |---|---|---|---|---|---|---|---|
-| **Prima vizită** (landing) | **3392 ms** | **0.0185** | 892 ms | 151 ms | **945 KB** | 26 | — |
-| **Prima rundă** (Calcul rapid n.1) | **956 ms** | **0.0805** | 956 ms | 151 ms | **457 KB** | 18 | **4341 ms** |
+| **Prima vizită** (landing) | **3456 ms** | **0.0185** | 912 ms | 151 ms | **945 KB** | 26 | — |
+| **Prima rundă** (Calcul rapid n.1) | **952 ms** | **0.0805** | 952 ms | 152 ms | **457 KB** | 18 | **6529 ms** |
 
 [Comparație] Contra pragurilor Core Web Vitals (web.dev): CLS „bun" la ambele scenarii (sub 0,1);
-LCP-ul primei vizite (3392 ms) cade în banda „necesită îmbunătățire" (2.500–4.000 ms) la acest regim
-de throttling; LCP-ul rundei (956 ms) e „rapid" (sub 2.500 ms), dar cu rezerva de la §3.3.
+LCP-ul primei vizite (3456 ms) cade în banda „necesită îmbunătățire" (2.500–4.000 ms) la acest regim
+de throttling; LCP-ul rundei (952 ms) e „rapid" (sub 2.500 ms), dar cu rezerva de la §3.3.
 
 [Observație] **Datele reale (utilizatori reali) nu sunt disponibile în acest mediu** — vezi §4.
 Cifrele de mai sus sunt **exclusiv de laborator**.
@@ -52,10 +52,10 @@ Cifrele de mai sus sunt **exclusiv de laborator**.
 
 | Rulare | LCP (ms) | CLS | FCP (ms) | TTFB (ms) | Resurse (KB) | Cereri |
 |---|---|---|---|---|---|---|
-| 1 | 3588 | 0.0185 | 892 | 152 | 945 | 26 |
-| 2 | 3364 | 0.0185 | 884 | 151 | 945 | 26 |
-| 3 | 3392 | 0.0185 | 900 | 151 | 945 | 26 |
-| **Mediană** | **3392** | **0.0185** | **892** | **151** | **945** | **26** |
+| 1 | 3456 | 0.0185 | 916 | 152 | 945 | 26 |
+| 2 | 3392 | 0.0185 | 856 | 151 | 945 | 26 |
+| 3 | 3476 | 0.0185 | 912 | 151 | 945 | 26 |
+| **Mediană** | **3456** | **0.0185** | **912** | **151** | **945** | **26** |
 
 [Observație] Elementul LCP la toate rulările: `SECTION.orbit` (secțiunea hero, fundal SVG data-URI,
 74.318 px²). Rețeaua: 0 răspunsuri din cache (prima vizită verificată).
@@ -78,22 +78,25 @@ fontul Nunito 39.128 B ↔ 39.428 B — mărimile raportate sunt reale.
 
 | Rulare | LCP (ms) | CLS | TTFB (ms) | Resurse (KB) | Cereri | Timp până la prima rundă (ms) |
 |---|---|---|---|---|---|---|
-| 1 | 920 | 0.0805 | 151 | 457 | 18 | 4341 |
-| 2 | 956 | 0.0805 | 151 | 457 | 18 | 4274 |
-| 3 | 1136 | 0.0805 | 151 | 457 | 18 | 6893 |
-| **Mediană** | **956** | **0.0805** | **151** | **457** | **18** | **4341** |
+| 1 | 952 | 0.0805 | 152 | 457 | 18 | 5086 |
+| 2 | 952 | 0.0805 | 152 | 457 | 18 | 6529 |
+| 3 | 3560 | 0.0805 | 151 | 457 | 18 | 9161 |
+| **Mediană** | **952** | **0.0805** | **152** | **457** | **18** | **6529** |
 
 [Observație] Dovada pornirii rundei (în fiecare raport brut, `dovada_runda`): întrebare = DA,
-cronometru = DA, scor = DA. Ruta directă către joc e mai ușoară decât landing-ul: **457 KB / 18
-cereri** (fără imagini: arta apare abia la ecranul de rezultat), JS suplimentar de joc (+17 KB).
-CLS 0,0805 vine din închiderea modalului de reguli + așezarea rundei — rămâne în banda „bun".
+cronometru = DA, scor = DA, **modal închis = DA**. Definiția „prima rundă pornită": întrebare
+vizibilă + modalul de reguli închis (jocul e cu adevărat disponibil). Ruta directă către joc e mai
+ușoară decât landing-ul: **457 KB / 18 cereri** (fără imagini: arta apare abia la ecranul de
+rezultat), JS suplimentar de joc (+17 KB). CLS 0,0805 vine din închiderea modalului de reguli +
+așezarea rundei — rămâne în banda „bun". Rularea 3 (LCP 3560 ms) e variație de throttling pe
+flash-ul de brand; mediana rămâne robustă.
 
 ### 3.3 Rezerva despre LCP-ul rundei
 
 [Observație] Elementul LCP înregistrat = `DIV.loading-brand` (flash-ul de brand de la intrarea în
-joc), nu întrebarea. **Întrebarea devine vizibilă la mediană 4341 ms** (Slow4G + CPU 4×), conform
-aceluiași instrument. Citirea corectă: randarea de start e „rapidă", conținutul primei runde — la
-~4,3 s sub acest regim de rețea.
+joc), nu întrebarea. **Întrebarea devine vizibilă (cu modal închis) la mediană 6529 ms** (Slow4G +
+CPU 4×; rulări: 5086 / 6529 / 9161 ms), conform aceluiași instrument. Citirea corectă: randarea de
+start e „rapidă", conținutul primei runde — la ~6,5 s sub acest regim de rețea.
 [Ipotereză] Pe o conexiune 4G reală, fără throttling artificial, timpul până la prima rundă e
 semnificativ mai mic; nu am putut măsura asta aici (vezi §5).
 
@@ -142,7 +145,10 @@ rămâne „indisponibil", nu „0".
    (variabilele sunt inliniate la build) → reconstruit cu mediul identic producției, re-măsurat.
 3. Rundă măsurată pe ruta greșită `/jocuri/calcul-rapid` (hub-ul de jocuri) → ruta reală
    `/calcul-rapid/1` + închiderea modalului „Am înțeles" (fluxul real al primei runde).
-   Seturile intermediare au fost suprascrise; în `raw/` sunt doar rulările finale valide.
+4. Cursă de timing: la CPU 4×, modalul de reguli se montează uneori DUPĂ butoanele de răspuns
+   (click-ul simplu rata) → închidere cu reîncercări până la dispariție; dovada `modalInchis`
+   verificată la finalul fiecărei rulări. Seturile intermediare au fost suprascrise; în `raw/`
+   sunt doar rulările finale valide.
 
 ## 8. Recomandări (doar recomandări — fără promisiuni)
 

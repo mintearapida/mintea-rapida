@@ -120,14 +120,23 @@ async function measureOne(browser, scenario, runIdx, meta) {
   const resp = await page.goto(BASE + scenario.path, { waitUntil: 'load', timeout: 90000 });
   const loadAt = Date.now();
 
-  // Prima rundă = momentul în care întrebarea chiar e pe ecran (butoanele de răspuns).
-  // La prima joacă apare modalul de reguli — se închide ca în fluxul real.
+  // Prima rundă = întrebare vizibilă + modalul de reguli închis (jocul e disponibil).
+  // La CPU 4x, modalul se poate monta DUPĂ butoane — se închide cu reîncercări.
   let tRundaPornita = null;
   if (scenario.id === 'runda') {
     try {
-      const rb = page.locator('button:has-text("Am înțeles")');
-      if (await rb.count()) await rb.first().click({ timeout: 5000 }).catch(() => {});
       await page.waitForSelector('button.opt-btn', { timeout: 30000 });
+      const deadline = Date.now() + 10000;
+      while (Date.now() < deadline) {
+        const has = await page.evaluate(() =>
+          [...document.querySelectorAll('button')].some((b) => b.textContent.includes('Am înțeles'))
+        );
+        if (!has) break;
+        await page.evaluate(() =>
+          [...document.querySelectorAll('button')].find((b) => b.textContent.includes('Am înțeles'))?.click()
+        );
+        await sleep(300);
+      }
       tRundaPornita = Date.now() - t0;
     } catch {
       tRundaPornita = null; // nu a pornit în fereastra de așteptare — se notează ca atare
@@ -154,7 +163,7 @@ async function measureOne(browser, scenario, runIdx, meta) {
     };
   });
 
-  // Dovada că runda chiar a pornit (prima rundă = măsurată ca oaspete)
+  // Dovada că runda chiar a pornit (prima rundă = măsurată ca oaspete, fără modal)
   let roundStarted = null;
   if (scenario.id === 'runda') {
     roundStarted = await page.evaluate(() => {
@@ -163,6 +172,7 @@ async function measureOne(browser, scenario, runIdx, meta) {
         hasQuestion: /\d+\s*[+−\-×x*]\s*\d+/.test(txt) || txt.includes('= ?') || txt.includes('=?'),
         hasTimer: /\d{1,2}\s*s\b/.test(txt),
         hasScore: /\b0\b/.test(txt),
+        modalInchis: ![...document.querySelectorAll('button')].some((b) => b.textContent.includes('Am înțeles')),
       };
     });
   }
