@@ -14,7 +14,9 @@ import { relDay } from '../lib/format';
 import { childReport, linkChild, listChildren, unlinkChild, type ChildBrief } from '../lib/family';
 import { emptyProgress, saveProgress } from '../lib/progress';
 import { saveGuest } from '../lib/storage';
+import { buildDigest } from '../lib/weeklyDigest';
 import { tr } from '../lib/i18n';
+import { GAME_MAP } from '../lib/constants';
 import { sfx } from '../lib/sound';
 import { sb } from '../lib/supabase';
 import {
@@ -51,6 +53,9 @@ export function ParentReportView({ api }: { api: AppApi }) {
   const [pwBusy, setPwBusy] = useState(false);
   const [delOpen, setDelOpen] = useState(false);
   const [delText, setDelText] = useState('');
+  // P2-2: digest săptămânal + opțiunea de email (dezactivată implicit)
+  const [optIn, setOptIn] = useState<boolean | null>(null);
+  const [optMsg, setOptMsg] = useState('');
   // P2-1: familia — copiii asociați contului de părinte (1-N)
   const [children, setChildren] = useState<ChildBrief[]>([]);
   const [linkCode, setLinkCode] = useState('');
@@ -63,6 +68,41 @@ export function ParentReportView({ api }: { api: AppApi }) {
       .then(setChildren)
       .catch(() => setChildren([]));
   }, [unlocked]);
+
+  useEffect(() => {
+    if (!unlocked || !me || !sb) return;
+    let alive = true;
+    (async () => {
+      try {
+        const r = (await sb.rpc('mr_parent_settings')) as {
+          data?: { weekly_email_opt_in?: boolean } | null;
+        };
+        if (alive) setOptIn(Boolean(r.data?.weekly_email_opt_in));
+      } catch {
+        if (alive) setOptIn(false);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [unlocked, me]);
+
+  const toggleOptIn = async (next: boolean) => {
+    if (!sb) return;
+    setOptIn(next);
+    try {
+      const r = await sb.rpc('mr_set_parent_settings', { p_opt_in: next });
+      if (r.error) {
+        setOptIn(!next);
+        setOptMsg(tr('Setarea nu a putut fi salvată.'));
+      } else {
+        setOptMsg('');
+      }
+    } catch {
+      setOptIn(!next);
+      setOptMsg(tr('Setarea nu a putut fi salvată.'));
+    }
+  };
 
   useEffect(() => {
     if (!unlocked || !me || !sb) return;
@@ -302,6 +342,33 @@ export function ParentReportView({ api }: { api: AppApi }) {
           <ChildReportBody data={reportData} />
         )}
 
+        {/* P2-2: sumarul săptămânii — declarativ, fără interpretare */}
+        <section aria-labelledby="digest-title" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-b9aaf0)] shadow-[0_5px_0_var(--h-9282dc)]">
+          <h2 id="digest-title" className="text-base font-extrabold text-[var(--h-253358)] mb-1.5">
+            📅 {tr('Sumarul săptămânii')}
+          </h2>
+          {(() => {
+            const shown = activeChild ? activeChild.report : reportData;
+            const summary = buildDigest({ daily: shown.progress.daily, recent: shown.recentRows }, tr);
+            return (
+              <>
+                <p className="m-0 mb-1 font-body text-xs text-[var(--h-5b6a91)]">{summary.periodLabel}</p>
+                {summary.lines.map((line) => (
+                  <p key={line} className="m-0 mb-0.5 font-body text-sm text-[var(--h-253358)]">{line}</p>
+                ))}
+                {summary.topGame && (
+                  <p className="m-0 mb-0.5 font-body text-sm text-[var(--h-253358)]">
+                    {tr('Cel mai jucat joc:')} {GAME_MAP[summary.topGame]?.n ?? summary.topGame}
+                  </p>
+                )}
+                <p className="m-0 mt-1.5 font-body text-[11px] text-[var(--h-5b6a91)]">
+                  {tr('Date, fără interpretare.')}
+                </p>
+              </>
+            );
+          })()}
+        </section>
+
         {/* P2-1: familia — copiii asociați (1-N), legătură persistentă pe cod */}
         {me && (
           <section aria-labelledby="family-title" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-b9aaf0)] shadow-[0_5px_0_var(--h-9282dc)]">
@@ -416,6 +483,23 @@ export function ParentReportView({ api }: { api: AppApi }) {
             <h2 id="parent-settings" className="text-base font-extrabold text-[var(--h-253358)] mb-2">
               ⚙️ {tr('Setări parentale')}
             </h2>
+
+            {/* P2-2: emailul săptămânal — opțional, dezactivat implicit */}
+            <div className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white p-3 mb-3">
+              <label className="flex items-start gap-2 text-sm text-[var(--h-253358)]">
+                <input
+                  type="checkbox"
+                  className="mt-0.5"
+                  checked={optIn === true}
+                  onChange={(e) => void toggleOptIn(e.target.checked)}
+                />
+                <span>
+                  {tr('Trimite-mi sumarul săptămânal pe email (opțional, poți opri oricând).')}
+                  <span className="block text-[11px] text-[var(--h-5b6a91)]">{tr('Emailul săptămânal este dezactivat implicit.')}</span>
+                </span>
+              </label>
+              {optMsg && <p className="m-0 mt-1.5 font-body text-xs text-red-600">{optMsg}</p>}
+            </div>
 
             <form onSubmit={changePassword} className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white p-3">
               <h3 className="m-0 mb-2 text-[13px] font-extrabold text-[var(--h-253358)]">{tr('Schimbă parola copilului')}</h3>

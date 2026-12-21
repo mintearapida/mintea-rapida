@@ -1228,4 +1228,16 @@ export const RU: Record<string, string> = {
   'Cod invalid sau expirat.': 'Неверный код или истёкший.',
   'Legătura a fost creată.': 'Связь создана.',
   'Raport indisponibil — verifică legătura.': 'Отчёт недоступен — проверь связь.',
+  'Sumarul săptămânii': 'Итоги недели',
+  'Perioada:': 'Период:',
+  'Runde jucate:': 'Сыграно раундов:',
+  'Recorduri doborâte:': 'Побито рекордов:',
+  'Stele câștigate:': 'Заработано звёзд:',
+  'Cel mai jucat joc:': 'Самая играемая игра:',
+  'Fără date pentru această săptămână.': 'За эту неделю данных нет.',
+  'Date, fără interpretare.': 'Данные без интерпретации.',
+  'Trimite-mi sumarul săptămânal pe email (opțional, poți opri oricând).':
+    'Отправлять мне недельную сводку на email (по желанию, можно выключить в любой момент).',
+  'Emailul săptămânal este dezactivat implicit.': 'Еженедельное письмо по умолчанию выключено.',
+  'Setarea nu a putut fi salvată.': 'Настройку не удалось сохранить.',
 };
