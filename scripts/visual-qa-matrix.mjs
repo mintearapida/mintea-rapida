@@ -51,6 +51,10 @@ for (const v of [...COMBOS, ...EXTRA]) {
   await page.waitForTimeout(600);
   await page.screenshot({ path: S('hub-teste') });
 
+  await page.goto(`${BASE}/cursuri`, { waitUntil: 'networkidle', timeout: 45000 });
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: S('hub-cursuri') });
+
   // rundă reală → ResultView
   await page.goto(`${BASE}/calcul-rapid/2`, { waitUntil: 'networkidle', timeout: 45000 });
   const rulesBtn = page.locator('button:has-text("Am înțeles"), button:has-text("Понятно")');
