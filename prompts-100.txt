@@ -1,0 +1,1105 @@
+CELE 100 DE PROMTURI — CAMPANIE MINTEA RAPIDA
+Sursa: comprehensive-website-perfection-roadmap _1_.zip (plan.ts)
+Numerotare: P01..P100 · 10 faze x 10 pasi
+==============================================================================
+
+==============================================================================
+P01 — Auditul vizual al site-ului  [UI Audit · faza: Audit și strategie]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Audit și strategie”. Aplică skill-ul UI Audit. Parcurge Mintea Rapidă de la HomeView până la ResultView. Compară versiunea Vercel cu main și cu RAPORT-GHID-V2.md. Nu schimba încă interfața. Alcătuiește o galerie de capturi și adnotează diferențele de stil față de pagina de start.
+
+Criterii de acceptare:
+• Capturi la 390 și 1440 px pe același profil de test
+• Fiecare diferență are ecran, selector, impact și soluție propusă
+• Separă observațiile confirmate de cele neverificate
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P02 — Inventarierea paginilor și componentelor  [Architecture Review · faza: Audit și strategie]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Audit și strategie”. Aplică skill-ul Architecture Review. Urmărește tranzițiile din useApp și Client.tsx. Construiește un tabel ecran → intrare → componente → ieșire, inclusiv ramurile fără cont și cu sesiune.
+
+Criterii de acceptare:
+• Toate fișierele din src/screens sunt clasificate
+• Marchează componentele duplicate și proprietarul stării
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P03 — Analiza parcursului utilizatorului  [UX Research · faza: Audit și strategie]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Audit și strategie”. Aplică skill-ul UX Research. Cronometrează pe un profil nou alegerea unui joc gratuit, prima rundă și găsirea rezultatului. Repetă cu o rundă salvată și notează unde utilizatorul trebuie să ghicească următorul pas.
+
+Criterii de acceptare:
+• Înregistrează numărul de acțiuni pentru fiecare traseu
+• Listează blocajele separat de preferințele estetice
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P04 — Definirea publicului și a nevoilor  [Product Strategy · faza: Audit și strategie]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Audit și strategie”. Aplică skill-ul Product Strategy. Scrie scenarii pentru copilul care joacă independent, părintele care verifică progresul și adultul care gestionează un grup. Leagă fiecare scop de un ecran existent.
+
+Criterii de acceptare:
+• Fiecare scenariu are o condiție de succes observabilă
+• Etichetează ipotezele care cer validare cu adulți
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P05 — Evaluarea coerenței grafice  [Visual QA · faza: Audit și strategie]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Audit și strategie”. Aplică skill-ul Visual QA. Compară Art din HomeView cu simbolurile, emojiurile și pictogramele din huburi, profil și rezultate. Decide ce comunică o idee și ce este doar un control.
+
+Criterii de acceptare:
+• Atașează perechi de imagini înainte și referință
+• Listează desenele lipsă fără a înlocui inutil butoanele utilitare
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P06 — Verificarea promisiunii educaționale  [Learning Design · faza: Audit și strategie]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Audit și strategie”. Aplică skill-ul Learning Design. Alege câte o activitate de calcul, atenție și citire. Corelează descrierea de pe card cu abilitatea exersată și feedbackul după greșeală.
+
+Criterii de acceptare:
+• Documentează un exemplu real pentru fiecare activitate
+• Elimină din propuneri promisiunile fără dovezi
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P07 — Măsurarea reperelor tehnice  [Web Analytics · faza: Audit și strategie]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Audit și strategie”. Aplică skill-ul Web Analytics. Rulează trei măsurători mobile în producție pentru prima vizită și separat pentru prima rundă. Notează mediul, mărimea resurselor, LCP și CLS, fără a instala trackere.
+
+Criterii de acceptare:
+• Salvează mediana și rapoartele brute
+• Separă datele de laborator de cele reale
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P08 — Registrul problemelor existente  [QA Triage · faza: Audit și strategie]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Audit și strategie”. Aplică skill-ul QA Triage. Reia comenzile din raportul V2 pe o copie curată și verifică în special avertismentele din useApp și jocuri. Creează un registru actual, fără a presupune că numerele vechi sunt valabile.
+
+Criterii de acceptare:
+• Notează commitul și comenzile exacte
+• Fiecare eroare are reproducere și severitate
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P09 — Prioritizarea intervențiilor  [Roadmap Planning · faza: Audit și strategie]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Audit și strategie”. Aplică skill-ul Roadmap Planning. Grupează constatările în blocante, necesare și opționale. Pune protecția minorilor, pierderea progresului și rundele imposibile înaintea retușurilor.
+
+Criterii de acceptare:
+• Fiecare blocant are responsabil propus și test de închidere
+• Ordonează sarcinile după dependențe
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P10 — Criterii pentru o versiune publică  [Release Planning · faza: Audit și strategie]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Audit și strategie”. Aplică skill-ul Release Planning. Construiește o fișă de acceptare pentru scenariile critice în română și rusă, pe telefon și desktop. Include decizia explicită de amânare când lipsește o dovadă critică.
+
+Criterii de acceptare:
+• Matrice cu rezultat, dată și dovadă
+• Zero defecte blocante acceptate la lansare
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P11 — Paleta de culori  [Design Tokens · faza: Identitate vizuală]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Identitate vizuală”. Aplică skill-ul Design Tokens. Extrage din dashboard.css și globals.css roluri pentru hârtie, suprafețe, text, contur și acțiune. Păstrează violetul pentru navigare și galbenul pentru pornirea rundei.
+
+Criterii de acceptare:
+• Verifică ambele teme
+• Nu recolora stimulii care fac parte din răspuns
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P12 — Ierarhia textului  [Typography · faza: Identitate vizuală]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Identitate vizuală”. Aplică skill-ul Typography. Aplică scala din raportul V2 și în GamesHubView, CoursesHubView și TestsHubView. Folosește stiluri comune pentru titluri, instrucțiuni și subtitluri.
+
+Criterii de acceptare:
+• Explicații de cel puțin 16 px la setări standard
+• Verifică ă, î, ș, ț și litere chirilice
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P13 — Ritmul spațiilor  [Layout Design · faza: Identitate vizuală]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Identitate vizuală”. Aplică skill-ul Layout Design. Definește o scară de spațiere pe multipli de 8 și aliniază marginile titlurilor cu grila de carduri. Păstrează excepțiile optice documentate.
+
+Criterii de acceptare:
+• Compară grilele la 360, 768 și 1280 px
+• Niciun titlu nu rămâne izolat de secțiunea lui
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P14 — Familia de butoane  [Component Design · faza: Identitate vizuală]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Identitate vizuală”. Aplică skill-ul Component Design. Unifică butoanele principale, secundare și discrete. Pornește de la .launch și adaugă variante pentru așteptare, apăsare și indisponibilitate.
+
+Criterii de acceptare:
+• Demonstrează toate stările într-o pagină de test
+• Un dublu clic nu inițiază două runde
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P15 — Cardul de activitate  [React Components · faza: Identitate vizuală]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Identitate vizuală”. Aplică skill-ul React Components. Extrage un card comun din modelele de pe HomeView, cu zonă de desen, titlu, descriere și nivel opțional. Migrează întâi un hub.
+
+Criterii de acceptare:
+• Cardul are o singură destinație clară
+• Două rânduri de titlu nu deplasează desenul peste text
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P16 — Formulare prietenoase  [Form UX · faza: Identitate vizuală]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Identitate vizuală”. Aplică skill-ul Form UX. Aplică în LoginView și GroupView etichete permanente, exemple fictive și explicații lângă câmp. Păstrează datele nesensibile la erori recuperabile.
+
+Criterii de acceptare:
+• Mesajul este asociat câmpului
+• Trimiterea în curs este vizibilă
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P17 — Ferestre și meniuri  [Interaction Design · faza: Identitate vizuală]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Identitate vizuală”. Aplică skill-ul Interaction Design. Unifică suprafețele meniurilor de limbă și cont cu dialogurile de confirmare. Distinge meniul neblocant de dialogul modal.
+
+Criterii de acceptare:
+• Escape închide doar stratul superior
+• Focalizarea revine la declanșator
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P18 — Tema întunecată  [Color Systems · faza: Identitate vizuală]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Identitate vizuală”. Aplică skill-ul Color Systems. Inspectează applyTheme la pornire și corectează suprafețele care rămân albe în ecranele interioare. Desenele trebuie să aibă margini curate pe fundal închis.
+
+Criterii de acceptare:
+• Testează reîncărcarea cu tema salvată
+• Niciun text invizibil în stările inactive
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P19 — Mesaje de stare  [UI Patterns · faza: Identitate vizuală]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Identitate vizuală”. Aplică skill-ul UI Patterns. Stabilește un model comun pentru succes, atenționare și eroare în rezultate, cont și grupuri. Combină desen mic, titlu și acțiune de recuperare.
+
+Criterii de acceptare:
+• Sensul rămâne clar în tonuri de gri
+• Confirmările nu acoperă următorul control
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P20 — Biblioteca vizuală  [Design Documentation · faza: Identitate vizuală]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Identitate vizuală”. Aplică skill-ul Design Documentation. Creează o galerie internă cu variantele aprobate și exemple de utilizări greșite. Documentează cum se adaugă un nou ecran fără valori CSS arbitrare.
+
+Criterii de acceptare:
+• Galeria include teme și limbi
+• Nu publica ruta de lucru în navigarea copiilor
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P21 — Direcția artistică  [Art Direction · faza: Ilustrații și animații]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Ilustrații și animații”. Aplică skill-ul Art Direction. Folosește racheta și imaginile toy din HomeView ca planșă de referință. Definește proporția, perspectiva, lumina, textura și conturul pe baza materialelor existente.
+
+Criterii de acceptare:
+• Compară trei propuneri la dimensiune de card
+• Documentează proveniența și drepturile fiecărui desen
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P22 — Harta desenelor necesare  [Asset Management · faza: Ilustrații și animații]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Ilustrații și animații”. Aplică skill-ul Asset Management. Creează un registru care leagă identificatorii jocurilor de ilustrații. Înlocuiește dependența de ordinea i + 4 din galerie cu o mapare stabilă verificată.
+
+Criterii de acceptare:
+• Reordonarea jocurilor nu schimbă imaginea asociată
+• Există o rezervă pentru asset lipsă
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P23 — Desene pentru jocuri  [Illustration · faza: Ilustrații și animații]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Ilustrații și animații”. Aplică skill-ul Illustration. Realizează ilustrații originale pentru categoriile fără artă din GamesHubView, de exemplu piese de șah și cartonașe de memorie. Folosește o siluetă distinctă pe categorie.
+
+Criterii de acceptare:
+• Se disting la 72 px fără text în imagine
+• Obiectele încap integral în .art
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P24 — Coperți pentru cursuri  [Editorial Illustration · faza: Ilustrații și animații]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Ilustrații și animații”. Aplică skill-ul Editorial Illustration. Construiește pentru CoursesHubView o serie vizuală inspirată de rechizite. Leagă obiectele de disciplina reală, nu doar de culoarea cardului.
+
+Criterii de acceptare:
+• Fiecare copertă se potrivește lecției
+• Păstrează același punct de sprijin vizual
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P25 — Ilustrații pentru teste  [Visual Storytelling · faza: Ilustrații și animații]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Ilustrații și animații”. Aplică skill-ul Visual Storytelling. Diferențiază testele de citire și celelalte evaluări prin obiecte recognoscibile în TestsHubView. Nu include soluții sau indicii involuntare în desen.
+
+Criterii de acceptare:
+• Verifică asocierea după schimbarea limbii
+• Nu folosi text rasterizat
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P26 — Expresiile mascotei  [Character Design · faza: Ilustrații și animații]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Ilustrații și animații”. Aplică skill-ul Character Design. Inspectează Mascot.tsx. Creează variații coerente pentru bun venit, încurajare și reușită, fără expresii care ridiculizează copilul.
+
+Criterii de acceptare:
+• Compară proporțiile cu modelul de bază
+• Mascota nu concurează cu exercițiul
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P27 — Stări fără conținut  [Empty State Design · faza: Ilustrații și animații]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Ilustrații și animații”. Aplică skill-ul Empty State Design. În ProgView, LbView și GroupView înlocuiește golurile neexplicate cu câte o scenă mică și o invitație relevantă. Separă lipsa datelor de eroarea de rețea.
+
+Criterii de acceptare:
+• Profilul nou vede o acțiune posibilă
+• Nu afișa scoruri fictive
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P28 — Animații la interacțiune  [Motion Design · faza: Ilustrații și animații]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Ilustrații și animații”. Aplică skill-ul Motion Design. Adaugă o reacție scurtă de ridicare pe card și comprimare la apăsare. Folosește transform și opacity, fără deplasarea vecinilor.
+
+Criterii de acceptare:
+• Testează cu mouse și atingere
+• Respectă prefers-reduced-motion
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P29 — Celebrarea rezultatului  [Microinteractions · faza: Ilustrații și animații]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Ilustrații și animații”. Aplică skill-ul Microinteractions. În ResultView animă o singură dată o stea la o reușită reală. Pentru o rundă dificilă oferă calm un sfat, nu o penalizare vizuală.
+
+Criterii de acceptare:
+• Animația nu blochează reluarea
+• Fără flash-uri sau sunet obligatoriu
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P30 — Controlul final al ilustrațiilor  [Asset QA · faza: Ilustrații și animații]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Ilustrații și animații”. Aplică skill-ul Asset QA. Generează o planșă cu toate imaginile pe ambele teme. Caută halouri, tăieri, stiluri străine și fișiere supradimensionate.
+
+Criterii de acceptare:
+• Verifică la densități 1x și 2x
+• Păstrează sursele editabile în afara pachetului client
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P31 — Prima alegere pe pagina principală  [Homepage UX · faza: Navigare și experiență]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Navigare și experiență”. Aplică skill-ul Homepage UX. Verifică dacă un vizitator nou poate porni provocarea sau găsi jocurile gratuite direct din banner. Ajustează doar dacă textul ori racheta împing acțiunile în afara zonei utile.
+
+Criterii de acceptare:
+• Testează la 360 × 740 și 1366 × 768
+• Ancora free-games mută și focalizarea
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P32 — Navigarea între secțiuni  [Information Architecture · faza: Navigare și experiență]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Navigare și experiență”. Aplică skill-ul Information Architecture. Stabilește ordinea consecventă jocuri, cursuri, teste și progres în meniurile disponibile. Evidențiază destinația activă prin formă și text.
+
+Criterii de acceptare:
+• Fiecare secțiune are cale spre început
+• Linkul curent este identificabil fără culoare
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P33 — Catalogul de jocuri  [Discovery UX · faza: Navigare și experiență]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Navigare și experiență”. Aplică skill-ul Discovery UX. Organizează GamesHubView după abilități și verifică FREE_IDS. Explică disponibilitatea înainte de alegere și păstrează filtrul la revenire.
+
+Criterii de acceptare:
+• Starea fără rezultate permite resetare
+• Un joc gratuit pornește fără cerere inutilă de cont
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P34 — Selecția nivelului  [Choice Architecture · faza: Navigare și experiență]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Navigare și experiență”. Aplică skill-ul Choice Architecture. În PickView separă nivelul recomandat de record și explică diferența dintre două dificultăți prin exemple scurte.
+
+Criterii de acceptare:
+• Titlul jocului rămâne vizibil
+• Nivelul selectat este anunțat și la tastatură
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P35 — Reluarea unei runde  [State Management · faza: Navigare și experiență]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Navigare și experiență”. Aplică skill-ul State Management. Verifică ramura wip din HomeView. Afișează capitolul și numărul întrebării numai pentru date valide și cere confirmare înainte de înlocuire.
+
+Criterii de acceptare:
+• Reîncărcarea revine la poziția corectă
+• Datele vechi incompatibile oferă repornire
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P36 — Întoarcerea în aplicație  [Navigation Engineering · faza: Navigare și experiență]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Navigare și experiență”. Aplică skill-ul Navigation Engineering. Testează butonul Înapoi în rutarea internă, inclusiv după o invitație. Păstrează poziția în catalog și evită abandonarea accidentală a rundei.
+
+Criterii de acceptare:
+• Verifică înainte și înapoi în browser
+• Ancora jocurilor gratuite nu deschide un duel
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P37 — Contul și preferințele  [Account UX · faza: Navigare și experiență]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Navigare și experiență”. Aplică skill-ul Account UX. Grupează sunetul, tema și limba în controale ușor de găsit. Explică ce rămâne local și ce se sincronizează după autentificare, conform codului.
+
+Criterii de acceptare:
+• Preferințele rezistă la reîncărcare
+• Deconectarea nu expune profilul precedent
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P38 — Panoul de progres  [Data Visualization · faza: Navigare și experiență]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Navigare și experiență”. Aplică skill-ul Data Visualization. În ProgView arată ultimul exercițiu, reușita și următoarea acțiune. Diferențiază un zero real de lipsa încercărilor.
+
+Criterii de acceptare:
+• Confruntă afișarea cu trei istorice fictive
+• Graficele au rezumat textual
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P39 — Experiența pentru grupuri  [Service Design · faza: Navigare și experiență]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Navigare și experiență”. Aplică skill-ul Service Design. Urmărește în GroupView crearea, înscrierea și ieșirea dintr-un grup de test. Pune instrucțiunea chiar lângă acțiunea relevantă.
+
+Criterii de acceptare:
+• Codul expirat are remediu clar
+• Ieșirea cere confirmare
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P40 — Încărcare și recuperare  [Resilient UX · faza: Navigare și experiență]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Navigare și experiență”. Aplică skill-ul Resilient UX. Separă în LoadingView inițializarea lentă, lipsa internetului și eșecul serviciului. Permite reîncercarea fără a șterge progresul local.
+
+Criterii de acceptare:
+• Simulează offline și reconectare
+• Niciun spinner fără ieșire după o eroare
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P41 — Instrucțiuni înainte de joc  [Instructional Design · faza: Jocuri și învățare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Jocuri și învățare”. Aplică skill-ul Instructional Design. Adaugă pentru fiecare mecanică nouă o demonstrație scurtă în afara rundei punctate. Permite omiterea și redeschiderea ei.
+
+Criterii de acceptare:
+• Cronometrul așteaptă pornirea
+• Exemplul nu influențează recordul
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P42 — Claritatea ecranului de joc  [Game UI · faza: Jocuri și învățare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Jocuri și învățare”. Aplică skill-ul Game UI. În GameView ierarhizează cerința, stimulul și răspunsurile înaintea scorului. Retrage decorul care seamănă cu un stimul selectabil.
+
+Criterii de acceptare:
+• Nicio suprapunere la întrebări lungi
+• Răspunsurile nu sar când se schimbă scorul
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P43 — Cronometrul provocării  [Timing Logic · faza: Jocuri și învățare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Jocuri și învățare”. Aplică skill-ul Timing Logic. Verifică LightningQuiz la pierderea focalizării și revenire. Definește o singură regulă de expirare, independentă de încetinirea timerelor browserului.
+
+Criterii de acceptare:
+• Teste cu ceas simulat la limită
+• Expirarea și clicul simultan dau un singur rezultat
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P44 — Indicii la matematică  [Pedagogical Writing · faza: Jocuri și învățare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Jocuri și învățare”. Aplică skill-ul Pedagogical Writing. Revizuiește pilotul de adunare din courseMathContent și extinde indiciile la scădere. Sugerează strategia fără a furniza rezultatul.
+
+Criterii de acceptare:
+• Fiecare indiciu are RO și RU
+• Verifică manual exemplele cu trecere peste ordin
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P45 — A doua încercare  [Learning Feedback · faza: Jocuri și învățare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Jocuri și învățare”. Aplică skill-ul Learning Feedback. În CourseMath verifică traseul greșeală → indiciu → reîncercare sau dezvăluire. Nu muta regula de practică în dueluri.
+
+Criterii de acceptare:
+• Un răspuns asistat nu primește punct direct
+• Test pentru fiecare ramură a rezultatului
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P46 — Progresia dificultății  [Game Balancing · faza: Jocuri și învățare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Jocuri și învățare”. Aplică skill-ul Game Balancing. Compară timpul, numărul de opțiuni și complexitatea între nivelurile vecine. Propune reglaje pe baza simulărilor, fără a modifica recordurile existente.
+
+Criterii de acceptare:
+• Documentează câte un exemplu pe nivel
+• Separă schimbările incompatibile de scor
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P47 — Testul de citire  [Reading UX · faza: Jocuri și învățare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Jocuri și învățare”. Aplică skill-ul Reading UX. În ReadTestView reglează lungimea rândului și spațierea. Explică modul de calcul și separă lectura de instrucțiunile cronometrate.
+
+Criterii de acceptare:
+• Textul poate fi mărit
+• Verifică rezultatul cu o durată cunoscută
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P48 — Tabla de șah  [Board Game UX · faza: Jocuri și învățare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Jocuri și învățare”. Aplică skill-ul Board Game UX. În ChessView verifică selectarea prin atingere și prin tastatură. Evidențiază piesa, destinațiile legale și ultima mutare cu marcaje diferite.
+
+Criterii de acceptare:
+• O destinație nepermisă nu schimbă tabla
+• Test pentru anularea selecției
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P49 — Echitatea duelurilor  [Multiplayer QA · faza: Jocuri și învățare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Jocuri și învățare”. Aplică skill-ul Multiplayer QA. Compară două sesiuni de test pornite din aceeași invitație. Verifică ordinea întrebărilor, regula de punctaj și mesajul de final.
+
+Criterii de acceptare:
+• Ambii participanți văd același rezultat final
+• Revenirea nu dublează rezultatul
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P50 — Recapitularea după rundă  [Result Design · faza: Jocuri și învățare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Jocuri și învățare”. Aplică skill-ul Result Design. Transformă ResultView într-o recapitulare cu scor explicat, un lucru exersat și următorul pas. Nu amesteca rezultatele practicii locale cu clasamentul.
+
+Criterii de acceptare:
+• Testează scor minim și maxim
+• Acțiunile repetă și schimbă jocul sunt distincte
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P51 — Grila pentru telefoane  [Responsive CSS · faza: Mobil și accesibilitate]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Mobil și accesibilitate”. Aplică skill-ul Responsive CSS. Testează dashboard.css și grilele huburilor la 320, 375 și 430 px. Permite înălțime naturală pentru texte și elimină depășirile la sursă.
+
+Criterii de acceptare:
+• Fără derulare orizontală a paginii
+• Desenele nu acoperă comenzile
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P52 — Tablete și orientare  [Adaptive Layout · faza: Mobil și accesibilitate]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Mobil și accesibilitate”. Aplică skill-ul Adaptive Layout. Rotește o tabletă de test în mijlocul jocului. Adaptează grila și suprafața de joc fără remontarea componentei active.
+
+Criterii de acceptare:
+• Păstrează răspunsurile și timpul
+• Verifică modul de ecran împărțit
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P53 — Zone sigure pe mobil  [Mobile Web · faza: Mobil și accesibilitate]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Mobil și accesibilitate”. Aplică skill-ul Mobile Web. Verifică barele dinamice Safari și Chrome, decupajele și tastatura virtuală în LoginView. Adaugă spațiu sigur sub acțiuni.
+
+Criterii de acceptare:
+• Ultimul câmp rămâne accesibil
+• Butoanele nu intră sub indicatorul de gesturi
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P54 — Ținte tactile  [Touch UX · faza: Mobil și accesibilitate]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Mobil și accesibilitate”. Aplică skill-ul Touch UX. Mărește suprafețele de atingere pentru sunet, limbă, înapoi și închidere către 44 × 44 px. Păstrează simbolul proporționat.
+
+Criterii de acceptare:
+• Zonele vecine nu se suprapun
+• Nicio acțiune disponibilă doar la hover
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P55 — Parcurs cu tastatura  [Keyboard Accessibility · faza: Mobil și accesibilitate]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Mobil și accesibilitate”. Aplică skill-ul Keyboard Accessibility. Parcurge de la HomeView la rezultat folosind numai Tab, Shift+Tab, Enter și tastele specifice jocului. Corectează ordinea DOM și conturul de focus.
+
+Criterii de acceptare:
+• Nicio capcană de tastatură
+• Focusul rămâne vizibil la schimbarea ecranului
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P56 — Cititoare de ecran  [ARIA Review · faza: Mobil și accesibilitate]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Mobil și accesibilitate”. Aplică skill-ul ARIA Review. Testează un joc cu VoiceOver sau NVDA. Adaugă denumiri controalelor fără text și anunță feedbackul fără a citi fiecare secundă.
+
+Criterii de acceptare:
+• Desenele decorative sunt ignorate
+• Cititorul nu dezvăluie soluția înainte de alegere
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P57 — Contrast în toate stările  [WCAG Audit · faza: Mobil și accesibilitate]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Mobil și accesibilitate”. Aplică skill-ul WCAG Audit. Măsoară culorile calculate pentru text, focus, carduri și feedback în ambele teme. Ajustează tokenurile deficitare, nu doar un selector local.
+
+Criterii de acceptare:
+• Text normal minimum 4,5:1
+• Controale esențiale și text mare minimum 3:1
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P58 — Zoom și text mărit  [Inclusive Design · faza: Mobil și accesibilitate]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Mobil și accesibilitate”. Aplică skill-ul Inclusive Design. Mărește textul la 200% și verifică rearanjarea la o lățime echivalentă cu 320 px. Repară tăierile în meniu, carduri și recapitulare.
+
+Criterii de acceptare:
+• Nu dezactiva zoomul utilizatorului
+• Instrucțiunile rămân complete în RU
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P59 — Sunet și mișcare reduse  [Sensory Accessibility · faza: Mobil și accesibilitate]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Mobil și accesibilitate”. Aplică skill-ul Sensory Accessibility. Verifică sfx și preferințele sistemului. Asigură echivalent vizual pentru semnalele sonore și variantă statică pentru efectele ample.
+
+Criterii de acceptare:
+• Modul silențios persistă între runde
+• Niciun efect esențial nu depinde de animație
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P60 — Alternative la presiunea timpului  [Accessible Learning · faza: Mobil și accesibilitate]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Mobil și accesibilitate”. Aplică skill-ul Accessible Learning. Identifică jocurile unde timpul nu este esențial și propune practică fără cronometru. Păstrează separat competițiile.
+
+Criterii de acceptare:
+• Modul ales este anunțat înainte de start
+• Practica nu modifică scorul competitiv
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P61 — Vocea Mintea Rapidă  [Content Design · faza: Conținut și traduceri]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Conținut și traduceri”. Aplică skill-ul Content Design. Scrie un ghid de exprimare caldă, directă, fără jargon și fără presiune. Rescrie zece mesaje existente cu variante înainte și după.
+
+Criterii de acceptare:
+• O singură acțiune pe instrucțiune
+• Mesajele evită judecățile despre inteligență
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P62 — Revizia limbii române  [Romanian Editing · faza: Conținut și traduceri]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Conținut și traduceri”. Aplică skill-ul Romanian Editing. Verifică toate șirurile vizibile pentru diacritice cu virgulă, acorduri, punctuație și formele de plural pentru puncte și întrebări.
+
+Criterii de acceptare:
+• Probe pentru 1, 2, 19, 20 și 101
+• Include titluri, erori și texte accesibile
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P63 — Paritatea traducerilor  [Localization QA · faza: Conținut și traduceri]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Conținut și traduceri”. Aplică skill-ul Localization QA. Urmărește tr și setLang în i18n. Extrage șirurile scrise direct în componente și compară cheile românești cu cele rusești.
+
+Criterii de acceptare:
+• Raport automat de chei lipsă
+• Variabilele interpolate coincid
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P64 — Adaptarea textelor în rusă  [Russian Localization · faza: Conținut și traduceri]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Conținut și traduceri”. Aplică skill-ul Russian Localization. Revizuiește traducerile instrucțiunilor și indiciilor în context, nu izolat. Marchează pentru revizor nativ formulările incerte.
+
+Criterii de acceptare:
+• Terminologia matematică este consecventă
+• Nu declara aprobarea fără revizie umană
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P65 — Schimbarea limbii  [Internationalization · faza: Conținut și traduceri]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Conținut și traduceri”. Aplică skill-ul Internationalization. Comută RO și RU din ecranele disponibile. Actualizează atributul lang și textele derivate fără a reseta inutil progresul.
+
+Criterii de acceptare:
+• Preferința persistă la revenire
+• Nu amesteca două limbi în aceeași întrebare
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P66 — Texte pentru erori  [UX Writing · faza: Conținut și traduceri]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Conținut și traduceri”. Aplică skill-ul UX Writing. Înlocuiește mesajele tehnice din autentificare, duel și grupuri cu ce s-a întâmplat și ce se poate face. Nu afișa detalii interne.
+
+Criterii de acceptare:
+• Include lipsa conexiunii și sesiunea expirată
+• Butonul recomandat funcționează
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P67 — Explicații pentru părinți  [Trust Content · faza: Conținut și traduceri]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Conținut și traduceri”. Aplică skill-ul Trust Content. Redactează o secțiune scurtă despre ce este gratuit, rolul contului și locul de salvare. Verifică fiecare afirmație în implementare.
+
+Criterii de acceptare:
+• Explică efectul ștergerii datelor locale
+• Oferă cale de contact verificată
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P68 — Calitatea întrebărilor  [Curriculum QA · faza: Conținut și traduceri]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Conținut și traduceri”. Aplică skill-ul Curriculum QA. Validează seturile de întrebări pentru duplicate, răspunsuri echivalente și soluții imposibile. Verifică manual ambiguitățile în ambele limbi.
+
+Criterii de acceptare:
+• Fiecare item cu alegere unică are o soluție
+• Raportul indică setul și identificatorul
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P69 — Denumiri consecvente  [Terminology Management · faza: Conținut și traduceri]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Conținut și traduceri”. Aplică skill-ul Terminology Management. Creează un glosar bilingv pentru rundă, provocare, duel, record și practică. Aplică-l în navigare, joc și rezultat.
+
+Criterii de acceptare:
+• Același concept are aceeași etichetă
+• Nu redenumi cheile persistente
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P70 — Revizia editorială finală  [Content QA · faza: Conținut și traduceri]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Conținut și traduceri”. Aplică skill-ul Content QA. Parcurge capturile RO și RU cu glosarul aprobat. Caută texte provizorii, chei brute, emojiuri rătăcite și linkuri fără sens.
+
+Criterii de acceptare:
+• Lista include subsolul și LegalPages
+• Fiecare observație are captură de control
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P71 — Bugetul de încărcare  [Performance Engineering · faza: Performanță și SEO]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Performanță și SEO”. Aplică skill-ul Performance Engineering. Analizează traficul unei vizite reci pe mobil. Stabilește bugete explicite pentru scripturi, imagini și fonturi pornind de la măsurători.
+
+Criterii de acceptare:
+• Separă transferul comprimat de dimensiunea sursă
+• Compară aceeași configurație înainte și după
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P72 — Optimizarea imaginilor  [Image Optimization · faza: Performanță și SEO]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Performanță și SEO”. Aplică skill-ul Image Optimization. Generează variante WebP sau AVIF pentru desenele grele. Dimensionează după spațiul real și păstrează transparența când este necesară.
+
+Criterii de acceptare:
+• Verifică marginile la densitate mare
+• Raportează reducerea în KB
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P73 — Prioritatea bannerului  [LCP Optimization · faza: Performanță și SEO]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Performanță și SEO”. Aplică skill-ul LCP Optimization. Identifică elementul LCP real. Dacă este racheta din .sky, evită încărcarea târzie și descarcă o singură variantă potrivită ecranului.
+
+Criterii de acceptare:
+• Verifică în cascada de rețea
+• Țintă LCP de cel mult 2,5 s la percentila 75 pe date reale
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P74 — Stabilitatea paginii  [Layout Stability · faza: Performanță și SEO]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Performanță și SEO”. Aplică skill-ul Layout Stability. Rezervă loc pentru artă, fonturi și blocurile de profil încă de la prima randare. Inspectează deplasările la restaurarea sesiunii.
+
+Criterii de acceptare:
+• Țintă CLS de cel mult 0,1
+• Niciun buton nu sare sub deget
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P75 — Încărcarea modulelor de joc  [Next.js Performance · faza: Performanță și SEO]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Performanță și SEO”. Aplică skill-ul Next.js Performance. Inspectează importurile din Client și GameView. Separă modulele mari care nu sunt necesare în HomeView, fără a întârzia inutil prima interacțiune.
+
+Criterii de acceptare:
+• Compară JavaScript inițial
+• Verifică prima intrare și revenirea în fiecare joc
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P76 — Răspunsul la interacțiuni  [React Profiling · faza: Performanță și SEO]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Performanță și SEO”. Aplică skill-ul React Profiling. Profilează selectarea unui răspuns și actualizările de timp. Izolează randările costisitoare demonstrate în profiler.
+
+Criterii de acceptare:
+• Atașează profiluri înainte și după
+• Țintă INP de cel mult 200 ms la percentila 75 pe teren
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P77 — Conținutul inițial HTML  [Technical SEO · faza: Performanță și SEO]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Performanță și SEO”. Aplică skill-ul Technical SEO. Compară HTML primit la / cu pagina hidratată. Verifică dacă descrierea jocurilor este disponibilă fără JavaScript și oferă conținut public real unde lipsește.
+
+Criterii de acceptare:
+• Nu include date de profil în HTML public
+• Fără avertismente de hidratare
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P78 — Titluri și previzualizări  [Metadata Design · faza: Performanță și SEO]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Performanță și SEO”. Aplică skill-ul Metadata Design. Revizuiește metadata din layout și ruta opțională. Creează titluri descriptive și o imagine socială originală cu racheta pentru paginile publice relevante.
+
+Criterii de acceptare:
+• Verifică previzualizarea la 1200 × 630
+• Nu include scorul copilului sau coduri private
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P79 — Indexarea paginilor publice  [Search Indexing · faza: Performanță și SEO]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Performanță și SEO”. Aplică skill-ul Search Indexing. Verifică răspunsul [[...path]] la adrese inexistente. Configurează canonice, sitemap și robots pentru URL-uri publice reale, fără stări interne hash.
+
+Criterii de acceptare:
+• Adresele inexistente dau 404 unde este cazul
+• Excluderea din index nu înlocuiește autorizarea
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P80 — Cache și versiuni noi  [Caching Strategy · faza: Performanță și SEO]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Performanță și SEO”. Aplică skill-ul Caching Strategy. Revizuiește cache-ul resurselor statice pe Vercel și comportamentul unei file deschise în timpul actualizării. Evită cache public pentru date de cont.
+
+Criterii de acceptare:
+• O versiune nouă nu amestecă resurse incompatibile
+• Recuperarea nu șterge runda salvată
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P81 — Inventarul datelor copiilor  [Privacy Engineering · faza: Siguranță și testare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Siguranță și testare”. Aplică skill-ul Privacy Engineering. Documentează ce părăsește browserul pentru cont, grupuri, duel și clasament. Minimizează câmpurile și precizează scopul, durata și locul păstrării.
+
+Criterii de acceptare:
+• Include stocarea locală și jurnalele
+• Folosește doar exemple sintetice
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P82 — Permisiuni pe roluri  [Authorization Design · faza: Siguranță și testare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Siguranță și testare”. Aplică skill-ul Authorization Design. Documentează într-o matrice drepturile de citire și scriere pentru vizitator, membru și administrator de grup. Aplică separarea accesului în politicile Supabase pe mediul de test.
+
+Criterii de acceptare:
+• Teste cu roluri sintetice și rezultate așteptate
+• Doar proprietarul poate modifica preferințele proprii
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P83 — Pseudonime în clasament  [Child Safety · faza: Siguranță și testare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Siguranță și testare”. Aplică skill-ul Child Safety. Revizuiește LbView și rezultatele partajate. Folosește pseudonime adecvate, fără nume complete, e-mail sau identificatori interni vizibili.
+
+Criterii de acceptare:
+• Explică vizibilitatea înainte de publicare
+• Verifică și previzualizarea linkului
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P84 — Configurarea mediilor  [Secure Configuration · faza: Siguranță și testare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Siguranță și testare”. Aplică skill-ul Secure Configuration. Separă variabilele pentru dezvoltare, preview și producție. Documentează doar numele și scopul fiecăreia, păstrând cheile privilegiate pe server.
+
+Criterii de acceptare:
+• Nicio valoare secretă în raport
+• Lipsa configurării are mesaj controlat
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P85 — Ștergerea și recuperarea datelor  [Data Lifecycle · faza: Siguranță și testare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Siguranță și testare”. Aplică skill-ul Data Lifecycle. Definește fluxul verificat pentru export și ștergere de cont, inclusiv efectul asupra grupurilor și progresului local. Demonstrează cu date fictive.
+
+Criterii de acceptare:
+• Confirmare înainte de operația ireversibilă
+• Documentează termenele și excepțiile pentru copii de rezervă
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P86 — Pagini legale și consimțământ  [Privacy Review · faza: Siguranță și testare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Siguranță și testare”. Aplică skill-ul Privacy Review. Compară LegalPages cu inventarul de date și serviciile efectiv folosite. Pregătește pentru jurist deciziile despre vârstă, acord parental și tehnologii opționale în țările vizate.
+
+Criterii de acceptare:
+• Nu activa servicii opționale înaintea acordului necesar
+• Aprobarea juridică rămâne explicit umană
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P87 — Teste pentru starea aplicației  [Vitest · faza: Siguranță și testare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Siguranță și testare”. Aplică skill-ul Vitest. Extinde testele useDayKey și useApp pentru miezul nopții, revenire în filă și rundă activă. Utilizează ceas simulat și verifică eliberarea resurselor.
+
+Criterii de acceptare:
+• Provocarea se schimbă în meniu
+• Runda începută păstrează setul inițial
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P88 — Teste complete în browser  [Playwright · faza: Siguranță și testare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Siguranță și testare”. Aplică skill-ul Playwright. Automatizează fluxurile joc gratuit → rezultat, reluare, curs cu indiciu și invitație de test. Selectează controalele după rol și nume.
+
+Criterii de acceptare:
+• Rulează pe Chromium, WebKit și Firefox
+• Păstrează urme ale eșecurilor fără date reale
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P89 — Regresii vizuale  [Visual Testing · faza: Siguranță și testare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Siguranță și testare”. Aplică skill-ul Visual Testing. Creează capturi de referință pentru ecranele principale în ambele teme și limbi. Fixează timpul, datele și animațiile în test.
+
+Criterii de acceptare:
+• Compară mobil și desktop
+• Nu aproba automat diferențele
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P90 — Verificări automate la integrare  [CI Engineering · faza: Siguranță și testare]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Siguranță și testare”. Aplică skill-ul CI Engineering. Actualizează fluxurile .github/workflows pentru instalare reproductibilă, lint, tipuri, Vitest și build. Rezolvă erorile, nu le ascunde prin dezactivări globale.
+
+Criterii de acceptare:
+• Simulează o verificare eșuată pe ramură
+• Integrarea cere rezultate valide
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P91 — Versiunea candidată  [Release Management · faza: Lansare publică]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Lansare publică”. Aplică skill-ul Release Management. Pregătește o ramură de lansare cu lista modificărilor și identificatorul commitului. Compară conținutul cu fișa de acceptare și exclude experimentele neaprobate.
+
+Criterii de acceptare:
+• Build reproductibil dintr-o clonă curată
+• Fără publicare automată din acest pas
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P92 — Mediul de previzualizare  [Vercel Deployment · faza: Lansare publică]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Lansare publică”. Aplică skill-ul Vercel Deployment. Pregătește un preview izolat după DEPLOY.md și verifică variabilele, URL-urile de întoarcere și serviciile de test. Nu folosi date reale.
+
+Criterii de acceptare:
+• Deschide URL-ul într-o sesiune nouă
+• Confirmă că nu scrie în producție
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P93 — Testare cu familii  [Usability Testing · faza: Lansare publică]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Lansare publică”. Aplică skill-ul Usability Testing. Pregătește sesiuni moderate cu acordul adulților responsabili. Cere alegerea unui joc, reluarea și interpretarea rezultatului fără a sugera traseul.
+
+Criterii de acceptare:
+• Note anonime, fără înregistrare implicită
+• Separă rezultatele reale de protocolul propus
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P94 — Corecții după pilot  [Issue Management · faza: Lansare publică]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Lansare publică”. Aplică skill-ul Issue Management. Transformă dificultățile observate în pilot în sarcini reproductibile. Repară întâi blocajele repetate și verifică din nou scenariul inițial.
+
+Criterii de acceptare:
+• Leagă fiecare corecție de dovadă
+• Dacă lipsesc sesiuni, marchează validarea în așteptare
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P95 — Monitorizarea erorilor  [Observability · faza: Lansare publică]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Lansare publică”. Aplică skill-ul Observability. Pregătește alerte pentru indisponibilitate, erori de inițializare și salvări eșuate. Folosește evenimente tehnice agregate, fără răspunsurile copiilor.
+
+Criterii de acceptare:
+• Simulează un incident în preview
+• Confirmă primirea alertei și filtrarea datelor
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P96 — Planul de revenire  [Reliability Engineering · faza: Lansare publică]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Lansare publică”. Aplică skill-ul Reliability Engineering. Documentează revenirea la ultima versiune Vercel stabilă și compatibilitatea cu modificările bazei. Repetă procedura exclusiv într-un mediu izolat.
+
+Criterii de acceptare:
+• Notează timpul de recuperare
+• Demonstrează păstrarea progresului sintetic
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P97 — Domeniul și distribuirea  [Launch Operations · faza: Lansare publică]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Lansare publică”. Aplică skill-ul Launch Operations. Verifică pe domeniul aprobat HTTPS, redirecționările, faviconul, linkurile de invitație și datele de contact. Pregătește modificările DNS separat pentru aprobare.
+
+Criterii de acceptare:
+• Un singur domeniu canonic
+• Linkurile vechi au destinație validă
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P98 — Decizia de lansare  [Release QA · faza: Lansare publică]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Lansare publică”. Aplică skill-ul Release QA. Centralizează rezultatele de browser, accesibilitate, performanță, confidențialitate și restaurare într-un tabel cu dovezi. Recomandă lansare sau amânare motivată.
+
+Criterii de acceptare:
+• Fără blocante și fără teste critice omise
+• Cere acordul proprietarului înainte de merge sau deploy
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P99 — Publicarea controlată  [Production Release · faza: Lansare publică]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Lansare publică”. Aplică skill-ul Production Release. Pregătește promovarea exactă a versiunii aprobate. Execută doar cu autorizare explicită, apoi verifică pagina, o rundă gratuită, autentificarea de test și rezultatul.
+
+Criterii de acceptare:
+• Notează versiunea și ora sau starea în așteptare
+• La eșec critic urmează procedura de revenire aprobată
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
+
+==============================================================================
+P100 — Primele 72 de ore  [Post-launch Review · faza: Lansare publică]
+==============================================================================
+Lucrezi în mintearapida/mintea-rapida, etapa „Lansare publică”. Aplică skill-ul Post-launch Review. Planifică verificări la 1, 24 și 72 de ore. Compară disponibilitatea, erorile și timpul până la prima rundă cu reperul inițial. Propune următoarele trei îmbunătățiri pe baza datelor disponibile.
+
+Criterii de acceptare:
+• Fiecare incident are stare și responsabil
+• Nu inventa indicatori când nu există măsurători
+
+Verifică întâi starea actuală. Păstrează funcțiile existente și suportul RO/RU. Raportează fișierele vizate, dovezile și ce nu ai putut verifica. Nu publica fără acord explicit.
