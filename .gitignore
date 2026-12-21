@@ -18,3 +18,6 @@ video/motlab-promo-v2/footage-raw/*/
 
 # capturi QA (neinteresante pentru repo)
 qa_*.png
+
+# n8n local sandbox (binare, DB locala, chei si credentiale — nu se commit)
+.n8n-local/
