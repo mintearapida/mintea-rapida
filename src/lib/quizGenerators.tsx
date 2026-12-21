@@ -11,6 +11,10 @@ export interface QuizQuestion {
   correctIdx: number;
   cols?: 2 | 3;
   compactCard?: boolean;
+  /** Feedback corectiv afișat după o alegere greșită (Learning Design P1/P5). */
+  missMessage?: React.ReactNode;
+  /** Eticheta textuală a itemului, pentru recapitularea „De repetat" (P6). */
+  item?: string;
 }
 
 export const TIMED_QUIZ_IDS = new Set([
@@ -149,6 +153,12 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         prompt: <span className="text-4xl sm:text-5xl font-extrabold tracking-tight">{q} = ?</span>,
         options: opts,
         correctIdx: ci,
+        missMessage: (
+          <>
+            {tr('Răspunsul corect este:')} <b>{q} = {c}</b>
+          </>
+        ),
+        item: `${q} = ${c}`,
       };
     }
 
@@ -268,6 +278,13 @@ export function generateQuizQuestion(id: string, lv: number, score: number): Qui
         ),
         options: palette.map((x) => tr(x[0])),
         correctIdx: inkIdx,
+        missMessage: (
+          <>
+            {tr('Ai ales ce scrie, nu culoarea!')}{' '}
+            {tr('Răspunsul corect este:')} <b>{tr(palette[inkIdx][0])}</b>
+          </>
+        ),
+        item: `${tr(palette[wordIdx][0])} → ${tr(palette[inkIdx][0])}`,
       };
     }
 

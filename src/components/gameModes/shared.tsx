@@ -25,8 +25,10 @@ export const ChoiceView: React.FC<{
   correctIdx: number;
   cols?: 2 | 3;
   compactCard?: boolean;
+  /** Feedback corectiv (textual) afișat după o alegere greșită — Learning Design P1/P5. */
+  missMessage?: React.ReactNode;
   onPick: (ok: boolean) => void;
-}> = ({ prompt, options, correctIdx, cols = 2, compactCard = false, onPick }) => {
+}> = ({ prompt, options, correctIdx, cols = 2, compactCard = false, missMessage, onPick }) => {
   const [picked, setPicked] = useState<number | null>(null);
   const timerRef = useRef<number | null>(null);
 
@@ -41,9 +43,11 @@ export const ChoiceView: React.FC<{
       if (picked !== null) return;
       setPicked(i);
       const ok = i === correctIdx;
-      timerRef.current = window.setTimeout(() => onPick(ok), ok ? 240 : 580);
+      // P1: după o greșeală, corecția rămâne suficient de mult pe ecran
+      // (efectul informației tranzitorii — Cognitive Load Theory).
+      timerRef.current = window.setTimeout(() => onPick(ok), ok ? 240 : missMessage ? 1500 : 580);
     },
-    [correctIdx, onPick, picked]
+    [correctIdx, onPick, picked, missMessage]
   );
 
   useEffect(() => {
@@ -95,6 +99,13 @@ export const ChoiceView: React.FC<{
           );
         })}
       </div>
+
+      {picked !== null && picked !== correctIdx && missMessage && (
+        <p className="mt-3 inline-flex items-start gap-2 bg-[var(--h-f2f9ff)] border-2 border-[var(--h-cfe8f8)] rounded-2xl px-4 py-2.5 text-sm font-bold text-[var(--h-3c4c73)] anim-fade-up">
+          <Glyph name="check" size={18} />
+          <span>{missMessage}</span>
+        </p>
+      )}
     </div>
   );
 };

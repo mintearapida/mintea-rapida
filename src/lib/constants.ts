@@ -46,9 +46,9 @@ export const CARD_PALETTE: Array<[string, string]> = [
 ];
 
 const RAW_GAMES: Array<{ id: string; e: string; n: string; d: string; grp: GroupId }> = [
-  { id: 'calc', e: '➕', n: 'Calcul rapid', d: 'Rezolvă cât mai multe în 30 s', grp: 'free' },
+  { id: 'calc', e: '➕', n: 'Calcul rapid', d: 'Rezolvă cât mai multe în 30 s — greșelile costă puncte', grp: 'free' },
   { id: 'flash', e: '⚡', n: 'Suma fulger', d: 'Numerele apar și dispar. Adună în minte!', grp: 'free' },
-  { id: 'read', e: '👀', n: 'Citire rapidă', d: 'Citește cuvântul într-o clipă', grp: 'free' },
+  { id: 'read', e: '👀', n: 'Citire rapidă', d: 'Recunoaște cuvântul văzut într-o clipă', grp: 'free' },
   { id: 'pairs', e: '🃏', n: 'Perechi', d: 'Găsește toate perechile', grp: 'free' },
   { id: 'color', e: '🎨', n: 'Culorile', d: 'Alege culoarea literelor, nu cuvântul', grp: 'att' },
   { id: 'digits', e: '🔢', n: 'Ține minte cifrele', d: 'Repetă șirul de cifre', grp: 'num' },

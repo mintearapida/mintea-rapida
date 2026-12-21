@@ -8,9 +8,9 @@ export interface EngineCtx {
   activeElapsed: () => number;
   setProgress: (pct: number | null, label?: string) => void;
   setScoreDirect: (n: number, burst?: string) => void;
-  noteResult: (ok: boolean) => void;
+  noteResult: (ok: boolean, item?: string) => void;
   hit: (base?: number, comboBonus?: number) => number;
-  miss: (penalty?: number) => number;
+  miss: (penalty?: number, item?: string) => number;
   getScore: () => number;
   finish: (finalScore?: number) => void;
 }

@@ -16,7 +16,7 @@ export const TimedQuizMode: React.FC<{ id: string; ctx: EngineCtx }> = ({ id, ct
 
   const handlePick = (ok: boolean) => {
     if (ctx.isTimedOver()) return;
-    const nextScore = ok ? ctx.hit(5, 3) : ctx.miss(3);
+    const nextScore = ok ? ctx.hit(5, 3) : ctx.miss(3, q.item);
     setQ(generateQuizQuestion(id, ctx.lv, nextScore));
     setQNum((n) => n + 1);
   };
@@ -29,6 +29,7 @@ export const TimedQuizMode: React.FC<{ id: string; ctx: EngineCtx }> = ({ id, ct
       correctIdx={q.correctIdx}
       cols={q.cols}
       compactCard={q.compactCard}
+      missMessage={q.missMessage ?? (<>{tr('Răspunsul corect este:')} <b>{q.options[q.correctIdx]}</b></>)}
       onPick={handlePick}
     />
   );
@@ -286,7 +287,7 @@ export const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
           resolverRef.current = res;
         });
         if (!alive) return;
-        ctx.noteResult(ok);
+        ctx.noteResult(ok, ok ? undefined : w);
         if (ok) {
           score += 10;
           sfx.ok();
@@ -319,6 +320,7 @@ export const FastReadMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
         }
         options={question.opts}
         correctIdx={question.ci}
+        missMessage={<>{tr('Răspunsul corect este:')} <b>{question.opts[question.ci]}</b></>}
         onPick={(ok) => resolverRef.current?.(ok)}
       />
     );
