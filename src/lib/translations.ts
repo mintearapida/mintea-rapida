@@ -1179,4 +1179,7 @@ export const RU: Record<string, string> = {
   'Etichete clare pentru jocurile gratuite și cu cont, fără costuri ascunse.': 'Понятные метки для бесплатных игр и игр с аккаунтом, без скрытых платежей.',
   'Conturile se creează prin WhatsApp — un adult le administrează.': 'Аккаунты создаются через WhatsApp — ими управляет взрослый.',
   'Scrie-mi pe WhatsApp pentru detalii': 'Напиши мне в WhatsApp за подробностями',
+  'Timp real de activitate': 'Реальное время занятий',
+  '(măsurat)': '(измерено)',
+  'Timp estimat din runde': 'Оценка по раундам',
 };

@@ -34,6 +34,7 @@ import {
   type RoundMeta,
 } from './lib/progress';
 import type { ReadingResult } from './lib/reading';
+import { startSessionClock } from './lib/sessionTime';
 import { sfx } from './lib/sound';
 import { net, sb, subscribeWake } from './lib/supabase';
 import type { UserProfile } from './components/LeaderboardView';
@@ -241,6 +242,27 @@ export function useApp() {
     setWk(nextWk);
     setProgress(merged);
     saveProgress(userId, merged);
+  }, []);
+
+  // P1-3: timp real de activitate — evenimente sesiune (local; sincronizarea pe
+  // cont ar necesita o coloană de bază de date, opțională și separată).
+  const progressRef = useRef(progress);
+  useEffect(() => {
+    progressRef.current = progress;
+  }, [progress]);
+  const meIdRef = useRef(me?.id ?? null);
+  useEffect(() => {
+    meIdRef.current = me?.id ?? null;
+  }, [me]);
+  useEffect(() => {
+    const stop = startSessionClock((deltaMs) => {
+      const prev = progressRef.current;
+      const next: ProgressData = { ...prev, activeTimeMs: (prev.activeTimeMs || 0) + deltaMs };
+      progressRef.current = next;
+      setProgress(next);
+      saveProgress(meIdRef.current, next);
+    });
+    return stop;
   }, []);
 
   // Restore existing Supabase session on boot

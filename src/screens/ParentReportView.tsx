@@ -189,9 +189,20 @@ export function ParentReportView({ api }: { api: AppApi }) {
             <StatChip value={totalDoneLevels} label={tr('niveluri jucate')} />
           </div>
           <p className="mt-2.5 mb-0 font-body text-xs text-[var(--h-5b6a91)]">
-            <span aria-hidden="true">⏱</span> {tr('Timp de lucru')}: ~{stats.estMinutes} {tr('minute')}{' '}
-            <span className="font-bold text-[var(--h-253358)]">{tr('(estimat)')}</span>.{' '}
-            {tr('Calculat din numărul de runde (aproximativ 2 minute per rundă), nu măsurat exact.')}
+            {progress.activeTimeMs >= 60_000 ? (
+              <>
+                <span aria-hidden="true">⏱</span> {tr('Timp real de activitate')}: ~
+                {Math.round(progress.activeTimeMs / 60_000)} {tr('minute')}{' '}
+                <span className="font-bold text-[var(--h-253358)]">{tr('(măsurat)')}</span>.{' '}
+                {tr('Timp estimat din runde')}: ~{stats.estMinutes} {tr('minute')} {tr('(estimat)')}.
+              </>
+            ) : (
+              <>
+                <span aria-hidden="true">⏱</span> {tr('Timp de lucru')}: ~{stats.estMinutes} {tr('minute')}{' '}
+                <span className="font-bold text-[var(--h-253358)]">{tr('(estimat)')}</span>.{' '}
+                {tr('Calculat din numărul de runde (aproximativ 2 minute per rundă), nu măsurat exact.')}
+              </>
+            )}
           </p>
         </Section>
 

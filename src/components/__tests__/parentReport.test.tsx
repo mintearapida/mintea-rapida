@@ -93,6 +93,7 @@ describe('Zona Părintelui — poartă + raport', () => {
         progress: {
           plays: 12,
           recordsBroken: 3,
+          activeTimeMs: 300_000, // P1-3: 5 minute măsurate
           activeDays: ['2026-12-18', '2026-12-19'],
           gamesPlayed: ['cal', 'mem'],
           recent: [{ at: Date.now(), gameId: 'cal', level: 0, score: 95, stars: 2, isRecord: true }],
@@ -106,7 +107,9 @@ describe('Zona Părintelui — poartă + raport', () => {
     expect(text).toContain('12'); // runde jucate
     expect(text).toContain('recorduri doborâte');
     expect(text).toContain('(estimat)');
-    expect(text).toContain('Calculat din numărul de runde');
+    expect(text).toContain('Timp real de activitate');
+    expect(text).toContain('(măsurat)');
+    expect(text).toContain('5'); // minute măsurate
     expect(text).toContain('De exersat');
     expect(text).toContain('Puncte tari');
     expect(text).toContain('Nu este o evaluare a inteligenței');

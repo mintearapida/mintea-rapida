@@ -50,6 +50,8 @@ export interface ProgressData {
   readLevels: number[];
   /** Data primei observări a fiecărei insigne ('YYYY-MM-DD') — local, decorativ. */
   badgeDates: Record<string, string>;
+  /** Timp real de activitate măsurat (ms, sesiuni cu fila vizibilă) — local (P1-3). */
+  activeTimeMs: number;
 }
 
 export interface AppPrefs {
@@ -110,6 +112,7 @@ export function emptyProgress(): ProgressData {
     readBest: 0,
     readLevels: [],
     badgeDates: {},
+    activeTimeMs: 0,
   };
 }
 
@@ -170,6 +173,16 @@ export function loadProgress(userId: string | null): ProgressData {
     readLevels: Array.isArray(raw.readLevels)
       ? raw.readLevels.filter((n) => typeof n === 'number' && n >= 1 && n <= 6)
       : [],
+    badgeDates:
+      raw.badgeDates && typeof raw.badgeDates === 'object'
+        ? Object.fromEntries(
+            Object.entries(raw.badgeDates).filter(([k, v]) => typeof k === 'string' && typeof v === 'string'),
+          )
+        : {},
+    activeTimeMs:
+      typeof raw.activeTimeMs === 'number' && Number.isFinite(raw.activeTimeMs)
+        ? Math.max(0, raw.activeTimeMs)
+        : 0,
   };
 }
 
@@ -355,6 +368,7 @@ export function mergeProgress(
     recent: mergedRecent.slice(0, 8),
     daily,
     badgeDates,
+    activeTimeMs: max(a.activeTimeMs, b.activeTimeMs),
   };
 }
 
