@@ -14,6 +14,7 @@ export type ViewName =
   | 'prog'
   | 'login'
   | 'parent'
+  | 'parentcode'
   | 'terms'
   | 'privacy'
   | 'report'

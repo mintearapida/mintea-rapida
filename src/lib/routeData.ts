@@ -79,6 +79,7 @@ export const SECTION_PATHS = {
   prog: '/progres',
   login: '/cont',
   parent: '/parinte',
+  parentcode: '/parinte/cod',
   terms: '/termeni',
   privacy: '/confidentialitate',
   report: '/raporteaza',
@@ -123,6 +124,7 @@ export function pathForState(s: RouteState): string | null {
   if (v === 'prog') return SECTION_PATHS.prog;
   if (v === 'login') return SECTION_PATHS.login;
   if (v === 'parent') return SECTION_PATHS.parent;
+  if (v === 'parentcode') return SECTION_PATHS.parentcode;
   if (v === 'terms') return SECTION_PATHS.terms;
   if (v === 'privacy') return SECTION_PATHS.privacy;
   if (v === 'report') return SECTION_PATHS.report;
@@ -168,7 +170,10 @@ export function parsePath(pathname: string): RouteState | null {
   if (s0 === 'cursuri') return { view: 'cursuri' };
   if (s0 === 'progres') return { view: 'prog' };
   if (s0 === 'cont') return { view: 'login' };
-  if (s0 === 'parinte') return { view: 'parent' };
+  if (s0 === 'parinte') {
+    if (seg.length > 1 && seg[1] === 'cod') return { view: 'parentcode' };
+    return { view: 'parent' };
+  }
   if (s0 === 'termeni') return { view: 'terms' };
   if (s0 === 'confidentialitate') return { view: 'privacy' };
   if (s0 === 'raporteaza') return { view: 'report' };
