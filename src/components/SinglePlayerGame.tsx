@@ -152,6 +152,17 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
     });
   }, []);
 
+  // P1-6: protecție la închiderea accidentală a filei în timpul rundei.
+  useEffect(() => {
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (endedRef.current) return;
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, []);
+
   // 30-second smooth pause-accurate timer for timed games
   useEffect(() => {
     if (!isTimed || countdown > 0) return;

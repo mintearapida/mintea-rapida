@@ -30,7 +30,7 @@ import {
   QUESTION_TIME_MS,
 } from "../lib/dailyChallenge";
 import { sfx } from "../lib/sound";
-import { gameSummary } from "../lib/progress";
+import { gameSummary, suggestGames } from "../lib/progress";
 import { useDayKey } from "./useDayKey";
 import type { AppApi } from "../useApp";
 
@@ -298,6 +298,32 @@ export function HomeView({ api }: { api: AppApi }) {
             );
           })}
         </div>
+        {/* P1-5: „Încearcă și asta” — sugestii din progresul real (jocuri noi sau de exersat) */}
+        {suggestGames(progressData.gamesPlayed, best, Boolean(me)).length > 0 && (
+          <>
+            <div className="section-title">
+              <h2>{txt("Încearcă și asta", "Попробуй и это")}</h2>
+            </div>
+            <div className="free-games">
+              {suggestGames(progressData.gamesPlayed, best, Boolean(me)).map((sug, i) => (
+                <button key={sug.id} onClick={() => openPick(sug.id)}>
+                  <span className="game-art">
+                    <Art index={i + 8} />
+                  </span>
+                  <span>
+                    <strong>{tr(GAME_MAP[sug.id].n)}</strong>
+                    <small>
+                      {sug.isNew
+                        ? `✨ ${txt("Nou", "Новое")}`
+                        : txt("Mai exersează puțin", "Ещё немного практики")}
+                    </small>
+                  </span>
+                  <ChevronRight />
+                </button>
+              ))}
+            </div>
+          </>
+        )}
         <div className="section-title">
           <h2>
             {txt("Explorează", "Разделы")}

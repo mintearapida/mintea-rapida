@@ -456,6 +456,51 @@ export function deriveHighlights(
   return { strengths, practice };
 }
 
+export interface GameSuggestion {
+  id: string;
+  /** Niciodată jucat → se afișează cu badge „Nou”. */
+  isNew: boolean;
+}
+
+/**
+ * P1-5: sugestii „Încearcă și asta” — jocuri noi (niciodată jucate) sau jocate
+ * fără niciun nivel cu 2+ stele. Pentru vizitatori se sugerează doar jocurile
+ * gratuite (celelalte s-ar bloca). Determinist, derivat din datele reale.
+ */
+export function suggestGames(
+  gamesPlayed: string[],
+  best: Record<string, number>,
+  hasAccount: boolean,
+  limit = 3,
+): GameSuggestion[] {
+  const played = new Set(gamesPlayed);
+  const fresh: string[] = [];
+  const weak: string[] = [];
+  for (const g of GAMES) {
+    if (g.id === 'chess' || g.id === 'dame' || g.id === 'duel') continue; // au tutorial dedicat
+    if (!hasAccount && !isFreeGame(g.id)) continue;
+    if (!played.has(g.id)) {
+      fresh.push(g.id);
+      continue;
+    }
+    let strong = 0;
+    for (let lv = 0; lv < 4; lv++) {
+      if (getStars(g.id, best[`${g.id}_${lv}`] || 0, lv) >= 2) strong += 1;
+    }
+    if (strong === 0) weak.push(g.id);
+  }
+  const out: GameSuggestion[] = [];
+  for (const id of fresh) {
+    out.push({ id, isNew: true });
+    if (out.length >= limit) return out;
+  }
+  for (const id of weak) {
+    out.push({ id, isNew: false });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
 /** Nivelul cu cel mai bun record al unui joc (0 dacă nu există date) — pentru „Joacă” direct. */
 export function bestLevelOf(best: Record<string, number>, gameId: string): number {
   let argmax = 0;

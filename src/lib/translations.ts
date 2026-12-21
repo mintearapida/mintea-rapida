@@ -1172,4 +1172,11 @@ export const RU: Record<string, string> = {
   'Stele pe zile': 'Звёзды по дням',
   'acum 14 zile': '14 дней назад',
   'Stelele câștigate vor apărea aici după primele runde.': 'Заработанные звёзды появятся здесь после первых раундов.',
+  'Încearcă și asta': 'Попробуй и это',
+  'Sunt părinte — ce oferă platforma?': 'Я родитель — что предлагает платформа?',
+  'Pentru părinți: contul copilului adună progresul real — runde, recorduri, evoluție.': 'Для родителей: аккаунт ребёнка собирает реальный прогресс — раунды, рекорды, динамику.',
+  'Raport de progres doar-citire (Zona Părintelui).': 'Отчёт о прогрессе — только просмотр (Родительская зона).',
+  'Etichete clare pentru jocurile gratuite și cu cont, fără costuri ascunse.': 'Понятные метки для бесплатных игр и игр с аккаунтом, без скрытых платежей.',
+  'Conturile se creează prin WhatsApp — un adult le administrează.': 'Аккаунты создаются через WhatsApp — ими управляет взрослый.',
+  'Scrie-mi pe WhatsApp pentru detalii': 'Напиши мне в WhatsApp за подробностями',
 };

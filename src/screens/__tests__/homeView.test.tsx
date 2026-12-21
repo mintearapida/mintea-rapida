@@ -50,11 +50,12 @@ describe('HomeView (pasul 2: structură și UX — ghid V2.0)', () => {
   it('jocurile gratuite sunt în față: #free-games înainte de Explorează, cu tabindex=-1', () => {
     mount();
     const titles = [...document.querySelectorAll('.section-title h2')];
-    expect(titles.length).toBe(2);
+    expect(titles.length).toBe(3);
     expect(titles[0].id).toBe('free-games');
     expect(titles[0].getAttribute('tabindex')).toBe('-1');
     expect(titles[0].textContent).toContain('Jocuri gratuite');
-    expect(titles[1].textContent).toContain('Explorează');
+    expect(titles[1].textContent).toContain('Încearcă și asta'); // P1-5: sugestii între ele
+    expect(titles[2].textContent).toContain('Explorează');
   });
 
   it('linkul secundar din hero mută focalizarea la titlul secțiunii (RO)', () => {

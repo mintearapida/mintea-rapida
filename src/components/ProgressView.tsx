@@ -21,6 +21,7 @@ import {
   gameSummary,
   getDailyMissions,
   getStreakInfo,
+  suggestGames,
   type AppPrefs,
   type ProgressData,
 } from '../lib/progress';
@@ -264,6 +265,40 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 {tr('Stelele câștigate vor apărea aici după primele runde.')}
               </p>
             )}
+          </section>
+        );
+      })()}
+
+      {/* P1-5: „Încearcă și asta” — sugestii ghidate din progres */}
+      {(() => {
+        const sugestii = suggestGames(progress.gamesPlayed, best, hasAccount);
+        if (sugestii.length === 0) return null;
+        return (
+          <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-9be3b2)] shadow-[0_5px_0_var(--h-63c991)] mb-4">
+            <h2 className="text-base font-extrabold text-[var(--h-253358)] m-0 mb-2">
+              <span aria-hidden="true">💡</span> {tr('Încearcă și asta')}
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {sugestii.map((sug) => (
+                <button
+                  key={sug.id}
+                  type="button"
+                  className="toy-btn toy-sec !py-1.5 !px-3 !text-sm flex items-center gap-1.5"
+                  onClick={() => {
+                    sfx.tap();
+                    onPlayGame(sug.id, bestLevelOf(best, sug.id));
+                  }}
+                >
+                  <GameIcon id={sug.id} size={16} />
+                  {GAME_MAP[sug.id]?.n ?? sug.id}
+                  {sug.isNew && (
+                    <span className="ml-0.5 rounded-full border-2 border-[var(--h-f5c951)] bg-[var(--h-ffe28a)] px-1.5 py-0.5 text-[9px] font-extrabold text-[var(--h-253358)]">
+                      {tr('Nou')}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
           </section>
         );
       })()}
