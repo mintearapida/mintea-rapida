@@ -37,12 +37,12 @@ verificate separat prin `npx eslint src/useApp.tsx src/components/SinglePlayerGa
 
 ## Intrări în registru (format qakit: Clasificare & Severitate · Reproducere · Dovezi · Cauză · Plan)
 
-### QA-01 — Numerele vechi de lint (19 erori/5 avertismente) sunt depășite
-- **Clasificare & Severitate:** nu e defect curect — *corecție de bază de referință* (stare anterioară). Severitate: — (informațional).
-- **Reproducere minimală:** în `.qa-clean` @ `b48f3d8`: `npm run lint` → 0 probleme; `npx eslint <cele 6 fișiere>` → 0 probleme.
-- **Dovezi:** `3-lint.txt` (doar antet npm, fără probleme), `3b-lint-tinta.txt` (gol). `eslint.config.mjs` = `eslint-config-next/core-web-vitals` standard + `globalIgnores([.next/out/build/next-env.d.ts])` — **fără reguli dezactivate și fără ignorări pentru `src/`** (deci nu e o mascare).
-- **Cauză & ipoteze:** erorile semnalate la 19 dec. nu mai există în codul curent. *UNVERIFIED* când/anume au fost remediate (istoricul git e shallow la `4a94827`; verificarea necesară: istoric complet pe `eslint.config.mjs`+`package.json` sau bisect rulând comanda 3 pe intermediare). *UNVERIFIED* și dacă versiunea `eslint-config-next` de atunci avea aceleași reguli (posibilă schimbare de toolchain, nu doar de cod).
-- **Plan:** niciunul — nu se intervine; intrarea fixează baza de referință actuală.
+### QA-01 — Numerele vechi de lint (19 erori/5 avertismente) sunt depășite — ÎNCHIS (cauză confirmată)
+- **Clasificare & Severitate:** nu e defect curect — *corecție de bază de referință* (stare anterioară remediată). Severitate: — (informațional).
+- **Reproducere minimală:** baseline-ul V2 se reproduce exact: `git checkout ef56a8c && npx eslint .` → **`✖ 24 problems (19 errors, 5 warnings)`** — identic cu raportul V2. La `b48f3d8`: `npm run lint` → 0 probleme.
+- **Dovezi:** `3-lint.txt`/`3b-lint-tinta.txt` (0 la commitul curent); reproducerea la `ef56a8c` (rulare din worktree, capturată în această sesiune); `git show 3dddcc1` — mesaj: „Lint ZERO fără schimbări de comportament: jsx-key, latest-ref în efecte, ref-holdere pentru auto-apel recursiv, remount pe key… Verificat: lint 0, typecheck 0, 167/167 teste".
+- **Cauză (confirmată, fără ipoteze):** erorile au fost **reparate în cod** la commitul **`3dddcc1`** (20 dec. 2026, „Runda de închidere: lint 24→0"), cu reparații de tipul `jsx-key`, `react-hooks/exhaustive-deps` (latest-ref), inițializări lazy, `next/image`. **Config-ul și toolchain-ul de lint nu s-au schimbat niciodată**: `eslint.config.mjs` și `eslint-config-next` în `package.json` au un singur commit (`93c8149`, importul inițial) — deci nu e suprimare, ci remediere reală.
+- **Plan:** niciunul — nu se intervine; intrarea fixează baza de referință actuală și istoricul remedierii.
 
 ### QA-02 — Build-ul cade cu `node_modules` symlink-uit (Turbopack)
 - **Clasificare & Severitate:** `Environment / Drift`. Severitate: **Minoră** (afectează doar medii de lucru cu node_modules partajat prin symlink; nu aplicația).
@@ -66,8 +66,8 @@ verificate separat prin `npx eslint src/useApp.tsx src/components/SinglePlayerGa
 - **Plan:** re-rulare la orice schimbare viitoare în useApp/jocuri; sonda `scripts/qa-console-probe.mjs` rămâne comanda de referință.
 
 ## Ce nu am putut verifica
-1. **Momentul remedierii** vechilor 19 erori/5 avertismente (istoric git shallow) — marcat `UNVERIFIED` în QA-01.
-2. **Echivalența regulilor ESLint** dintre toolchain-ul din 19 dec. și cel curent (posibil ca o parte din numărul vechi să vină din reguli/versiuni diferite) — marcat `UNVERIFIED` în QA-01.
+1. ~~Momentul remedierii vechilor 19 erori/5 avertismente~~ — **rezolvat** (QA-01): reparate în cod la `3dddcc1`, 20 dec. 2026; baseline-ul V2 reprodus exact la `ef56a8c` (24 probleme = 19E/5W).
+2. ~~Echivalența regulilor ESLint~~ — **rezolvat** (QA-01): config-ul și `eslint-config-next` neschimbate de la import (`93c8149`); diferența e strict din cod.
 3. Fluxuri cu **cont autentificat** (Supabase e blocat din sandbox) și zona de părinți — rămân NEVERIFICAT LIVE, ca și până acum.
 4. Comanda 5 rulează pe server dev din copia curată (nu pe build de producție servit public) — sandbox-ul nu atinge `vercel.app`.
 
