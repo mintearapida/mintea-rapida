@@ -104,6 +104,17 @@ export function ResultView({ api }: { api: AppApi }) {
                 )}
               </div>
 
+              {result.meta.missed && result.meta.missed.length > 0 && (
+                <div className="mt-3 bg-[var(--h-f2f9ff)] rounded-2xl px-4 py-2.5 border-2 border-[var(--h-cfe8f8)] text-[var(--h-4a5a82)] text-left inline-flex flex-col gap-1">
+                  <span className="text-xs font-extrabold uppercase tracking-wide text-[var(--h-8397bb)]">
+                    {tr('De repetat:')}
+                  </span>
+                  <span className="text-sm font-bold">
+                    {result.meta.missed.slice(0, 5).join(' · ')}
+                  </span>
+                </div>
+              )}
+
               {!me && (
                 <p className="font-body text-xs text-[var(--h-8397bb)] mt-3 mb-0">
                   {tr('Ca oaspete: scorul rămâne doar pe acest telefon.')}

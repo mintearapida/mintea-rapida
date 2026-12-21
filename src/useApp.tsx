@@ -742,7 +742,11 @@ export function useApp() {
           : isRec
           ? [tr('Bravo, campionule! Ai doborât recordul! 🎉'), tr('Uimitor! Devii tot mai rapid! 🚀')]
           : score === 0
-          ? [tr('Nicio problemă, prima încercare e de încălzire. Mai încearcă! 🌈')]
+          ? [
+              oldBest === 0
+                ? tr('Nicio problemă, prima încercare e de încălzire. Mai încearcă! 🌈')
+                : tr('Rundă grea — mai încearcă! 🌈'),
+            ]
           : score >= oldBest * 0.8
           ? [tr('Aproape! Încă puțin și bați recordul! 💪')]
           : [tr('Bine jucat! Cu exercițiu devii tot mai rapid! ⭐'), tr('Ești pe drumul cel bun, continuă! 😊')];

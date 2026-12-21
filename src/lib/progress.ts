@@ -6,6 +6,8 @@ export interface RoundMeta {
   mistakes: number;
   correct: number;
   maxCombo: number;
+  /** Itemele greșite, pentru recapitularea de pe ecranul de rezultat (Gagne #9). */
+  missed?: string[];
 }
 
 export interface RecentPlay {

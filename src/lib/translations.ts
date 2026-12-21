@@ -562,6 +562,12 @@ export const RU: Record<string, string> = {
   'Răspunde cât mai repede': 'Отвечай как можно быстрее',
   'Răspuns': 'Ответ',
   'Răspunsul corect este:': 'Правильный ответ:',
+  'Ai ales ce scrie, nu culoarea!': 'Ты выбрал слово, а не цвет!',
+  'Rundă grea — mai încearcă! 🌈': 'Тяжёлый раунд — попробуй ещё! 🌈',
+  'De repetat:': 'Повторить:',
+  'Rezolvă cât mai multe în 30 s — greșelile costă puncte':
+    'Решай как можно больше за 30 с — ошибки стоят очков',
+  'Recunoaște cuvântul văzut într-o clipă': 'Узнай слово, увиденное одним взглядом',
   'Răspunsuri corecte din prima:': 'Верно с первого раза:',
   'Schimbă nivelul': 'Сменить уровень',
   'Scoate din favorite': 'Убрать из избранного',

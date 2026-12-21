@@ -81,6 +81,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
   const maxComboRef = useRef(0);
   const correctRef = useRef(0);
   const mistakesRef = useRef(0);
+  const missedRef = useRef<string[]>([]);
   const pausedRef = useRef(false);
   const burstIdRef = useRef(0);
   const endedRef = useRef(false);
@@ -149,6 +150,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
       correct: correctRef.current,
       mistakes: mistakesRef.current,
       maxCombo: maxComboRef.current,
+      missed: missedRef.current.length > 0 ? [...missedRef.current] : undefined,
     });
   }, []);
 
@@ -215,7 +217,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
         setScore(n);
         if (burstText) triggerBurst(burstText, true);
       },
-      noteResult: (ok) => {
+      noteResult: (ok, item) => {
         if (ok) {
           correctRef.current++;
           comboRef.current++;
@@ -225,6 +227,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
         } else {
           mistakesRef.current++;
           comboRef.current = 0;
+          if (item && missedRef.current.length < 8) missedRef.current.push(item);
         }
       },
       hit: (base = 5, comboBonus = 3) => {
@@ -246,10 +249,11 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
         }
         return scoreRef.current;
       },
-      miss: (penalty = 3) => {
+      miss: (penalty = 3, item) => {
         mistakesRef.current++;
         comboRef.current = 0;
         setCombo(0);
+        if (item && missedRef.current.length < 8) missedRef.current.push(item);
         const prev = scoreRef.current;
         scoreRef.current = Math.max(0, prev - penalty);
         setScore(scoreRef.current);

@@ -145,6 +145,12 @@ Componentă **identică** cu §1 (ChoiceView + `ctx.miss(3)`): ✗/✓ revelat, 
 
 ## 6. Propuneri (fără promisiuni fără dovezi)
 
+> **Status (2026-12-21):** P1–P6 sunt **implementate** pe branch-ul de lucru (feedback corectiv
+> specific + fereastră prelungită, condiția „prima încercare", descrieri oneste, explicația
+> Stroop, recapitularea „De repetat"). Dovada: `audit-ui/etapa-5-learning-design/` (stare
+> post-corecție) + `pre-fix/` (starea anterioară). Nu promit câștiguri de învățare măsurate —
+> acestea rămân de validat cu adulți (§5).
+
 > Fiecare propunere = **dovada decalajului** + **limita afirmației**. Scanarea documentelor de strategie existente după tipare de promisiuni („va crește", „garantat", „studii arată", „rezultate rapide" — 0 rezultate) confirmă convenția ⚠️[IPOTEZĂ] păstrată.
 
 **P1 — Feedback corectiv specific + durabil (toate cele 3 moduri).** Pe lângă revelație: un rând contextual (calc „4 + 5 = 9"; color „Ai ales ce scrie — răspunsul e culoarea X"; read „Cuvântul era «creion» — diferă la litera t") și prelungirea ferestrei de afișare (ex. până la următoarea întrebare) — remediere pentru *efectul informației tranzitorii* (Cognitive Load Theory, skill).
