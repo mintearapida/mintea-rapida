@@ -13,7 +13,8 @@ import {
   VolumeX,
 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
-import { GAMES, GAME_MAP, LV } from '../lib/constants';
+import { BADGE_ART, GAMES, GAME_MAP, LV } from '../lib/constants';
+import { Art } from './Art';
 import {
   BADGES,
   bestLevelOf,
@@ -560,7 +561,14 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                     : undefined
                 }
               >
-                <span className="leading-none mt-0.5"><Emoji code={b.e} size={30} /></span>
+                <span className="leading-none mt-0.5">
+                  {/* PR2: realizările importante au ilustrații; restul rămân Glyph */}
+                  {BADGE_ART[b.id] !== undefined ? (
+                    <Art index={BADGE_ART[b.id]} size={44} radius={12} />
+                  ) : (
+                    <Emoji code={b.e} size={30} />
+                  )}
+                </span>
                 <b className="text-xs font-extrabold text-[var(--h-253358)] leading-tight mt-1">{tr(b.n)}</b>
                 <small className="font-body text-[10px] leading-tight text-[var(--h-3d3161)]/85 mt-0.5">
                   {tr(b.d)}
