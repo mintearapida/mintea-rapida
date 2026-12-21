@@ -14,6 +14,7 @@ import { isGateUnlocked, ParentGate } from '../components/ParentGate';
 import { Glyph } from '../components/Glyph';
 import { GAME_MAP, LV } from '../lib/constants';
 import { relDay } from '../lib/format';
+import { gameBestSeries, lastVsRecord, sparkPoints, type DayPoint } from '../lib/charts';
 import { deriveHighlights, gameSummary, getStreakInfo } from '../lib/progress';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
@@ -49,6 +50,20 @@ const StatChip: React.FC<{ value: string | number; label: string }> = ({ value, 
   <div className="flex-1 min-w-[104px] rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white px-2.5 py-2 text-center">
     <div className="text-xl font-extrabold text-[var(--h-253358)]">{value}</div>
     <div className="text-[10.5px] font-bold text-[var(--h-5b6a91)]">{label}</div>
+  </div>
+);
+
+/** P1-1: sparkline SVG pentru evoluția unui joc (fără dependențe). */
+const Sparkline: React.FC<{ series: DayPoint[]; label: string }> = ({ series, label }) => (
+  <div className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white px-2.5 py-2">
+    <div className="text-xs font-extrabold text-[var(--h-253358)]">{label}</div>
+    <svg viewBox="0 0 220 44" width="100%" height="44" role="img" aria-label={label} className="mt-1">
+      <polyline points={sparkPoints(series, 220, 44)} fill="none" stroke="#6c3ce0" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+    </svg>
+    <div className="flex justify-between font-body text-[9px] font-bold text-[var(--h-5b6a91)]">
+      <span>{series[0]?.day.slice(5).replace('-', '.')}</span>
+      <span>{series[series.length - 1]?.day.slice(5).replace('-', '.')}</span>
+    </div>
   </div>
 );
 
@@ -199,7 +214,58 @@ export function ParentReportView({ api }: { api: AppApi }) {
               {tr('Încă nu sunt date suficiente pentru comparație.')}
             </p>
           )}
+          {/* P1-2: ultimul scor vs. recordul personal */}
+          {lastVsRecord(progress, best).length > 0 && (
+            <>
+              <h3 className="mt-3 mb-1 text-[13px] font-extrabold text-[var(--h-253358)]">
+                {tr('Ultimul scor față de record')}
+              </h3>
+              <ul className="m-0 list-none p-0">
+                {lastVsRecord(progress, best).map((r) => (
+                  <li key={r.gameId} className="mb-1 font-body text-sm text-[var(--h-253358)]">
+                    <strong>{GAME_MAP[r.gameId]?.n ?? r.gameId}</strong> — {tr('ultimul scor')} {r.lastScore} · {tr('record')} {r.record}
+                    {r.record > 0 && (
+                      <span className="ml-1.5 text-xs text-[var(--h-5b6a91)]">
+                        ({r.lastScore >= r.record ? tr('la nivelul recordului!') : tr('mai sunt') + ' ' + (r.record - r.lastScore) + ' ' + tr('puncte până la record')})
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </Section>
+
+        {/* P1-1: evoluție în timp — grafice simple per joc (14–60 zile din daily) */}
+        {(() => {
+          const gameIds = [
+            ...new Set(progress.recent.map((r) => r.gameId)),
+            ...progress.gamesPlayed,
+          ]
+            .filter((id) => GAME_MAP[id])
+            .slice(0, 3);
+          const hasDays = Object.keys(progress.daily).length > 0;
+          return (
+            <Section id="chart-title" title={`📉 ${tr('Evoluție în timp')}`} tone="border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
+              {hasDays && gameIds.length > 0 ? (
+                <>
+                  <p className="mt-0 mb-2 font-body text-xs text-[var(--h-5b6a91)]">
+                    {tr('Recordul zilnic al jocurilor, din ultimele 30 de zile.')}
+                  </p>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {gameIds.map((id) => (
+                      <Sparkline key={id} series={gameBestSeries(progress.daily, id, 30)} label={GAME_MAP[id]?.n ?? id} />
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <p className="m-0 font-body text-sm text-[var(--h-5b6a91)]">
+                  {tr('Graficele apar după primele zile cu runde jucate.')}
+                </p>
+              )}
+            </Section>
+          );
+        })()}
 
         <Section id="hl-title" title={`⭐ ${tr('Puncte tari și de exersat')}`} tone="border-[var(--h-ffe28a)] shadow-[0_5px_0_var(--h-f5c951)]">
           <h3 className="m-0 mb-1 text-[13px] font-extrabold text-[var(--h-253358)]">{tr('Puncte tari observate')}</h3>

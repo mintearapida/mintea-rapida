@@ -26,6 +26,7 @@ import {
 } from '../lib/progress';
 import { sfx } from '../lib/sound';
 import { relDay } from '../lib/format';
+import { starsPerDay } from '../lib/charts';
 import { Emoji, GameIcon, Glyph } from "./Glyph";
 
 interface ProgressViewProps {
@@ -230,6 +231,42 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           <div className="font-body text-[11px] font-bold text-[var(--h-155930)]">{tr('serie maximă')}</div>
         </div>
       </section>
+
+      {/* P1-7: mini-grafic — stele câștigate pe zile (ultimele 14 zile) */}
+      {(() => {
+        const days = starsPerDay(progress.daily, 14);
+        const maxDay = Math.max(1, ...days.map((d) => d.value));
+        const anyStars = days.some((d) => d.value > 0);
+        return (
+          <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-ffe28a)] shadow-[0_5px_0_var(--h-f5c951)] mb-4">
+            <h2 className="text-base font-extrabold text-[var(--h-253358)] m-0 mb-2">
+              <span aria-hidden="true">⭐</span> {tr('Stele pe zile')}
+            </h2>
+            {anyStars ? (
+              <>
+                <div className="flex items-end gap-[3px] h-16" role="img" aria-label={tr('Stele pe zile')}>
+                  {days.map((d) => (
+                    <div
+                      key={d.day}
+                      title={`${d.day}: ${d.value} ⭐`}
+                      className="flex-1 rounded-t-[4px] bg-[var(--h-f5c951)] transition-[height]"
+                      style={{ height: Math.max(3, Math.round((d.value / maxDay) * 60)) }}
+                    />
+                  ))}
+                </div>
+                <div className="flex justify-between mt-1 font-body text-[9px] font-bold text-[var(--h-5b6a91)]">
+                  <span>{tr('acum 14 zile')}</span>
+                  <span>{tr('Astăzi')}</span>
+                </div>
+              </>
+            ) : (
+              <p className="m-0 font-body text-xs text-[var(--h-5b6a91)]">
+                {tr('Stelele câștigate vor apărea aici după primele runde.')}
+              </p>
+            )}
+          </section>
+        );
+      })()}
 
       {/* Viteza medie de citire */}
       <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">
@@ -494,7 +531,11 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   {tr(b.d)}
                 </small>
                 <span className="mt-1.5 text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-card/75 text-[var(--h-253358)]">
-                  {unlocked ? tr('✨ Deblocat') : prog || tr('Blocat')}
+                  {unlocked
+                    ? progress.badgeDates?.[b.id]
+                      ? `${tr('✨ Deblocat')} · ${progress.badgeDates[b.id].slice(8, 10)}.${progress.badgeDates[b.id].slice(5, 7)}`
+                      : tr('✨ Deblocat')
+                    : prog || tr('Blocat')}
                 </span>
               </div>
             );

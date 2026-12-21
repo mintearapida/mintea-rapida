@@ -48,6 +48,8 @@ export interface ProgressData {
   readBest: number;
   /** Nivelele (1-6) la care s-a dat cel puțin un test. */
   readLevels: number[];
+  /** Data primei observări a fiecărei insigne ('YYYY-MM-DD') — local, decorativ. */
+  badgeDates: Record<string, string>;
 }
 
 export interface AppPrefs {
@@ -107,6 +109,7 @@ export function emptyProgress(): ProgressData {
     readSpeedSum: 0,
     readBest: 0,
     readLevels: [],
+    badgeDates: {},
   };
 }
 
@@ -327,6 +330,10 @@ export function mergeProgress(
       bestByGame,
     };
   }
+  const badgeDates: Record<string, string> = { ...(a.badgeDates ?? {}) };
+  for (const [id, day] of Object.entries(b.badgeDates ?? {})) {
+    if (!badgeDates[id] || day < badgeDates[id]) badgeDates[id] = day;
+  }
   return {
     plays: max(a.plays, b.plays),
     totalPoints: max(a.totalPoints, b.totalPoints),
@@ -347,6 +354,7 @@ export function mergeProgress(
     activeDays: union(a.activeDays, b.activeDays),
     recent: mergedRecent.slice(0, 8),
     daily,
+    badgeDates,
   };
 }
 
@@ -904,6 +912,12 @@ export function applyRoundProgress(
     }
   }
   next.unlockedBadges = [...unlockedSet];
+  if (newBadges.length > 0) {
+    // P1-7: data primei observări a insignei (local, decorativ).
+    const dates = { ...next.badgeDates };
+    for (const nb of newBadges) if (!dates[nb.id]) dates[nb.id] = key;
+    next.badgeDates = dates;
+  }
 
   const afterMissions = getDailyMissions(next, params.hasAccount, now);
   const completedMissionsNow = afterMissions.filter((m) => m.done && !prevDoneIds.has(m.id));
@@ -940,6 +954,12 @@ export function applySpecialWin(
     }
   }
   next.unlockedBadges = [...unlockedSet];
+  if (newBadges.length > 0) {
+    // P1-7: data primei observări a insignei (local, decorativ).
+    const dates = { ...next.badgeDates };
+    for (const nb of newBadges) if (!dates[nb.id]) dates[nb.id] = key;
+    next.badgeDates = dates;
+  }
   return { next, newBadges };
 }
 
@@ -980,5 +1000,11 @@ export function applyReadingResult(
     }
   }
   next.unlockedBadges = [...unlockedSet];
+  if (newBadges.length > 0) {
+    // P1-7: data primei observări a insignei (local, decorativ).
+    const dates = { ...next.badgeDates };
+    for (const nb of newBadges) if (!dates[nb.id]) dates[nb.id] = key;
+    next.badgeDates = dates;
+  }
   return { next, newBadges };
 }
