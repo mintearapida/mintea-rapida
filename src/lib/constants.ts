@@ -140,6 +140,31 @@ export const TEST_CATEGORIES: TestCategoryDef[] = [
 export const FREE_IDS = ['calc', 'flash', 'read', 'pairs'] as const;
 export const isFreeGame = (id: string) => (FREE_IDS as readonly string[]).includes(id);
 
+/**
+ * Remediere vizuală (audit 3229b40): ilustrația cardului de joc se alege
+ * STABIL după identificatorul jocului — nu după poziția în listă (recomandările
+ * „Încearcă și asta" sunt dinamice și se pot reordona). Jocurile gratuite își
+ * păstrează ilustrațiile proprii (toy4–7); restul primesc ilustrația grupei
+ * (toy8–12). „online" nu apare în sugestii; toy3 rămâne refugiu neutru.
+ */
+const ART_BY_GAME: Record<string, number> = { calc: 4, flash: 5, read: 6, pairs: 7 };
+const ART_BY_GROUP: Record<string, number> = {
+  num: 8,
+  let: 9,
+  mem: 10,
+  att: 11,
+  spec: 12,
+  online: 3,
+  free: 3,
+};
+export function artIndexForGame(id: string): number {
+  const byGame = ART_BY_GAME[id];
+  if (byGame !== undefined) return byGame;
+  const grp = GAME_MAP[id]?.grp;
+  const byGroup = grp !== undefined ? ART_BY_GROUP[grp] : undefined;
+  return byGroup !== undefined ? byGroup : 3;
+}
+
 export const LV: LevelDef[] = [
   { n: 'Ușor', e: '🟢', m: 1, sub: 'Încălzire · ×1 pct', color: 'var(--h-83eba6)', lip: 'var(--h-46bc70)' },
   { n: 'Mediu', e: '🟡', m: 1.5, sub: 'Echilibrat · ×1,5 pct', color: 'var(--h-ffe470)', lip: 'var(--h-dfb930)' },
