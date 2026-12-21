@@ -223,6 +223,9 @@ const G: Record<string, React.ReactNode> = {
   kite: S(<><path d="M12 2.5 18.5 10 12 17.5 5.5 10z" /><path d="M12 2.5v15M5.5 10h13M12 17.5c.5 1.5.2 2.8-1 4M11 21.5c1 0 1.6-.5 1.8-1.5" /></>),
   planet: S(<><circle cx="12" cy="12" r="5.5" /><path d="M4 15.5c-1.3-.8-2-1.8-1.8-2.6.3-1.2 2.3-1.8 5.3-1.4M20 8.5c1.3.8 2 1.8 1.8 2.6-.3 1.2-2.3 1.8-5.3 1.4" /><ellipse cx="12" cy="12" rx="10" ry="3.2" transform="rotate(-18 12 12)" /></>),
   chair: S(<><path d="M7 4h10v7H7zM7 11h10M8 11v9M16 11v9M8 15h8" /></>),
+  printer: S(<><path d="M7 8V4h10v4" /><rect x="3.5" y="8" width="17" height="8" rx="2.5" /><path d="M7 13h10v7H7z" /><circle cx="17" cy="11" r="1" fill="currentColor" stroke="none" /></>),
+  user: S(<><circle cx="12" cy="8" r="3.5" /><path d="M5 20c1.2-3.5 3.9-5 7-5s5.8 1.5 7 5" /></>),
+  gear: S(<><circle cx="12" cy="12" r="3.2" /><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18" /></>),
 
 };
 

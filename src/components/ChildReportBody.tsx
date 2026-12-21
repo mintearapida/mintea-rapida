@@ -12,6 +12,7 @@ import { gameBestSeries, lastVsRecord, sparkPoints, type DayPoint } from '../lib
 import { deriveHighlights, emptyProgress, gameSummary, getStreakInfo, mergeProgress, serverProgressToData, type ProgressData } from '../lib/progress';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
+import { Glyph } from './Glyph';
 
 /** Minute per rundă pentru estimarea timpului — aproximare descriptivă. */
 export const ESTIMATED_MIN_PER_ROUND = 2;
@@ -75,7 +76,7 @@ export function reportDataFromServer(
   };
 }
 
-export const Section: React.FC<{ id: string; title: string; tone: string; children: React.ReactNode }> = ({
+export const Section: React.FC<{ id: string; title: React.ReactNode; tone: string; children: React.ReactNode }> = ({
   id,
   title,
   tone,
@@ -89,7 +90,7 @@ export const Section: React.FC<{ id: string; title: string; tone: string; childr
   </section>
 );
 
-const StatChip: React.FC<{ value: string | number; label: string }> = ({ value, label }) => (
+const StatChip: React.FC<{ value: React.ReactNode; label: string }> = ({ value, label }) => (
   <div className="flex-1 min-w-[104px] rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white px-2.5 py-2 text-center">
     <div className="text-xl font-extrabold text-[var(--h-253358)]">{value}</div>
     <div className="text-[10.5px] font-bold text-[var(--h-5b6a91)]">{label}</div>
@@ -158,15 +159,15 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
             printReportArea(rootRef.current);
           }}
         >
-          🖨 {tr('Tipărește / Salvează PDF')}
+          <Glyph name="printer" size={15} /> {tr('Tipărește / Salvează PDF')}
         </button>
       </div>
 
-      <Section id="freq-title" title={`📊 ${tr('Frecvența activității')}`} tone="border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
+      <Section id="freq-title" title={<><Glyph name="calendar" size={15} /> {tr('Frecvența activității')}</>} tone="border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
         <div className="flex flex-wrap gap-2">
           <StatChip value={progress.plays} label={tr('runde jucate')} />
           <StatChip value={progress.activeDays.length} label={tr('zile active')} />
-          <StatChip value={`${stats.streak.current} 🔥`} label={tr('serie zile la rând')} />
+          <StatChip value={<><Glyph name="bolt" size={13} /> {stats.streak.current}</>} label={tr('serie zile la rând')} />
           <StatChip value={progress.recordsBroken} label={tr('recorduri doborâte')} />
           <StatChip value={totalDoneLevels} label={tr('niveluri jucate')} />
         </div>
@@ -188,7 +189,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
         </p>
       </Section>
 
-      <Section id="evo-title" title={`📈 ${tr('Evoluție comparativă')}`} tone="border-[var(--h-b9aaf0)] shadow-[0_5px_0_var(--h-9282dc)]">
+      <Section id="evo-title" title={<><Glyph name="scale" size={15} /> {tr('Evoluție comparativă')}</>} tone="border-[var(--h-b9aaf0)] shadow-[0_5px_0_var(--h-9282dc)]">
         {stats.weekly.comparable ? (
           <>
             <p className="m-0 font-body text-sm text-[var(--h-253358)]">
@@ -236,7 +237,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
           .slice(0, 3);
         const hasDays = Object.keys(progress.daily).length > 0;
         return (
-          <Section id="chart-title" title={`📉 ${tr('Evoluție în timp')}`} tone="border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
+          <Section id="chart-title" title={<><Glyph name="chart" size={15} /> {tr('Evoluție în timp')}</>} tone="border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
             {hasDays && gameIds.length > 0 ? (
               <>
                 <p className="mt-0 mb-2 font-body text-xs text-[var(--h-5b6a91)]">
@@ -257,7 +258,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
         );
       })()}
 
-      <Section id="hl-title" title={`⭐ ${tr('Puncte tari și de exersat')}`} tone="border-[var(--h-ffe28a)] shadow-[0_5px_0_var(--h-f5c951)]">
+      <Section id="hl-title" title={<><Glyph name="star" size={15} /> {tr('Puncte tari și de exersat')}</>} tone="border-[var(--h-ffe28a)] shadow-[0_5px_0_var(--h-f5c951)]">
         <h3 className="m-0 mb-1 text-[13px] font-extrabold text-[var(--h-253358)]">{tr('Puncte tari observate')}</h3>
         {stats.highlights.strengths.length === 0 ? (
           <p className="m-0 font-body text-xs text-[var(--h-5b6a91)]">{tr('Apar după primele niveluri jucate.')}</p>
@@ -287,7 +288,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
         </p>
       </Section>
 
-      <Section id="rec-title" title={`🏆 ${tr('Recorduri pe jocuri')}`} tone="border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
+      <Section id="rec-title" title={<><Glyph name="trophy" size={15} /> {tr('Recorduri pe jocuri')}</>} tone="border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
         {progress.gamesPlayed.length === 0 ? (
           <p className="m-0 font-body text-sm text-[var(--h-5b6a91)]">{tr('Nu există încă activitate înregistrată.')}</p>
         ) : (
@@ -300,7 +301,10 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
                   <li key={id} className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white px-2.5 py-1.5">
                     <span className="truncate font-body text-xs font-bold text-[var(--h-253358)]">{GAME_MAP[id]?.n ?? id}</span>
                     <span className="shrink-0 text-xs font-extrabold text-[var(--h-253358)]">
-                      {tr('max')} {s.maxRecord} · {'⭐'.repeat(Math.min(s.stars, 12))}
+                      {tr('max')} {s.maxRecord} ·{' '}
+                      {Array.from({ length: Math.min(s.stars, 12) }, (_, i) => (
+                        <Glyph key={i} name="star" size={11} />
+                      ))}
                     </span>
                   </li>
                 );
@@ -309,7 +313,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
         )}
       </Section>
 
-      <Section id="hist-title" title={`🕘 ${tr('Ultimele activități')}`} tone="border-[var(--h-9be3b2)] shadow-[0_5px_0_var(--h-63c991)]">
+      <Section id="hist-title" title={<><Glyph name="clock" size={15} /> {tr('Ultimele activități')}</>} tone="border-[var(--h-9be3b2)] shadow-[0_5px_0_var(--h-63c991)]">
         {recentRows.length === 0 ? (
           <p className="m-0 font-body text-sm text-[var(--h-5b6a91)]">{tr('Nu există încă activitate înregistrată.')}</p>
         ) : (

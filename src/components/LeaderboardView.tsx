@@ -209,7 +209,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                     } ${isMe ? 'ring-2 ring-[var(--h-e23b48)] ring-offset-1' : ''}`}
                   >
                     <span className="inline-block leading-none mb-1"><Glyph name="trophy" size={20} /></span>
-                    <span className="text-2xl leading-none mb-1">{r.avatar}</span>
+                    <span className="text-2xl leading-none mb-1"><Emoji code={r.avatar} size={24} /></span>
                     <span className="text-xs font-extrabold text-[var(--h-253358)] truncate w-full">
                       {shownName(r, isMe)}
                     </span>
@@ -237,7 +237,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
                   <span className="w-8 text-center font-extrabold text-lg">
                     {i < 3 ? <Glyph name="trophy" size={18} /> : <span className="text-sm text-[var(--h-5b6a91)]">{i + 1}</span>}
                   </span>
-                  <span className="text-2xl leading-none">{r.avatar}</span>
+                  <span className="text-2xl leading-none"><Emoji code={r.avatar} size={22} /></span>
                   <span className="flex-1 font-extrabold text-[var(--h-253358)] truncate">
                     {shownName(r, isMe)}
                     {isMe && (

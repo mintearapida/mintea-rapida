@@ -307,7 +307,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
         <header className="rounded-[26px] bg-[linear-gradient(180deg,#8e5df7,#6c3ce0)] p-4 text-white shadow-[0_5px_0_var(--h-253358)]">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h1 className="m-0 text-[22px] font-extrabold">👤 {tr('Raportul copilului')}</h1>
+              <h1 className="m-0 text-[22px] font-extrabold"><Glyph name="user" size={20} /> {tr('Raportul copilului')}</h1>
               <p className="mt-1 mb-0 text-[12px] font-bold opacity-90">
                 {tr('Mod vizualizare — datele nu pot fi modificate de aici.')}
               </p>
@@ -345,7 +345,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
         {/* P2-2: sumarul săptămânii — declarativ, fără interpretare */}
         <section aria-labelledby="digest-title" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-b9aaf0)] shadow-[0_5px_0_var(--h-9282dc)]">
           <h2 id="digest-title" className="text-base font-extrabold text-[var(--h-253358)] mb-1.5">
-            📅 {tr('Sumarul săptămânii')}
+            <Glyph name="calendar" size={15} /> {tr('Sumarul săptămânii')}
           </h2>
           {(() => {
             const shown = activeChild ? activeChild.report : reportData;
@@ -373,7 +373,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
         {me && (
           <section aria-labelledby="family-title" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-b9aaf0)] shadow-[0_5px_0_var(--h-9282dc)]">
             <h2 id="family-title" className="text-base font-extrabold text-[var(--h-253358)] mb-1.5">
-              👨‍👩‍👧 {tr('Familie — copiii asociați')}
+              <Glyph name="handshake" size={15} /> {tr('Familie — copiii asociați')}
             </h2>
             <p className="m-0 mb-2 font-body text-xs text-[var(--h-5b6a91)]">
               {tr('Asociază un copil cu codul lui de vizualizare (legătura rămâne până o elimini).')}
@@ -426,7 +426,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
         {/* P1-4: cod de vizualizare — părintele vede raportul fără parola copilului */}
         <section aria-labelledby="viewcode-title" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-b9aaf0)] shadow-[0_5px_0_var(--h-9282dc)]">
           <h2 id="viewcode-title" className="text-base font-extrabold text-[var(--h-253358)] mb-1.5">
-            🔑 {tr('Cod de vizualizare pentru părinte')}
+            <Glyph name="key" size={15} /> {tr('Cod de vizualizare pentru părinte')}
           </h2>
           {!me ? (
             <p className="m-0 font-body text-xs text-[var(--h-5b6a91)]">
@@ -481,7 +481,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
         {me && (
           <section aria-labelledby="parent-settings" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-9be3b2)] shadow-[0_5px_0_var(--h-63c991)]">
             <h2 id="parent-settings" className="text-base font-extrabold text-[var(--h-253358)] mb-2">
-              ⚙️ {tr('Setări parentale')}
+              <Glyph name="gear" size={15} /> {tr('Setări parentale')}
             </h2>
 
             {/* P2-2: emailul săptămânal — opțional, dezactivat implicit */}
