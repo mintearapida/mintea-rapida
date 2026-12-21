@@ -13,7 +13,8 @@ import {
   VolumeX,
 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
-import { GAMES, GAME_MAP, LV } from '../lib/constants';
+import { BADGE_ART, GAMES, GAME_MAP, LV } from '../lib/constants';
+import { Art } from './Art';
 import {
   BADGES,
   bestLevelOf,
@@ -67,7 +68,7 @@ const AccessibilitySwitch: React.FC<{
     className="w-full flex items-center justify-between gap-3 bg-[var(--h-f6fbff)] rounded-2xl px-3.5 py-2.5 border border-[var(--h-d3eaf8)] cursor-pointer text-left"
   >
     <span className="flex items-center gap-2.5 font-bold text-[var(--h-253358)] min-w-0">
-      <span className="text-xl shrink-0" aria-hidden="true">{icon}</span>
+      <span className="text-xl shrink-0 flex items-center" aria-hidden="true"><Glyph name={icon} size={18} /></span>
       <span>
         {label}
         <small className="block text-[11px] font-normal text-[var(--h-5b6a91)]">{description}</small>
@@ -241,7 +242,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         return (
           <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-ffe28a)] shadow-[0_5px_0_var(--h-f5c951)] mb-4">
             <h2 className="text-base font-extrabold text-[var(--h-253358)] m-0 mb-2">
-              <span aria-hidden="true">⭐</span> {tr('Stele pe zile')}
+              <Glyph name="star" size={13} /> {tr('Stele pe zile')}
             </h2>
             {anyStars ? (
               <>
@@ -249,7 +250,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   {days.map((d) => (
                     <div
                       key={d.day}
-                      title={`${d.day}: ${d.value} ⭐`}
+                      title={`${d.day}: ${d.value}`}
                       className="flex-1 rounded-t-[4px] bg-[var(--h-f5c951)] transition-[height]"
                       style={{ height: Math.max(3, Math.round((d.value / maxDay) * 60)) }}
                     />
@@ -261,9 +262,13 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 </div>
               </>
             ) : (
-              <p className="m-0 font-body text-xs text-[var(--h-5b6a91)]">
-                {tr('Stelele câștigate vor apărea aici după primele runde.')}
-              </p>
+              <div className="flex flex-col items-center gap-1.5 py-1">
+                {/* PR3: ilustrație discretă „progresul crește" + textul existent */}
+                <Art index={16} size={64} />
+                <p className="m-0 font-body text-xs text-[var(--h-5b6a91)] text-center">
+                  {tr('Stelele câștigate vor apărea aici după primele runde.')}
+                </p>
+              </div>
             )}
           </section>
         );
@@ -276,7 +281,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         return (
           <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-9be3b2)] shadow-[0_5px_0_var(--h-63c991)] mb-4">
             <h2 className="text-base font-extrabold text-[var(--h-253358)] m-0 mb-2">
-              <span aria-hidden="true">💡</span> {tr('Încearcă și asta')}
+              <Glyph name="bulb" size={13} /> {tr('Încearcă și asta')}
             </h2>
             <div className="flex flex-wrap gap-2">
               {sugestii.map((sug) => (
@@ -560,7 +565,14 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                     : undefined
                 }
               >
-                <span className="leading-none mt-0.5"><Emoji code={b.e} size={30} /></span>
+                <span className="leading-none mt-0.5">
+                  {/* PR2: realizările importante au ilustrații; restul rămân Glyph */}
+                  {BADGE_ART[b.id] !== undefined ? (
+                    <Art index={BADGE_ART[b.id]} size={44} radius={12} />
+                  ) : (
+                    <Emoji code={b.e} size={30} />
+                  )}
+                </span>
                 <b className="text-xs font-extrabold text-[var(--h-253358)] leading-tight mt-1">{tr(b.n)}</b>
                 <small className="font-body text-[10px] leading-tight text-[var(--h-3d3161)]/85 mt-0.5">
                   {tr(b.d)}
@@ -662,21 +674,21 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         </h2>
         <div className="space-y-2.5 font-body text-sm">
           <AccessibilitySwitch
-            icon="◌"
+            icon="letters"
             label={tr('Text mai mare')}
             description={tr('Mărește elementele de text ale interfeței')}
             enabled={prefs.largeText}
             onToggle={onToggleLargeText}
           />
           <AccessibilitySwitch
-            icon="◐"
+            icon="moonB"
             label={tr('Contrast accentuat')}
             description={tr('Întărește diferențele vizuale dintre elemente')}
             enabled={prefs.highContrast}
             onToggle={onToggleHighContrast}
           />
           <AccessibilitySwitch
-            icon="〰"
+            icon="wave"
             label={tr('Redu animațiile')}
             description={tr('Limitează mișcarea și tranzițiile decorative')}
             enabled={prefs.reducedMotion}
@@ -691,7 +703,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
       {/* P0-4: Zona Părintelui — intrare protejată de o întrebare de adult */}
       <section aria-labelledby="parent-zone" className="mt-4 bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
         <h2 id="parent-zone" className="text-base font-extrabold text-[var(--h-253358)] mb-1.5 flex items-center gap-1.5">
-          <span aria-hidden="true">👤</span> {tr('Pentru părinți')}
+          <Glyph name="user" size={14} /> {tr('Pentru părinți')}
         </h2>
         <p className="font-body text-xs text-[var(--h-5b6a91)] mb-3 m-0">
           {tr('Raport cu activitatea și progresul copilului — doar vizualizare, fără modificarea rezultatelor.')}

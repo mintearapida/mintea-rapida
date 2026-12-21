@@ -22,9 +22,11 @@ import {
 } from "lucide-react";
 import { FooterLinks } from "../components/LegalPages";
 import { applyTheme, isDarkTheme } from "../components/ThemeToggle";
-import { FREE_IDS, GAME_MAP, GAMES, LV } from "../lib/constants";
+import { FREE_IDS, GAME_MAP, GAMES, LV, artIndexForGame } from "../lib/constants";
+import { Art as SharedArt } from "../components/Art";
 import { setLang, tr, useBi } from "../lib/i18n";
 import { BrandName } from "../components/BrandName";
+import { Glyph } from "../components/Glyph";
 import {
   CHALLENGE_SIZE,
   QUESTION_TIME_MS,
@@ -34,14 +36,9 @@ import { gameSummary, suggestGames } from "../lib/progress";
 import { useDayKey } from "./useDayKey";
 import type { AppApi } from "../useApp";
 
-function Art({ index }: { index: number }) {
-  return (
-    <span
-      aria-hidden
-      className="art"
-      style={{ backgroundImage: `url(/toy${index}.webp)` }}
-    />
-  );
+function Art(props: { index: number; className?: string }) {
+  // partajat cu huburile/rezultatele — vezi components/Art (un singur sistem)
+  return <SharedArt {...props} radius={16} />;
 }
 
 export function HomeView({ api }: { api: AppApi }) {
@@ -121,7 +118,8 @@ export function HomeView({ api }: { api: AppApi }) {
       <header className="topbar">
         <div className="wrap bar-inner">
           <button className="brand" onClick={() => window.scrollTo(0, 0)}>
-            {/* toy3 e singura ilustrație nefolosită de carduri (free: 4–7, secțiuni: 0–2) */}
+            {/* toy3 e singura ilustrație nefolosită de carduri (free: 4–7, secțiuni: 0–2,
+                sugestii: artIndexForGame → 4–12) */}
             <Art index={3} />
             <span>
               <BrandName />
@@ -278,16 +276,22 @@ export function HomeView({ api }: { api: AppApi }) {
             return (
               <button key={id} onClick={() => openPick(id)}>
                 <span className="game-art">
-                  <Art index={i + 4} />
+                  <Art index={artIndexForGame(id)} />
                 </span>
                 <span>
                   <strong>{tr(GAME_MAP[id].n)}</strong>
                   <small>{freeLabels[i]}</small>
                   {played && (
                     <small className="free-status">
-                      {s.stars > 0
-                        ? `⭐ ${s.stars} · ${tr('Record:')} ${s.maxRecord}`
-                        : `✓ ${tr('Jucat')}`}
+                      {s.stars > 0 ? (
+                        <>
+                          <Glyph name="star" size={11} /> {s.stars} · {tr('Record:')} {s.maxRecord}
+                        </>
+                      ) : (
+                        <>
+                          <Glyph name="check" size={11} /> {tr('Jucat')}
+                        </>
+                      )}
                       {' · '}
                       {tr('Joacă din nou')}
                     </small>
@@ -298,24 +302,29 @@ export function HomeView({ api }: { api: AppApi }) {
             );
           })}
         </div>
-        {/* P1-5: „Încearcă și asta” — sugestii din progresul real (jocuri noi sau de exersat) */}
+        {/* P1-5: „Încearcă și asta” — sugestii din progresul real (jocuri noi sau de exersat).
+            Ilustrația vine din artIndexForGame (stabilă pe joc, nu pe poziție). */}
         {suggestGames(progressData.gamesPlayed, best, Boolean(me)).length > 0 && (
           <>
             <div className="section-title">
               <h2>{txt("Încearcă și asta", "Попробуй и это")}</h2>
             </div>
             <div className="free-games">
-              {suggestGames(progressData.gamesPlayed, best, Boolean(me)).map((sug, i) => (
+              {suggestGames(progressData.gamesPlayed, best, Boolean(me)).map((sug) => (
                 <button key={sug.id} onClick={() => openPick(sug.id)}>
                   <span className="game-art">
-                    <Art index={i + 8} />
+                    <Art index={artIndexForGame(sug.id)} />
                   </span>
                   <span>
                     <strong>{tr(GAME_MAP[sug.id].n)}</strong>
                     <small>
-                      {sug.isNew
-                        ? `✨ ${txt("Nou", "Новое")}`
-                        : txt("Mai exersează puțin", "Ещё немного практики")}
+                      {sug.isNew ? (
+                        <>
+                          <Glyph name="sparkle" size={11} /> {txt("Nou", "Новое")}
+                        </>
+                      ) : (
+                        txt("Mai exersează puțin", "Ещё немного практики")
+                      )}
                     </small>
                   </span>
                   <ChevronRight />

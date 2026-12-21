@@ -1,5 +1,5 @@
 import { LV } from '../lib/constants';
-import { GameIcon } from "../components/Glyph";
+import { GameIcon, Glyph } from "../components/Glyph";
 import { RulesModal } from '../components/RulesModal';
 import { needsRuleCard } from '../lib/gameRules';
 import { ScreenHeader } from '../components/ScreenHeader';
@@ -99,7 +99,7 @@ export function PickView({ api }: { api: AppApi }) {
               return (
                 <div className="mb-4 rounded-2xl border-2 border-[var(--h-ffe28a)] bg-[var(--h-fff4c2)] p-2.5 text-center">
                   <p className="m-0 font-body text-xs font-bold text-[var(--h-6e5200)]">
-                    💡{' '}
+                    <Glyph name="bulb" size={13} />{' '}
                     {advice.kind === 'easier'
                       ? tr('Ultima rundă a fost grea — încearcă mai ușor:')
                       : tr('Ultima rundă a fost ușoară — poți încerca mai greu:')}{' '}
