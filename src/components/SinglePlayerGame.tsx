@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { GameIcon } from "./Glyph";
 import { tr } from '../lib/i18n';
+import { shouldSuggestEasier } from '../lib/easierHint';
 import { ArrowLeft, Flame, HelpCircle, Pause, Play, RotateCcw } from 'lucide-react';
 import { LV, type GameDef } from '../lib/constants';
 import { TIMED_QUIZ_IDS } from '../lib/quizGenerators';
@@ -31,6 +32,8 @@ interface SinglePlayerGameProps {
   useCountdown?: boolean;
   onBack: () => void;
   onRestart?: () => void;
+  /** BL-8: sugestia „mai ușor puțin” — comută la nivelul de sub acesta. */
+  onEasier?: () => void;
   onEnd: (score: number, meta: RoundMeta) => void;
 }
 
@@ -60,6 +63,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
   useCountdown = false,
   onBack,
   onRestart,
+  onEasier,
   onEnd,
 }) => {
   const isTimed = TIMED_30_IDS.has(game.id);
@@ -195,6 +199,17 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
     return () => cancelAnimationFrame(rafId);
   }, [isTimed, countdown, finish]);
 
+  // BL-8: anti-frustrare — numără greșelile consecutive pentru sugestia „mai ușor”.
+  const missStreakRef = useRef(0);
+  const easierHandledRef = useRef(false);
+  const [easierOffer, setEasierOffer] = useState(false);
+  const registerMiss = () => {
+    missStreakRef.current += 1;
+    if (!endedRef.current && shouldSuggestEasier(missStreakRef.current, level, easierHandledRef.current)) {
+      setEasierOffer(true);
+    }
+  };
+
   // Contextul motorului: creat o dată, lazy (inițializator useState — impur doar
   // la prima randare, nu repetat). La schimbarea jocului/nivelului componenta se
   // remontează prin key, deci contextul e mereu potrivit.
@@ -219,18 +234,21 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
       },
       noteResult: (ok, item) => {
         if (ok) {
+          missStreakRef.current = 0;
           correctRef.current++;
           comboRef.current++;
           if (comboRef.current > maxComboRef.current) {
             maxComboRef.current = comboRef.current;
           }
         } else {
+          registerMiss();
           mistakesRef.current++;
           comboRef.current = 0;
           if (item && missedRef.current.length < 8) missedRef.current.push(item);
         }
       },
       hit: (base = 5, comboBonus = 3) => {
+        missStreakRef.current = 0;
         correctRef.current++;
         const nextCombo = comboRef.current + 1;
         comboRef.current = nextCombo;
@@ -250,6 +268,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
         return scoreRef.current;
       },
       miss: (penalty = 3, item) => {
+        registerMiss();
         mistakesRef.current++;
         comboRef.current = 0;
         setCombo(0);
@@ -403,6 +422,40 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
           </div>
         </div>
       </header>
+
+      {/* BL-8: sugestie blândă după mai multe greșeli consecutive — fără presiune. */}
+      {easierOffer && onEasier && (
+        <div role="status" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white/85 px-3 py-2">
+          <p className="m-0 font-body text-sm font-bold text-[var(--h-253358)]">
+            {tr('Runda pare grea. Vrei să încerci puțin mai ușor?')}
+          </p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              className="toy-btn toy-primary !py-1.5 !px-3 !text-sm"
+              onClick={() => {
+                easierHandledRef.current = true;
+                setEasierOffer(false);
+                sfx.tap();
+                onEasier();
+              }}
+            >
+              {tr('Da, mai ușor')}
+            </button>
+            <button
+              type="button"
+              className="toy-btn toy-sec !py-1.5 !px-3 !text-sm"
+              onClick={() => {
+                easierHandledRef.current = true;
+                setEasierOffer(false);
+                sfx.tap();
+              }}
+            >
+              {tr('Continui așa')}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Progress / Timer Bar */}
       <div className="flex items-center gap-2 mb-4">

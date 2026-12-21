@@ -311,6 +311,10 @@ export function ParentReportView({ api }: { api: AppApi }) {
               <p className="mt-1 mb-0 text-[12px] font-bold opacity-90">
                 {tr('Mod vizualizare — datele nu pot fi modificate de aici.')}
               </p>
+              {/* BL-1: nota cerută de testul de închidere — părintele joacă doar „în numele” copilului. */}
+              <p className="mt-1 mb-0 text-[12px] font-bold opacity-90">
+                {tr('Rundele jucate de tine apar în istoricul copilului — folosește această zonă doar pentru a privi.')}
+              </p>
             </div>
             <button
               type="button"
@@ -503,6 +507,10 @@ export function ParentReportView({ api }: { api: AppApi }) {
 
             <form onSubmit={changePassword} className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white p-3">
               <h3 className="m-0 mb-2 text-[13px] font-extrabold text-[var(--h-253358)]">{tr('Schimbă parola copilului')}</h3>
+              {/* BL-4: recomandarea cerută de testul de închidere. */}
+              <p className="m-0 mb-2 font-body text-xs text-[var(--h-5b6a91)]">
+                {tr('Parola e pentru copil; tu folosește Zona Părintelui. Dacă ați pierdut parola, recuperarea se face prin WhatsApp, la operator.')}
+              </p>
               <div className="flex flex-wrap gap-2">
                 <input
                   type="password"

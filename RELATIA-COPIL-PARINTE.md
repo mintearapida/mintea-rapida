@@ -90,3 +90,27 @@
 ## 7. Ipoteze (relație) — toate ⚠️ [NEVALIDATE]
 
 **Reiau din `STRATEGIE-PRODUS.md`:** H6 (contul unic administrat de adult e acceptabil), H10 (vizibilitatea în clasament e acceptabilă). **Noi:** H17 (poarta de adult e suficientă), H18 (părinții nu au nevoie de cont propriu separat — de confirmat în interviuri înainte de P2), H19 (familiile din audiența actuală au un singur copil pe platformă — dacă nu, urcă prioritatea opțiunii C), H20 (codul de vizualizare B e preferat partajării parolei — test de preferință în interviu).
+
+**Actualizare (2026-12-21):** H18 a primit **decizia de produs** (proprietar): părintele doar *vede* ce a
+făcut copilul — **fără cont separat pentru părinte** (mod vizualizare cu cod, `ParentCodeView` +
+`ChildReportBody`, doar-citire). Acceptabilitatea rămâne de confirmat cu părinți reali (BL-3).
+
+## 8. Checklist recuperare cont (operator) — BL-4
+
+Procesul de recuperare („conturile se creează/deblochează la cerere, de regulă prin WhatsApp” —
+`LegalPages.tsx`) are risc de acces neautorizat (§5). Pașii minimi de verificare umană:
+
+1. **Identificarea contului:** cereți emailul contului și porecla copilului. NU comunicați parola veche.
+2. **Dovada utilizării:** cereți un detaliu din activitatea recentă (un joc jucat recent, o zi de
+   joc sau un scor aproximativ) — se verifică din raportul la care aveți acces, nu din poze.
+3. **Canalul:** dacă cererea vine pe WhatsApp, confirmați cu un apel vocal scurt înainte de a
+   schimba ceva. La orice dubiu — refuzați și cereți confirmare suplimentară.
+4. **Remedierea:** setați o **parolă temporară** și comunicați-o prin același canal verificat;
+   rugați explicit ca parola să fie schimbată apoi din **Zona Părintelui** („Schimbă parola
+   copilului”).
+5. **Registrul:** notați data, canalul și ce s-a schimbat (minim: email, dată, acțiune) —
+   necesar pentru întrebările GDPR privind accesul la date.
+
+Recomandarea echivalentă e afișată și în UI, la „Schimbă parola copilului”: *„Parola e pentru
+copil; tu folosește Zona Părintelui. Dacă ați pierdut parola, recuperarea se face prin WhatsApp,
+la operator.”*

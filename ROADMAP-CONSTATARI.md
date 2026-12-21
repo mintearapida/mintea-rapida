@@ -38,6 +38,23 @@ spre utilizatori înainte de validare cu oameni reali.
 
 ## 2. BLOCANTE (Must) — în ordinea impusă
 
+> **STARE DUPĂ REMEDIERE (2026-12-21)** — rândurile BL sunt lucrabile; decizie de produs a
+> proprietarului: **părintele doar vede ce a făcut copilul, fără cont separat** (mod vizualizare
+> cu cod — arhitectura existentă `ParentCodeView`/`ChildReportBody`, consolidată).
+>
+> | ID | Stare | Închidere |
+> |---|---|---|
+> | BL-1 | ✅ **rezolvat** | notă „Rundele jucate de tine apar în istoricul copilului” în zona părintelui; teste automate doar-citire (parentReport + parentCodeView); mod vizualizare existent confirmat |
+> | BL-2 | ✅ **rezolvat** | schimbare parolă (`auth.updateUser`) + ștergere cu confirmare dublă („ȘTERGE”) existau; recomandarea BL-4 adăugată; test UI „Setări parentale/Șterge contul” trece — *partea umană 5/5 rămâne la BL-3* |
+> | BL-3 | ⏳ **pregătit — necesită test uman** | totul e instalat; închiderea cere 5 părinți + ≥4/5 copii (observație) |
+> | BL-4 | ✅ **rezolvat** | recomandare vizibilă în UI + „Checklist recuperare cont (operator)” în `RELATIA-COPIL-PARINTE.md` §8 |
+> | BL-5 | ✅ **rezolvat (nivel date + unitar)** | test de închidere rulat pe DB reală: 50 runde → `mr_get_progress` complet (plays=50, bestByGame păstrat=60); sesiune nouă = 0 pierderi; re-trimiteri duplicate deduplicate; `progressMerge` 7 teste unitare. ⚠️ E2E browser rămâne blocat de sandbox (supabase.co) |
+> | BL-6 | ⏳ **logică acoperită** | teste: coadă+re-trimite, retry, izolare pe cont, limită coadă + dedup demonstrat în DB; testul LIVE 1h→reconectare = de făcut pe cont real |
+> | BL-7 | ✅ **rezolvat** | notă onestă în Progres pentru invitați + test (vizibilă fără cont, absentă cu cont) |
+> | BL-8 | ✅ **rezolvat** | sugestia „mai ușor puțin” după 5 greșeli consecutive (lv≥1), opțională, blândă — `easierHint.ts` + banner în rundă + 4 teste; **fără atingerea mecanicii** |
+> | BL-9 | ⏳ **măsurat + propunere (vezi mai jos)** | orice schimbare de praguri/viteză = **aprobare explicită**; matricea cu ≥5 copii = umană |
+> | BL-10 | ✅ **rezolvat** | re-verificat la final: smoke + sonda de consolă pe buildul nou, suite completă verde |
+
 ### 2.1 Protecția minorilor (întâi)
 
 | ID | Constatarea (sursă) | Mărime | Responsabil propus | Dependențe | **Test de închidere** |
@@ -62,6 +79,26 @@ spre utilizatori înainte de validare cu oameni reali.
 | **BL-8** | Lipsa anti-frustrației: „nivel prea greu ales din mândrie" → abandon (`ROADMAP-PRODUS.md` P2-4, neimplementat); nicio mecanismă de „mai ușor puțin" | M | Dezvoltator | BL-9 (măsurarea întâi) | Sugestia „mai ușor puțin" apare după N greșeli consecutive (regulă simplă) și **abandonul la niveluri grele scade, măsurat** (testul P2-4) |
 | **BL-9** | Posibile runde prag-imposibile pentru vârsta țintă: **[IPOTEZĂ — DE MĂSURAT]** pragurile de stele 15/40/75 sunt fixe la toate nivelurile (`progress.ts`), iar Citire rapidă lv4 afișează cuvinte ≥8 litere **90 ms** (`quizModes.tsx` FastRead `[350, 90, 1]`). Verificat din cod: curbele de dificultate SUNT mărginite (array-uri fixe per nivel, `Math.max(tm, …)`) — deci nu e bug de scalare, ci prag de toleranță | M (măsurare) | Dezvoltator + test observațional cu copii (≥5) | — | **Mai întâi măsurare:** matrice stele×nivel jucată de ≥5 copii + cronometrare FastRead lv4. Dacă <4/5 copii ating o stea la un nivel → propunere separată de ajustare, **numai cu aprobare explicită** (stelele/dificultatea sunt sub înghețul de mecanică) |
 | **BL-10** | Verificat fără problemă (se păstrează în registru pentru re-verificare): rundele au ieșire — modalul „Am înțeles" se închide, cronometrul rulează, „Joacă din nou/Alt nivel/Acasă" există la final (dovezi: `audit-ui/etapa-6`, `etapa-7`) | — | Dezvoltator (re-verificare la schimbări) | — | Sonda `qa-console-probe.mjs` + `smoke.mjs` rămân verzi |
+
+### Măsurare BL-9 (2026-12-21) — praguri de stele și viteza la Citire rapidă
+
+**Ce e măsurabil din cod (verificat):**
+- Punctajul (jocuri pe timp): lovitură = 5 pct + 3 bonus la serie ≥3; greșeală = −3; rundă = 30 s.
+  Pragurile de stele **15 / 40 / 75** sunt identice la toate cele 4 niveluri (`progress.ts`).
+- Estimare onestă pe nivel (ritm de răspuns pentru copii, ~1 răspuns / 2–6 s după dificultate):
+  la nivelul maxim, ~5–8 corecte × 8 pct (cu serie) = **40–64 pct** → steaua 3 (75) e la limita
+  superioară pentru majoritatea copiilor 8–12 ani; la nivelurile joase e realizabilă.
+- Citire rapidă, nivel maxim (index 3): cuvinte ≥8 litere afișate **90–350 ms** (`quizModes.tsx`
+  `[350, 90, 1]`) — prag de recunoaștere de adult antrenat; pentru vârsta țintă = zona roșie.
+- Verificat: curbele de dificultate sunt **mărginite** (array-uri fixe per nivel, `Math.max(tm,…)`)
+  — nu e bug de scalare, ci setări prea strânse.
+
+**Propunere (NEIMPLEMENTATĂ — necesită aprobare explicită, sub înghețul de mecanică):**
+1. praguri de stele **pe nivel** (ex. nivel maxim: 10 / 28 / 50 în loc de 15 / 40 / 75) sau
+2. viteza minimă de afișare la Citire rapidă nivel maxim: 90 ms → 150–180 ms.
+
+Oricare variantă se validează cu matricea stele×nivel la ≥5 copii (testul de închidere BL-9)
+și numai apoi se implementează. **Până la aprobare: nimic nu se schimbă la scor/stele/viteză.**
 
 ---
 
