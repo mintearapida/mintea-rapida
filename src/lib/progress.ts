@@ -238,9 +238,21 @@ export function getStarThresholds(gameId: string, level = 0): [number, number, n
       return [12, 24, 42];
     case 'count':
       return [15, 30, 50];
-    default:
-      // 30s quiz / attention games (5 pts base + 3 combo bonus)
-      return [15, 40, 75];
+    default: {
+      // 30s quiz / attention games (5 pts base + 3 combo bonus).
+      // BL-9 (2026-12-21): praguri pe nivel — la nivelul maxim, 75 era la limita
+      // imposibilului pentru vârsta țintă (măsurare în ROADMAP-CONSTATARI.md).
+      // Neschimbat la nivelul 0; sincronizat cu mr_calc_stars din DB.
+      const t: [number, number, number] = (
+        [
+          [15, 40, 75],
+          [14, 36, 65],
+          [12, 32, 58],
+          [10, 28, 50],
+        ] as [number, number, number][]
+      )[level] ?? [15, 40, 75];
+      return t;
+    }
   }
 }
 

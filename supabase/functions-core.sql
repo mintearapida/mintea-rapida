@@ -48,7 +48,7 @@ declare
   lv integer := greatest(0,least(3,coalesce(p_level,0)))+1;
 begin
   thresholds := case
-    when p_game in ('calc','color','odd','cmp','blank','seq','even','tbl','tf','mx','miss','typo','vow','size','dice','logic','est','pic','lcount','back','hunt','clock','sent','syn','pattern','money','cal','redball') then array[[15,40,75],[15,40,75],[15,40,75],[15,40,75]]
+    when p_game in ('calc','color','odd','cmp','blank','seq','even','tbl','tf','mx','miss','typo','vow','size','dice','logic','est','pic','lcount','back','hunt','clock','sent','syn','pattern','money','cal','redball') then array[[15,40,75],[14,36,65],[12,32,58],[10,28,50]]
     when p_game in ('flash') then array[[25,40,55],[38,61,85],[52,83,115],[65,104,145]]
     when p_game in ('read') then array[[30,60,90],[30,60,90],[30,60,90],[30,60,90]]
     when p_game in ('pairs') then array[[18,30,40],[29,49,65],[43,71,95],[56,94,125]]
