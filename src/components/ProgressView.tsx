@@ -262,9 +262,13 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 </div>
               </>
             ) : (
-              <p className="m-0 font-body text-xs text-[var(--h-5b6a91)]">
-                {tr('Stelele câștigate vor apărea aici după primele runde.')}
-              </p>
+              <div className="flex flex-col items-center gap-1.5 py-1">
+                {/* PR3: ilustrație discretă „progresul crește" + textul existent */}
+                <Art index={16} size={64} />
+                <p className="m-0 font-body text-xs text-[var(--h-5b6a91)] text-center">
+                  {tr('Stelele câștigate vor apărea aici după primele runde.')}
+                </p>
+              </div>
             )}
           </section>
         );
