@@ -9,14 +9,7 @@
 
 ## ⚠️ LIMITARE DE GENERARE — RAPORTATĂ ÎNAINTE DE A CONTINUA
 
-**Generarea de imagini este limitată la 10 imagini/tură.** Inventarul complet înseamnă ~148 imagini (119 piese + ~25 ilustrații jocuri + 4 butoane niveluri + comenzi colorate) ⇒ **~15 ture de generare** la ritmul maxim.
-
-**Opțiuni (decizie necesară de la tine):**
-- **A.** Continui în ture succesive (câte 10 imagini/tură, „continuă" = generez următorul lot) — estimez 15+ ture.
-- **B.** Generezi imaginile extern cu prompturile din lista de mai jos (formatul acceptat: `.png` în `gen/pieces/`, convertirea în WebP 256px <25KB o face scriptul `scripts/pieces-webp.mjs` — deja funcțional).
-- **C.** Reducem inventarul prioritar (ex. doar piesele de joc = 119 imagini ≈ 12 ture), restul în etape ulterioare.
-
-**Primele 10 imagini sunt GATA și ACTIVE în aplicație** (vezi „Progres" jos).
+**Generarea de imagini este limitată la 10 imagini/tură.** Inventarul complet = 183 imagini ⇒ 19 ture de generare. **DECIZIE: opțiunea A (turse succesive) + C (piese întâi) — EXECUTATĂ COMPLET în loturile 1–19 (2026-12-22). Toate cele 183 de imagini sunt generate, convertite și active în aplicație.**
 
 ---
 
@@ -76,11 +69,18 @@ back=curved arrow left · pause=two rounded bars · close=rounded X · help=ques
 | Mapare `src/lib/pieceArt.ts` (119 emoji → `public/pieces/<slug>.webp`) | **GATA** (validat 119/119, fără lipsuri/duplicate) |
 | `Emoji` (`Glyph.tsx`) randează imaginea piesei, fallback la glifă | **GATA** (lazy, `onError` fallback, `alt=""` decorativ) |
 | 10 piese generate + convertite WebP (3–8KB, 256px) | **GATA** (câine, pisică, măr, stea, mașină, flori, balon, pește, om de zăpadă, brad) |
-| Dovadă vizuală în joc (Perechi) | **GATA** (`audit-ui/p12-dupa/perechi-piesa-vizibila-390.png` — piesa „câine" apare colorată pe card) |
+| **TOATE cele 119 piese** | **GATA** (loturi 1–12, `public/pieces/`, 0 lipsuri, max 11.3KB) |
+| **54 ilustrații per joc** (unică fiecărui joc) | **GATA** (`public/games/`) |
+| **4 butoane nivel** (progresie dificultate) | **GATA** (`public/levels/`: ușor→avansat) |
+| **6 comenzi colorate** (înapoi/pauză/reluare/închide/ajutor/favorit) | **GATA** (`public/ui/` + componenta `UiIcon`) |
+| `GameIcon` → ilustrație cu fallback la glifă (carduri, header, banner, joc, rezultat) | **GATA** |
+| Dovadă vizuală (Perechi piese, hub carduri, niveluri, comenzi joc) | **GATA** (`audit-ui/p12-dupa/`) |
 | Teste actualizate (287/287) | **GATA** (`emojiAvatar.test.tsx` — piesele = imagine; conținutul non-piese intact) |
 | Conversie WebP automatizată | **GATA** (`scripts/pieces-webp.mjs`, sharp, 256px, <25KB) |
-| Restul de 109 piese + 25 jocuri + 4 niveluri + comenzi | **ÎN AȘTEPTARE** — limită 10 imagini/tură (vezi opțiunile A/B/C) |
-| Cod PASUL 3/4 (carduri jocuri, banner, rezultat, niveluri, comenzi) | În lucru (structura `GameIcon→Art` cu fallback) |
+| **Total imagini: 183** (119 piese + 54 jocuri + 4 niveluri + 6 comenzi) | **GATA** |
+| Validare finală: tsc · eslint · vitest · build · capturi înainte/după | **GATA** (0 · 0 · 287/287 · 0 · `audit-ui/p12-dupa/` vs `audit-ui/visual-qa-refacut/`) |
+| Restul de 109 piese + 25 jocuri + 4 niveluri + comenzi | **GATA** (loturi 2–19) |
+| Cod PASUL 3/4 (carduri jocuri, banner, rezultat, niveluri, comenzi) | **GATA** (commit `7122399`) |
 
 ## Reguli de neclintit (preluate și respectate)
 - Nu se schimbă logica jocurilor, scorurile, datele salvate sau avatarurile alese.
