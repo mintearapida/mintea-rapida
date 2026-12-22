@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 // Etapa 4 §9: identitatea aleasă de utilizator se păstrează.
 // Avatarurile sunt conținut personalizat: valoarea stocată nu se modifică
-// NICIODATĂ; randarea unificată (Glyph) se aplică doar emoji-urilor mapate,
+// NICIODATĂ; P12: piesele de joc (animale, fructe, obiecte, forme) se randează
+// ca ilustrații colorate în stilul toy, restul emoji-urilor mapate rămân glife,
 // iar orice alt conținut (emoji nemapate, secvențe compuse, text) rămâne exact
 // caracterul ales de utilizator.
 import { describe, expect, it } from 'vitest';
@@ -21,14 +22,23 @@ function renderEmoji(code: string): HTMLElement {
 }
 
 describe('Emoji — avataruri și conținut de utilizator', () => {
-  it('emoji mapat → pictogramă Glyph (unificare vizuală, ca în Progres)', () => {
+  it('piesă din PIECE_ART (animală) → ilustrație colorată, nu contur monocrom', () => {
     const host = renderEmoji('🦊');
-    expect(host.querySelector('svg')).not.toBeNull();
+    const img = host.querySelector('img');
+    expect(img).not.toBeNull();
+    expect(img!.getAttribute('src')).toBe('/pieces/vulpe.webp');
+    expect(img!.getAttribute('alt')).toBe('');
   });
 
-  it('emoji nemapat → rămâne caracterul ales (identitate păstrată)', () => {
-    const host = renderEmoji('🦄');
-    expect(host.textContent).toBe('🦄');
+  it('emoji din afara pieselor → rămâne caracterul ales (identitate păstrată)', () => {
+    const host = renderEmoji('🦜');
+    expect(host.textContent).toBe('🦜');
+  });
+
+  it('emoji mapat în EMOJI_GLYPH, dar fără ilustrație de piesă → glifă (control)', () => {
+    const host = renderEmoji('🔒');
+    expect(host.querySelector('svg')).not.toBeNull();
+    expect(host.querySelector('img')).toBeNull();
   });
 
   it('secvențe emoji compuse (familie, tonuri de piele) rămân intacte', () => {
