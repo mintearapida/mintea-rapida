@@ -143,6 +143,66 @@ html.dark {
   --glow-2: rgba(240, 77, 184, 0.14);
 }
 
+/* ===== P11 — Roluri semantice de culoare (Design Tokens) =====
+   Strat de aliasuri peste tokenii existenți. Definește vocabularul de roluri
+   cerut: Hârtie / Suprafețe / Text / Contur / Acțiune (+ stimuli și decor).
+   NU introduce culori noi și NU schimbă nicio valoare — fiecare alias
+   referă direct tokenii existenți (care continuă să rămână sursa de adevăr
+   per-temă), deci impact vizual ZERO.
+   Reguli păstrate: violetul = navigare (--pri-* și --violet), galbenul =
+   pornirea rundei (--start-*, rezervat exclusiv), stimulii de răspuns
+   (familiile --ok, --bad și --h) sunt ÎNGHEȚAȚI — nu se recolorează.
+   Unde două familii concurente descriu același rol (ex. --ink vs --type,
+   --bd vs --edge, --pri-1 vs --violet), aliasul alege valoarea EFECTIVĂ în
+   cascade-ul curent; variantele concurente și propunerile de unificare sunt
+   documentate în P11-PALETA-CULORI.md (niciun consumator nu a fost mutat). */
+:root {
+  /* Hârtie — fundalul principal al aplicației */
+  --rol-hartie: var(--paper);           /* valoarea efectivă pe body */
+  /* --bg-top/mid/bot (gradientul din globals) rămân umbrite de --paper — legacy */
+  --rol-hartie-umbrita: var(--bg-top);
+  /* Suprafețe — carduri, panouri, meniuri, dialoguri */
+  --rol-suprafata: var(--surface);
+  --rol-suprafata-2: var(--soft);
+  --rol-suprafata-card: var(--card);
+  --rol-suprafata-card-2: var(--card-2);
+  --rol-suprafata-card-3: var(--card-3);
+  --rol-suprafata-input: var(--input-bg);
+  /* Text — principal, secundar, discret */
+  --rol-text: var(--type);
+  --rol-text-secundar: var(--sub);
+  --rol-text-discret: var(--ink-3);
+  /* Text concurent (stiluri globals/Tailwind) — de unificat viitor */
+  --rol-text-concurent: var(--ink);
+  /* Contur — borduri, separatoare, delimitări */
+  --rol-contur: var(--edge);
+  --rol-contur-fin: var(--bd);
+  --rol-contur-lip: var(--bd-lip);
+  /* Acțiune — butoane și elemente interactive */
+  --rol-navigare: var(--pri-1);          /* VIOLET — navigare (rezervă) */
+  --rol-navigare-2: var(--pri-2);
+  --rol-actiune: var(--violet);
+  --rol-pornire-runda: var(--start-2);   /* GALBEN — pornire rundă (rezervă) */
+  --rol-pornire-runda-1: var(--start-1);
+  --rol-pornire-rama: var(--start-lip);
+  --rol-focus: var(--focus-ring);
+  --rol-pericol: var(--accent);
+  /* Stimuli de joc / informaționali — ÎNGHEȚAȚI (nu se recolorează) */
+  --rol-stimul-corect: var(--ok);
+  --rol-stimul-gresit: var(--bad);
+  --rol-stimul-auriu: var(--gold);       /* stele / recompense */
+  --rol-stimul-flacara: var(--flame);    /* serii */
+  --rol-stimul-info: var(--blue-ink);
+  /* Decorativ — fără semnificație informațională */
+  --rol-decorativ-roz: var(--panel-pink);
+  --rol-decorativ-albastru: var(--panel-blue);
+  --rol-decorativ-aur: var(--panel-gold);
+  --rol-decorativ-menta: var(--panel-mint);
+  --rol-decorativ-stralucire: var(--shine);
+  --rol-decorativ-glow-1: var(--glow-1);
+  --rol-decorativ-glow-2: var(--glow-2);
+}
+
 /* ===== Aliasuri utilitare Tailwind (tema-dependent) ===== */
 @theme {
   --color-ink: var(--ink);
