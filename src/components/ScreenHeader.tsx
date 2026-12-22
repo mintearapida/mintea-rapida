@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react';
+import { UiIcon } from './Glyph';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 
@@ -32,7 +32,7 @@ export function ScreenHeader({
         aria-label={tr('Înapoi')}
         title={tr('Înapoi')}
       >
-        <ArrowLeft className="w-5 h-5" />
+        <UiIcon name="back" size={20} className="w-5 h-5" />
       </button>
       <TitleTag className={titleClass}>{title}</TitleTag>
       {right}

@@ -269,11 +269,133 @@ const GAME_GLYPH: Record<string, string> = {
   num: "digits", let: "letters", mem: "brain", att: "target", spec: "sparkle",
 };
 
+const GAME_ART: Record<string, string> = {
+  calc: "/games/calc.webp",
+  flash: "/games/flash.webp",
+  read: "/games/read.webp",
+  pairs: "/games/pairs.webp",
+  color: "/games/color.webp",
+  digits: "/games/digits.webp",
+  react: "/games/react.webp",
+  odd: "/games/odd.webp",
+  order: "/games/order.webp",
+  cmp: "/games/cmp.webp",
+  simon: "/games/simon.webp",
+  count: "/games/count.webp",
+  blank: "/games/blank.webp",
+  green: "/games/green.webp",
+  seq: "/games/seq.webp",
+  even: "/games/even.webp",
+  tbl: "/games/tbl.webp",
+  tf: "/games/tf.webp",
+  mx: "/games/mx.webp",
+  miss: "/games/miss.webp",
+  typo: "/games/typo.webp",
+  vow: "/games/vow.webp",
+  abc: "/games/abc.webp",
+  recall: "/games/recall.webp",
+  size: "/games/size.webp",
+  dice: "/games/dice.webp",
+  logic: "/games/logic.webp",
+  est: "/games/est.webp",
+  rev: "/games/rev.webp",
+  anag: "/games/anag.webp",
+  pic: "/games/pic.webp",
+  syl: "/games/syl.webp",
+  lcount: "/games/lcount.webp",
+  back: "/ui/back.webp",
+  where: "/games/where.webp",
+  pat: "/games/pat.webp",
+  nback: "/games/nback.webp",
+  gone: "/games/gone.webp",
+  hunt: "/games/hunt.webp",
+  clock: "/games/clock.webp",
+  sent: "/games/sent.webp",
+  syn: "/games/syn.webp",
+  pattern: "/games/pattern.webp",
+  money: "/games/money.webp",
+  cal: "/games/cal.webp",
+  chess: "/games/chess.webp",
+  dame: "/games/dame.webp",
+  duel: "/games/duel.webp",
+  redball: "/games/redball.webp",
+  online: "/games/online.webp",
+  num: "/games/num.webp",
+  let: "/games/let.webp",
+  mem: "/games/mem.webp",
+  att: "/games/att.webp",
+  spec: "/games/spec.webp",
+};
+
+/** P12: fiecare joc are propria ilustrație colorată (stilul toy); la eroare de
+ * încărcare se cade înapoi la glifa contur (Pictogramele negre rămân de siguranță). */
 export const GameIcon: React.FC<{ id: string; size?: number; className?: string }> = ({
   id,
   size = 24,
   className,
-}) => <Glyph name={GAME_GLYPH[id] ?? "spark"} size={size} className={className} />;
+}) => {
+  const [failed, setFailed] = useState(false);
+  const art = GAME_ART[id];
+  if (art && !failed) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- P12: ilustrație cu fallback onError + lazy loading
+      <img
+        src={art}
+        alt={""}
+        aria-hidden={"true"}
+        width={size}
+        height={size}
+        loading={"lazy"}
+        decoding={"async"}
+        onError={() => setFailed(true)}
+        className={className}
+        style={{ width: size, height: size, objectFit: "contain" }}
+      />
+    );
+  }
+  return <Glyph name={GAME_GLYPH[id] ?? "spark"} size={size} className={className} />;
+};
+
+/** P12: comenzi (înapoi/pauză/reluare/închide/ajutor/favorit) — simboluri simple,
+ * colorate în stilul toy. La eroare de încărcare se cade la simbolul text. */
+const UI_FALLBACK: Record<string, string> = {
+  back: "←",
+  pause: "❚❚",
+  play: "▶",
+  close: "✕",
+  help: "?",
+  favorite: "♥",
+};
+
+export const UiIcon: React.FC<{
+  name: "back" | "pause" | "play" | "close" | "help" | "favorite";
+  size?: number;
+  className?: string;
+}> = ({ name, size = 20, className }) => {
+  const [failed, setFailed] = useState(false);
+  if (!failed) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- P12: ilustrație cu fallback onError + lazy loading
+      <img
+        src={`/ui/${name}.webp`}
+        alt=""
+        aria-hidden="true"
+        width={size}
+        height={size}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+        className={className}
+        style={{ width: size, height: size, objectFit: "contain" }}
+      />
+    );
+  }
+  return (
+    <span aria-hidden="true" className={className} style={{ fontSize: size, lineHeight: 1 }}>
+      {UI_FALLBACK[name]}
+    </span>
+  );
+};
 
 /** emoji (caracter) → glifă — pentru textele/conținutul care mai conțin emoji */
 const EMOJI_GLYPH: Record<string, string> = {
@@ -551,6 +673,7 @@ export const Emoji: React.FC<{ code: string; size?: number; className?: string }
   const [artFailed, setArtFailed] = useState(false);
   if (art && !artFailed) {
     return (
+      // eslint-disable-next-line @next/next/no-img-element -- P12: ilustrație cu fallback onError + lazy loading
       <img
         src={art}
         alt=""

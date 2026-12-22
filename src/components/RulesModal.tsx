@@ -1,10 +1,10 @@
 import React, { useEffect, useRef } from 'react';
-import { HelpCircle, X } from 'lucide-react';
+
 import { GAME_MAP } from '../lib/constants';
 import { rulesFor } from '../lib/gameRules';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
-import { GameIcon } from './Glyph';
+import { GameIcon, UiIcon } from './Glyph';
 
 /**
  * Cardul „Cum se joacă” (P0-3): reguli scurte per joc, RO/RU, accesibil
@@ -43,7 +43,7 @@ export function RulesModal({ gameId, onClose }: { gameId: string; onClose: () =>
           <GameIcon id={gameId} size={40} />
         </div>
         <h3 className="text-2xl font-extrabold text-[var(--h-253358)] mb-0.5 flex items-center justify-center gap-1.5">
-          <HelpCircle className="w-5 h-5 text-[var(--h-e23b48)]" aria-hidden="true" />
+          <UiIcon name="help" size={20} className="w-5 h-5" aria-hidden="true" />
           {tr('Cum se joacă')}
         </h3>
         <p className="font-body text-sm text-[var(--h-5b6a91)] mb-3">{tr(game.n)}</p>
@@ -58,7 +58,7 @@ export function RulesModal({ gameId, onClose }: { gameId: string; onClose: () =>
           }}
         >
           {tr('Am înțeles')}
-          <X className="w-4 h-4" aria-hidden="true" />
+          <UiIcon name="close" size={16} className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
     </div>

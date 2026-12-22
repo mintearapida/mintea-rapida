@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { GameIcon } from "./Glyph";
+import { GameIcon, UiIcon } from "./Glyph";
 import { tr } from '../lib/i18n';
 import { shouldSuggestEasier } from '../lib/easierHint';
-import { ArrowLeft, Flame, HelpCircle, Pause, Play, RotateCcw } from 'lucide-react';
+import { Flame, RotateCcw } from 'lucide-react';
 import { LV, type GameDef } from '../lib/constants';
 import { TIMED_QUIZ_IDS } from '../lib/quizGenerators';
 import type { RoundMeta } from '../lib/progress';
@@ -356,7 +356,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
             aria-label={tr('Înapoi')}
             title={tr('Înapoi')}
           >
-            <ArrowLeft className="w-5 h-5" />
+            <UiIcon name="back" size={20} className="w-5 h-5" />
           </button>
           {countdown === 0 && (
             <button
@@ -369,7 +369,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
               aria-label={tr('Pauză')}
               title={tr('Pauză (Esc)')}
             >
-              <Pause className="w-4 h-4" />
+              <UiIcon name="pause" size={16} className="w-4 h-4" />
             </button>
           )}
           {needsRuleCard(game.id) && (
@@ -383,7 +383,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
               aria-label={tr('Cum se joacă')}
               title={tr('Cum se joacă')}
             >
-              <HelpCircle className="w-4 h-4" />
+              <UiIcon name="help" size={16} className="w-4 h-4" />
             </button>
           )}
         </div>
@@ -520,7 +520,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
                   setPaused(false);
                 }}
               >
-                <Play className="w-5 h-5 fill-current" />
+                <UiIcon name="play" size={20} className="w-5 h-5" />
                 {tr('Continuă')}
               </button>
               {onRestart && (

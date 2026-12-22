@@ -1,12 +1,13 @@
+/* eslint-disable @next/next/no-img-element -- P12: ilustrație de nivel cu fallback onError + lazy loading */
 import { LV } from '../lib/constants';
-import { GameIcon, Glyph } from "../components/Glyph";
+import { GameIcon, Glyph, UiIcon } from "../components/Glyph";
 import { RulesModal } from '../components/RulesModal';
 import { needsRuleCard } from '../lib/gameRules';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { tr } from '../lib/i18n';
 import { getStars, levelAdvice } from '../lib/progress';
 import { sfx } from '../lib/sound';
-import { HelpCircle, Heart, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import React, { useState } from 'react';
 
 import type { AppApi } from '../useApp';
@@ -52,11 +53,11 @@ export function PickView({ api }: { api: AppApi }) {
                       : tr('Adaugă la favorite')
                   }
                 >
-                  <Heart
+                  <UiIcon
+                    name="favorite"
+                    size={20}
                     className={`w-5 h-5 ${
-                      progress.favorites.includes(activeGame.id)
-                        ? 'fill-[var(--h-e2485c)] text-[var(--h-e2485c)]'
-                        : 'text-[var(--h-8397bb)]'
+                      progress.favorites.includes(activeGame.id) ? '' : 'opacity-45'
                     }`}
                   />
                 </button>
@@ -87,7 +88,7 @@ export function PickView({ api }: { api: AppApi }) {
                   setRulesOpen(true);
                 }}
               >
-                <HelpCircle className="w-4 h-4" />
+                <UiIcon name="help" size={16} className="w-4 h-4" />
                 {tr('Cum se joacă')}
               </button>
             )}
@@ -122,7 +123,16 @@ export function PickView({ api }: { api: AppApi }) {
                     style={{ '--lv-bg': lv.color, '--lv-lip': lv.lip } as React.CSSProperties}
                   >
                     <span className="flex items-center gap-3 text-left">
-                      <span className="inline-block w-4 h-4 rounded-full border-2 border-[rgba(43,34,80,0.25)]" style={{ background: lv.color }} />
+                      <img
+                        src={`/levels/${['usor', 'mediu', 'greu', 'avansat'][i] ?? 'usor'}.webp`}
+                        alt=""
+                        aria-hidden="true"
+                        width={48}
+                        height={48}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-12 h-12 object-contain shrink-0"
+                      />
                       <span>
                         <b className="block text-xl leading-tight">{tr(lv.n)}</b>
                         <small className="font-body text-xs opacity-80">{tr(lv.sub)}</small>
