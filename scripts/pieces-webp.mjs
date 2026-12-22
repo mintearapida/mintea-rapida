@@ -6,6 +6,8 @@ import { join } from 'node:path';
 const DIRS = [
   { src: 'gen/pieces', out: 'public/pieces' },
   { src: 'gen/games', out: 'public/games' },
+  { src: 'gen/levels', out: 'public/levels' },
+  { src: 'gen/ui', out: 'public/ui' },
 ];
 for (const { src: SRC, out: OUT } of DIRS) {
   try { readdirSync(SRC); } catch { continue; }
