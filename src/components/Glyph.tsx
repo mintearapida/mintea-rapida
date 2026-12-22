@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import { PIECE_ART } from "../lib/pieceArt";
 
 /**
  * Biblioteca de glife SVG — înlocuiește TOATE emoji-urile din interfață.
@@ -543,9 +544,30 @@ export const Emoji: React.FC<{ code: string; size?: number; className?: string }
   size = 24,
   className,
 }) => {
-  const name = EMOJI_GLYPH[code.trim()];
+  const key = code.trim();
+  // P12: piesele de joc (animale, fructe, obiecte, forme) au ilustrații
+  // colorate în stilul toy — contur navy gros, pastel, mat. Lazy loading.
+  const art = PIECE_ART[key];
+  const [artFailed, setArtFailed] = useState(false);
+  if (art && !artFailed) {
+    return (
+      <img
+        src={art}
+        alt=""
+        aria-hidden="true"
+        width={size}
+        height={size}
+        loading="lazy"
+        decoding="async"
+        className={className}
+        style={{ width: size, height: size, objectFit: 'contain', display: 'inline-block' }}
+        onError={() => setArtFailed(true)}
+      />
+    );
+  }
+  const name = EMOJI_GLYPH[key];
   // Text simplu (litere, cifre, culori-nume) trece neschimbat — nu e emoji.
-  if (!name && !/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u{25A0}-\u{25FF}\u{FE0F}]/u.test(code)) return <>{code}</>;
+  if (!name && !/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u{25A0}-\u{25FF}\u{FE0F}]/u.test(key)) return <>{code}</>;
   // Necunoscute = conținut de joc (piese, imagini-cuvinte): rămân caracterul,
   // ca să nu se strice mecanica; se înlocuiesc pe măsură ce se adaugă glife.
   if (!name) return <span className={className} style={{ fontSize: size }}>{code}</span>;
