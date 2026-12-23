@@ -19,7 +19,7 @@ export function TestsHubView({ api }: { api: AppApi }) {
         >
           <ArrowLeft />
         </button>
-        <h1 className="text-2xl">{tr("Teste")}</h1>
+        <h1 className="hub-title m-0">{tr("Teste")}</h1>
       </header>
       <section className="bg-[var(--surface)] border border-[var(--edge)] rounded-[28px] overflow-hidden shadow-sm">
         <div className="bg-[#deefff] flex items-center justify-center py-7">
@@ -28,13 +28,13 @@ export function TestsHubView({ api }: { api: AppApi }) {
           <Art index={1} size={128} />
         </div>
         <div className="p-6 sm:p-9 space-y-4">
-          <p className="font-extrabold text-[var(--violet)]">
+          <p className="hub-kicker m-0">
             {text("6 niveluri · 90 de texte", "6 уровней · 90 текстов")}
           </p>
-          <h2 className="text-[var(--type)] text-3xl font-black tracking-tight">
+          <h2 className="hub-title">
             {text("Cât de repede citești?", "Как быстро ты читаешь?")}
           </h2>
-          <p className="text-[var(--sub)] leading-relaxed">
+          <p className="hub-instr">
             {text(
               "Alege un text și citește-l în ritmul tău. Oprește cronometrul când termini, apoi răspunde la 10 întrebări. Rezultatul ține cont atât de viteza de citire, cât și de numărul de răspunsuri corecte.",
               "Выбери текст и читай в своём темпе. Когда закончишь, останови таймер и ответь на 10 вопросов. Результат учитывает и скорость чтения, и количество правильных ответов.",
@@ -58,7 +58,7 @@ export function TestsHubView({ api }: { api: AppApi }) {
               href={WA_ACCESS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 pt-2 text-sm text-[var(--sub)] hover:underline"
+              className="flex items-center gap-2 pt-2 text-base text-[var(--sub)] hover:underline"
             >
               <MessageCircle size={18} />
               {tr("Vrei acces la teste? Scrie-mi pe WhatsApp")}

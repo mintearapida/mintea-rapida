@@ -232,16 +232,16 @@ export function CourseMath({ onHome }: CourseMathProps) {
               className="w-full h-44 sm:h-52 object-cover"
             />
             <div className="p-6 pt-5 text-center">
-              <h2 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">
+              <h2 className="hub-title m-0">
                 <Emoji code={course.icon} size={22} /> {pick(course.title)}
               </h2>
-              <p className="font-body text-sm text-[var(--h-4a5a82)] leading-relaxed mt-2.5 mb-0">
+              <p className="font-body hub-instr mt-2.5 mb-0">
                 {pick(course.desc)}
               </p>
             </div>
           </div>
 
-          <h3 className="text-lg font-extrabold text-[var(--h-253358)] mt-6 mb-3">
+          <h3 className="hub-sub mt-6 mb-3">
             {tr('Toate capitolele')}
           </h3>
 
@@ -263,7 +263,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 >
                   <span className="leading-none shrink-0"><Emoji code={c.icon} size={36} /></span>
                   <span className="flex-1 min-w-0">
-                    <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">
+                    <span className="block hub-sub">
                       {pick(c.title)}
                     </span>
                     <span className="inline-block mt-1 text-[11px] font-extrabold bg-card/70 text-[var(--h-4a5a82)] px-2.5 py-0.5 rounded-full">
@@ -306,12 +306,12 @@ export function CourseMath({ onHome }: CourseMathProps) {
             <div className="p-5" style={{ background: ch.color }}>
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="inline-flex items-center"><Emoji code={ch.icon} size={28} /></span>
-                <h2 className="text-xl font-extrabold text-[var(--h-253358)] m-0">{pick(ch.title)}</h2>
+                <h2 className="hub-title m-0">{pick(ch.title)}</h2>
                 <span className="text-[11px] font-extrabold bg-card/70 text-[var(--h-4a5a82)] px-2.5 py-0.5 rounded-full">
                   <Glyph name="book" size={18} /> {pick(ch.grade)}
                 </span>
               </div>
-              <p className="font-body text-sm text-[var(--h-253358)] leading-relaxed mt-2 mb-0">
+              <p className="font-body text-base font-bold text-[var(--h-253358)] leading-relaxed mt-2 mb-0">
                 {pick(ch.intro)}
               </p>
               {best !== undefined && (
@@ -340,8 +340,8 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 <BookOpen className="w-6 h-6 text-[var(--h-253358)]" />
               </span>
               <span className="flex-1 text-left">
-                <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">{tr('Teorie')}</span>
-                <span className="block text-xs font-body text-[var(--h-4a5a82)]">
+                <span className="block hub-sub">{tr('Teorie')}</span>
+                <span className="block text-base font-bold font-body text-[var(--h-4a5a82)]">
                   {ch.theory.length} × <Glyph name="book" size={18} /> {tr('lecții scurte')}
                 </span>
               </span>
@@ -357,10 +357,10 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 <PencilLine className="w-6 h-6 text-[var(--h-253358)]" />
               </span>
               <span className="flex-1 text-left">
-                <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">
+                <span className="block hub-sub">
                   {tr('Exerciții rezolvate')}
                 </span>
-                <span className="block text-xs font-body text-[var(--h-4a5a82)]">
+                <span className="block text-base font-bold font-body text-[var(--h-4a5a82)]">
                   {ch.solved.length} × <Glyph name="pen" size={18} /> {tr('cu pași explicați')}
                 </span>
               </span>
@@ -379,10 +379,10 @@ export function CourseMath({ onHome }: CourseMathProps) {
                       <Target className="w-6 h-6 text-[var(--h-253358)]" />
                     </span>
                     <span className="flex-1 text-left">
-                      <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">
+                      <span className="block hub-sub">
                         {tr('Continuă de la întrebarea {n}').replace('{n}', String(progress.wip[ch.id].idx + 1))}
                       </span>
-                      <span className="block text-xs font-body text-[var(--h-4a5a82)]">
+                      <span className="block text-base font-bold font-body text-[var(--h-4a5a82)]">
                         {tr('rundă întreruptă')} · <Glyph name="star" size={16} /> {progress.wip[ch.id].score}/{total}
                       </span>
                     </span>
@@ -406,8 +406,8 @@ export function CourseMath({ onHome }: CourseMathProps) {
                     <Target className="w-6 h-6 text-[var(--h-253358)]" />
                   </span>
                   <span className="flex-1 text-left">
-                    <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">{tr('Încearcă tu!')}</span>
-                    <span className="block text-xs font-body text-[var(--h-4a5a82)]">
+                    <span className="block hub-sub">{tr('Încearcă tu!')}</span>
+                    <span className="block text-base font-bold font-body text-[var(--h-4a5a82)]">
                       <Glyph name="target" size={18} /> {ch.practice.length} {tr('întrebări')} · {total} {tr('per rundă')}
                     </span>
                   </span>
@@ -453,7 +453,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 {pick(ch.theory[thIdx].title)}
               </h2>
             </div>
-            <p className="prose-65 font-body text-[15px] text-[var(--h-253358)] leading-relaxed mt-3 mb-0 whitespace-pre-line">
+            <p className="prose-65 font-body text-base text-[var(--h-253358)] leading-relaxed mt-3 mb-0 whitespace-pre-line">
               {pick(ch.theory[thIdx].body)}
             </p>
             {ch.theory[thIdx].example && (
@@ -461,7 +461,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 <div className="text-xs font-extrabold text-[var(--h-4a5a82)] mb-1">
                   <Glyph name="clipboard" size={18} /> {tr('Exemplu')}
                 </div>
-                <div className="prose-65 font-body text-[15px] text-[var(--h-253358)] leading-relaxed whitespace-pre-line">
+                <div className="prose-65 font-body text-base text-[var(--h-253358)] leading-relaxed whitespace-pre-line">
                   {pick(ch.theory[thIdx].example!)}
                 </div>
               </div>
@@ -533,7 +533,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                   >
                     {i + 1}
                   </span>
-                  <span className="font-body text-[15px] text-[var(--h-253358)] leading-relaxed pt-0.5">
+                  <span className="font-body text-base text-[var(--h-253358)] leading-relaxed pt-0.5">
                     {pick(s)}
                   </span>
                 </li>

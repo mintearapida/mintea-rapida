@@ -34,6 +34,8 @@ export function GamesHubView({ api }: { api: AppApi }) {
             <ScreenHeader
               onBack={() => setView('home')}
               title={tr('🎮 Jocuri')}
+              titleClass="hub-title m-0"
+              headerClass="flex items-center justify-between gap-2 mb-4"
               right={
                 <span className="text-xs font-extrabold bg-card px-2.5 py-1.5 rounded-xl border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
                   {GAMES.length}
@@ -70,7 +72,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                         {dailyMissionsDone}/{dailyMissions.length} {tr('misiuni')}
                       </span>
                     </div>
-                    <p className="text-sm font-extrabold text-[var(--h-253358)] truncate m-0 mt-0.5">
+                    <p className="hub-sub truncate m-0 mt-0.5">
                       {dailyMissionsDone === dailyMissions.length
                         ? (api.lang === 'ro' ? 'Ai îndeplinit toate misiunile de azi!' : 'Все задания на сегодня выполнены!')
                         : featuredMission.done
@@ -111,8 +113,8 @@ export function GamesHubView({ api }: { api: AppApi }) {
                 <Glyph name="puzzle" size={26} />
               </span>
               <div className="min-w-0 flex-1">
-                <h2 className="text-base font-extrabold text-[var(--h-253358)] m-0">{tr('Antrenament rapid')}</h2>
-                <p className="font-body text-xs text-[var(--h-3c4c73)] m-0 leading-snug">
+                <h2 className="hub-sub m-0">{tr('Antrenament rapid')}</h2>
+                <p className="font-body hub-instr m-0">
                   {tr('3 jocuri, câte un nivel. Obiectivul: termină toate rundele — nu ai nevoie de record!')}
                 </p>
               </div>
@@ -127,7 +129,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
 
             {/* WhatsApp Access CTA for guests */}
             {!me && (
-              <WaCta className="gap-2 text-[15px] mb-5">
+              <WaCta className="gap-2 text-base mb-5">
                 {tr('Vrei acces la toate jocurile? Scrie-mi pe WhatsApp')}
               </WaCta>
             )}
@@ -188,7 +190,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                 {favoriteGames.length > 0 && (
                   <div className="mb-5">
                     <div className="flex items-center justify-between px-1 mb-2">
-                      <h2 className="text-base font-extrabold text-[var(--h-253358)] m-0 flex items-center gap-1.5">
+                      <h2 className="hub-title m-0 flex items-center gap-1.5">
                         <Heart className="w-4 h-4 fill-[var(--h-e2485c)] text-[var(--h-e2485c)]" />
                         {tr('Preferatele mele')}
                       </h2>
@@ -215,7 +217,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
 
                 {/* 4 Free Games */}
                 <div className="flex items-center justify-between px-1 mb-2">
-                  <h2 className="text-lg font-extrabold text-[var(--h-253358)] m-0 flex items-center gap-1.5">
+                  <h2 className="hub-title m-0 flex items-center gap-1.5">
                     <span><Glyph name="star" size={18} /></span> {tr('Jocuri libere')}
                   </h2>
                   <span className="text-xs font-extrabold bg-card/80 text-[var(--h-19a352)] border border-[var(--h-b4f0ca)] px-2.5 py-0.5 rounded-full">
@@ -236,7 +238,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
 
                 {/* 6 Account Game Categories */}
                 <div className="flex items-center justify-between px-1 mb-2">
-                  <h2 className="text-lg font-extrabold text-[var(--h-253358)] m-0 flex items-center gap-1.5">
+                  <h2 className="hub-title m-0 flex items-center gap-1.5">
                     {me ? (
                       <Unlock className="w-4 h-4 text-[var(--h-19a352)]" />
                     ) : (
@@ -278,10 +280,10 @@ export function GamesHubView({ api }: { api: AppApi }) {
                             </span>
                           )}
                         </div>
-                        <b className="text-[17px] font-extrabold leading-tight text-[var(--h-253358)] relative">
+                        <b className="hub-sub leading-tight relative">
                           {tr(grp.n)}
                         </b>
-                        <small className="font-body text-[12px] text-[var(--h-253358)]/80 relative mb-2">
+                        <small className="font-body hub-instr text-[var(--h-253358)]/80 relative mb-2">
                           {tr(grp.desc)}
                         </small>
                         <span className="mt-auto inline-block self-start text-[11.5px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full relative">
