@@ -150,7 +150,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
 
       {/* BL-7: onest despre unde stă progresul de invitat (fără promisiuni false). */}
       {!hasAccount && (
-        <p className="m-0 mb-2.5 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white/70 p-2.5 font-body text-xs text-[var(--h-5b6a91)]">
+        <p className="m-0 mb-2.5 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--strip-70)] p-2.5 font-body text-xs text-[var(--h-5b6a91)]">
           {tr('Progresul de invitat stă pe acest dispozitiv. Cu un cont, nu se pierde când schimbi dispozitivul.')}
         </p>
       )}
@@ -248,7 +248,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         const maxDay = Math.max(1, ...days.map((d) => d.value));
         const anyStars = days.some((d) => d.value > 0);
         return (
-          <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-ffe28a)] shadow-[0_5px_0_var(--h-f5c951)] mb-4">
+          <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-ffe28a)] mb-4">
             <h2 className="text-base font-extrabold text-[var(--h-253358)] m-0 mb-2">
               <Glyph name="star" size={13} /> {tr('Stele pe zile')}
             </h2>
@@ -259,7 +259,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                     <div
                       key={d.day}
                       title={`${d.day}: ${d.value}`}
-                      className="flex-1 rounded-t-[4px] bg-[var(--h-f5c951)] transition-[height]"
+                      className="flex-1 rounded-t-[4px] bg-[var(--star-bar)] transition-[height]"
                       style={{ height: Math.max(3, Math.round((d.value / maxDay) * 60)) }}
                     />
                   ))}
@@ -305,7 +305,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   <GameIcon id={sug.id} size={16} />
                   {GAME_MAP[sug.id]?.n ?? sug.id}
                   {sug.isNew && (
-                    <span className="ml-0.5 rounded-full border-2 border-[var(--h-f5c951)] bg-[var(--h-ffe28a)] px-1.5 py-0.5 text-[9px] font-extrabold text-[var(--h-253358)]">
+                    <span className="ml-0.5 rounded-full border-2 border-[var(--h-f5c951)] bg-[var(--badge-gold-bg)] px-1.5 py-0.5 text-[9px] font-extrabold text-[var(--h-253358)]">
                       {tr('Nou')}
                     </span>
                   )}

@@ -42,12 +42,12 @@ export function ParentCodeView({ api }: { api: AppApi }) {
   };
 
   return (
-    <div className="min-h-dvh bg-[linear-gradient(180deg,#c3e9ff_0%,#f3f1ff_45%,#fde7f3_100%)] p-3 pb-24">
+    <div className="min-h-dvh bg-[image:var(--page-gradient)] p-3 pb-24">
       <div className="mx-auto max-w-[640px]">
         <ScreenHeader onBack={() => setView('home')} title={tr('Cod de vizualizare')} />
         {report ? (
           <>
-            <p className="mt-2 mb-0 rounded-2xl border-2 border-[var(--h-9be3b2)] bg-white/80 p-2.5 text-center font-body text-xs font-bold text-[var(--h-253358)]">
+            <p className="mt-2 mb-0 rounded-2xl border-2 border-[var(--h-9be3b2)] bg-[var(--strip-80)] p-2.5 text-center font-body text-xs font-bold text-[var(--h-253358)]">
               {tr('Mod vizualizare — datele nu pot fi modificate de aici.')}
             </p>
             <ChildReportBody data={report} />
@@ -71,10 +71,10 @@ export function ParentCodeView({ api }: { api: AppApi }) {
                 setError(null);
               }}
               placeholder="XXXX-XXXX-XXXX"
-              className="w-full rounded-2xl border-2 border-[var(--h-253358)] bg-white px-3 py-2.5 text-center text-xl font-extrabold tracking-[0.15em] text-[var(--h-253358)] outline-none focus:border-[#9fe49f]"
+              className="w-full rounded-2xl border-2 border-[var(--control-border)] bg-[var(--control-bg)] px-3 py-2.5 text-center text-xl font-extrabold tracking-[0.15em] text-[var(--h-253358)] outline-none focus:border-[#9fe49f]"
             />
             {error && (
-              <p role="alert" className="mt-2 mb-0 font-body text-sm font-bold text-red-600">
+              <p role="alert" className="mt-2 mb-0 font-body text-sm font-bold text-[var(--err-text)]">
                 {error}
               </p>
             )}

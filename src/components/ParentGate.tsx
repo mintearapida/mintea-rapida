@@ -86,10 +86,10 @@ export const ParentGate: React.FC<{
             setWrong(false);
           }}
           aria-label={tr('Răspunsul')}
-          className="w-24 rounded-2xl border-2 border-[var(--h-253358)] bg-white px-3 py-2 text-center text-xl font-extrabold text-[var(--h-253358)] outline-none focus:border-[#9fe49f]"
+          className="w-24 rounded-2xl border-2 border-[var(--control-border)] bg-[var(--control-bg)] px-3 py-2 text-center text-xl font-extrabold text-[var(--h-253358)] outline-none focus:border-[#9fe49f]"
         />
         {wrong && (
-          <p className="mt-2 mb-0 font-body text-sm font-bold text-red-600">
+          <p className="mt-2 mb-0 font-body text-sm font-bold text-[var(--err-text)]">
             {tr('Răspuns greșit. Încearcă din nou.')}
           </p>
         )}

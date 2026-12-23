@@ -207,7 +207,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
 
   if (!unlocked) {
     return (
-      <div className="min-h-dvh bg-[linear-gradient(180deg,#c3e9ff_0%,#f3f1ff_45%,#fde7f3_100%)] p-3 pb-24">
+      <div className="min-h-dvh bg-[image:var(--page-gradient)] p-3 pb-24">
         {gateOpen && (
           <ParentGate
             onUnlock={() => setUnlocked(true)}
@@ -312,9 +312,9 @@ export function ParentReportView({ api }: { api: AppApi }) {
   };
 
   return (
-    <div className="min-h-dvh bg-[linear-gradient(180deg,#c3e9ff_0%,#f3f1ff_45%,#fde7f3_100%)] p-3 pb-24">
+    <div className="min-h-dvh bg-[image:var(--page-gradient)] p-3 pb-24">
       <div className="mx-auto max-w-[640px]">
-        <header className="rounded-[26px] bg-[linear-gradient(180deg,#8e5df7,#6c3ce0)] p-4 text-white shadow-[0_5px_0_var(--h-253358)]">
+        <header className="rounded-[26px] bg-[linear-gradient(180deg,#8e5df7,#6c3ce0)] p-4 text-white shadow-[0_5px_0_var(--header-lip)]">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h1 className="m-0 text-[22px] font-extrabold"><Glyph name="user" size={20} /> {tr('Raportul copilului')}</h1>
@@ -452,7 +452,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
                 {tr('Părintele introduce codul pe pagina „Cod de vizualizare” — fără parola copilului. Codul expiră în 30 de zile și poate fi revocat oricând.')}
               </p>
               {codeShown ? (
-                <div className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white p-3 text-center">
+                <div className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--surface-tile)] p-3 text-center">
                   <div className="text-xl font-extrabold tracking-[0.2em] text-[var(--h-253358)]">{codeShown}</div>
                   <div className="mt-2 flex flex-wrap justify-center gap-2">
                     <button
@@ -499,7 +499,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
             </h2>
 
             {/* P2-2: emailul săptămânal — opțional, dezactivat implicit */}
-            <div className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white p-3 mb-3">
+            <div className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--surface-tile)] p-3 mb-3">
               <label className="flex items-start gap-2 text-sm text-[var(--h-253358)]">
                 <input
                   type="checkbox"
@@ -512,10 +512,10 @@ export function ParentReportView({ api }: { api: AppApi }) {
                   <span className="block text-[11px] text-[var(--h-5b6a91)]">{tr('Emailul săptămânal este dezactivat implicit.')}</span>
                 </span>
               </label>
-              {optMsg && <p className="m-0 mt-1.5 font-body text-xs text-red-600">{optMsg}</p>}
+              {optMsg && <p className="m-0 mt-1.5 font-body text-xs text-[var(--err-text)]">{optMsg}</p>}
             </div>
 
-            <form onSubmit={changePassword} className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white p-3">
+            <form onSubmit={changePassword} className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--surface-tile)] p-3">
               <h3 className="m-0 mb-2 text-[13px] font-extrabold text-[var(--h-253358)]">{tr('Schimbă parola copilului')}</h3>
               {/* BL-4: recomandarea cerută de testul de închidere. */}
               <p className="m-0 mb-2 font-body text-xs text-[var(--h-5b6a91)]">
@@ -529,7 +529,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
                   placeholder={tr('Parola nouă')}
                   value={pw1}
                   onChange={(e) => setPw1(e.target.value)}
-                  className="min-w-[150px] flex-1 rounded-xl border-2 border-[var(--h-253358)] bg-white px-2.5 py-1.5 text-sm outline-none focus:border-[#9fe49f]"
+                  className="min-w-[150px] flex-1 rounded-xl border-2 border-[var(--control-border)] bg-[var(--control-bg)] px-2.5 py-1.5 text-sm outline-none focus:border-[#9fe49f]"
                 />
                 <input
                   type="password"
@@ -538,7 +538,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
                   placeholder={tr('Confirmă parola')}
                   value={pw2}
                   onChange={(e) => setPw2(e.target.value)}
-                  className="min-w-[150px] flex-1 rounded-xl border-2 border-[var(--h-253358)] bg-white px-2.5 py-1.5 text-sm outline-none focus:border-[#9fe49f]"
+                  className="min-w-[150px] flex-1 rounded-xl border-2 border-[var(--control-border)] bg-[var(--control-bg)] px-2.5 py-1.5 text-sm outline-none focus:border-[#9fe49f]"
                 />
                 <button type="submit" className="toy-btn toy-primary !py-1.5 !px-3 !text-sm" disabled={pwBusy}>
                   {tr('Schimbă parola')}
@@ -551,7 +551,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
               )}
             </form>
 
-            <div className="mt-3 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white p-3">
+            <div className="mt-3 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--surface-tile)] p-3">
               <h3 className="m-0 mb-1 text-[13px] font-extrabold text-[var(--h-253358)]">{tr('Date și confidențialitate (GDPR)')}</h3>
               <p className="m-0 font-body text-xs text-[var(--h-5b6a91)]">
                 {tr('Datele copilului sunt stocate în cont. Poți șterge oricând contul împreună cu toate datele — mai jos. Detalii în Politica de confidențialitate.')}
@@ -583,7 +583,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
                     placeholder="ȘTERGE"
                     value={delText}
                     onChange={(e) => setDelText(e.target.value)}
-                    className="w-[130px] rounded-xl border-2 border-red-400 bg-white px-2.5 py-1.5 text-sm outline-none"
+                    className="w-[130px] rounded-xl border-2 border-red-400 bg-[var(--control-bg)] px-2.5 py-1.5 text-sm outline-none"
                   />
                   <button
                     type="button"

@@ -306,7 +306,7 @@ export function LoginView({ api }: { api: AppApi }) {
                 {tr('Sunt părinte — ce oferă platforma?')}
               </button>
               {parentInfo && (
-                <div className="mt-2 rounded-[22px] border-2 border-[var(--h-bfe2f5)] bg-white/85 p-3 text-left">
+                <div className="mt-2 rounded-[22px] border-2 border-[var(--h-bfe2f5)] bg-[var(--strip-85)] p-3 text-left">
                   <p className="m-0 font-body text-[13px] text-[var(--h-253358)]">
                     {tr('Pentru părinți: contul copilului adună progresul real — runde, recorduri, evoluție.')}
                   </p>
