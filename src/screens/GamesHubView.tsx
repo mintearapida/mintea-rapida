@@ -148,7 +148,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                   onChange={(e) => setSearch(e.target.value)}
                   aria-label={tr('Caută un joc')}
                   placeholder={tr('Caută un joc (ex: șah, ceas, zaruri)…')}
-                  className="w-full rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-card/95 pl-10 pr-10 py-2.5 text-sm font-bold text-[var(--h-253358)] placeholder:text-[var(--h-94a4c2)] focus:outline-none focus:border-[var(--h-e23b48)] shadow-[0_3px_0_var(--h-8ec5e8)]"
+                  className="w-full rounded-2xl border-2 border-[var(--input-border)] bg-card/95 pl-10 pr-10 py-2.5 text-sm font-bold text-[var(--h-253358)] placeholder:text-[var(--h-94a4c2)] focus:outline-none focus:border-[var(--h-e23b48)] shadow-[0_3px_0_var(--h-8ec5e8)]"
                 />
                 {search && (
                   <button

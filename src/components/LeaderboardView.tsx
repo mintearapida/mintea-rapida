@@ -133,7 +133,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
             sfx.tap();
             onChangeGame(e.target.value);
           }}
-          className="w-full rounded-xl border-2 border-[var(--h-bfe2f5)] bg-[var(--h-f6fbff)] px-3.5 py-2.5 text-[var(--h-253358)] font-bold text-base focus:outline-none focus:border-[var(--h-e23b48)]"
+          className="w-full rounded-xl border-2 border-[var(--input-border)] bg-[var(--h-f6fbff)] px-3.5 py-2.5 text-[var(--h-253358)] font-bold text-base focus:outline-none focus:border-[var(--h-e23b48)]"
         >
           <option value="">{tr('✨ Total – toate jocurile')}</option>
           {optGroups.map((og) => (

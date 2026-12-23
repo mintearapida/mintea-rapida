@@ -162,3 +162,76 @@ describe('P18 — ParentGate: input pe tokeni de control, fără alb hardcodat',
     expect(input.className).not.toMatch(/dark:/);
   });
 });
+
+/* ═══ P18 — corecția finală: contrastul chenarelor inputurilor (WCAG 2.2, 1.4.11) ═══ */
+
+describe('P18-final — chenare inputuri: token dedicat, contrast ≥3:1 în dark, light neatins', () => {
+  const lum = (hex: string): number => {
+    const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const f = (c: number) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    const [r, g, b] = v.map(f);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a: string, b: string): number => {
+    const la = lum(a), lb = lum(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  };
+
+  it('--input-border există în ambele teme; light = randarea actuală (var(--h-bfe2f5) / --edge scoped)', () => {
+    expect(countDefs(globals, '--input-border')).toBeGreaterThanOrEqual(2);
+    expect(globals).toMatch(/--input-border:\s*var\(--h-bfe2f5\)/);
+    expect(globals).toMatch(/--input-border-scoped:\s*#e8e9f4/);
+  });
+
+  it('valorile dark ale chenarelor de input sunt explicite și NU mai trimit la --bd-lip/--edge', () => {
+    const idxDark = globals.indexOf('html.dark {');
+    const idxP18 = globals.indexOf('/* ════ P18');
+    const blocDark = globals.slice(idxP18);
+    expect(blocDark).toMatch(/--control-border:\s*#8a92b4/);
+    expect(blocDark).toMatch(/--input-border:\s*#8a92b4/);
+    expect(blocDark).toMatch(/--input-border-scoped:\s*#8a92b4/);
+    expect(idxDark).toBeGreaterThan(-1);
+  });
+
+  it('contrastul chenarului #8a92b4 în dark ≥3:1 față de TOATE suprafețele adiacente', () => {
+    const suprafete = ['#242736', '#1e2130', '#2e3247', '#12132a', '#171a28'];
+    for (const s of suprafete) {
+      expect(contrast('#8a92b4', s), `#8a92b4 vs ${s}`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('contextele care suprascriu --h-bfe2f5 cu --edge definesc și --input-border (light identic, dark reparat)', () => {
+    expect(dashboard).toMatch(/main:not\(\.landing\):not\(:has\(\.board-sq\)\) > \.anim-fade-up \{[^}]*--input-border:\s*var\(--input-border-scoped\)/);
+    expect(dashboard).toMatch(/\.challenge-panel \{[^}]*--input-border:\s*var\(--input-border-scoped\)/);
+  });
+
+  it('inputurile din LoginView, căutarea din GamesHub, textarea-ul din Challenge și selectul din Leaderboard folosesc --input-border', () => {
+    const login = readFileSync(resolve(__dirname, '../../screens/LoginView.tsx'), 'utf8');
+    expect((login.match(/border-\[var\(--input-border\)\] bg-\[var\(--h-f6fbff\)\]/g) ?? []).length).toBe(2);
+    expect(login).not.toMatch(/: 'border-\[var\(--h-bfe2f5\)\] bg-\[var\(--h-f6fbff\)\]'/);
+    const hub = readFileSync(resolve(__dirname, '../../screens/GamesHubView.tsx'), 'utf8');
+    expect(hub).toMatch(/border-\[var\(--input-border\)\] bg-card\/95/);
+    const challenge = readFileSync(resolve(__dirname, '../../components/ChallengeView.tsx'), 'utf8');
+    expect(challenge).toMatch(/border-\[var\(--input-border\)\] bg-\[var\(--h-eaf5ff\)\]/);
+    const leader = readFileSync(resolve(__dirname, '../../components/LeaderboardView.tsx'), 'utf8');
+    expect(leader).toMatch(/border-\[var\(--input-border\)\] bg-\[var\(--h-f6fbff\)\]/);
+  });
+
+  it('GĂRZI anti-regresie: --h-bfe2f5 și --bd-lip rămân NEATINSE (stimuli de joc, carduri, benzi)', () => {
+    // valorile globale ale tokenilor partajați, neschimbate
+    expect(globals).toMatch(/--h-bfe2f5:\s*#bfe2f5/);
+    expect(globals).toMatch(/--h-bfe2f5:\s*#2e3247/);
+    expect(globals).toMatch(/--bd-lip:\s*#8ec5e8/);
+    expect(globals).toMatch(/--bd-lip:\s*#3b4058/);
+    // .timebar-track (stimul de joc) folosește în continuare --h-bfe2f5
+    expect(globals).toMatch(/\.timebar-track \{[^}]*border:\s*2px solid var\(--h-bfe2f5\)/);
+    // regulile scope păstrează suprascrierile originare
+    expect(dashboard).toMatch(/--h-bfe2f5:\s*var\(--edge\)/);
+  });
+
+  it('regula pentru .input (cod de asociere) există DOAR sub html.dark — light neatins', () => {
+    expect(globals).toMatch(/html\.dark \.input \{[^}]*border:\s*2px solid var\(--input-border\)/);
+    // nicio regulă .input necondiționată care ar putea schimba light-ul
+    expect(globals).not.toMatch(/^\.input \{/m);
+  });
+});

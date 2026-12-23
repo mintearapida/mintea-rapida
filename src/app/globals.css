@@ -1725,6 +1725,13 @@ h2 {
   /* Controale: inputuri cu fundal alb (poartă, cod, parolă) */
   --control-bg: #ffffff;
   --control-border: #253358;
+  /* Chenarele inputurilor (corecția de contrast P18-final, WCAG 1.4.11):
+     light = EXACT randarea actuală (--h-bfe2f5 global; în contextele care
+     suprascriu --h-bfe2f5 cu --edge, vezi --input-border-scoped); dark = vezi
+     blocul html.dark. Token separat — --h-bfe2f5/--bd-lip rămân NEATINSE
+     (sunt folosite și de stimuli de joc, carduri, benzi). */
+  --input-border: var(--h-bfe2f5);
+  --input-border-scoped: #e8e9f4; /* = --edge light, singura suprascriere a --h-bfe2f5 */
   /* Zona de ilustrație din hubul Teste + țila comună .art */
   --surface-hubart: #deefff;
   --surface-art: #eef4fb;
@@ -1745,7 +1752,9 @@ html.dark {
   --strip-85: rgba(255, 255, 255, 0.08);
   --surface-tile: var(--card-2);
   --control-bg: var(--input-bg);
-  --control-border: var(--bd-lip);
+  --control-border: #8a92b4; /* corecția P18-final: ≥3:1 pe toate suprafețele adiacente (WCAG 1.4.11) */
+  --input-border: #8a92b4; /* idem — chenare inputuri (login, căutare, textarea, select) */
+  --input-border-scoped: #8a92b4; /* valoarea din contextele cu --h-bfe2f5: var(--edge) */
   --surface-hubart: #16222f;
   --surface-art: var(--card-2);
   --err-text: var(--bad-ink);
@@ -1780,4 +1789,14 @@ html.dark {
   --h-fff7ed: var(--flame-bg);
   --h-b45309: var(--flame-ink);
   --h-3b5bdb: var(--focus-ring);
+}
+
+/* P18-corecție contrast chenare inputuri (WCAG 2.2, 1.4.11): singurul control
+   cu clasa generică .input (codul de asociere din Zona părintelui) nu avea
+   nicio regulă de chenar și rămânea la randarea UA implicită. Regula se aplică
+   DOAR în dark — în light randarea UA rămâne neatinșă (pixel-identică). */
+html.dark .input {
+  border: 2px solid var(--input-border);
+  background: var(--control-bg);
+  color: var(--type);
 }

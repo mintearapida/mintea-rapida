@@ -630,7 +630,7 @@ export function CopyDialog({ text, onClose }: { text: string; onClose: () => voi
         readOnly
         value={text}
         onFocus={(e) => e.currentTarget.select()}
-        className="w-full h-36 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--h-eaf5ff)] text-[var(--h-253358)] p-3 text-sm font-bold leading-snug resize-none"
+        className="w-full h-36 rounded-2xl border-2 border-[var(--input-border)] bg-[var(--h-eaf5ff)] text-[var(--h-253358)] p-3 text-sm font-bold leading-snug resize-none"
       />
       <p className="text-xs font-bold text-[var(--h-4a5a82)] mt-2">
         {tr('Apasă lung pe text și alege Copiază, apoi trimite-l unde vrei.')}

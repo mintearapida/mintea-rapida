@@ -82,3 +82,46 @@ Singurul element sub 3:1: chenarul inputurilor `--bd-lip` #3b4058 pe card = **1.
 6. Tema nu urmărește automat setarea sistemului (`prefers-color-scheme`) — comportament preexistent, păstrat.
 
 **Concluzie**: toate criteriile de acceptare sunt îndeplinite — dark coerent pe ecranele interioare, fără suprafețe albe nedorite, fără texte invizibile în nicio stare, ilustrații cu margini curate, tema luminoasă identică la nivel de pixel, preferința persistă, RO/RU intact, teste/TS/ESLint/build verzi.
+
+---
+
+## 9. Corecția finală (acceptată ca obligatorie): contrastul chenarelor inputurilor
+
+**Problema**: chenarele inputurilor în dark aveau contrast 1,33–1,79:1 față de suprafețele adiacente — sub pragul WCAG 2.2, criteriul 1.4.11 (3:1 pentru identificarea vizuală a unui control). Inelul de focus nu compensează starea normală.
+
+### 9.1 Inventarul exact al controalelor afectate (măsurat în browser, dark)
+
+| Control | Chenar normal (măsurat) | Contrast față de suprafața adiacentă |
+|---|---|---|
+| LoginView — „Nume utilizator" + „Parolă" | `#393956` (`--h-bfe2f5` suprascris cu `--edge` în context) | 1,33:1 față de fundalul inputului `#242736` |
+| ParentGate — inputul porții | `#3b4058` (`--control-border` → `--bd-lip`) | 1,24:1 față de containerul `#2e3247`, 1,45:1 față de `#242736` |
+| ParentCodeView — inputul de cod | `#3b4058` | 1,57:1 față de card |
+| GamesHubView — căutare; ChallengeView — textarea; LeaderboardView — select | `border-[var(--h-bfe2f5)]` (ecrane cu cont/provocare) | același mecanism, sub 3:1 |
+| ParentReportView — „Cod de asociere" (clasa generică `.input`) | **fără nicio regulă de chenar** (randare UA implicită) | — |
+
+**De ce token separat (punctul 5 din cerință)**: `--bd-lip` este folosit de 13 reguli `box-shadow` („lip"-ul 3D al butoanelor/cardurilor), iar `--h-bfe2f5` apare în ~90 de locuri — carduri, benzi și **stimuli vizuali din jocuri** (`.timebar-track`, țilele din `quizGenerators`, modurile de joc). Schimbarea lor globale ar fi produs regresii exact în zonele interzise. Am creat tokenul semantic separat `--input-border`.
+
+### 9.2 Modificări (5 fișiere)
+
+- `src/app/globals.css` — în blocul P18 light: `--input-border: var(--h-bfe2f5)` și `--input-border-scoped: #e8e9f4` (light = randarea actuală, neschimbată prin construcție); în blocul `html.dark`: `--control-border: #8a92b4` (fost `var(--bd-lip)`), `--input-border: #8a92b4`, `--input-border-scoped: #8a92b4`; plus regula `html.dark .input { border: 2px solid var(--input-border); background: var(--control-bg); color: var(--type); }` — **doar sub `html.dark`**, deci light-ul rămâne cu randarea UA, pixel-identică.
+- `src/app/dashboard.css` — în cele două reguli care suprascriu `--h-bfe2f5: var(--edge)` (`main:not(.landing)… > .anim-fade-up` și `.challenge-panel`) am adăugat `--input-border: var(--input-border-scoped)` — astfel în light chenarul rămâne exact `--edge` (#e8e9f4, randarea de dinainte), iar în dark primește valoarea nouă.
+- `src/screens/LoginView.tsx` (×2), `src/screens/GamesHubView.tsx`, `src/components/ChallengeView.tsx`, `src/components/LeaderboardView.tsx` — chenarul normal al controalelor: `border-[var(--h-bfe2f5)]` → `border-[var(--input-border)]`. **Nicio altă utilizare a `--h-bfe2f5` sau `--bd-lip` nu a fost atinsă.**
+
+### 9.3 Valori de contrast măsurate după corecție (stare normală, dark, în browser)
+
+| Control / suprafață adiacentă | Înainte | După |
+|---|---|---|
+| Login — chenar vs fundal input `#242736` | 1,33:1 | **4,83:1** |
+| Login — chenar vs card `#1e2130` | 1,44:1 | **5,21:1** |
+| Poartă — chenar vs container `#2e3247` | 1,14:1 | **4,12:1** |
+| Poartă — chenar vs pagină `#12132a` | 1,64:1 | **5,95:1** |
+| Cod de vizualizare — chenar vs card | 1,57:1 | **5,21:1** |
+
+Toate ≥ 3:1, cu marjă (ținta a fost ≥3:1 pe suprafața cea mai deschisă adiacentă). Stări distincte, verificate vizual (capturi `32`–`41`): **normal** = chenar slate `#8a92b4`; **focus** = violet `#6942e7` + inel (login) / verde `#9fe49f` (poartă, cod) — neschimbate; **error** = fundal roz `#3a1c26` + chenar violet + mesaj `role="alert"` (login), mesaj dedicat (poartă) — neschimbate; **hover** = inputurile nu au avut niciodată stare proprie de hover (nimic regresat); **disabled** = butoanele (neatinse). RO/RU păstrat (zero texte schimbate).
+
+### 9.4 Verificări
+
+- **Light pixel-identic față de baseline**: `07-cont-formular` 360+1280 = IDENTIC; `07b-cont-focus` 360+1280 = IDENTIC; `09-raport-parinte` 360+1280 = IDENTIC; `20-cod-vizualizare` 1280 = IDENTIC; `01-home`, `03-hub-jocuri`, `04-hub-teste` 360+1280 = IDENTIC; `08-poarta` = aceeași difuză de ~500 px în bbox-ul ecuației aleatoare (dovedită anterior prin crop), neschimbată de corecție.
+- **Vizual dark 360+1280**: login (normal/focus/error), poartă (normal/focus/error), cod (normal/focus) — capturi `32`–`41` în `audit-ui/p18-tema-intunecata/`.
+- **Teste**: 7 teste noi de regresie (contrast calculat în test ≥3:1 pe toate cele 5 suprafețe, tokeni în ambele teme, gărzi că `--h-bfe2f5`/`--bd-lip`/`.timebar-track` sunt neatinse, regula `.input` doar sub `html.dark`) — **suita completă: 366 teste, 51 fișiere, toate verzi**; `tsc --noEmit` = 0; ESLint = 0 erori (3 warning-uri preexistente); `npm run build` = OK.
+- **Neverificabile vizual local (cer cont/provocare)**: căutarea din hubul Jocuri, textarea-ul din ecranul de provocare, selectul din Clasament și inputul `.input` din setările raportului — clasele folosesc exact același token verificat pe celelalte controale, iar light-ul lor este neschimbat prin construcție (substituția per-element a `var(--…)` și absența oricărei reguli light noi); recomand verificare pe producție cu un cont real.

@@ -929,6 +929,9 @@ main:not(.landing):not(:has(.board-sq)) > .anim-fade-up {
   --h-8ec5e8: var(--edge);
   --bd: var(--edge);
   --bd-lip: var(--edge);
+  /* P18-final: chenarele inputurilor din contextul acesta — light = --edge (randarea
+     actuală, identică), dark = --input-border-scoped (#8a92b4, contrast ≥3:1). */
+  --input-border: var(--input-border-scoped);
 }
 main:not(.landing) header h1 {
   font-weight: 950;
@@ -948,7 +951,7 @@ main:not(.landing) .anim-fade-up:has(.level-btn) {
   --h-b32733: #4b2dbe;
 }
 
-.challenge-panel {--h-e23b48: #6942e7; --h-b32733: #4b2dbe; --h-bfe2f5:var(--edge);--h-8ec5e8:var(--edge)}
+.challenge-panel {--h-e23b48: #6942e7; --h-b32733: #4b2dbe; --h-bfe2f5:var(--edge);--h-8ec5e8:var(--edge);--input-border:var(--input-border-scoped)}
 .challenge-panel [data-answer]:not(:disabled):hover {border-color:var(--violet);color:var(--violet)}
 
 /* Ilustrațiile toyN sunt pătrate, cu fundal pastel propriu: se afișează

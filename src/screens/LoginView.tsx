@@ -162,7 +162,7 @@ export function LoginView({ api }: { api: AppApi }) {
                     className={`w-full rounded-2xl border-2 px-4 py-3 text-base font-bold text-[var(--h-253358)] focus:outline-none focus:border-[var(--h-e23b48)] focus:shadow-[0_0_0_3px_rgba(226,59,72,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--h-e23b48)] ${
                       fieldErrors.user
                         ? 'border-[var(--h-e23b48)] bg-[var(--h-fff3f4)]'
-                        : 'border-[var(--h-bfe2f5)] bg-[var(--h-f6fbff)]'
+                        : 'border-[var(--input-border)] bg-[var(--h-f6fbff)]'
                     }`}
                   />
                   {fieldErrors.user ? (
@@ -210,7 +210,7 @@ export function LoginView({ api }: { api: AppApi }) {
                       className={`w-full rounded-2xl border-2 pl-4 pr-11 py-3 text-base font-bold text-[var(--h-253358)] focus:outline-none focus:border-[var(--h-e23b48)] focus:shadow-[0_0_0_3px_rgba(226,59,72,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--h-e23b48)] ${
                         fieldErrors.pw
                           ? 'border-[var(--h-e23b48)] bg-[var(--h-fff3f4)]'
-                          : 'border-[var(--h-bfe2f5)] bg-[var(--h-f6fbff)]'
+                          : 'border-[var(--input-border)] bg-[var(--h-f6fbff)]'
                       }`}
                     />
                     <button
