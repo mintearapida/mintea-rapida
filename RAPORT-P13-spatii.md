@@ -82,7 +82,16 @@ Capturi: `audit-ui/p13-spatii/` (în git nicăieri): `{jocuri,cursuri,teste,mate
 
 ## 5. Probleme rămase / neverificate
 
-- **Capitolele fără lecții**: antetul cu padding mare `p-8` + benzi (peste 100px gol) a rămas intenționat — redesignul lui depășește P13 („fără schimbări majore"). Notat pentru un P viitor.
 - **Butoanele „Înapoi"/comutatoarele** (padding `p-2`) = rețete de control partajate cu ecranele de joc — neatinse (regula 8).
-- **`mt-3` din HomeView** = excepție păstrată (§3); dacă vrei uniformitate totală cu 8/16, e o schimbare de 1 rând — o pot face.
 - Valorile sub 4px rămase în componente (pastile, statistici) sunt excepțiile documentate din §3 — dacă se dorește și mai strictă scala (inclusiv pastile pe 8px), impactul e vizibil (pastilele devin late).
+
+## 6. Completare (2026-12-23): capitole fără lecții + resturile din §5
+
+| Ce | Detaliu |
+|---|---|
+| **Capitole fără lecții** | `CourseMath`: garduri pentru liste goale (`theory`/`solved`/`practice`) — cardurile devin inactive cu text onest **„în pregătire"** (RU: «в подготовке»), fără „0 × lecții", fără crash pe `theory[0]`/`cur.q`; ecranele Teorie/Rezolvate/Practică au stare goală elegantă (`EmptyLessons`) cu „Înapoi la capitol" (RU: «Содержание готовится. Скоро вернёмся!»). Teste noi: `src/components/__tests__/courseMathEmpty.test.tsx` (2 teste: capitol gol + capitol complet). |
+| **Antet capitol** | panou `p-5`(20) → `p-4`(16, la fel ca toate cardurile); hub hero `p-6 pt-5` → `p-6` uniform; linia „Cel mai bun scor" `mt-2.5` → `mt-2`. Benzile de ilustrație (`h-36`/`h-44`) rămân — identitate kawaii, nu spațiu mort. |
+| **Buton „Începe"** (Antrenament rapid, GamesHub) | `px-3.5 py-2.5` scăpat din P13 → `px-4 py-2` (rețeta unică de control). |
+| **HomeView** | `mt-3` („Provocarea zilei") → `mt-4` (16, pe scală). |
+
+Verificări suplimentare: tsc 0 · eslint 0 · **vitest 290/290** (288 + 2 noi) · build 0; capturi `capitol-gol-{390,ru-390}-dupa.png` (stare goală RO/RU, click blocat pe cardurile inactive) + `capitol-{360,390}-dupa.png` + `jocuri-360-dupa2.png`. Datele cursului (`courseMathContent.ts`) neatinse definitiv (editare temporară de probă + `git checkout` imediat; testele de conținut 21/21 trec).

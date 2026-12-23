@@ -815,6 +815,8 @@ export const RU: Record<string, string> = {
   'Înapoi': 'Назад',
   'Înapoi acasă': 'На главную',
   'Înapoi la capitol': 'Назад к главе',
+  'în pregătire': 'в подготовке',
+  'Conținutul se pregătește. Revenim curând!': 'Содержание готовится. Скоро вернёмся!',
   'Înapoi la meniu': 'Назад в меню',
   'Încearcă': 'Попробуй',
   'Încearcă cel puțin 4 jocuri diferite': 'Попробуй минимум 4 разные игры',

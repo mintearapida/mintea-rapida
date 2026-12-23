@@ -121,7 +121,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
               <button
                 type="button"
                 onClick={startQuickWorkout}
-                className="toy-btn shrink-0 rounded-2xl bg-[var(--h-3478c9)] text-white font-extrabold text-xs px-3.5 py-2.5 shadow-[0_3px_0_var(--h-245a9b)]"
+                className="toy-btn shrink-0 rounded-2xl bg-[var(--h-3478c9)] text-white font-extrabold text-xs px-4 py-2 shadow-[0_3px_0_var(--h-245a9b)]"
               >
                 {tr('Începe')}
               </button>

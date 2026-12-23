@@ -220,7 +220,7 @@ export function HomeView({ api }: { api: AppApi }) {
               <Zap size={17} fill="currentColor" />
               {txt("Quiz fulger", "Блиц-викторина")}
             </span>
-            <h1 className="mt-3">{tr("Provocarea zilei")}</h1>
+            <h1 className="mt-4">{tr("Provocarea zilei")}</h1>
             <div className="quiz-info">
               <span>
                 <CircleQuestionMark />
