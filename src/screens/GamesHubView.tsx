@@ -10,6 +10,7 @@ import React from 'react';
 
 import type { AppApi } from '../useApp';
 import { GameCard } from '../components/GameCard';
+import { ActivityCard } from '../components/ActivityCard';
 import { Emoji, GameIcon, Glyph } from "../components/Glyph";
 
 export function GamesHubView({ api }: { api: AppApi }) {
@@ -257,9 +258,8 @@ export function GamesHubView({ api }: { api: AppApi }) {
                   {GROUPS.map((grp) => {
                     const count = GAMES.filter((g) => g.grp === grp.id).length;
                     return (
-                      <button
+                      <ActivityCard
                         key={grp.id}
-                        type="button"
                         onClick={() => openGroup(grp.id)}
                         className={`toy-btn game-card group min-h-[136px] ${
                           me ? '' : 'game-card-locked'
@@ -267,32 +267,36 @@ export function GamesHubView({ api }: { api: AppApi }) {
                         style={
                           { '--card-bg': grp.color, '--card-lip': grp.lip } as React.CSSProperties
                         }
-                      >
-                        <span
-                          className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-card/30 transition-transform group-hover:scale-110"
-                          aria-hidden="true"
-                        />
-                        <div className="flex items-start justify-between w-full mb-1 relative">
-                          <span className="inline-flex items-center justify-center">
-                            {/* PR5: categoriile primesc ilustrația familiei (toy8–12/3) */}
-                            <Art index={artIndexForGroup(grp.id)} size={52} radius={12} />
+                        art={
+                          <>
+                            <span
+                              className="pointer-events-none absolute -top-5 -right-5 w-16 h-16 rounded-full bg-card/30 transition-transform group-hover:scale-110"
+                              aria-hidden="true"
+                            />
+                            <div className="flex items-start justify-between w-full mb-1 relative">
+                              <span className="inline-flex items-center justify-center">
+                                {/* PR5: categoriile primesc ilustrația familiei (toy8–12/3) */}
+                                <Art index={artIndexForGroup(grp.id)} size={52} radius={12} />
+                              </span>
+                              {!me && (
+                                <span className="w-7 h-7 rounded-full bg-card/80 flex items-center justify-center text-[var(--h-4a5a82)] shadow-sm">
+                                  <Lock className="w-3.5 h-3.5" />
+                                </span>
+                              )}
+                            </div>
+                          </>
+                        }
+                        title={tr(grp.n)}
+                        titleClassName="hub-sub leading-tight relative"
+                        description={tr(grp.desc)}
+                        descriptionClassName="font-body hub-instr text-[var(--h-253358)]/80 relative mb-2"
+                        bodyClassName="flex flex-col gap-[4px]"
+                        footer={
+                          <span className="mt-auto inline-block self-start text-[11.5px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2 py-0.5 rounded-full relative">
+                            {count} {plural(count, ['joc', 'jocuri'], ['игра', 'игры', 'игр'])} {!me ? tr('· vezi lista') : ''}
                           </span>
-                          {!me && (
-                            <span className="w-7 h-7 rounded-full bg-card/80 flex items-center justify-center text-[var(--h-4a5a82)] shadow-sm">
-                              <Lock className="w-3.5 h-3.5" />
-                            </span>
-                          )}
-                        </div>
-                        <b className="hub-sub leading-tight relative">
-                          {tr(grp.n)}
-                        </b>
-                        <small className="font-body hub-instr text-[var(--h-253358)]/80 relative mb-2">
-                          {tr(grp.desc)}
-                        </small>
-                        <span className="mt-auto inline-block self-start text-[11.5px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2 py-0.5 rounded-full relative">
-                          {count} {plural(count, ['joc', 'jocuri'], ['игра', 'игры', 'игр'])} {!me ? tr('· vezi lista') : ''}
-                        </span>
-                      </button>
+                        }
+                      />
                     );
                   })}
                 </div>

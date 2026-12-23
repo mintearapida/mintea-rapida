@@ -90,4 +90,30 @@ describe('ActivityCard — cardul de activitate', () => {
     // Corpul de text se poate micșora (min-width: 0 în CSS) — clasa structurală prezentă.
     expect(c.querySelector('.activity-card-body')).toBeTruthy();
   });
+
+  it('card înalt (hub Jocuri): clase pe titlu/descriere și rând de subsol cu nivel', () => {
+    const c = mount(
+      <ActivityCard
+        className="game-card"
+        art={<i />}
+        title="Calcul rapid"
+        titleClassName="hub-sub"
+        description="Matematică"
+        descriptionClassName="hub-instr"
+        bodyClassName="flex flex-col gap-[4px]"
+        footer={
+          <div className="mt-auto">
+            <span>0/4</span>
+          </div>
+        }
+      />,
+    );
+    expect(c.querySelector('strong.hub-sub')!.textContent).toBe('Calcul rapid');
+    expect(c.querySelector('small.hub-instr')!.textContent).toBe('Matematică');
+    expect(c.querySelector('.activity-card-body')!.className).toContain('flex flex-col');
+    // Rândul de subsol = copil direct al butonului (se poate ancora jos cu mt-auto).
+    const button = c.querySelector('button')!;
+    const foot = button.querySelector(':scope > div.mt-auto')!;
+    expect(foot.textContent).toBe('0/4');
+  });
 });

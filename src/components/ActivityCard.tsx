@@ -18,12 +18,20 @@ export interface ActivityCardProps {
   artClassName?: string;
   /** Titlul activității (poate ocupa două rânduri fără suprapuneri). */
   title: ReactNode;
+  /** Clase pentru titlu (ex. „hub-sub" — tipografia existentă a hub-ului). */
+  titleClassName?: string;
   /** Descrierea activității (opțională). */
   description?: ReactNode;
+  /** Clase pentru descriere (ex. „hub-instr"). */
+  descriptionClassName?: string;
   /** Nivelul (opțional) — afișat între descriere și starea suplimentară. */
   level?: ReactNode;
   /** Stare suplimentară (ex. „Jucat · Record") — informațiile existente se păstrează. */
   meta?: ReactNode;
+  /** Clase pentru corpul de text (ex. coloană flex pentru carduri înalte). */
+  bodyClassName?: string;
+  /** Rând de subsol (ex. pastilele de nivel/stare) — copil direct al butonului, se poate ancora jos. */
+  footer?: ReactNode;
   /** Indicatorul de destinație (săgeată etc.) — decorativ, rămâne la alegerea consumatorului. */
   trailing?: ReactNode;
   /** Destinația unică a cardului: întregul card este acest buton. */
@@ -38,9 +46,13 @@ export function ActivityCard({
   art,
   artClassName,
   title,
+  titleClassName,
   description,
+  descriptionClassName,
   level,
   meta,
+  bodyClassName,
+  footer,
   trailing,
   onClick,
   className,
@@ -53,12 +65,15 @@ export function ActivityCard({
       >
         {art}
       </span>
-      <span className="activity-card-body">
-        <strong>{title}</strong>
-        {description != null && <small>{description}</small>}
+      <span
+        className={['activity-card-body', bodyClassName].filter(Boolean).join(' ')}
+      >
+        <strong className={titleClassName}>{title}</strong>
+        {description != null && <small className={descriptionClassName}>{description}</small>}
         {level != null && <span className="activity-card-level">{level}</span>}
         {meta}
       </span>
+      {footer}
       {trailing}
     </button>
   );

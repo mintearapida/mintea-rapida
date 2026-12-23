@@ -81,7 +81,31 @@ Testele noi acoperă: toate sloturile (desen/titlu/descriere/nivel/stare/indicat
 
 ## Ce urmează (în ordine)
 
-1. Validarea de către utilizator a hub-ului HomeView.
-2. Migrarea hub-ului Jocuri (`GameCard` → `ActivityCard`, cu slotul `level` real).
-3. Restul hub-urilor, unul câte unul.
-4. Publicare (push + PR + deploy) **doar cu acord explicit**.
+1. Validarea de către utilizator a hub-ului HomeView. ✅ **VALIDAT (19.12.2026)**
+2. Migrarea hub-ului Jocuri (`GameCard` → `ActivityCard`, cu slotul `level` real). ✅ **VEZI §7**
+3. Restul hub-urilor, unul câte unul. ✅ **VEZI §7**
+4. Publicare (push + PR + deploy) **doar cu acord explicit**. ⏳ **ÎN AȘTEPTARE**
+
+---
+
+## 7. Continuare după validare — hub-ul Jocuri + familia tile-urilor de nivel
+
+**Evoluția componentului (v1.1, aditive — HomeView nu se schimbă deloc):** `titleClassName`, `descriptionClassName`, `bodyClassName` (clase pe titlu/descriere/corp) și `footer` (rând de subsol = copil direct al butonului, se ancorează jos). Slotul `level` rămâne pentru nivelul afișat între descriere și stare.
+
+**Migrări (toate cu DOM și aspect identice — doar structura trece prin component):**
+
+| Familie | Unde | Mapare |
+|---|---|---|
+| `GameCard` (hub Jocuri + GroupView + căutare) | `src/components/GameCard.tsx` | art = decorația + rândul desen cu badge (🔒/inimioară); title/description cu clasele `hub-sub`/`hub-instr`; `footer` = rândul de pastile cu **nivelul „N/4" ●●●●**, „✨ Gratuit", stelele, „🔒 Cu cont" |
+| Carduri de grup (GamesHubView) | `src/screens/GamesHubView.tsx` | art = ilustrația familiei + lacăt; footer = pastila „N jocuri · vezi lista" |
+| **Tile-uri de nivel (`level-btn`)** | `src/screens/PickView.tsx` (4 tile-uri: alegerea nivelului cu stele + record) și `src/components/BoardGames.tsx` (3 tile-uri meniu șah/dame: Tutorial, Contra calculatorului, Joc online) | art = ilustrația nivelului/cipul cu pictogramă; title/description; trailing = pastila de stare (stele/„Învață"/„Robot"/„Live") |
+
+**Dovezi (toate capturile în `audit-ui/p15-card/`):**
+- **Pixel-diff „înainte/după" = 0,000% pe TOATE cele 9 perechi** (toleranță 12/255): home 360+1280 (zone de carduri), jocuri 360+1280 × 3 poziții de derulare, picker niveluri 360. Migrațiile sunt identice pixel-perfect.
+- **Sondă titlu pe 2 rânduri** pe GameCard real (`jocuri-sonda-2randuri-1280.png`): desenul rămâne în zona lui, pastilele la bază, zero suprapuneri.
+- **Destinație unică**: click card joc → selectorul de niveluri (`jocuri-click-card.png`); click tile de nivel → **jocul pornește** („6 − 4 = ?") — logica activităților, intactă (`picker-click-nivel.png`).
+- **RO/RU**: hub Jocuri în rusă (`jocuri-360-rus-dupa.png`): „Быстрый счёт", „Молниеносная сумма", „Онлайн-игры", „Шахматы, шашки и дуэль online" ✓.
+
+**Validare:** TypeScript 0 · ESLint 0 · Vitest **301/301** (45 fișiere) · build 0. Testele existente pe fluxurile de joc (gameView, challengeBoardGame, appGate) au rămas verzi.
+
+**Ne-verificat vizual (onest):** tile-urile din `BoardGames` (meniul șah/dame de pe `/sah`, `/dame`) sunt în spatele autentificării pentru guest (la fel ca `/duelul-mintii`) — migrarea lor folosește exact maparea de pe PickView (pixel-identică acolo) și este acoperită de suitele de teste; captura „înainte/după" autentificat rămâne de făcut când există un cont de test.

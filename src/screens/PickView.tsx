@@ -4,6 +4,7 @@ import { GameIcon, Glyph, UiIcon } from "../components/Glyph";
 import { RulesModal } from '../components/RulesModal';
 import { needsRuleCard } from '../lib/gameRules';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { ActivityCard } from '../components/ActivityCard';
 import { tr } from '../lib/i18n';
 import { getStars, levelAdvice } from '../lib/progress';
 import { sfx } from '../lib/sound';
@@ -116,14 +117,12 @@ export function PickView({ api }: { api: AppApi }) {
                 const rec = best[`${activeGame.id}_${i}`] || 0;
                 const st = getStars(activeGame.id, rec, i);
                 return (
-                  <button
+                  <ActivityCard
                     key={tr(lv.n)}
-                    type="button"
                     onClick={() => startGame(activeGame.id, i)}
                     className="toy-btn level-btn"
                     style={{ '--lv-bg': lv.color, '--lv-lip': lv.lip } as React.CSSProperties}
-                  >
-                    <span className="flex items-center gap-3 text-left">
+                    art={
                       <img
                         src={`/levels/${['usor', 'mediu', 'greu', 'avansat'][i] ?? 'usor'}.webp`}
                         alt=""
@@ -134,30 +133,32 @@ export function PickView({ api }: { api: AppApi }) {
                         decoding="async"
                         className="w-12 h-12 object-contain shrink-0"
                       />
-                      <span>
-                        <b className="block text-xl leading-tight">{tr(lv.n)}</b>
-                        <small className="font-body text-xs opacity-80">{tr(lv.sub)}</small>
+                    }
+                    title={tr(lv.n)}
+                    titleClassName="block text-xl leading-tight"
+                    description={tr(lv.sub)}
+                    descriptionClassName="font-body text-xs opacity-80"
+                    bodyClassName="ml-3 flex-1 text-left"
+                    trailing={
+                      <span className="flex flex-col items-end gap-1">
+                        <span className="inline-flex items-center gap-0.5" aria-label={tr('{n} din 3 stele').replace('{n}', String(st))}>
+                          {[1, 2, 3].map((n) => (
+                            <Star
+                              key={n}
+                              className={`w-4 h-4 ${
+                                n <= st
+                                  ? 'fill-amber-400 text-amber-600 drop-shadow-[0_1px_0_rgba(255,255,255,0.8)]'
+                                  : 'fill-white/45 text-[var(--h-253358)]/20'
+                              }`}
+                            />
+                          ))}
+                        </span>
+                        <span className="text-xs font-extrabold bg-card/75 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full">
+                          {tr('Record:')} {rec}
+                        </span>
                       </span>
-                    </span>
-
-                    <span className="flex flex-col items-end gap-1">
-                      <span className="inline-flex items-center gap-0.5" aria-label={tr('{n} din 3 stele').replace('{n}', String(st))}>
-                        {[1, 2, 3].map((n) => (
-                          <Star
-                            key={n}
-                            className={`w-4 h-4 ${
-                              n <= st
-                                ? 'fill-amber-400 text-amber-600 drop-shadow-[0_1px_0_rgba(255,255,255,0.8)]'
-                                : 'fill-white/45 text-[var(--h-253358)]/20'
-                            }`}
-                          />
-                        ))}
-                      </span>
-                      <span className="text-xs font-extrabold bg-card/75 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full">
-                        {tr('Record:')} {rec}
-                      </span>
-                    </span>
-                  </button>
+                    }
+                  />
                 );
               })}
             </div>
