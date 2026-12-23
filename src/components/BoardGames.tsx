@@ -43,6 +43,7 @@ import { net, sb } from '../lib/supabase';
 import { sfx } from '../lib/sound';
 import { CheckerDisc, ChessPieceSvg, ConfettiBurst } from './Mascot';
 import { Emoji, Glyph } from "./Glyph";
+import { ActivityCard } from './ActivityCard';
 
 export type BoardKind = 'chess' | 'checkers';
 type SubScreen = 'menu' | 'tut' | 'botmenu' | 'play';
@@ -861,74 +862,73 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
         </div>
 
         <div className="space-y-3">
-          <button
-            type="button"
+          <ActivityCard
             className="toy-btn level-btn"
             style={{ '--lv-bg': 'var(--h-ffe470)', '--lv-lip': 'var(--h-dfb930)' } as React.CSSProperties}
             onClick={() => {
               sfx.tap();
               setScreen('tut');
             }}
-          >
-            <span className="flex items-center gap-3 text-left">
+            art={
               <span className="w-11 h-11 rounded-2xl bg-card/70 flex items-center justify-center">
                 <BookOpen className="w-6 h-6 text-[var(--h-253358)]" />
               </span>
-              <span>
-                <b className="block text-xl leading-tight">{tr('Tutorial')}</b>
-                <small className="font-body text-xs opacity-80">
-                  {isChess ? tr('14 lecții ilustrate · reguli și piese') : tr('8 lecții ilustrate · reguli și capturi')}
-                </small>
+            }
+            title={tr('Tutorial')}
+            titleClassName="block text-xl leading-tight"
+            description={isChess ? tr('14 lecții ilustrate · reguli și piese') : tr('8 lecții ilustrate · reguli și capturi')}
+            descriptionClassName="font-body text-xs opacity-80"
+            bodyClassName="ml-3 flex-1 text-left"
+            trailing={
+              <span className="text-xs font-extrabold bg-card/70 px-3 py-1 rounded-full">
+                {tr('Învață')}
               </span>
-            </span>
-            <span className="text-xs font-extrabold bg-card/70 px-3 py-1 rounded-full">
-              {tr('Învață')}
-            </span>
-          </button>
+            }
+          />
 
-          <button
-            type="button"
+          <ActivityCard
             className="toy-btn level-btn"
             style={{ '--lv-bg': 'var(--h-83eba6)', '--lv-lip': 'var(--h-46bc70)' } as React.CSSProperties}
             onClick={() => {
               sfx.tap();
               setScreen('botmenu');
             }}
-          >
-            <span className="flex items-center gap-3 text-left">
+            art={
               <span className="w-11 h-11 rounded-2xl bg-card/70 flex items-center justify-center">
                 <Bot className="w-6 h-6 text-[var(--h-253358)]" />
               </span>
-              <span>
-                <b className="block text-xl leading-tight">{tr('Contra calculatorului')}</b>
-                <small className="font-body text-xs opacity-80">{tr('Joc simplu, fără limită de timp')}</small>
+            }
+            title={tr('Contra calculatorului')}
+            titleClassName="block text-xl leading-tight"
+            description={tr('Joc simplu, fără limită de timp')}
+            descriptionClassName="font-body text-xs opacity-80"
+            bodyClassName="ml-3 flex-1 text-left"
+            trailing={
+              <span className="text-xs font-extrabold bg-card/70 px-3 py-1 rounded-full">
+                {tr('Robot')}
               </span>
-            </span>
-            <span className="text-xs font-extrabold bg-card/70 px-3 py-1 rounded-full">
-              {tr('Robot')}
-            </span>
-          </button>
+            }
+          />
 
-          <button
-            type="button"
+          <ActivityCard
             className="toy-btn toy-start"
             onClick={startOnline}
-          >
-            <span className="flex items-center gap-3 text-left">
+            art={
               <span className="w-11 h-11 rounded-2xl bg-card/70 flex items-center justify-center">
                 <Globe className="w-6 h-6 text-[var(--h-253358)]" />
               </span>
-              <span>
-                <b className="block text-xl leading-tight">{tr('Joc online')}</b>
-                <small className="font-body text-xs opacity-80">
-                  {tr('Contra unui jucător · 5 min / mutare')}
-                </small>
+            }
+            title={tr('Joc online')}
+            titleClassName="block text-xl leading-tight"
+            description={tr('Contra unui jucător · 5 min / mutare')}
+            descriptionClassName="font-body text-xs opacity-80"
+            bodyClassName="ml-3 flex-1 text-left"
+            trailing={
+              <span className="text-xs font-extrabold bg-card/70 px-3 py-1 rounded-full">
+                {tr('Live')}
               </span>
-            </span>
-            <span className="text-xs font-extrabold bg-card/70 px-3 py-1 rounded-full">
-              {tr('Live')}
-            </span>
-          </button>
+            }
+          />
         </div>
       </div>
     );

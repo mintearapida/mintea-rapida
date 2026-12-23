@@ -293,6 +293,17 @@ main :is(h1, h2) {
   font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/* P15 — ActivityCard: zone structurale ale cardului de activitate.
+   Desenul are zonă dedicată (flex: none) — un titlu pe două rânduri nu-l
+   deplasează peste text; corpul de text se micșorează corect (min-width: 0). */
+.activity-card-art {
+  flex: none;
+  display: flex;
+}
+.activity-card-body {
+  min-width: 0;
+}
+
 /* Tactile Toybox Buttons & Cards */
 .toy-btn {
   transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1),
