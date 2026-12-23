@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { FooterLinks } from "../components/LegalPages";
 import { ToyButton } from "../components/ToyButton";
+import { ActivityCard } from "../components/ActivityCard";
 import { applyTheme, isDarkTheme } from "../components/ThemeToggle";
 import { FREE_IDS, GAME_MAP, GAMES, LV, isFreeGame } from "../lib/constants";
 import { Art as SharedArt } from "../components/Art";
@@ -276,14 +277,15 @@ export function HomeView({ api }: { api: AppApi }) {
             const s = gameSummary(best, id);
             const played = progressData.gamesPlayed.includes(id) || s.maxRecord > 0;
             return (
-              <button key={id} onClick={() => openPick(id)}>
-                <span className="game-art">
-                  <GameIcon id={id} fillPercent={82} />
-                </span>
-                <span>
-                  <strong>{tr(GAME_MAP[id].n)}</strong>
-                  <small>{freeLabels[i]}</small>
-                  {played && (
+              <ActivityCard
+                key={id}
+                onClick={() => openPick(id)}
+                artClassName="game-art"
+                art={<GameIcon id={id} fillPercent={82} />}
+                title={tr(GAME_MAP[id].n)}
+                description={freeLabels[i]}
+                meta={
+                  played ? (
                     <small className="free-status">
                       {s.stars > 0 ? (
                         <>
@@ -297,10 +299,10 @@ export function HomeView({ api }: { api: AppApi }) {
                       {' · '}
                       {tr('Joacă din nou')}
                     </small>
-                  )}
-                </span>
-                <ChevronRight />
-              </button>
+                  ) : undefined
+                }
+                trailing={<ChevronRight aria-hidden="true" />}
+              />
             );
           })}
         </div>
@@ -313,24 +315,23 @@ export function HomeView({ api }: { api: AppApi }) {
             </div>
             <div className="free-games">
               {suggestGames(progressData.gamesPlayed, best, Boolean(me)).filter((s) => !isFreeGame(s.id)).map((sug) => (
-                <button key={sug.id} onClick={() => openPick(sug.id)}>
-                  <span className="game-art">
-                    <GameIcon id={sug.id} fillPercent={82} />
-                  </span>
-                  <span>
-                    <strong>{tr(GAME_MAP[sug.id].n)}</strong>
-                    <small>
-                      {sug.isNew ? (
-                        <>
-                          <Glyph name="sparkle" size={11} /> {txt("Nou", "Новое")}
-                        </>
-                      ) : (
-                        txt("Mai exersează puțin", "Ещё немного практики")
-                      )}
-                    </small>
-                  </span>
-                  <ChevronRight />
-                </button>
+                <ActivityCard
+                  key={sug.id}
+                  onClick={() => openPick(sug.id)}
+                  artClassName="game-art"
+                  art={<GameIcon id={sug.id} fillPercent={82} />}
+                  title={tr(GAME_MAP[sug.id].n)}
+                  description={
+                    sug.isNew ? (
+                      <>
+                        <Glyph name="sparkle" size={11} /> {txt("Nou", "Новое")}
+                      </>
+                    ) : (
+                      txt("Mai exersează puțin", "Ещё немного практики")
+                    )
+                  }
+                  trailing={<ChevronRight aria-hidden="true" />}
+                />
               ))}
             </div>
           </>
@@ -350,20 +351,20 @@ export function HomeView({ api }: { api: AppApi }) {
         </div>
         <div className="sections">
           {sections.map(([route, , title, desc], i) => (
-            <button
+            <ActivityCard
               key={route}
               className={"category c" + i}
               onClick={() => go(route)}
-            >
-              <Art index={i} />
-              <span>
-                <strong>{title}</strong>
-                <small>{desc}</small>
-              </span>
-              <b>
-                <ArrowRight />
-              </b>
-            </button>
+              artClassName="activity-card-art"
+              art={<Art index={i} />}
+              title={title}
+              description={desc}
+              trailing={
+                <b>
+                  <ArrowRight />
+                </b>
+              }
+            />
           ))}
         </div>
         <button className="progress-row" onClick={() => go("prog")}>
