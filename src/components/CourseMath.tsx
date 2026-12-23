@@ -38,6 +38,28 @@ type Screen = 'home' | 'chapter' | 'theory' | 'solved' | 'practice' | 'done';
 const BTN =
   'toy-btn bg-card/95 rounded-2xl border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] font-extrabold text-[var(--h-253358)]';
 
+/** Stare onestă pentru o listă de lecții goală (capitol în pregătire) — fără rușine, fără crash. */
+function EmptyLessons({ label, onBack }: { label: string; onBack: () => void }) {
+  return (
+    <>
+      <div className="flex items-center gap-2 mb-3">
+        <button type="button" className="toy-btn toy-icon-btn" onClick={onBack} aria-label={tr('Înapoi')}>
+          <ArrowLeft className="w-5 h-5" />
+        </button>
+        <span className="font-extrabold text-[var(--h-253358)]">{label}</span>
+      </div>
+      <div className="bg-card/95 rounded-3xl p-6 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] text-center">
+        <p className="font-body text-base text-[var(--h-4a5a82)] m-0">
+          {tr('Conținutul se pregătește. Revenim curând!')}
+        </p>
+        <button type="button" className={`${BTN} mt-4 w-full py-3 text-base`} onClick={onBack}>
+          {tr('Înapoi la capitol')}
+        </button>
+      </div>
+    </>
+  );
+}
+
 export function CourseMath({ onHome }: CourseMathProps) {
   const lang = useLang();
   const pick = useCallback((v: LangText): string => (lang === 'ru' ? v.ru : v.ro), [lang]);
@@ -210,11 +232,33 @@ export function CourseMath({ onHome }: CourseMathProps) {
 
   const best = progress.scores[ch.id];
   const doneStars = starsFor(score, total);
+  // Gard: liste goale (capitol fără lecții) — stare onestă, nu crash pe indexul 0.
+  if (screen === 'theory' && ch.theory.length === 0) {
+    return (
+      <div className="anim-fade-up max-w-[880px] mx-auto">
+        <EmptyLessons label={`${pick(ch.title)} · ${tr('Teorie')}`} onBack={backToChapter} />
+      </div>
+    );
+  }
+  if (screen === 'solved' && ch.solved.length === 0) {
+    return (
+      <div className="anim-fade-up max-w-[880px] mx-auto">
+        <EmptyLessons label={`${pick(ch.title)} · ${tr('Exerciții rezolvate')}`} onBack={backToChapter} />
+      </div>
+    );
+  }
+  if (screen === 'practice' && !cur) {
+    return (
+      <div className="anim-fade-up max-w-[880px] mx-auto">
+        <EmptyLessons label={`${pick(ch.title)} · ${tr('Încearcă tu!')}`} onBack={backToChapter} />
+      </div>
+    );
+  }
   // Pilot de feedback (ghid V2.0, pasul 6): la greșeală — indiciul, nu direct
   // răspunsul; răspunsul corect se arată când întrebarea se închide.
-  const solved = picked !== null && picked === cur.correctIdx;
-  const showAnswer = picked !== null && (solved || revealed || !cur.hint);
-  const showHint = picked !== null && !solved && !revealed && !!cur.hint;
+  const solved = picked !== null && !!cur && picked === cur.correctIdx;
+  const showAnswer = picked !== null && (solved || revealed || !cur?.hint);
+  const showHint = picked !== null && !solved && !revealed && !!cur?.hint;
 
   return (
     <div className="anim-fade-up max-w-[880px] mx-auto">
@@ -231,21 +275,21 @@ export function CourseMath({ onHome }: CourseMathProps) {
               height={432}
               className="w-full h-44 sm:h-52 object-cover"
             />
-            <div className="p-6 pt-5 text-center">
+            <div className="p-6 text-center">
               <h2 className="hub-title m-0">
                 <Emoji code={course.icon} size={22} /> {pick(course.title)}
               </h2>
-              <p className="font-body hub-instr mt-2.5 mb-0">
+              <p className="font-body hub-instr mt-4 mb-0">
                 {pick(course.desc)}
               </p>
             </div>
           </div>
 
-          <h3 className="hub-sub mt-6 mb-3">
+          <h3 className="hub-sub mt-6 mb-4">
             {tr('Toate capitolele')}
           </h3>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {course.chapters.map((c, i) => {
               const st = starsFor(progress.scores[c.id] ?? 0, total);
               const hasScore = progress.scores[c.id] !== undefined;
@@ -254,7 +298,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                   key={c.id}
                   type="button"
                   onClick={() => openChapter(i)}
-                  className="text-left rounded-3xl p-4 flex items-center gap-3.5 border-2 transition-transform active:scale-[0.98]"
+                  className="text-left rounded-3xl p-4 flex items-center gap-3 border-2 transition-transform active:scale-[0.98]"
                   style={{
                     background: c.color,
                     borderColor: c.lip,
@@ -303,7 +347,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
             style={{ borderColor: ch.lip, boxShadow: `0 5px 0 ${ch.lip}` }}
           >
             <Image src={ch.img} alt="" width={1080} height={388} className="w-full h-36 object-cover" />
-            <div className="p-5" style={{ background: ch.color }}>
+            <div className="p-4" style={{ background: ch.color }}>
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="inline-flex items-center"><Emoji code={ch.icon} size={28} /></span>
                 <h2 className="hub-title m-0">{pick(ch.title)}</h2>
@@ -315,7 +359,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 {pick(ch.intro)}
               </p>
               {best !== undefined && (
-                <p className="text-xs font-extrabold text-[var(--h-253358)] mt-2.5 mb-0 flex items-center gap-1">
+                <p className="text-xs font-extrabold text-[var(--h-253358)] mt-2 mb-0 flex items-center gap-1">
                   {tr('Cel mai bun scor:')} {best}/{total}
                   <span className="inline-flex items-center gap-0.5 ml-1">
                     {Array.from({ length: 3 }, (_, k) => (
@@ -330,11 +374,12 @@ export function CourseMath({ onHome }: CourseMathProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
             <button
               type="button"
               onClick={goTheory}
-              className="bg-card/95 rounded-3xl p-4 flex items-center gap-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform active:scale-[0.98]"
+              disabled={ch.theory.length === 0}
+              className={`bg-card/95 rounded-3xl p-4 flex items-center gap-3 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform ${ch.theory.length === 0 ? 'opacity-60' : 'active:scale-[0.98]'}`}
             >
               <span className="w-11 h-11 rounded-2xl bg-[var(--h-a3d2f7)] flex items-center justify-center shrink-0">
                 <BookOpen className="w-6 h-6 text-[var(--h-253358)]" />
@@ -342,16 +387,17 @@ export function CourseMath({ onHome }: CourseMathProps) {
               <span className="flex-1 text-left">
                 <span className="block hub-sub">{tr('Teorie')}</span>
                 <span className="block text-base font-bold font-body text-[var(--h-4a5a82)]">
-                  {ch.theory.length} × <Glyph name="book" size={18} /> {tr('lecții scurte')}
+                  {ch.theory.length === 0 ? tr('în pregătire') : <>{ch.theory.length} × <Glyph name="book" size={18} /> {tr('lecții scurte')}</>}
                 </span>
               </span>
-              <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
+              {ch.theory.length > 0 && <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />}
             </button>
 
             <button
               type="button"
               onClick={goSolved}
-              className="bg-card/95 rounded-3xl p-4 flex items-center gap-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform active:scale-[0.98]"
+              disabled={ch.solved.length === 0}
+              className={`bg-card/95 rounded-3xl p-4 flex items-center gap-3 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform ${ch.solved.length === 0 ? 'opacity-60' : 'active:scale-[0.98]'}`}
             >
               <span className="w-11 h-11 rounded-2xl bg-[var(--h-83eba6)] flex items-center justify-center shrink-0">
                 <PencilLine className="w-6 h-6 text-[var(--h-253358)]" />
@@ -361,19 +407,31 @@ export function CourseMath({ onHome }: CourseMathProps) {
                   {tr('Exerciții rezolvate')}
                 </span>
                 <span className="block text-base font-bold font-body text-[var(--h-4a5a82)]">
-                  {ch.solved.length} × <Glyph name="pen" size={18} /> {tr('cu pași explicați')}
+                  {ch.solved.length === 0 ? tr('în pregătire') : <>{ch.solved.length} × <Glyph name="pen" size={18} /> {tr('cu pași explicați')}</>}
                 </span>
               </span>
-              <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
+              {ch.solved.length > 0 && <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />}
             </button>
 
             <div className="bg-card/95 rounded-3xl p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
-              {progress.wip[ch.id] && progress.wip[ch.id].idx > 0 ? (
+              {ch.practice.length === 0 ? (
+                <div className="w-full flex items-center gap-3 opacity-60">
+                  <span className="w-11 h-11 rounded-2xl bg-[var(--h-ffe470)] flex items-center justify-center shrink-0">
+                    <Target className="w-6 h-6 text-[var(--h-253358)]" />
+                  </span>
+                  <span className="flex-1 text-left">
+                    <span className="block hub-sub">{tr('Încearcă tu!')}</span>
+                    <span className="block text-base font-bold font-body text-[var(--h-4a5a82)]">
+                      {tr('în pregătire')}
+                    </span>
+                  </span>
+                </div>
+              ) : progress.wip[ch.id] && progress.wip[ch.id].idx > 0 ? (
                 <>
                   <button
                     type="button"
                     onClick={resumePractice}
-                    className="w-full flex items-center gap-3.5 transition-transform active:scale-[0.98]"
+                    className="w-full flex items-center gap-3 transition-transform active:scale-[0.98]"
                   >
                     <span className="w-11 h-11 rounded-2xl bg-[var(--h-ffe470)] flex items-center justify-center shrink-0">
                       <Target className="w-6 h-6 text-[var(--h-253358)]" />
@@ -400,7 +458,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 <button
                   type="button"
                   onClick={goPractice}
-                  className="w-full flex items-center gap-3.5 transition-transform active:scale-[0.98]"
+                  className="w-full flex items-center gap-3 transition-transform active:scale-[0.98]"
                 >
                   <span className="w-11 h-11 rounded-2xl bg-[var(--h-ffe470)] flex items-center justify-center shrink-0">
                     <Target className="w-6 h-6 text-[var(--h-253358)]" />

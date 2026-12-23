@@ -53,15 +53,15 @@ export const GameCard: React.FC<{
 
       <div className="mt-auto relative flex items-center justify-between gap-1 flex-wrap">
         {locked ? (
-          <span className="inline-flex items-center gap-1 text-[11px] font-extrabold bg-card/65 text-[var(--h-3c4c73)] px-2.5 py-0.5 rounded-full">
+          <span className="inline-flex items-center gap-1 text-[11px] font-extrabold bg-card/65 text-[var(--h-3c4c73)] px-2 py-0.5 rounded-full">
             {tr('🔒 Cu cont')}
           </span>
         ) : isBoard ? (
-          <span className="inline-block text-[11px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full">
+          <span className="inline-block text-[11px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2 py-0.5 rounded-full">
             {tr('Online · Robot · Tutorial')}
           </span>
         ) : isDuel ? (
-          <span className="inline-block text-[11px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full">
+          <span className="inline-block text-[11px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2 py-0.5 rounded-full">
             {tr('Online · Robot')}
           </span>
         ) : (
