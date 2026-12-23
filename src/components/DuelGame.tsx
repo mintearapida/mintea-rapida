@@ -4,6 +4,7 @@ import { ArrowLeft, Bot, Swords } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { nums, rnd } from '../lib/constants';
 import { net, sb } from '../lib/supabase';
+import { ToyButton } from './ToyButton';
 import { sfx } from '../lib/sound';
 import { ConfettiBurst } from './Mascot';
 import { Emoji, Glyph } from "./Glyph";
@@ -597,9 +598,9 @@ export const DuelGame: React.FC<DuelGameProps> = ({
           </div>
         </div>
 
-        <button type="button" className="toy-btn toy-start w-full text-lg mb-4" onClick={startSearch}>
+        <ToyButton variant="primary" tone="start" oneShot={!!sb} className="w-full text-lg mb-4" onClick={startSearch}>
           {tr('🌐 Caută adversar online')}
-        </button>
+        </ToyButton>
 
         {/* Local Practice vs Robot */}
         <div className="bg-card/90 rounded-3xl p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_4px_0_var(--h-8ec5e8)]">
@@ -632,13 +633,15 @@ export const DuelGame: React.FC<DuelGameProps> = ({
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            className="toy-btn toy-start w-full"
+          <ToyButton
+            variant="primary"
+            tone="start"
+            oneShot
+            className="w-full"
             onClick={startBotDuel}
           >
             {tr('⚔️ Pornește duelul de antrenament')}
-          </button>
+          </ToyButton>
         </div>
       </div>
     );

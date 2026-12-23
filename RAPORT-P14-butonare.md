@@ -108,7 +108,43 @@ onClick: (e) => void | Promise                      — Promise → loading auto
 ## 8. Probleme rămase / neverificate
 
 - **Ținte de atingere sub 44px**: butoanele compacte „Joacă"/„Începe" (px-4 py-2 ≈ 32px înălțime) rămân sub pragul de 44px pentru touch — mărirea ar schimba layout-ul cardurilor validat în P13; recomand decizie separată (padding mai mare sau zonă de atingere extinsă).
-- **DuelGame/ChallengeView**: butoanele de start din ecranele de joc nu au fost migrate (mecanismul `ToyButton` e gata de folosit); dublul clic acolo = de verificat într-un P viitor.
 - **Mecanica de apăsare** diferă între contexte (push-down toy vs scale landing) — păstrată ca diferență justificată; dacă vrei UN singur mecanism peste tot, e o schimbare de identitate de confirmat separat.
 - **Linkurile-buton** (`a.secondary`, `toy-wa`, linkurile footer) = rămân linkuri (regula 5); nu au primit stările de loading (nu inițiază acțiuni asincrone).
 - Focusul pe fundaluri colorate saturate: inelul violet `--focus-ring` e vizibil verificat pe galben/violet/card; pe verdele WA rămâne de confirmat vizual la nevoie.
+
+## 9. Verificare finală (2026-12-23) — constatări + corecții
+
+### 9.1 Dimensiuni pentru mobil (măsurat real la 360px, cutia DOM = suprafața reală de atingere; fără pseudo-elemente care să extindă hit-area)
+
+| Control | Cutie reală | WCAG 2.2 AA (2.5.8, ≥24px) | 44px (HIG/AAA) | Vecini | Corecție |
+|---|---|---|---|---|---|
+| „Joacă" (misiuni) | 32×81px | ✓ | ✗ | fără probleme (≥8px) | opțională — vezi mai jos |
+| „Începe" (antrenament rapid) | 32×69px | ✓ | ✗ | fără probleme | opțională |
+| „Toate jocurile"/„Clasament" (section-title) | 31×96/99px | ✓ | ✗ | departe | — |
+| Linkuri footer ×3 (butoane-text) | 20×110–156px | ✓ — **excepția de spațiere** (cercurile de 24px centrate pe ținte nu se intersectează) | ✗ | — | — |
+| Link brand (logo) | 38×148px | ✓ | ✗ | — | — |
+| Teste: totul ≥44px | ✓ | ✓ | ✓ | — | — |
+
+- **Zero suprapuneri și zero distanțe <8px** între controale mici pe toate ecranele (home/jocuri/cursuri/teste).
+- **Concluzie**: nicio problemă demonstrabilă (AA trecut peste tot). Singura propunere (NEaplicată, necesită acord fiindcă atinge layout-ul validat P13): `min-h-[44px]` pe „Joacă"/„Începe" — singurele CTA-uri de start sub pragul HIG, într-o aplicație touch-first pentru copii.
+
+### 9.2 Butoanele nemigrate (DuelGame + ChallengeView) → **migrate** (3 butoane)
+
+| Buton | Înainte | După | Comportament |
+|---|---|---|---|
+| DuelGame „🌐 Caută adversar online" (startSearch) | `button.toy-btn.toy-start` | `<ToyButton variant="primary" tone="start" oneShot={!!sb}>` | identic; **oneShot condiționat de `sb`** — dacă baza de date nu e conectată se deschide modalul și butonul rămâne activ (regula 6) |
+| DuelGame „⚔️ Pornește duelul de antrenament" (startBotDuel) | idem | `<ToyButton … oneShot>` | identic (`setScreen('play')` → butonul se demontează) |
+| ChallengeView „Joacă provocarea" (startDaily) | idem | `<ToyButton … oneShot>` | identic — **verificat live**: dublu clic → o singură pornire |
+
+Clasele randate sunt identice (`toy-btn toy-start w-full`), handler-ele neschimbate — zero pierdere de comportament. **Notă**: ecranul de duel este accesibil doar cu cont (paravan de login preexistent, politica de vizualizare neatinsă) — butonul nu a putut fi verificat live fără cont; compensat de patternul identic verificat la ChallengeView + cele 6 teste unitare.
+
+### 9.3 Pagina `/test-buttons` — izolată ✓
+- Zero referințe în sursă către `/test-buttons` în afara propriei rute: **absentă din meniuri, footer, navigare și `routeData`** (nici măcar ca rută cunoscută a aplicației).
+- Disponibilă doar prin URL direct (verificări interne) — arhitectura (rută App Router separată de catch-all-ul de vizualizări) permite păstrarea ei fără impact.
+- Observație (fără modificare): proiectul nu are `sitemap`/`robots` — dacă vrei excluderea din căutare, se adaugă `robots: { index: false }` în metadata paginii (la cerere).
+
+### 9.4 Regresii ✓
+- **RO/RU**: acoperirea traducerilor în suite (296 teste, inclusiv `translations.coverage`), duel + provocare + pagină de test verificate live cu chirilic (true).
+- **Focus tastatură** (`--focus-ring` 3px), **loading** (spinner + `aria-busy`), **disabled** (opacity .55, fără activare), **prevenirea activării repetate** (oneShot/async) — 6 teste unitare verzi + probe live: 6 clicuri → 1 pornire; 5 clicuri în timpul rundei → 1 rundă; dublu clic pe `launch` și pe „Joacă provocarea" → o singură pornire.
+- **tsc 0 · eslint 0 · vitest 296/296 · build 0**.
+- Familia `ToyButton` nu a fost refăcută; elementele validate nu au fost modificate (singurele editări = cele 3 migrări de la 9.2 + acest raport).
