@@ -430,7 +430,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
 
       {/* BL-8: sugestie blândă după mai multe greșeli consecutive — fără presiune. */}
       {easierOffer && onEasier && (
-        <div role="status" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white/85 px-3 py-2">
+        <div role="status" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--strip-85)] px-3 py-2">
           <p className="m-0 font-body text-sm font-bold text-[var(--h-253358)]">
             {tr('Runda pare grea. Vrei să încerci puțin mai ușor?')}
           </p>

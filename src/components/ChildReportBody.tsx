@@ -91,7 +91,7 @@ export const Section: React.FC<{ id: string; title: React.ReactNode; tone: strin
 );
 
 const StatChip: React.FC<{ value: React.ReactNode; label: string }> = ({ value, label }) => (
-  <div className="flex-1 min-w-[104px] rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white px-2.5 py-2 text-center">
+  <div className="flex-1 min-w-[104px] rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--surface-tile)] px-2.5 py-2 text-center">
     <div className="text-xl font-extrabold text-[var(--h-253358)]">{value}</div>
     <div className="text-[10.5px] font-bold text-[var(--h-5b6a91)]">{label}</div>
   </div>
@@ -99,7 +99,7 @@ const StatChip: React.FC<{ value: React.ReactNode; label: string }> = ({ value, 
 
 /** P1-1: sparkline SVG pentru evoluția unui joc (fără dependențe). */
 const Sparkline: React.FC<{ series: DayPoint[]; label: string }> = ({ series, label }) => (
-  <div className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white px-2.5 py-2">
+  <div className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--surface-tile)] px-2.5 py-2">
     <div className="text-xs font-extrabold text-[var(--h-253358)]">{label}</div>
     <svg viewBox="0 0 220 44" width="100%" height="44" role="img" aria-label={label} className="mt-1">
       <polyline points={sparkPoints(series, 220, 44)} fill="none" stroke="#6c3ce0" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
@@ -145,7 +145,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
       <h1 className="mr-print-only mt-2 text-xl font-extrabold text-[var(--h-253358)]">
         {tr('Raportul copilului')} — {data.name}
       </h1>
-      <div className="mt-3 mb-0 flex items-center justify-between gap-2 rounded-2xl border-2 border-[var(--h-9be3b2)] bg-white/80 p-2.5 font-body text-xs text-[var(--h-253358)]">
+      <div className="mt-3 mb-0 flex items-center justify-between gap-2 rounded-2xl border-2 border-[var(--h-9be3b2)] bg-[var(--strip-80)] p-2.5 font-body text-xs text-[var(--h-253358)]">
         <span>
           <strong className="mr-1.5">{data.name}</strong>
           {data.sourceLabel}
@@ -258,7 +258,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
         );
       })()}
 
-      <Section id="hl-title" title={<><Glyph name="star" size={15} /> {tr('Puncte tari și de exersat')}</>} tone="border-[var(--h-ffe28a)] shadow-[0_5px_0_var(--h-f5c951)]">
+      <Section id="hl-title" title={<><Glyph name="star" size={15} /> {tr('Puncte tari și de exersat')}</>} tone="border-[var(--h-ffe28a)]">
         <h3 className="m-0 mb-1 text-[13px] font-extrabold text-[var(--h-253358)]">{tr('Puncte tari observate')}</h3>
         {stats.highlights.strengths.length === 0 ? (
           <p className="m-0 font-body text-xs text-[var(--h-5b6a91)]">{tr('Apar după primele niveluri jucate.')}</p>
@@ -298,7 +298,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
               .map((id) => {
                 const s = gameSummary(best, id);
                 return (
-                  <li key={id} className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white px-2.5 py-1.5">
+                  <li key={id} className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--surface-tile)] px-2.5 py-1.5">
                     <span className="truncate font-body text-xs font-bold text-[var(--h-253358)]">{GAME_MAP[id]?.n ?? id}</span>
                     <span className="shrink-0 text-xs font-extrabold text-[var(--h-253358)]">
                       {tr('max')} {s.maxRecord} ·{' '}
@@ -326,7 +326,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
                   {LV[r.level]?.n ?? `${r.level + 1}`}
                 </span>
                 <span className="shrink-0 text-xs font-bold text-[var(--h-5b6a91)]">
-                  {r.isRecord && <span className="mr-1.5 rounded-full border-2 border-[var(--h-f5c951)] bg-[var(--h-ffe28a)] px-1.5 py-0.5 text-[9px] font-extrabold text-[var(--h-253358)]">{tr('Record')}</span>}
+                  {r.isRecord && <span className="mr-1.5 rounded-full border-2 border-[var(--h-f5c951)] bg-[var(--badge-gold-bg)] px-1.5 py-0.5 text-[9px] font-extrabold text-[var(--h-253358)]">{tr('Record')}</span>}
                   {r.score} · {relDay(r.at)}
                 </span>
               </li>
@@ -335,7 +335,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
         )}
       </Section>
 
-      <p className="mt-4 mb-0 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-white/80 p-3 font-body text-[11px] text-[var(--h-5b6a91)]">
+      <p className="mt-4 mb-0 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--strip-80)] p-3 font-body text-[11px] text-[var(--h-5b6a91)]">
         {tr('Acest raport descrie activitatea din aplicație. Nu este o evaluare a inteligenței și nici o concluzie educațională.')}
       </p>
     </div>

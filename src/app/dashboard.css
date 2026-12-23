@@ -6,6 +6,26 @@ html {
   --soft: #f0ebff;
   --surface: white;
   --edge: #e8e9f4;
+  /* P18 — țilele de ilustrații (valorile light sunt exact cele existente) */
+  --tile-art-mint: #e2f7f2;
+  --tile-art-2: #fff5cf;
+  --tile-art-3: #dfedff;
+  --tile-art-4: #ffe7f3;
+  /* P18 — cardurile „Explorează” (.category .c0/.c1/.c2) */
+  --cat-ink: #212145;
+  --cat-arrow-bg: #ffffffde;
+  --cat0-paint: #e4daff;
+  --cat0-wash: #f1eaff;
+  --cat0-line: #d5c4fb;
+  --cat0-arrow: #7540dc;
+  --cat1-paint: #cfebff;
+  --cat1-wash: #eaf7ff;
+  --cat1-line: #bbdff7;
+  --cat1-arrow: #197bd7;
+  --cat2-paint: #ffdfb8;
+  --cat2-wash: #fff2da;
+  --cat2-line: #ffd398;
+  --cat2-arrow: #e77a16;
 }
 html.dark {
   --paper: #12132a;
@@ -15,6 +35,25 @@ html.dark {
   --soft: #342959;
   --surface: #20213e;
   --edge: #393956;
+  /* P18 — țile întunecate tematice (nuanțe închise ale acelorași culori) */
+  --tile-art-mint: #122b28;
+  --tile-art-2: #38300f;
+  --tile-art-3: #16293f;
+  --tile-art-4: #2e1c30;
+  --cat-ink: #eceaf4;
+  --cat-arrow-bg: #20213e;
+  --cat0-paint: #2a2350;
+  --cat0-wash: #241e42;
+  --cat0-line: #3a2f66;
+  --cat0-arrow: #baa6ff;
+  --cat1-paint: #17263a;
+  --cat1-wash: #14202f;
+  --cat1-line: #2c4f70;
+  --cat1-arrow: #7bb9ff;
+  --cat2-paint: #33291a;
+  --cat2-wash: #2c2415;
+  --cat2-line: #6b5a1c;
+  --cat2-arrow: #ee9d2f;
 }
 body,
 .font-body {
@@ -133,7 +172,7 @@ html.dark body::after {
   background-size: contain;
   background-repeat: no-repeat;
   /* dacă imaginea nu se poate încărca, rămâne o pastilă calmă — fără gol */
-  background-color: #eef4fb;
+  background-color: var(--surface-art, #eef4fb);
   flex: none;
 }
 .landing .brand {
@@ -402,25 +441,25 @@ html.dark body::after {
   border: 1px solid var(--line);
   background: linear-gradient(110deg, var(--paint), var(--wash));
   box-shadow: 0 4px 0 var(--line);
-  color: #212145;
+  color: var(--cat-ink);
 }
 .c0 {
-  --paint: #e4daff;
-  --wash: #f1eaff;
-  --line: #d5c4fb;
-  --arrow: #7540dc;
+  --paint: var(--cat0-paint);
+  --wash: var(--cat0-wash);
+  --line: var(--cat0-line);
+  --arrow: var(--cat0-arrow);
 }
 .c1 {
-  --paint: #cfebff;
-  --wash: #eaf7ff;
-  --line: #bbdff7;
-  --arrow: #197bd7;
+  --paint: var(--cat1-paint);
+  --wash: var(--cat1-wash);
+  --line: var(--cat1-line);
+  --arrow: var(--cat1-arrow);
 }
 .c2 {
-  --paint: #ffdfb8;
-  --wash: #fff2da;
-  --line: #ffd398;
-  --arrow: #e77a16;
+  --paint: var(--cat2-paint);
+  --wash: var(--cat2-wash);
+  --line: var(--cat2-line);
+  --arrow: var(--cat2-arrow);
 }
 .category:before {
   content: "";
@@ -506,7 +545,7 @@ html.dark body::after {
   color: var(--arrow);
   width: 34px;
   height: 34px;
-  background: #ffffffde;
+  background: var(--cat-arrow-bg);
   border-radius: 50%;
   flex: none;
 }
@@ -535,7 +574,7 @@ html.dark body::after {
   display: grid;
   place-items: center;
   border-radius: 17px;
-  background: #e2f7f2;
+  background: var(--tile-art-mint);
   flex: none;
 }
 .game-art .art {
@@ -543,13 +582,13 @@ html.dark body::after {
   height: 82%;
 }
 .free-games button:nth-child(2) .game-art {
-  background: #fff5cf;
+  background: var(--tile-art-2);
 }
 .free-games button:nth-child(3) .game-art {
-  background: #dfedff;
+  background: var(--tile-art-3);
 }
 .free-games button:nth-child(4) .game-art {
-  background: #ffe7f3;
+  background: var(--tile-art-4);
 }
 .free-games strong {
   font-size: 1.1rem;
@@ -890,6 +929,9 @@ main:not(.landing):not(:has(.board-sq)) > .anim-fade-up {
   --h-8ec5e8: var(--edge);
   --bd: var(--edge);
   --bd-lip: var(--edge);
+  /* P18-final: chenarele inputurilor din contextul acesta — light = --edge (randarea
+     actuală, identică), dark = --input-border-scoped (#8a92b4, contrast ≥3:1). */
+  --input-border: var(--input-border-scoped);
 }
 main:not(.landing) header h1 {
   font-weight: 950;
@@ -909,7 +951,7 @@ main:not(.landing) .anim-fade-up:has(.level-btn) {
   --h-b32733: #4b2dbe;
 }
 
-.challenge-panel {--h-e23b48: #6942e7; --h-b32733: #4b2dbe; --h-bfe2f5:var(--edge);--h-8ec5e8:var(--edge)}
+.challenge-panel {--h-e23b48: #6942e7; --h-b32733: #4b2dbe; --h-bfe2f5:var(--edge);--h-8ec5e8:var(--edge);--input-border:var(--input-border-scoped)}
 .challenge-panel [data-answer]:not(:disabled):hover {border-color:var(--violet);color:var(--violet)}
 
 /* Ilustrațiile toyN sunt pătrate, cu fundal pastel propriu: se afișează

@@ -23,7 +23,7 @@ export function TestsHubView({ api }: { api: AppApi }) {
         <h1 className="hub-title m-0">{tr("Teste")}</h1>
       </header>
       <section className="bg-[var(--surface)] border border-[var(--edge)] rounded-[28px] overflow-hidden shadow-sm">
-        <div className="bg-[#deefff] flex items-center justify-center py-8">
+        <div className="bg-[var(--surface-hubart)] flex items-center justify-center py-8">
           {/* PR4: toy1 era deja aici, dar .art îi tăia lățimea la 72px —
               dimensiunea pătrată reală umple zona fără a schimba înălțimea. */}
           <Art index={1} size={128} />

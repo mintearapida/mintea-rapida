@@ -1708,3 +1708,95 @@ h2 {
     display: block !important;
   }
 }
+
+/* ════ P18 — Tema întunecată (Color Systems): tokeni semantici de suprafață ════
+   Aditivi; valorile light reproduc EXACT aspectul existent (pixel-diff 0),
+   valorile dark folosesc paleta întunecată existentă (--card-2, --input-bg,
+   --bd-lip, --blue-bg, --gold-bg...). Nicio valoare de brand schimbată. */
+:root {
+  /* Fundal de pagină — Zona părintelui și „Cod de vizualizare” */
+  --page-gradient: linear-gradient(180deg, #c3e9ff 0%, #f3f1ff 45%, #fde7f3 100%);
+  /* Benzi informative pe carduri (opacitățile existente, 1:1) */
+  --strip-70: rgba(255, 255, 255, 0.7);
+  --strip-80: rgba(255, 255, 255, 0.8);
+  --strip-85: rgba(255, 255, 255, 0.85);
+  /* Tile-uri de statistici / rânduri liste în cardurile raportului */
+  --surface-tile: #ffffff;
+  /* Controale: inputuri cu fundal alb (poartă, cod, parolă) */
+  --control-bg: #ffffff;
+  --control-border: #253358;
+  /* Chenarele inputurilor (corecția de contrast P18-final, WCAG 1.4.11):
+     light = EXACT randarea actuală (--h-bfe2f5 global; în contextele care
+     suprascriu --h-bfe2f5 cu --edge, vezi --input-border-scoped); dark = vezi
+     blocul html.dark. Token separat — --h-bfe2f5/--bd-lip rămân NEATINSE
+     (sunt folosite și de stimuli de joc, carduri, benzi). */
+  --input-border: var(--h-bfe2f5);
+  --input-border-scoped: #e8e9f4; /* = --edge light, singura suprascriere a --h-bfe2f5 */
+  /* Zona de ilustrație din hubul Teste + țila comună .art */
+  --surface-hubart: #deefff;
+  --surface-art: #eef4fb;
+  /* Text de eroare (red-600 exact în light) */
+  --err-text: #dc2626;
+  /* Buza de sub headerul violet al raportului */
+  --header-lip: #253358;
+  /* Bara de stele (invizibilă azi în ambele teme → devine vizibilă DOAR în dark) */
+  --star-bar: transparent;
+  /* Fundalul insignelor „Nou” / „Record” (transparent azi în ambele teme) */
+  --badge-gold-bg: transparent;
+}
+html.dark {
+  /* același ritm de gradient ca --bg-top/mid/bot întunecate */
+  --page-gradient: linear-gradient(180deg, #171a28 0%, #14161f 45%, #1a1c29 100%);
+  --strip-70: rgba(255, 255, 255, 0.06);
+  --strip-80: rgba(255, 255, 255, 0.07);
+  --strip-85: rgba(255, 255, 255, 0.08);
+  --surface-tile: var(--card-2);
+  --control-bg: var(--input-bg);
+  --control-border: #8a92b4; /* corecția P18-final: ≥3:1 pe toate suprafețele adiacente (WCAG 1.4.11) */
+  --input-border: #8a92b4; /* idem — chenare inputuri (login, căutare, textarea, select) */
+  --input-border-scoped: #8a92b4; /* valoarea din contextele cu --h-bfe2f5: var(--edge) */
+  --surface-hubart: #16222f;
+  --surface-art: var(--card-2);
+  --err-text: var(--bad-ink);
+  --header-lip: #3b1f7a;
+  --star-bar: var(--gold);
+  --badge-gold-bg: var(--gold-bg);
+}
+
+/* P18 — cele 9 variabile --h-* folosite dar niciodată definite (invalid la
+   computed-value-time → border-color cădea pe currentColor, background pe
+   transparent, box-shadow pe none — comportament VERIFYAT cu getComputedStyle
+   înainte de această definire). Valorile light reproduc EXACT randarea actuală;
+   valorile dark repară exclusiv tema întunecată (decizia aprobată (a)). */
+:root {
+  --h-ffe28a: #253358; /* folosită ca bordură de card (azi: currentColor = #253358 în light) */
+  --h-f5c951: #253358; /* folosită ca bordură de insignă (azi: currentColor în light) */
+  --h-9be3b2: #253358; /* bordură de card (azi: currentColor) */
+  --h-63c991: transparent; /* doar în box-shadow (azi: none) */
+  --h-eaf4ff: transparent; /* fundal casetă info login (azi: transparent) */
+  --h-fff3f4: transparent; /* fundal input cu eroare (azi: transparent) */
+  --h-fff7ed: transparent; /* fundal pastilă avertisment (azi: transparent) */
+  --h-b45309: #4a5a82; /* text pastilă avertisment (moștenit azi din părintele cu text-[var(--h-4a5a82)]) */
+  --h-3b5bdb: #253358; /* text la hover pe link (azi: unset → inherit → #253358, verificat cu hover real) */
+}
+html.dark {
+  --h-ffe28a: var(--gold-bd); /* bordură aurie închisă, nu alb */
+  --h-f5c951: var(--gold-lip);
+  --h-9be3b2: var(--ok-bd); /* bordură mentă închisă, nu alb */
+  --h-63c991: transparent;
+  --h-eaf4ff: var(--blue-bg);
+  --h-fff3f4: var(--bad-soft);
+  --h-fff7ed: var(--flame-bg);
+  --h-b45309: var(--flame-ink);
+  --h-3b5bdb: var(--focus-ring);
+}
+
+/* P18-corecție contrast chenare inputuri (WCAG 2.2, 1.4.11): singurul control
+   cu clasa generică .input (codul de asociere din Zona părintelui) nu avea
+   nicio regulă de chenar și rămânea la randarea UA implicită. Regula se aplică
+   DOAR în dark — în light randarea UA rămâne neatinșă (pixel-identică). */
+html.dark .input {
+  border: 2px solid var(--input-border);
+  background: var(--control-bg);
+  color: var(--type);
+}
