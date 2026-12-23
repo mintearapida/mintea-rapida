@@ -27,6 +27,7 @@ import {
 import { LightningQuiz, type LightningResult } from './LightningQuiz';
 import type { AppApi } from '../useApp';
 import { Emoji, Glyph } from "./Glyph";
+import { ToyButton } from './ToyButton';
 
 type Mode = 'daily' | 'duel' | 'result';
 
@@ -482,13 +483,15 @@ export function ChallengeView({ api }: { api: AppApi }) {
               <p className="text-center text-sm font-bold text-[var(--h-4a5a82)] mb-4">
                 {tr('Răspunde la 5 întrebări. Ai 15 secunde pentru fiecare. La final, poți compara scorul cu prietenii.')}
               </p>
-              <button
-                type="button"
+              <ToyButton
+                variant="primary"
+                tone="start"
+                oneShot
                 onClick={() => startDaily(true)}
-                className="toy-btn toy-start w-full"
+                className="w-full"
               >
                 <Glyph name="bolt" size={18} /> {tr('Joacă provocarea')}
-              </button>
+              </ToyButton>
             </>
           )}
         </div>

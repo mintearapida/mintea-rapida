@@ -5,6 +5,7 @@ import { plural, tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import { CheckCircle2, Heart, Lock, Play, Search, Unlock, X } from 'lucide-react';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { ToyButton } from '../components/ToyButton';
 import React from 'react';
 
 import type { AppApi } from '../useApp';
@@ -83,14 +84,15 @@ export function GamesHubView({ api }: { api: AppApi }) {
                 </button>
 
                 {!featuredMission.done && featuredMission.gameId ? (
-                  <button
-                    type="button"
+                  <ToyButton
+                    oneShot
                     onClick={() => startGame(featuredMission.gameId!, featuredMission.level ?? 0)}
-                    className="toy-btn shrink-0 inline-flex items-center gap-1 bg-[var(--h-e23b48)] text-white font-extrabold text-xs px-4 py-2 rounded-2xl shadow-[0_3px_0_var(--h-b32733)]"
+                    icon={<Play className="w-3.5 h-3.5 fill-current" />}
+                    className="shrink-0 inline-flex items-center gap-1 min-h-[44px] bg-[var(--h-e23b48)] text-white font-extrabold text-xs px-4 py-2 rounded-2xl shadow-[0_3px_0_var(--h-b32733)]"
+                    classes="toy-btn"
                   >
-                    <Play className="w-3.5 h-3.5 fill-current" />
                     {tr('Joacă')}
-                  </button>
+                  </ToyButton>
                 ) : (
                   <button
                     type="button"
@@ -118,13 +120,14 @@ export function GamesHubView({ api }: { api: AppApi }) {
                   {tr('3 jocuri, câte un nivel. Obiectivul: termină toate rundele — nu ai nevoie de record!')}
                 </p>
               </div>
-              <button
-                type="button"
+              <ToyButton
+                oneShot
                 onClick={startQuickWorkout}
-                className="toy-btn shrink-0 rounded-2xl bg-[var(--h-3478c9)] text-white font-extrabold text-xs px-4 py-2 shadow-[0_3px_0_var(--h-245a9b)]"
+                className="shrink-0 inline-flex items-center justify-center min-h-[44px] rounded-2xl bg-[var(--h-3478c9)] text-white font-extrabold text-xs px-4 py-2 shadow-[0_3px_0_var(--h-245a9b)]"
+                classes="toy-btn"
               >
                 {tr('Începe')}
-              </button>
+              </ToyButton>
             </section>
 
             {/* WhatsApp Access CTA for guests */}

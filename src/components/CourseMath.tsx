@@ -28,6 +28,7 @@ import {
   type LangText,
 } from '../lib/courseMath';
 import { Emoji, Glyph } from "./Glyph";
+import { ToyButton } from './ToyButton';
 
 interface CourseMathProps {
   onHome?: () => void;
@@ -375,11 +376,11 @@ export function CourseMath({ onHome }: CourseMathProps) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
-            <button
-              type="button"
+            <ToyButton
+              oneShot
               onClick={goTheory}
               disabled={ch.theory.length === 0}
-              className={`bg-card/95 rounded-3xl p-4 flex items-center gap-3 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform ${ch.theory.length === 0 ? 'opacity-60' : 'active:scale-[0.98]'}`}
+              classes={`bg-card/95 rounded-3xl p-4 flex items-center gap-3 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform ${ch.theory.length === 0 ? 'opacity-60' : 'active:scale-[0.98]'}`}
             >
               <span className="w-11 h-11 rounded-2xl bg-[var(--h-a3d2f7)] flex items-center justify-center shrink-0">
                 <BookOpen className="w-6 h-6 text-[var(--h-253358)]" />
@@ -391,13 +392,13 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 </span>
               </span>
               {ch.theory.length > 0 && <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />}
-            </button>
+            </ToyButton>
 
-            <button
-              type="button"
+            <ToyButton
+              oneShot
               onClick={goSolved}
               disabled={ch.solved.length === 0}
-              className={`bg-card/95 rounded-3xl p-4 flex items-center gap-3 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform ${ch.solved.length === 0 ? 'opacity-60' : 'active:scale-[0.98]'}`}
+              classes={`bg-card/95 rounded-3xl p-4 flex items-center gap-3 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform ${ch.solved.length === 0 ? 'opacity-60' : 'active:scale-[0.98]'}`}
             >
               <span className="w-11 h-11 rounded-2xl bg-[var(--h-83eba6)] flex items-center justify-center shrink-0">
                 <PencilLine className="w-6 h-6 text-[var(--h-253358)]" />
@@ -411,7 +412,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 </span>
               </span>
               {ch.solved.length > 0 && <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />}
-            </button>
+            </ToyButton>
 
             <div className="bg-card/95 rounded-3xl p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
               {ch.practice.length === 0 ? (
@@ -428,10 +429,10 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 </div>
               ) : progress.wip[ch.id] && progress.wip[ch.id].idx > 0 ? (
                 <>
-                  <button
-                    type="button"
+                  <ToyButton
+                    oneShot
                     onClick={resumePractice}
-                    className="w-full flex items-center gap-3 transition-transform active:scale-[0.98]"
+                    classes="w-full flex items-center gap-3 transition-transform active:scale-[0.98]"
                   >
                     <span className="w-11 h-11 rounded-2xl bg-[var(--h-ffe470)] flex items-center justify-center shrink-0">
                       <Target className="w-6 h-6 text-[var(--h-253358)]" />
@@ -445,20 +446,20 @@ export function CourseMath({ onHome }: CourseMathProps) {
                       </span>
                     </span>
                     <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
-                  </button>
-                  <button
-                    type="button"
+                  </ToyButton>
+                  <ToyButton
+                    oneShot
                     onClick={goPractice}
-                    className="mt-2 w-full text-left text-base font-extrabold text-[var(--h-5b6a91)] underline underline-offset-2 py-1"
+                    classes="mt-2 w-full text-left text-base font-extrabold text-[var(--h-5b6a91)] underline underline-offset-2 py-1"
                   >
                     {tr('Începe o rundă nouă')}
-                  </button>
+                  </ToyButton>
                 </>
               ) : (
-                <button
-                  type="button"
+                <ToyButton
+                  oneShot
                   onClick={goPractice}
-                  className="w-full flex items-center gap-3 transition-transform active:scale-[0.98]"
+                  classes="w-full flex items-center gap-3 transition-transform active:scale-[0.98]"
                 >
                   <span className="w-11 h-11 rounded-2xl bg-[var(--h-ffe470)] flex items-center justify-center shrink-0">
                     <Target className="w-6 h-6 text-[var(--h-253358)]" />
@@ -470,7 +471,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                     </span>
                   </span>
                   <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
-                </button>
+                </ToyButton>
               )}
             </div>
           </div>
@@ -792,13 +793,13 @@ export function CourseMath({ onHome }: CourseMathProps) {
           </div>
 
           <div className="flex gap-2.5 mt-4">
-            <button
-              type="button"
-              className={`${BTN} flex-1 py-3 text-base flex items-center justify-center gap-1.5`}
+            <ToyButton
+              oneShot
+              classes={`${BTN} flex-1 py-3 text-base flex items-center justify-center gap-1.5`}
               onClick={goPractice}
             >
               <RotateCcw className="w-4 h-4" /> {tr('Rezolvă din nou')}
-            </button>
+            </ToyButton>
             <button
               type="button"
               className={`${BTN} flex-1 py-3 text-base`}
