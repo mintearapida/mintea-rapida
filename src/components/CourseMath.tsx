@@ -235,17 +235,17 @@ export function CourseMath({ onHome }: CourseMathProps) {
               <h2 className="hub-title m-0">
                 <Emoji code={course.icon} size={22} /> {pick(course.title)}
               </h2>
-              <p className="font-body hub-instr mt-2.5 mb-0">
+              <p className="font-body hub-instr mt-4 mb-0">
                 {pick(course.desc)}
               </p>
             </div>
           </div>
 
-          <h3 className="hub-sub mt-6 mb-3">
+          <h3 className="hub-sub mt-6 mb-4">
             {tr('Toate capitolele')}
           </h3>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {course.chapters.map((c, i) => {
               const st = starsFor(progress.scores[c.id] ?? 0, total);
               const hasScore = progress.scores[c.id] !== undefined;
@@ -254,7 +254,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                   key={c.id}
                   type="button"
                   onClick={() => openChapter(i)}
-                  className="text-left rounded-3xl p-4 flex items-center gap-3.5 border-2 transition-transform active:scale-[0.98]"
+                  className="text-left rounded-3xl p-4 flex items-center gap-3 border-2 transition-transform active:scale-[0.98]"
                   style={{
                     background: c.color,
                     borderColor: c.lip,
@@ -330,11 +330,11 @@ export function CourseMath({ onHome }: CourseMathProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
             <button
               type="button"
               onClick={goTheory}
-              className="bg-card/95 rounded-3xl p-4 flex items-center gap-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform active:scale-[0.98]"
+              className="bg-card/95 rounded-3xl p-4 flex items-center gap-3 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform active:scale-[0.98]"
             >
               <span className="w-11 h-11 rounded-2xl bg-[var(--h-a3d2f7)] flex items-center justify-center shrink-0">
                 <BookOpen className="w-6 h-6 text-[var(--h-253358)]" />
@@ -351,7 +351,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
             <button
               type="button"
               onClick={goSolved}
-              className="bg-card/95 rounded-3xl p-4 flex items-center gap-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform active:scale-[0.98]"
+              className="bg-card/95 rounded-3xl p-4 flex items-center gap-3 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] transition-transform active:scale-[0.98]"
             >
               <span className="w-11 h-11 rounded-2xl bg-[var(--h-83eba6)] flex items-center justify-center shrink-0">
                 <PencilLine className="w-6 h-6 text-[var(--h-253358)]" />
@@ -373,7 +373,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                   <button
                     type="button"
                     onClick={resumePractice}
-                    className="w-full flex items-center gap-3.5 transition-transform active:scale-[0.98]"
+                    className="w-full flex items-center gap-3 transition-transform active:scale-[0.98]"
                   >
                     <span className="w-11 h-11 rounded-2xl bg-[var(--h-ffe470)] flex items-center justify-center shrink-0">
                       <Target className="w-6 h-6 text-[var(--h-253358)]" />
@@ -400,7 +400,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 <button
                   type="button"
                   onClick={goPractice}
-                  className="w-full flex items-center gap-3.5 transition-transform active:scale-[0.98]"
+                  className="w-full flex items-center gap-3 transition-transform active:scale-[0.98]"
                 >
                   <span className="w-11 h-11 rounded-2xl bg-[var(--h-ffe470)] flex items-center justify-center shrink-0">
                     <Target className="w-6 h-6 text-[var(--h-253358)]" />

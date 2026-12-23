@@ -18,7 +18,7 @@ export function CoursesHubView({ api }: { api: AppApi }) {
               onBack={() => setView('home')}
               title={tr('🎓 Cursuri')}
               titleClass="hub-title m-0"
-              headerClass="flex items-center justify-between gap-2 mb-4"
+              headerClass="flex items-center justify-between gap-2 mb-6"
               right={
                 <>
                   <LangToggle />

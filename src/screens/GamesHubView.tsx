@@ -35,7 +35,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
               onBack={() => setView('home')}
               title={tr('🎮 Jocuri')}
               titleClass="hub-title m-0"
-              headerClass="flex items-center justify-between gap-2 mb-4"
+              headerClass="flex items-center justify-between gap-2 mb-6"
               right={
                 <span className="text-xs font-extrabold bg-card px-2.5 py-1.5 rounded-xl border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
                   {GAMES.length}
@@ -46,7 +46,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
             {/* Compact Daily Challenge Card */}
             {featuredMission && (
               <section
-                className={`rounded-3xl p-3.5 mb-4 border-2 flex items-center justify-between gap-3 ${
+                className={`rounded-3xl p-4 mb-4 border-2 flex items-center justify-between gap-3 ${
                   dailyMissionsDone === dailyMissions.length
                     ? 'bg-[var(--h-e6fced)] border-[var(--h-65d191)] shadow-[0_4px_0_var(--h-46bc70)]'
                     : 'bg-gradient-to-r from-[var(--h-fff3c4)] via-[var(--h-ffe6f0)] to-[var(--h-e4f3ff)] border-[var(--h-bfe2f5)] shadow-[0_4px_0_var(--h-8ec5e8)]'
@@ -86,7 +86,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                   <button
                     type="button"
                     onClick={() => startGame(featuredMission.gameId!, featuredMission.level ?? 0)}
-                    className="toy-btn shrink-0 inline-flex items-center gap-1 bg-[var(--h-e23b48)] text-white font-extrabold text-xs px-3.5 py-2.5 rounded-2xl shadow-[0_3px_0_var(--h-b32733)]"
+                    className="toy-btn shrink-0 inline-flex items-center gap-1 bg-[var(--h-e23b48)] text-white font-extrabold text-xs px-4 py-2 rounded-2xl shadow-[0_3px_0_var(--h-b32733)]"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     {tr('Joacă')}
@@ -98,7 +98,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                       sfx.tap();
                       setView('prog');
                     }}
-                    className="toy-btn shrink-0 inline-flex items-center gap-1 bg-card text-[var(--h-253358)] font-extrabold text-xs px-3 py-2 rounded-2xl border-2 border-[var(--h-bfe2f5)] shadow-[0_2px_0_var(--h-8ec5e8)]"
+                    className="toy-btn shrink-0 inline-flex items-center gap-1 bg-card text-[var(--h-253358)] font-extrabold text-xs px-4 py-2 rounded-2xl border-2 border-[var(--h-bfe2f5)] shadow-[0_2px_0_var(--h-8ec5e8)]"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 text-[var(--h-19a352)]" />
                     {tr('Trofee')}
@@ -129,7 +129,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
 
             {/* WhatsApp Access CTA for guests */}
             {!me && (
-              <WaCta className="gap-2 text-base mb-5">
+              <WaCta className="gap-2 text-base mb-6">
                 {tr('Vrei acces la toate jocurile? Scrie-mi pe WhatsApp')}
               </WaCta>
             )}
@@ -162,11 +162,11 @@ export function GamesHubView({ api }: { api: AppApi }) {
             {/* Search results mode */}
             {me && search.trim() ? (
               <div>
-                <p className="font-body text-xs font-bold text-[var(--h-5b6a91)] mb-2.5 px-1">
+                <p className="font-body text-xs font-bold text-[var(--h-5b6a91)] mb-2">
                   {tr('Jocuri găsite:')} {searchResults.length}
                 </p>
                 {searchResults.length ? (
-                  <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+                  <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                     {searchResults.map((g) => (
                       <GameCard
                         key={g.id}
@@ -188,8 +188,8 @@ export function GamesHubView({ api }: { api: AppApi }) {
               <>
                 {/* Favorite pinned games (when user has pinned any) */}
                 {favoriteGames.length > 0 && (
-                  <div className="mb-5">
-                    <div className="flex items-center justify-between px-1 mb-2">
+                  <div className="mb-6">
+                    <div className="flex items-center justify-between mb-4">
                       <h2 className="hub-title m-0 flex items-center gap-1.5">
                         <Heart className="w-4 h-4 fill-[var(--h-e2485c)] text-[var(--h-e2485c)]" />
                         {tr('Preferatele mele')}
@@ -201,7 +201,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                           key={g.id}
                           type="button"
                           onClick={() => openPick(g.id)}
-                          className="toy-btn shrink-0 flex items-center gap-2 rounded-2xl px-3.5 py-2 border-0 font-extrabold text-sm text-[var(--h-253358)]"
+                          className="toy-btn shrink-0 flex items-center gap-2 rounded-2xl px-4 py-2 border-0 font-extrabold text-sm text-[var(--h-253358)]"
                           style={{
                             backgroundColor: g.color,
                             boxShadow: `0 4px 0 ${g.lip}`,
@@ -216,15 +216,15 @@ export function GamesHubView({ api }: { api: AppApi }) {
                 )}
 
                 {/* 4 Free Games */}
-                <div className="flex items-center justify-between px-1 mb-2">
+                <div className="flex items-center justify-between mb-4">
                   <h2 className="hub-title m-0 flex items-center gap-1.5">
                     <span><Glyph name="star" size={18} /></span> {tr('Jocuri libere')}
                   </h2>
-                  <span className="text-xs font-extrabold bg-card/80 text-[var(--h-19a352)] border border-[var(--h-b4f0ca)] px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs font-extrabold bg-card/80 text-[var(--h-19a352)] border border-[var(--h-b4f0ca)] px-2 py-0.5 rounded-full">
                     {tr('4 gratuite')}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 mb-6">
+                <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-6">
                   {GAMES.filter((g) => isFreeGame(g.id)).map((g) => (
                     <GameCard
                       key={g.id}
@@ -237,7 +237,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                 </div>
 
                 {/* 6 Account Game Categories */}
-                <div className="flex items-center justify-between px-1 mb-2">
+                <div className="flex items-center justify-between mb-4">
                   <h2 className="hub-title m-0 flex items-center gap-1.5">
                     {me ? (
                       <Unlock className="w-4 h-4 text-[var(--h-19a352)]" />
@@ -250,7 +250,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                     {GAMES.length - FREE_IDS.length} {tr('jocuri · 6 categorii')}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+                <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                   {GROUPS.map((grp) => {
                     const count = GAMES.filter((g) => g.grp === grp.id).length;
                     return (
@@ -258,7 +258,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                         key={grp.id}
                         type="button"
                         onClick={() => openGroup(grp.id)}
-                        className={`toy-btn game-card group min-h-[138px] ${
+                        className={`toy-btn game-card group min-h-[136px] ${
                           me ? '' : 'game-card-locked'
                         }`}
                         style={
@@ -286,7 +286,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                         <small className="font-body hub-instr text-[var(--h-253358)]/80 relative mb-2">
                           {tr(grp.desc)}
                         </small>
-                        <span className="mt-auto inline-block self-start text-[11.5px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2.5 py-0.5 rounded-full relative">
+                        <span className="mt-auto inline-block self-start text-[11.5px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2 py-0.5 rounded-full relative">
                           {count} {plural(count, ['joc', 'jocuri'], ['игра', 'игры', 'игр'])} {!me ? tr('· vezi lista') : ''}
                         </span>
                       </button>
