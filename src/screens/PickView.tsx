@@ -9,7 +9,7 @@ import { tr } from '../lib/i18n';
 import { getStars, levelAdvice } from '../lib/progress';
 import { sfx } from '../lib/sound';
 import { Star } from 'lucide-react';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import type { AppApi } from '../useApp';
 
@@ -24,6 +24,7 @@ export function PickView({ api }: { api: AppApi }) {
     toggleFavorite,
   } = api;
   const [rulesOpen, setRulesOpen] = useState(false);
+  const rulesBtnRef = useRef<HTMLButtonElement>(null);
   return (
           <div className="anim-fade-up">
             <ScreenHeader
@@ -83,6 +84,7 @@ export function PickView({ api }: { api: AppApi }) {
 
             {needsRuleCard(activeGame.id) && (
               <button
+                ref={rulesBtnRef}
                 type="button"
                 className="toy-btn toy-sec w-full flex items-center justify-center gap-2 mb-4"
                 onClick={() => {
@@ -169,7 +171,7 @@ export function PickView({ api }: { api: AppApi }) {
             </p>
 
             {rulesOpen && (
-              <RulesModal gameId={activeGame.id} onClose={() => setRulesOpen(false)} />
+              <RulesModal gameId={activeGame.id} trigger={() => rulesBtnRef.current} onClose={() => setRulesOpen(false)} />
             )}
           </div>
   );

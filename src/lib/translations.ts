@@ -58,6 +58,7 @@ export const RU: Record<string, string> = {
   'Adună 12 stele în recorduri': 'Собери 12 звёзд в рекордах',
   'Adună 36 de stele în recorduri': 'Собери 36 звёзд в рекордах',
   'Adună punctele de pe zaruri': 'Сложи очки, выпавшие на кубиках',
+  'Adversarul': 'Соперник',
   'Adversarul a câștigat. Revanșa?': 'Соперник победил. Реванш?',
   'Adversarul a refuzat remiza.': 'Соперник отклонил ничью.',
   'Adversarul a renunțat. Ai câștigat!': 'Соперник сдался. Ты победил!',

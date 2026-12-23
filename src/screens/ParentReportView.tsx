@@ -5,7 +5,7 @@
  * accesul cu cod). Accesul trece prin poarta de adult (ParentGate); codul de
  * vizualizare permite părintelui să vadă raportul fără parola copilului.
  */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { AppApi } from '../useApp';
 import { isGateUnlocked, ParentGate } from '../components/ParentGate';
 import { ChildReportBody, reportDataFromServer, type RecentRow, type ReportData } from '../components/ChildReportBody';
@@ -32,6 +32,10 @@ import {
 export function ParentReportView({ api }: { api: AppApi }) {
   const { me, best, progress, setView, handleSignOut } = api;
   const [unlocked, setUnlocked] = useState(isGateUnlocked);
+  // P17: poarta poate fi închisă fără deblocare (butonul „Anulează” / „Escape”);
+  // anularea NU acordă acces — zona rămâne încuiată.
+  const [gateOpen, setGateOpen] = useState(true);
+  const backRef = useRef<HTMLButtonElement>(null);
   // Istoricul ultimelor activități: rândurile locale (mereu disponibile) și, când
   // există cont, cele din user_recent_plays (până la 20). Fără rețea → locale.
   const localRows = useMemo<RecentRow[]>(
@@ -204,9 +208,15 @@ export function ParentReportView({ api }: { api: AppApi }) {
   if (!unlocked) {
     return (
       <div className="min-h-dvh bg-[linear-gradient(180deg,#c3e9ff_0%,#f3f1ff_45%,#fde7f3_100%)] p-3 pb-24">
-        <ParentGate onUnlock={() => setUnlocked(true)} />
+        {gateOpen && (
+          <ParentGate
+            onUnlock={() => setUnlocked(true)}
+            onCancel={() => setGateOpen(false)}
+            fallbackFocus={() => backRef.current}
+          />
+        )}
         <div className="mt-24 text-center">
-          <button type="button" className="toy-btn toy-sec" onClick={() => setView('prog')}>
+          <button ref={backRef} type="button" className="toy-btn toy-sec" onClick={() => setView('prog')}>
             {tr('Înapoi la progres')}
           </button>
           <div className="mt-3">

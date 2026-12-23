@@ -8,6 +8,7 @@ import { ToyButton } from './ToyButton';
 import { sfx } from '../lib/sound';
 import { ConfettiBurst } from './Mascot';
 import { Emoji, Glyph } from "./Glyph";
+import { ModalDialog } from './ModalDialog';
 
 interface DuelQuestion {
   t: string;
@@ -94,6 +95,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
   const [sel, setSel] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [showLeave, setShowLeave] = useState(false);
+  const duelContRef = useRef<HTMLButtonElement>(null);
 
   const sessionRef = useRef(0);
   const gidRef = useRef<string | null>(null);
@@ -853,30 +855,38 @@ export const DuelGame: React.FC<DuelGameProps> = ({
       )}
 
       {showLeave && (
-        <div className="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50">
-          <div className="bg-card rounded-3xl p-5 w-full max-w-[340px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up">
-            <h3 className="text-xl font-extrabold text-[var(--h-253358)] mb-3">{tr('Ce vrei să faci?')}</h3>
-            <div className="space-y-2.5">
-              <button
-                type="button"
-                className="toy-btn toy-sec w-full text-[var(--h-c92a38)]"
-                onClick={handleForfeit}
-              >
-                {tr('🏳️ Ieși și pierzi')}
-              </button>
-              <button
-                type="button"
-                className="toy-btn toy-pri w-full"
-                onClick={() => {
-                  sfx.tap();
-                  setShowLeave(false);
-                }}
-              >
-                {tr('▶️ Continuă duelul')}
-              </button>
-            </div>
+        <ModalDialog
+          label={tr('Ce vrei să faci?')}
+          onEscape={() => {
+            sfx.tap();
+            setShowLeave(false);
+          }}
+          initialFocus={() => duelContRef.current}
+          overlayClassName="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50"
+          panelClassName="bg-card rounded-3xl p-5 w-full max-w-[340px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up"
+        >
+          <h3 className="text-xl font-extrabold text-[var(--h-253358)] mb-3">{tr('Ce vrei să faci?')}</h3>
+          <div className="space-y-2.5">
+            <button
+              type="button"
+              className="toy-btn toy-sec w-full text-[var(--h-c92a38)]"
+              onClick={handleForfeit}
+            >
+              {tr('🏳️ Ieși și pierzi')}
+            </button>
+            <button
+              ref={duelContRef}
+              type="button"
+              className="toy-btn toy-pri w-full"
+              onClick={() => {
+                sfx.tap();
+                setShowLeave(false);
+              }}
+            >
+              {tr('▶️ Continuă duelul')}
+            </button>
           </div>
-        </div>
+        </ModalDialog>
       )}
     </div>
   );
