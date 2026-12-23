@@ -232,16 +232,16 @@ export function CourseMath({ onHome }: CourseMathProps) {
               className="w-full h-44 sm:h-52 object-cover"
             />
             <div className="p-6 pt-5 text-center">
-              <h2 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">
+              <h2 className="hub-title m-0">
                 <Emoji code={course.icon} size={22} /> {pick(course.title)}
               </h2>
-              <p className="font-body text-sm text-[var(--h-4a5a82)] leading-relaxed mt-2.5 mb-0">
+              <p className="font-body hub-instr mt-2.5 mb-0">
                 {pick(course.desc)}
               </p>
             </div>
           </div>
 
-          <h3 className="text-lg font-extrabold text-[var(--h-253358)] mt-6 mb-3">
+          <h3 className="hub-sub mt-6 mb-3">
             {tr('Toate capitolele')}
           </h3>
 
@@ -263,7 +263,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 >
                   <span className="leading-none shrink-0"><Emoji code={c.icon} size={36} /></span>
                   <span className="flex-1 min-w-0">
-                    <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">
+                    <span className="block hub-sub">
                       {pick(c.title)}
                     </span>
                     <span className="inline-block mt-1 text-[11px] font-extrabold bg-card/70 text-[var(--h-4a5a82)] px-2.5 py-0.5 rounded-full">
@@ -306,12 +306,12 @@ export function CourseMath({ onHome }: CourseMathProps) {
             <div className="p-5" style={{ background: ch.color }}>
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="inline-flex items-center"><Emoji code={ch.icon} size={28} /></span>
-                <h2 className="text-xl font-extrabold text-[var(--h-253358)] m-0">{pick(ch.title)}</h2>
+                <h2 className="hub-title m-0">{pick(ch.title)}</h2>
                 <span className="text-[11px] font-extrabold bg-card/70 text-[var(--h-4a5a82)] px-2.5 py-0.5 rounded-full">
                   <Glyph name="book" size={18} /> {pick(ch.grade)}
                 </span>
               </div>
-              <p className="font-body text-sm text-[var(--h-253358)] leading-relaxed mt-2 mb-0">
+              <p className="font-body text-base font-bold text-[var(--h-253358)] leading-relaxed mt-2 mb-0">
                 {pick(ch.intro)}
               </p>
               {best !== undefined && (
@@ -340,8 +340,8 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 <BookOpen className="w-6 h-6 text-[var(--h-253358)]" />
               </span>
               <span className="flex-1 text-left">
-                <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">{tr('Teorie')}</span>
-                <span className="block text-xs font-body text-[var(--h-4a5a82)]">
+                <span className="block hub-sub">{tr('Teorie')}</span>
+                <span className="block text-base font-bold font-body text-[var(--h-4a5a82)]">
                   {ch.theory.length} × <Glyph name="book" size={18} /> {tr('lecții scurte')}
                 </span>
               </span>
@@ -357,10 +357,10 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 <PencilLine className="w-6 h-6 text-[var(--h-253358)]" />
               </span>
               <span className="flex-1 text-left">
-                <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">
+                <span className="block hub-sub">
                   {tr('Exerciții rezolvate')}
                 </span>
-                <span className="block text-xs font-body text-[var(--h-4a5a82)]">
+                <span className="block text-base font-bold font-body text-[var(--h-4a5a82)]">
                   {ch.solved.length} × <Glyph name="pen" size={18} /> {tr('cu pași explicați')}
                 </span>
               </span>
@@ -379,10 +379,10 @@ export function CourseMath({ onHome }: CourseMathProps) {
                       <Target className="w-6 h-6 text-[var(--h-253358)]" />
                     </span>
                     <span className="flex-1 text-left">
-                      <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">
+                      <span className="block hub-sub">
                         {tr('Continuă de la întrebarea {n}').replace('{n}', String(progress.wip[ch.id].idx + 1))}
                       </span>
-                      <span className="block text-xs font-body text-[var(--h-4a5a82)]">
+                      <span className="block text-base font-bold font-body text-[var(--h-4a5a82)]">
                         {tr('rundă întreruptă')} · <Glyph name="star" size={16} /> {progress.wip[ch.id].score}/{total}
                       </span>
                     </span>
@@ -391,7 +391,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                   <button
                     type="button"
                     onClick={goPractice}
-                    className="mt-2 w-full text-left text-xs font-extrabold text-[var(--h-5b6a91)] underline underline-offset-2 py-1"
+                    className="mt-2 w-full text-left text-base font-extrabold text-[var(--h-5b6a91)] underline underline-offset-2 py-1"
                   >
                     {tr('Începe o rundă nouă')}
                   </button>
@@ -406,8 +406,8 @@ export function CourseMath({ onHome }: CourseMathProps) {
                     <Target className="w-6 h-6 text-[var(--h-253358)]" />
                   </span>
                   <span className="flex-1 text-left">
-                    <span className="block font-extrabold text-[15px] text-[var(--h-253358)]">{tr('Încearcă tu!')}</span>
-                    <span className="block text-xs font-body text-[var(--h-4a5a82)]">
+                    <span className="block hub-sub">{tr('Încearcă tu!')}</span>
+                    <span className="block text-base font-bold font-body text-[var(--h-4a5a82)]">
                       <Glyph name="target" size={18} /> {ch.practice.length} {tr('întrebări')} · {total} {tr('per rundă')}
                     </span>
                   </span>
@@ -453,15 +453,15 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 {pick(ch.theory[thIdx].title)}
               </h2>
             </div>
-            <p className="prose-65 font-body text-[15px] text-[var(--h-253358)] leading-relaxed mt-3 mb-0 whitespace-pre-line">
+            <p className="prose-65 font-body text-base text-[var(--h-253358)] leading-relaxed mt-3 mb-0 whitespace-pre-line">
               {pick(ch.theory[thIdx].body)}
             </p>
             {ch.theory[thIdx].example && (
               <div className="mt-4 rounded-2xl border-2 border-dashed border-[var(--h-8ec5e8)] p-3.5 bg-[var(--h-bfe2f5)]/30">
-                <div className="text-xs font-extrabold text-[var(--h-4a5a82)] mb-1">
+                <div className="text-base font-extrabold text-[var(--h-4a5a82)] mb-1">
                   <Glyph name="clipboard" size={18} /> {tr('Exemplu')}
                 </div>
-                <div className="prose-65 font-body text-[15px] text-[var(--h-253358)] leading-relaxed whitespace-pre-line">
+                <div className="prose-65 font-body text-base text-[var(--h-253358)] leading-relaxed whitespace-pre-line">
                   {pick(ch.theory[thIdx].example!)}
                 </div>
               </div>
@@ -471,21 +471,21 @@ export function CourseMath({ onHome }: CourseMathProps) {
           {thIdx === ch.theory.length - 1 && (
             <div className="rounded-3xl p-5 mt-3 border-2 border-[var(--h-ffc882)] bg-[var(--h-ffe470)]/40">
               <div className="font-extrabold text-[var(--h-253358)] mb-1.5"><Glyph name="star" size={18} /> {tr('Știai că?')}</div>
-              <p className="font-body text-sm text-[var(--h-253358)] leading-relaxed m-0">{pick(ch.fact)}</p>
+              <p className="font-body text-base text-[var(--h-253358)] leading-relaxed m-0">{pick(ch.fact)}</p>
             </div>
           )}
 
           <div className="flex gap-2.5 mt-4">
             <button
               type="button"
-              className={`${BTN} flex-1 py-3 text-sm`}
+              className={`${BTN} flex-1 py-3 text-base`}
               onClick={backToChapter}
             >
               {tr('Înapoi la capitol')}
             </button>
             <button
               type="button"
-              className={`${BTN} flex-[2] py-3 text-sm flex items-center justify-center gap-1.5`}
+              className={`${BTN} flex-[2] py-3 text-base flex items-center justify-center gap-1.5`}
               onClick={nextTheory}
             >
               {thIdx < ch.theory.length - 1 ? tr('Următorul') : tr('Continuă')}{' '}
@@ -518,7 +518,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
           </div>
 
           <div className="bg-card/95 rounded-3xl p-6 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
-            <div className="text-xs font-extrabold text-[var(--h-4a5a82)] mb-1.5">
+            <div className="text-base font-extrabold text-[var(--h-4a5a82)] mb-1.5">
               <Glyph name="pen" size={18} /> {tr('Exercițiul')} {svIdx + 1}
             </div>
             <p className="font-extrabold text-[17px] text-[var(--h-253358)] leading-snug m-0">
@@ -533,7 +533,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                   >
                     {i + 1}
                   </span>
-                  <span className="font-body text-[15px] text-[var(--h-253358)] leading-relaxed pt-0.5">
+                  <span className="font-body text-base text-[var(--h-253358)] leading-relaxed pt-0.5">
                     {pick(s)}
                   </span>
                 </li>
@@ -553,14 +553,14 @@ export function CourseMath({ onHome }: CourseMathProps) {
           <div className="flex gap-2.5 mt-4">
             <button
               type="button"
-              className={`${BTN} flex-1 py-3 text-sm`}
+              className={`${BTN} flex-1 py-3 text-base`}
               onClick={backToChapter}
             >
               {tr('Înapoi la capitol')}
             </button>
             <button
               type="button"
-              className={`${BTN} flex-[2] py-3 text-sm flex items-center justify-center gap-1.5`}
+              className={`${BTN} flex-[2] py-3 text-base flex items-center justify-center gap-1.5`}
               onClick={nextSolved}
             >
               {svIdx < ch.solved.length - 1 ? tr('Următorul') : tr('Încearcă tu!')}{' '}
@@ -593,7 +593,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
           </div>
 
           <div className="bg-card/95 rounded-3xl p-6 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
-            <div className="text-xs font-extrabold text-[var(--h-4a5a82)] mb-1.5">
+            <div className="text-base font-extrabold text-[var(--h-4a5a82)] mb-1.5">
               <Glyph name="target" size={18} /> {tr('Întrebarea')} {prIdx + 1}/{total}
             </div>
             <p className="font-extrabold text-[17px] text-[var(--h-253358)] leading-snug m-0">
@@ -627,7 +627,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
             </div>
 
             {showHint && (
-              <div className="mt-4 rounded-2xl border-2 border-[var(--h-ffc882)] p-3.5 bg-[var(--h-ffe470)]/25 font-body text-sm text-[var(--h-253358)] leading-relaxed">
+              <div className="mt-4 rounded-2xl border-2 border-[var(--h-ffc882)] p-3.5 bg-[var(--h-ffe470)]/25 font-body text-base text-[var(--h-253358)] leading-relaxed">
                 <Lightbulb className="w-4 h-4 inline-block mr-1 -mt-0.5 text-[var(--h-ffc882)]" />
                 <b>{tr('Indiciu')}:</b> {pick(cur.hint!)}
               </div>
@@ -635,13 +635,13 @@ export function CourseMath({ onHome }: CourseMathProps) {
             {showAnswer && (
               <div className="mt-4">
                 {solved ? (
-                  <div className="font-extrabold text-[var(--h-253358)] text-[15px]"><Glyph name="check" size={18} /> {tr('Corect!')}</div>
+                  <div className="font-extrabold text-[var(--h-253358)] text-base"><Glyph name="check" size={18} /> {tr('Corect!')}</div>
                 ) : (
-                  <div className="font-extrabold text-[var(--h-253358)] text-[15px]">
+                  <div className="font-extrabold text-[var(--h-253358)] text-base">
                     <Glyph name="multiply" size={18} /> {tr('Răspunsul corect este:')} {pick(cur.options[cur.correctIdx])}
                   </div>
                 )}
-                <div className="mt-2 rounded-2xl border-2 border-dashed border-[var(--h-8ec5e8)] p-3.5 bg-[var(--h-bfe2f5)]/30 font-body text-sm text-[var(--h-253358)] leading-relaxed">
+                <div className="mt-2 rounded-2xl border-2 border-dashed border-[var(--h-8ec5e8)] p-3.5 bg-[var(--h-bfe2f5)]/30 font-body text-base text-[var(--h-253358)] leading-relaxed">
                   <Lightbulb className="w-4 h-4 inline-block mr-1 -mt-0.5 text-[var(--h-ffc882)]" />
                   {pick(cur.expl)}
                 </div>
@@ -655,14 +655,14 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 <>
                   <button
                     type="button"
-                    className={`${BTN} flex-1 py-3.5 text-[15px] flex items-center justify-center gap-1.5`}
+                    className={`${BTN} flex-1 py-3.5 text-base flex items-center justify-center gap-1.5`}
                     onClick={retryQuestion}
                   >
                     <RotateCcw className="w-4 h-4" /> {tr('Încearcă din nou')}
                   </button>
                   <button
                     type="button"
-                    className="flex-1 bg-card/95 border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] shadow-[0_3px_0_var(--h-8ec5e8)] py-3.5 text-[15px] flex items-center justify-center gap-1.5 rounded-2xl font-extrabold transition-transform active:translate-y-0.5"
+                    className="flex-1 bg-card/95 border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] shadow-[0_3px_0_var(--h-8ec5e8)] py-3.5 text-base flex items-center justify-center gap-1.5 rounded-2xl font-extrabold transition-transform active:translate-y-0.5"
                     onClick={() => {
                       sfx.tap();
                       setRevealed(true);
@@ -677,7 +677,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                   {!solved && (
                     <button
                       type="button"
-                      className={`${BTN} flex-1 py-3.5 text-[15px] flex items-center justify-center gap-1.5`}
+                      className={`${BTN} flex-1 py-3.5 text-base flex items-center justify-center gap-1.5`}
                       onClick={retryQuestion}
                     >
                       <RotateCcw className="w-4 h-4" /> {tr('Încearcă din nou')}
@@ -685,7 +685,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                   )}
                   <button
                     type="button"
-                    className={`${!solved ? 'flex-1 bg-card/95 border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] shadow-[0_3px_0_var(--h-8ec5e8)]' : BTN} py-3.5 text-[15px] flex items-center justify-center gap-1.5 rounded-2xl font-extrabold transition-transform active:translate-y-0.5`}
+                    className={`${!solved ? 'flex-1 bg-card/95 border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] shadow-[0_3px_0_var(--h-8ec5e8)]' : BTN} py-3.5 text-base flex items-center justify-center gap-1.5 rounded-2xl font-extrabold transition-transform active:translate-y-0.5`}
                     onClick={nextPractice}
                   >
                     {prIdx < total - 1 ? tr('Următorul') : tr('Vezi rezultatul')}{' '}
@@ -736,14 +736,14 @@ export function CourseMath({ onHome }: CourseMathProps) {
           <div className="flex gap-2.5 mt-4">
             <button
               type="button"
-              className={`${BTN} flex-1 py-3 text-sm flex items-center justify-center gap-1.5`}
+              className={`${BTN} flex-1 py-3 text-base flex items-center justify-center gap-1.5`}
               onClick={goPractice}
             >
               <RotateCcw className="w-4 h-4" /> {tr('Rezolvă din nou')}
             </button>
             <button
               type="button"
-              className={`${BTN} flex-1 py-3 text-sm`}
+              className={`${BTN} flex-1 py-3 text-base`}
               onClick={backToChapter}
             >
               {tr('Înapoi la capitol')}
@@ -751,7 +751,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
           </div>
           <button
             type="button"
-            className={`${BTN} w-full py-3 text-sm mt-2.5`}
+            className={`${BTN} w-full py-3 text-base mt-2.5`}
             onClick={backToHome}
           >
             <Glyph name="count" size={18} /> {tr('Toate capitolele')}
@@ -759,7 +759,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
           {onHome && (
             <button
               type="button"
-              className={`${BTN} w-full py-3 text-sm mt-2.5`}
+              className={`${BTN} w-full py-3 text-base mt-2.5`}
               onClick={() => {
                 sfx.tap();
                 onHome();

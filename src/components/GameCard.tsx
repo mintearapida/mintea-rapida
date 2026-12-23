@@ -44,10 +44,10 @@ export const GameCard: React.FC<{
         ) : null}
       </div>
 
-      <b className="text-[17.5px] font-extrabold leading-tight text-[var(--h-253358)] relative">
+      <b className="hub-sub leading-tight relative">
         {tr(game.n)}
       </b>
-      <small className="font-body text-[12.5px] leading-snug text-[var(--h-253358)]/80 relative mb-2">
+      <small className="font-body hub-instr leading-snug relative mb-2">
         {tr(game.d)}
       </small>
 

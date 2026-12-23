@@ -17,6 +17,7 @@ export function CoursesHubView({ api }: { api: AppApi }) {
             <ScreenHeader
               onBack={() => setView('home')}
               title={tr('🎓 Cursuri')}
+              titleClass="hub-title m-0"
               headerClass="flex items-center justify-between gap-2 mb-4"
               right={
                 <>
@@ -28,7 +29,7 @@ export function CoursesHubView({ api }: { api: AppApi }) {
 
             <CourseMath onHome={() => setView('home')} />
 
-            <WaCta className="gap-2 text-[15px] mt-4">
+            <WaCta className="gap-2 text-base mt-4">
               {tr('Ai o idee pentru un curs nou? Scrie-mi pe WhatsApp')}
             </WaCta>
 
