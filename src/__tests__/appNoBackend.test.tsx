@@ -69,4 +69,38 @@ describe('Fără backend (sb = null)', () => {
     expect(document.body.textContent).toContain('Platforma nu e conectată');
     act(() => root.unmount());
   });
+
+  it('P16 — eroarea de platformă e generală cu „Reîncearcă"; parola se șterge, numele rămâne', async () => {
+    const root = mountAt('/cont');
+    await act(async () => {
+      await Promise.resolve();
+    });
+    const user = document.querySelector('input[type="text"], input:not([type])') as HTMLInputElement;
+    const pw = document.querySelector('input[type="password"]') as HTMLInputElement;
+    const setVal = (el: HTMLInputElement, v: string) => {
+      const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value')?.set;
+      setter?.call(el, v);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    await act(async () => {
+      setVal(user, 'elev-test');
+      setVal(pw, 'parola-mea');
+    });
+    await act(async () => {
+      const form = document.querySelector('form') as HTMLFormElement;
+      form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    // mesaj general (nu de parolă), cu posibilitate de reîncercare
+    expect(document.body.textContent).toContain('Platforma nu e conectată');
+    expect(document.body.textContent).toContain('Reîncearcă');
+    expect(document.querySelector('#mr-pw-err')).toBeNull();
+    expect(document.querySelector('#mr-user-err')).toBeNull();
+    // parola se golește și se ascunde; numele de utilizator rămâne
+    expect(user.value).toBe('elev-test');
+    expect(pw.value).toBe('');
+    expect(pw.getAttribute('type')).toBe('password');
+    act(() => root.unmount());
+  });
 });

@@ -91,6 +91,9 @@ export function useApp() {
   const [lbLevel, setLbLevel] = useState<number>(0);
 
   const [loginMsg, setLoginMsg] = useState<string>('');
+  // P16 — felul mesajului de conectare, ca UI-ul să diferențieze clar:
+  // info (îndrumare) / auth (nume sau parolă greșite) / network (rețea) / platformă indisponibilă.
+  const [loginKind, setLoginKind] = useState<'none' | 'info' | 'auth' | 'network' | 'platform'>('none');
   const [username, setUsername] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [showPw, setShowPw] = useState<boolean>(false);
@@ -462,6 +465,7 @@ export function useApp() {
 
   const openLogin = useCallback((msg = '') => {
     setLoginMsg(msg);
+    setLoginKind(msg ? 'info' : 'none');
     setLoginBusy(false);
     setView('login');
   }, []);
@@ -513,11 +517,17 @@ export function useApp() {
     if (!u || !p || loginBusy) return;
     if (!sb) {
       setLoginMsg(tr('Platforma nu e conectată la baza de date.'));
+      setLoginKind('platform');
+      // P16 — platformă indisponibilă = eroare recuperabilă: parola se golește
+      // și se ascunde, numele de utilizator rămâne (nu se pierd date nesensibile).
+      setPassword('');
+      setShowPw(false);
       return;
     }
     sfx.tap();
     setLoginBusy(true);
     setLoginMsg('');
+    setLoginKind('none');
     try {
       const email = u.includes('@') ? u : u.toLowerCase() + MAIL_DOMAIN;
       const { data, error } = await net(sb.auth.signInWithPassword({ email, password: p }));
@@ -526,6 +536,7 @@ export function useApp() {
       }
       await net(loadUserProfile(data.user.id));
       setPassword('');
+      setLoginKind('none');
       sfx.record();
       setView('home');
     } catch (err) {
@@ -537,6 +548,11 @@ export function useApp() {
           ? tr('Nume sau parolă greșite.')
           : tr('Conexiunea a eșuat. Verifică internetul și încearcă din nou.')
       );
+      setLoginKind(typeof status === 'number' ? 'auth' : 'network');
+      // P16 — după orice eroare de autentificare/rețea: parola se golește și se ascunde,
+      // numele de utilizator (nesensibil) rămâne — datele introduse nu se pierd.
+      setPassword('');
+      setShowPw(false);
       setLoginBusy(false);
     }
   };
@@ -845,6 +861,8 @@ export function useApp() {
     setLbLevel,
     loginMsg,
     setLoginMsg,
+    loginKind,
+    setLoginKind,
     username,
     setUsername,
     password,

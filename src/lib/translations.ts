@@ -451,6 +451,12 @@ export const RU: Record<string, string> = {
   'Nume sau parolă greșite.': 'Неверное имя или пароль.',
   'Conexiunea a eșuat. Verifică internetul și încearcă din nou.':
     'Не удалось установить соединение. Проверьте интернет и попробуйте ещё раз.',
+  // P16 — Formulare prietenoase (LoginView): ajutor, erori pe câmp, reîncercare.
+  'Numele primit de la adult sau adresa de e-mail.': 'Имя, полученное от взрослого, или адрес электронной почты.',
+  'Parola primită de la un adult.': 'Пароль, полученный от взрослого.',
+  'Scrie numele (ex: andrei) sau e-mailul.': 'Введи имя (напр.: andrei) или email.',
+  'Scrie parola primită de la un adult.': 'Введи пароль, полученный от взрослого.',
+  'Reîncearcă': 'Попробовать снова',
   'Nume utilizator': 'Имя пользователя',
   'Numele tău afișat (poreclă sau prenume), avatarul și scorurile pot apărea în clasamentele vizibile\n          utilizatorilor cu cont. Nu folosi nume sau avatare care dezvăluie date personale reale ale copiilor\n          (adresă, școală, telefon). Poți schimba oricând numele afișat sau poți cere retragerea din clasament\n          odată cu ștergerea contului.': 'Ваше отображаемое имя (псевдоним или имя), аватар и результаты могут появляться в таблицах лидеров, видимых пользователям с аккаунтом.',
   'Numele și prenumele: ______________________': 'Имя и фамилия: ______________________',
