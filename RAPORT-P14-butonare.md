@@ -148,3 +148,14 @@ Clasele randate sunt identice (`toy-btn toy-start w-full`), handler-ele neschimb
 - **Focus tastatură** (`--focus-ring` 3px), **loading** (spinner + `aria-busy`), **disabled** (opacity .55, fără activare), **prevenirea activării repetate** (oneShot/async) — 6 teste unitare verzi + probe live: 6 clicuri → 1 pornire; 5 clicuri în timpul rundei → 1 rundă; dublu clic pe `launch` și pe „Joacă provocarea" → o singură pornire.
 - **tsc 0 · eslint 0 · vitest 296/296 · build 0**.
 - Familia `ToyButton` nu a fost refăcută; elementele validate nu au fost modificate (singurele editări = cele 3 migrări de la 9.2 + acest raport).
+
+## 10. Închidere (2026-12-23) — resturile implementate
+
+| Item | Rezultat |
+|---|---|
+| Pragul 44px pe „Joacă"/„Începe" | **implementat** (`min-h-[44px]` + centrare verticală): măsurat real **44×81 / 44×69** (erau 32px); cardurile au absorbit +12px fără impact asupra restului (`audit-ui/p14-butonare/jocuri-360-44px.png`) |
+| `/test-buttons` în căutare | **`robots: noindex, nofollow`** adăugat prin layout de segment (`src/app/test-buttons/layout.tsx`) — pagina rămâne disponibilă la URL direct; verificat în `<head>` |
+| Focus pe fundalul verde WA | **confirmat vizual**: `:focus-visible` = `3px solid rgb(124, 92, 245)` (`--focus-ring`) pe linkul `toy-wa` — §8 se închide |
+| Verificare finală | tsc 0 · eslint 0 · vitest 296/296 · build 0 |
+
+**P14 = închis.**
