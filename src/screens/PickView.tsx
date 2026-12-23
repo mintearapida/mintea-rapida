@@ -36,7 +36,7 @@ export function PickView({ api }: { api: AppApi }) {
               }}
               title={
                 <>
-                  <GameIcon id={activeGame.id} size={22} /> {tr(activeGame.n)}
+                  <GameIcon id={activeGame.id} size={32} /> {tr(activeGame.n)}
                 </>
               }
               titleClass="text-xl font-extrabold text-[var(--h-253358)] m-0 truncate"
@@ -56,6 +56,7 @@ export function PickView({ api }: { api: AppApi }) {
                   <UiIcon
                     name="favorite"
                     size={20}
+                    filled={progress.favorites.includes(activeGame.id)}
                     className={`w-5 h-5 ${
                       progress.favorites.includes(activeGame.id) ? '' : 'opacity-45'
                     }`}
@@ -69,7 +70,7 @@ export function PickView({ api }: { api: AppApi }) {
               style={{ backgroundColor: activeGame.color }}
             >
               <span className="w-14 h-14 rounded-2xl bg-card/75 flex items-center justify-center text-4xl shrink-0">
-                <GameIcon id={activeGame.id} size={38} />
+                <GameIcon id={activeGame.id} size={48} />
               </span>
               <div>
                 <p className="font-extrabold text-base text-[var(--h-253358)] m-0">{tr(activeGame.d)}</p>

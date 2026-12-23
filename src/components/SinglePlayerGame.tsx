@@ -390,7 +390,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
 
         <div className="flex flex-col items-center min-w-0">
           <div className="flex items-center gap-1.5 font-extrabold text-base sm:text-lg text-[var(--h-253358)] truncate max-w-[230px]">
-            <span className="inline-flex items-center"><GameIcon id={game.id} size={20} /></span>
+            <span className="inline-flex items-center"><GameIcon id={game.id} size={32} /></span>
             <span className="truncate">{tr(game.n)}</span>
             <span className="text-sm"><span className="inline-block w-3 h-3 rounded-full border-2 border-[rgba(43,34,80,0.25)] align-middle" style={{ background: LV[level].color }} /></span>
           </div>
@@ -506,7 +506,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
       {paused && !rulesOpen && (
         <div className="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50">
           <div className="bg-card rounded-3xl p-6 w-full max-w-[340px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up">
-            <div className="text-4xl mb-1 flex justify-center"><GameIcon id={game.id} size={40} /></div>
+            <div className="text-4xl mb-1 flex justify-center"><GameIcon id={game.id} size={48} /></div>
             <h3 className="text-2xl font-extrabold text-[var(--h-253358)] mb-0.5">{tr('Pauză')}</h3>
             <p className="font-body text-sm text-[var(--h-5b6a91)] mb-4">
               {tr(game.n)} · <span className="inline-block w-3 h-3 rounded-full border-2 border-[rgba(43,34,80,0.25)] align-middle" style={{ background: LV[level].color }} /> {tr(LV[level].n)} · {tr('Scor:')} <b className="nums text-[var(--h-253358)]">{score}</b>

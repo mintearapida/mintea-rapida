@@ -91,7 +91,7 @@ export const ReactMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
           className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center cursor-pointer border-0 bg-[var(--h-fff8d6)]/80 hover:bg-[var(--h-ffe899)] active:scale-75 transition-transform shadow-md anim-target"
           aria-label={tr('Prinde ținta')}
         >
-          <Emoji code={pos.em} size={40} />
+          <Emoji code={pos.em} size={Math.round(sz * 0.78)} />
         </button>
       </div>
       <p className="text-center font-body text-sm text-[var(--h-5b6a91)] mt-2.5">
@@ -198,7 +198,7 @@ export const OddMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
             onClick={() => tap(i)}
             className={`toy-btn tile-btn ${fontSize} ${badIdx === i ? 'is-bad' : ''}`}
           >
-            <Emoji code={i === board.oddIdx ? board.pair[1] : board.pair[0]} size={30} />
+            <Emoji code={i === board.oddIdx ? board.pair[1] : board.pair[0]} fillPercent={76} />
           </button>
         ))}
       </div>

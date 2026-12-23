@@ -213,7 +213,7 @@ export const PairsMode: React.FC<{ ctx: EngineCtx }> = ({ ctx }) => {
               aria-label={isUp || isDone ? em : tr('Carte ascunsă')}
             >
               {isUp || isDone ? (
-                <Emoji code={em} size={34} />
+                <Emoji code={em} fillPercent={76} />
               ) : (
                 <span className="text-[var(--h-e0a86a)] text-2xl font-extrabold">?</span>
               )}

@@ -68,7 +68,7 @@ export const MATH_COURSE: CourseDef = {
     'Numere, calcule, figuri și probleme — explicate simplu, cu exemple și exerciții. Înveți pas cu pas și vezi imediat cât ai progresat!',
     'Числа, вычисления, фигуры и задачи — просто и понятно, с примерами и упражнениями. Учись шаг за шагом и сразу видишь свой прогресс!',
   ),
-  img: '/courses/cover.jpg',
+  img: '/courses/cover.webp',
   chapters: [
     // ─────────────────────────── 1. NUMERE ───────────────────────────
     {
@@ -82,7 +82,7 @@ export const MATH_COURSE: CourseDef = {
         'Învățăm cum se scriu numerele, ce înseamnă fiecare cifră și cum le comparăm.',
         'Учимся писать числа, понимать значение каждой цифры и сравнивать числа.',
       ),
-      img: '/courses/ch1.jpg',
+      img: '/courses/ch1.webp',
       fact: t(
         'Zero a fost folosit prima dată în India, acum peste 1500 de ani! Fără zero, numerele mari ar fi aproape imposibil de scris.',
         'Ноль впервые начали использовать в Индии больше 1500 лет назад! Без нуля большие числа записать было бы почти невозможно.',
@@ -488,7 +488,7 @@ export const MATH_COURSE: CourseDef = {
         'Cele mai folosite calcule din viață: cât ai în total și cât îți rămâne. Cu trucuri verificate!',
         'Самые частые вычисления в жизни: сколько всего и сколько осталось. С проверенными приёмами!',
       ),
-      img: '/courses/ch2.jpg',
+      img: '/courses/ch2.webp',
       fact: t(
         'Semnul + a apărut acum peste 500 de ani, iar semnul − este chiar mai vechi! Înainte, oamenii scriau calculele cu litere sau cu bețișoare.',
         'Знак + появился больше 500 лет назад, а знак − ещё раньше! Раньше люди записывали вычисления буквами или палочками.',
@@ -915,7 +915,7 @@ export const MATH_COURSE: CourseDef = {
         'Scurtătura pentru adunările repetate și tabla înmulțirii cu trucuri de memorat ușor.',
         'Сокращение повторяющегося сложения и таблица умножения с приёмами для лёгкого запоминания.',
       ),
-      img: '/courses/ch3.jpg',
+      img: '/courses/ch3.webp',
       fact: t(
         'Tabla înmulțirii se învăța acum peste 2000 de ani, în China antică — era scrisă pe bețișoare de bambus!',
         'Таблицу умножения учили ещё больше 2000 лет назад в древнем Китае — её записывали на бамбуковых палочках!',
@@ -1318,7 +1318,7 @@ export const MATH_COURSE: CourseDef = {
         'Împărțim în părți egale — corect, cu rest și verificat cu înmulțirea.',
         'Делим на равные части — правильно, с остатком и с проверкой умножением.',
       ),
-      img: '/courses/ch4.jpg',
+      img: '/courses/ch4.webp',
       fact: t(
         'Împărțirea cu rest se numește „împărțire euclidiană” — după numele matematicianului grec Euclid, care a trăit acum peste 2000 de ani.',
         'Деление с остатком называют «евклидовым делением» — в честь греческого математика Евклида, жившего больше 2000 лет назад.',
@@ -1720,7 +1720,7 @@ export const MATH_COURSE: CourseDef = {
         'Forme din jurul nostru, perimetru, centimetri și kilometri, ceasul și banii.',
         'Формы вокруг нас, периметр, сантиметры и километры, часы и деньги.',
       ),
-      img: '/courses/ch5.jpg',
+      img: '/courses/ch5.webp',
       fact: t(
         'Primele ceasuri cu rotițe, de acum peste 700 de ani, băteau orele, dar nu aveau ace! Trebuia să asculți ca să știi cât e ora.',
         'Первые шестерёночные часы, появившиеся больше 700 лет назад, отбивали часы, но стрелок у них не было! Приходилось слушать, чтобы узнать время.',
@@ -2121,7 +2121,7 @@ export const MATH_COURSE: CourseDef = {
         'Jumătate, treimi, sferturi — și cum rezolvăm orice problemă pas cu pas.',
         'Половина, трети, четверти — и как решать любую задачу шаг за шагом.',
       ),
-      img: '/courses/ch6.jpg',
+      img: '/courses/ch6.webp',
       fact: t(
         'Pizza se taie tradițional în 8 felii — pentru că 1/8 se împarte ușor între prieteni și fiecare primește la fel!',
         'Пиццу традиционно режут на 8 кусочков — потому что 1/8 легко поделить между друзьями, и всем достаётся поровну!',

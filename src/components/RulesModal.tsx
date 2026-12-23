@@ -40,7 +40,7 @@ export function RulesModal({ gameId, onClose }: { gameId: string; onClose: () =>
     >
       <div className="bg-card rounded-3xl p-6 w-full max-w-[380px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up">
         <div className="text-4xl mb-1 flex justify-center items-center gap-2">
-          <GameIcon id={gameId} size={40} />
+          <GameIcon id={gameId} size={48} />
         </div>
         <h3 className="text-2xl font-extrabold text-[var(--h-253358)] mb-0.5 flex items-center justify-center gap-1.5">
           <UiIcon name="help" size={20} className="w-5 h-5" aria-hidden="true" />
@@ -58,7 +58,6 @@ export function RulesModal({ gameId, onClose }: { gameId: string; onClose: () =>
           }}
         >
           {tr('Am înțeles')}
-          <UiIcon name="close" size={16} className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
     </div>

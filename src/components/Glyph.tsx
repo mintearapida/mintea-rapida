@@ -329,10 +329,11 @@ const GAME_ART: Record<string, string> = {
 
 /** P12: fiecare joc are propria ilustrație colorată (stilul toy); la eroare de
  * încărcare se cade înapoi la glifa contur (Pictogramele negre rămân de siguranță). */
-export const GameIcon: React.FC<{ id: string; size?: number; className?: string }> = ({
+export const GameIcon: React.FC<{ id: string; size?: number; className?: string; fillPercent?: number }> = ({
   id,
   size = 24,
   className,
+  fillPercent,
 }) => {
   const [failed, setFailed] = useState(false);
   const art = GAME_ART[id];
@@ -349,51 +350,80 @@ export const GameIcon: React.FC<{ id: string; size?: number; className?: string 
         decoding={"async"}
         onError={() => setFailed(true)}
         className={className}
-        style={{ width: size, height: size, objectFit: "contain" }}
+        style={
+          fillPercent !== undefined
+            ? { width: `${fillPercent}%`, height: "auto", aspectRatio: "1 / 1", objectFit: "contain" }
+            : { width: size, height: size, objectFit: "contain" }
+        }
       />
     );
   }
   return <Glyph name={GAME_GLYPH[id] ?? "spark"} size={size} className={className} />;
 };
 
-/** P12: comenzi (înapoi/pauză/reluare/închide/ajutor/favorit) — simboluri simple,
- * colorate în stilul toy. La eroare de încărcare se cade la simbolul text. */
-const UI_FALLBACK: Record<string, string> = {
-  back: "←",
-  pause: "❚❚",
-  play: "▶",
-  close: "✕",
-  help: "?",
-  favorite: "♥",
-};
-
+/** Comenzi (înapoi/pauză/reluare/închide/ajutor/favorit) — simboluri simple, groase,
+ * violet închis (SVG inline, fără fețe și fără imagini raster). */
 export const UiIcon: React.FC<{
   name: "back" | "pause" | "play" | "close" | "help" | "favorite";
   size?: number;
   className?: string;
-}> = ({ name, size = 20, className }) => {
-  const [failed, setFailed] = useState(false);
-  if (!failed) {
+  filled?: boolean;
+}> = ({ name, size = 20, className, filled }) => {
+  const common = {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "var(--h-253358)",
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    className,
+    "aria-hidden": true,
+  };
+  if (name === "back") {
     return (
-      // eslint-disable-next-line @next/next/no-img-element -- P12: ilustrație cu fallback onError + lazy loading
-      <img
-        src={`/ui/${name}.webp`}
-        alt=""
-        aria-hidden="true"
-        width={size}
-        height={size}
-        loading="lazy"
-        decoding="async"
-        onError={() => setFailed(true)}
-        className={className}
-        style={{ width: size, height: size, objectFit: "contain" }}
-      />
+      <svg {...common} strokeWidth={3.4}>
+        <path d="M20 12H5" />
+        <path d="M11 6l-6 6 6 6" />
+      </svg>
     );
   }
+  if (name === "pause") {
+    return (
+      <svg {...common} strokeWidth={3.4}>
+        <path d="M9 5v14" />
+        <path d="M15 5v14" />
+      </svg>
+    );
+  }
+  if (name === "play") {
+    return (
+      <svg {...common} strokeWidth={3.4} fill="var(--h-253358)">
+        <path d="M8 5.5v13l11-6.5z" />
+      </svg>
+    );
+  }
+  if (name === "close") {
+    return (
+      <svg {...common} strokeWidth={3.4}>
+        <path d="M6 6l12 12" />
+        <path d="M18 6L6 18" />
+      </svg>
+    );
+  }
+  if (name === "help") {
+    return (
+      <svg {...common} strokeWidth={3}>
+        <path d="M8.6 8.6a3.5 3.5 0 1 1 5.1 3.2c-1.1.5-1.7 1.2-1.7 2.4" />
+        <circle cx="12" cy="18.2" r="0.6" fill="var(--h-253358)" stroke="none" />
+      </svg>
+    );
+  }
+  // favorite = inimă (plină când e activă)
   return (
-    <span aria-hidden="true" className={className} style={{ fontSize: size, lineHeight: 1 }}>
-      {UI_FALLBACK[name]}
-    </span>
+    <svg {...common} strokeWidth={3.2} fill={filled ? "var(--h-253358)" : "none"}>
+      <path d="M12 20.2s-7.2-4.4-7.2-9.4a3.9 3.9 0 0 1 7.2-2.1 3.9 3.9 0 0 1 7.2 2.1c0 5-7.2 9.4-7.2 9.4z" />
+    </svg>
   );
 };
 
@@ -661,10 +691,11 @@ const EMOJI_GLYPH: Record<string, string> = {
 
 };
 
-export const Emoji: React.FC<{ code: string; size?: number; className?: string }> = ({
+export const Emoji: React.FC<{ code: string; size?: number; className?: string; fillPercent?: number }> = ({
   code,
   size = 24,
   className,
+  fillPercent,
 }) => {
   const key = code.trim();
   // P12: piesele de joc (animale, fructe, obiecte, forme) au ilustrații
@@ -683,7 +714,11 @@ export const Emoji: React.FC<{ code: string; size?: number; className?: string }
         loading="lazy"
         decoding="async"
         className={className}
-        style={{ width: size, height: size, objectFit: 'contain', display: 'inline-block' }}
+        style={
+          fillPercent !== undefined
+            ? { width: `${fillPercent}%`, height: 'auto', aspectRatio: '1 / 1', objectFit: 'contain', display: 'inline-block' }
+            : { width: size, height: size, objectFit: 'contain', display: 'inline-block' }
+        }
         onError={() => setArtFailed(true)}
       />
     );
