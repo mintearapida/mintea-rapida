@@ -212,6 +212,8 @@ html.dark body::after {
   padding: 6px;
   box-shadow: 0 10px 35px #22154121;
   border-radius: 17px;
+  /* P17: gardă — meniul nu poate ieși din ecran pe mobil (aspect neschimbat normal). */
+  max-width: calc(100vw - 24px);
 }
 .options button {
   padding: 10px 18px;

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ChartNoAxesColumn,
@@ -27,6 +27,7 @@ import { applyTheme, isDarkTheme } from "../components/ThemeToggle";
 import { FREE_IDS, GAME_MAP, GAMES, LV, isFreeGame } from "../lib/constants";
 import { Art as SharedArt } from "../components/Art";
 import { setLang, tr, useBi } from "../lib/i18n";
+import { useEscapeLayer, useMenuFocusReturn } from "../lib/overlay";
 import { BrandName } from "../components/BrandName";
 import { GameIcon, Glyph } from "../components/Glyph";
 import {
@@ -61,21 +62,42 @@ export function HomeView({ api }: { api: AppApi }) {
   const [dark, setDark] = useState(isDarkTheme);
   const [menu, show] = useState("");
   const tools = useRef<HTMLDivElement>(null);
+  const langBtnRef = useRef<HTMLButtonElement>(null);
+  const accountBtnRef = useRef<HTMLButtonElement>(null);
+  const langMenuRef = useRef<HTMLDivElement>(null);
+  const userMenuRef = useRef<HTMLDivElement>(null);
   const day = useDayKey();
+  // P17: meniurile rămân NEBLOCANTE — se închid prin declanșator, clic/atingere
+  // în exterior și „Escape”; NU captează focalizarea ca un dialog modal.
   useEffect(() => {
     const close = (e: PointerEvent) => {
       if (!tools.current?.contains(e.target as Node)) show("");
     };
-    const escape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") show("");
-    };
     document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", escape);
     return () => {
       document.removeEventListener("pointerdown", close);
-      document.removeEventListener("keydown", escape);
     };
   }, []);
+  // „Escape” prin stiva comună de straturi (doar stratul superior).
+  const closeMenu = useCallback(() => show(""), []);
+  useEscapeLayer(menu !== "", closeMenu, "menu");
+  // La închidere, dacă focalizarea era în meniu, revine pe declanșatorul lui.
+  useMenuFocusReturn(menu === "lang", () => langMenuRef.current, () => langBtnRef.current);
+  useMenuFocusReturn(menu === "user", () => userMenuRef.current, () => accountBtnRef.current);
+  // Navigare opțională cu săgeți între opțiuni (semantica rămâne nativă:
+  // butoane obișnuite, accesibile oricum prin Tab).
+  const onMenuKeys = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+    const btns = Array.from(e.currentTarget.querySelectorAll("button"));
+    if (btns.length === 0) return;
+    e.preventDefault();
+    const i = btns.indexOf(document.activeElement as HTMLButtonElement);
+    let next = 0;
+    if (e.key === "ArrowDown") next = i < 0 ? 0 : (i + 1) % btns.length;
+    else if (e.key === "ArrowUp") next = i < 0 ? btns.length - 1 : (i - 1 + btns.length) % btns.length;
+    else if (e.key === "End") next = btns.length - 1;
+    btns[next].focus();
+  };
   const result = challengeData.history[day];
   const txt = useBi();
   const go = (screen: Parameters<typeof setView>[0]) => {
@@ -168,16 +190,41 @@ export function HomeView({ api }: { api: AppApi }) {
               {dark ? <Sun /> : <Moon />}
             </button>
             <button
+              ref={langBtnRef}
               className="lang"
               aria-label={tr("Limba")}
               aria-expanded={menu === "lang"}
+              aria-haspopup="true"
+              aria-controls="mr-lang-menu"
               onClick={() => show(menu === "lang" ? "" : "lang")}
             >
               {lang.toUpperCase()} <ChevronDown size={15} />
             </button>
+            {/* P17: meniul de limbă — neblocant, semantică nativă de butoane;
+                în DOM imediat după declanșator (Tab intră direct în opțiuni),
+                vizual neschimbat (poziționare absolută față de .utilities). */}
+            {menu === "lang" && (
+              <div className="options" id="mr-lang-menu" ref={langMenuRef} onKeyDown={onMenuKeys}>
+                {(["ro", "ru"] as const).map((l) => (
+                  <button
+                    key={l}
+                    onClick={() => {
+                      setLang(l);
+                      show("");
+                    }}
+                  >
+                    {l === "ro" ? "Română" : "Русский"}
+                  </button>
+                ))}
+              </div>
+            )}
             <button
+              ref={accountBtnRef}
               className="account"
               aria-label={me?.name || txt("Intră în cont", "Войти")}
+              aria-expanded={me ? menu === "user" : undefined}
+              aria-haspopup={me ? "true" : undefined}
+              aria-controls={me ? "mr-user-menu" : undefined}
               onClick={() =>
                 me ? show(menu === "user" ? "" : "user") : openLogin("")
               }
@@ -186,29 +233,16 @@ export function HomeView({ api }: { api: AppApi }) {
               <span>{me?.name || txt("Intră în cont", "Войти")}</span>
               {me && <ChevronDown size={14} />}
             </button>
-            {menu && (
-              <div className="options">
-                {menu === "lang" ? (
-                  (["ro", "ru"] as const).map((l) => (
-                    <button
-                      key={l}
-                      onClick={() => {
-                        setLang(l);
-                        show("");
-                      }}
-                    >
-                      {l === "ro" ? "Română" : "Русский"}
-                    </button>
-                  ))
-                ) : (
-                  <>
-                    <button onClick={() => go("prog")}>{progress}</button>
-                    <button onClick={handleSignOut}>
-                      <LogOut />
-                      {tr("Ieși din cont")}
-                    </button>
-                  </>
-                )}
+            {/* P17: meniul contului — doar când există sesiune; aceleași reguli
+                neblocante; „Ieși din cont” rămâne fără confirmare (logica
+                acțiunilor din meniuri nu se modifică). */}
+            {menu === "user" && (
+              <div className="options" id="mr-user-menu" ref={userMenuRef} onKeyDown={onMenuKeys}>
+                <button onClick={() => go("prog")}>{progress}</button>
+                <button onClick={handleSignOut}>
+                  <LogOut />
+                  {tr("Ieși din cont")}
+                </button>
               </div>
             )}
           </div>

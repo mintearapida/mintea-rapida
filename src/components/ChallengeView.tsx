@@ -28,6 +28,7 @@ import { LightningQuiz, type LightningResult } from './LightningQuiz';
 import type { AppApi } from '../useApp';
 import { Emoji, Glyph } from "./Glyph";
 import { ToyButton } from './ToyButton';
+import { ModalDialog } from './ModalDialog';
 
 type Mode = 'daily' | 'duel' | 'result';
 
@@ -610,46 +611,46 @@ function Toast({ msg }: { msg: string }) {
 }
 
 /** Ultima soluție de partajare: text deja selectat, gata de copiat cu sistemul. */
-function CopyDialog({ text, onClose }: { text: string; onClose: () => void }) {
+export function CopyDialog({ text, onClose }: { text: string; onClose: () => void }) {
   const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     ref.current?.select();
   }, []);
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/55"
-      role="dialog"
-      aria-modal="true"
+    <ModalDialog
+      label={tr('Copiază textul de mai jos')}
+      onEscape={onClose}
+      initialFocus={() => ref.current}
+      overlayClassName="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/55"
+      panelClassName="bg-card rounded-3xl border-2 border-[var(--h-bfe2f5)] p-5 max-w-[420px] w-full shadow-2xl"
     >
-      <div className="bg-card rounded-3xl border-2 border-[var(--h-bfe2f5)] p-5 max-w-[420px] w-full shadow-2xl">
-        <h3 className="text-lg font-extrabold text-[var(--h-253358)] mb-2">{tr('Copiază textul de mai jos')}</h3>
-        <textarea
-          ref={ref}
-          readOnly
-          value={text}
-          onFocus={(e) => e.currentTarget.select()}
-          className="w-full h-36 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--h-eaf5ff)] text-[var(--h-253358)] p-3 text-sm font-bold leading-snug resize-none"
-        />
-        <p className="text-xs font-bold text-[var(--h-4a5a82)] mt-2">
-          {tr('Apasă lung pe text și alege Copiază, apoi trimite-l unde vrei.')}
-        </p>
-        <div className="flex gap-2 mt-3">
-          <button
-            type="button"
-            onClick={() => ref.current?.select()}
-            className="flex-1 rounded-2xl bg-[var(--h-e23b48)] text-white font-extrabold py-3 shadow-[0_4px_0_var(--h-b32733)] active:translate-y-0.5 cursor-pointer"
-          >
-            {tr('Selectează tot')}
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex-1 rounded-2xl bg-transparent border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] font-extrabold py-3 cursor-pointer"
-          >
-            {tr('Gata')}
-          </button>
-        </div>
+      <h3 className="text-lg font-extrabold text-[var(--h-253358)] mb-2">{tr('Copiază textul de mai jos')}</h3>
+      <textarea
+        ref={ref}
+        readOnly
+        value={text}
+        onFocus={(e) => e.currentTarget.select()}
+        className="w-full h-36 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--h-eaf5ff)] text-[var(--h-253358)] p-3 text-sm font-bold leading-snug resize-none"
+      />
+      <p className="text-xs font-bold text-[var(--h-4a5a82)] mt-2">
+        {tr('Apasă lung pe text și alege Copiază, apoi trimite-l unde vrei.')}
+      </p>
+      <div className="flex gap-2 mt-3">
+        <button
+          type="button"
+          onClick={() => ref.current?.select()}
+          className="flex-1 rounded-2xl bg-[var(--h-e23b48)] text-white font-extrabold py-3 shadow-[0_4px_0_var(--h-b32733)] active:translate-y-0.5 cursor-pointer"
+        >
+          {tr('Selectează tot')}
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          className="flex-1 rounded-2xl bg-transparent border-2 border-[var(--h-bfe2f5)] text-[var(--h-253358)] font-extrabold py-3 cursor-pointer"
+        >
+          {tr('Gata')}
+        </button>
       </div>
-    </div>
+    </ModalDialog>
   );
 }

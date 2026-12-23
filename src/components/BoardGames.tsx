@@ -44,10 +44,44 @@ import { sfx } from '../lib/sound';
 import { CheckerDisc, ChessPieceSvg, ConfettiBurst } from './Mascot';
 import { Emoji, Glyph } from "./Glyph";
 import { ActivityCard } from './ActivityCard';
+import { ModalDialog } from './ModalDialog';
 
 export type BoardKind = 'chess' | 'checkers';
 type SubScreen = 'menu' | 'tut' | 'botmenu' | 'play';
 type DialogKind = null | 'promo' | 'leavebot' | 'leave' | 'wait' | 'declined' | 'offer';
+
+/**
+ * P17: numele accesibil al dialogului = titlul existent (chei RO/RU deja în
+ * dicționar — fără texte noi de tradus).
+ */
+function dlgLabel(d: DialogKind, oppName: string): string {
+  switch (d) {
+    case 'promo':
+      return tr('Alege piesa 👑');
+    case 'leavebot':
+      return tr('Ieși din joc?');
+    case 'leave':
+      return tr('Ce vrei să faci?');
+    case 'wait':
+      return tr('Ai propus remiză');
+    case 'declined':
+      return tr('Remiza a fost refuzată');
+    case 'offer':
+      return `${oppName || tr('Adversarul')} ${tr('propune remiză')}`;
+    default:
+      return '';
+  }
+}
+
+/**
+ * P17: dialogurile de confirmare se închid prin „Escape" cu acțiunea neutră
+ * existentă („Continuă jocul”). Excepții: „promo” (alegerea piesei la
+ * promovare) și „offer” (răspunsul la remiză) — acolo închiderea ar modifica
+ * logica jocului, deci „Escape" NU le închide (decizie asumată).
+ */
+export function dlgEscapeNeutral(d: DialogKind): boolean {
+  return d !== null && d !== 'promo' && d !== 'offer';
+}
 
 interface OnlinePayload {
   id?: string;
@@ -237,6 +271,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
   const busyRef = useRef(false);
   const pendDrawRef = useRef(false);
   const dlgRef = useRef<DialogKind>(null);
+  const contBtnRef = useRef<HTMLButtonElement>(null);
   const fen0Ref = useRef<string>('');
   const failRef = useRef(0);
   const endSoundPlayedRef = useRef(false);
@@ -1429,10 +1464,15 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
         </div>
       )}
 
-      {/* Modal Dialogs */}
+      {/* Modal Dialogs (P17: comportament comun prin ModalDialog; aspect păstrat) */}
       {dlg && (
-        <div className="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50">
-          <div className="bg-card rounded-3xl p-5 w-full max-w-[350px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up">
+        <ModalDialog
+          label={dlgLabel(dlg, oppName)}
+          onEscape={dlgEscapeNeutral(dlg) ? () => handleDialogAction('cont') : null}
+          initialFocus={dlgEscapeNeutral(dlg) ? () => contBtnRef.current : undefined}
+          overlayClassName="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50"
+          panelClassName="bg-card rounded-3xl p-5 w-full max-w-[350px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up"
+        >
             {dlg === 'promo' && (
               <>
                 <h3 className="text-xl font-extrabold text-[var(--h-253358)] mb-3">{tr('Alege piesa 👑')}</h3>
@@ -1464,6 +1504,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                     {tr('Ieși')}
                   </button>
                   <button
+                    ref={contBtnRef}
                     type="button"
                     className="toy-btn toy-pri w-full"
                     onClick={() => handleDialogAction('cont')}
@@ -1495,6 +1536,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                     </button>
                   )}
                   <button
+                    ref={contBtnRef}
                     type="button"
                     className="toy-btn toy-pri w-full"
                     onClick={() => handleDialogAction('cont')}
@@ -1512,6 +1554,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                   {tr('Aștepți răspunsul adversarului…')}
                 </p>
                 <button
+                  ref={contBtnRef}
                   type="button"
                   className="toy-btn toy-pri w-full"
                   onClick={() => handleDialogAction('cont')}
@@ -1538,6 +1581,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                     {tr('🏳️ Ieși și pierzi')}
                   </button>
                   <button
+                    ref={contBtnRef}
                     type="button"
                     className="toy-btn toy-pri w-full"
                     onClick={() => handleDialogAction('cont')}
@@ -1572,8 +1616,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
                 </div>
               </>
             )}
-          </div>
-        </div>
+        </ModalDialog>
       )}
     </div>
   );

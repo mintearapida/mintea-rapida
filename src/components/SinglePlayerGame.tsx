@@ -9,6 +9,7 @@ import type { RoundMeta } from '../lib/progress';
 import { hasSeenRule, markRuleSeen, needsRuleCard } from '../lib/gameRules';
 import { sfx } from '../lib/sound';
 import { RulesModal } from './RulesModal';
+import { ModalDialog } from './ModalDialog';
 import type { EngineCtx } from './gameModes/types';
 import { TimedQuizMode, CountMode, FlashSumMode, FastReadMode } from './gameModes/quizModes';
 import {
@@ -79,6 +80,10 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
   const [barPct, setBarPct] = useState<number>(100);
   const [secLeft, setSecLeft] = useState<number>(30);
   const [progressLabel, setProgressLabel] = useState<string>('');
+  // P17: zona de joc (fallback de focus la închiderea dialogurilor) + butonul
+  // „Continuă” din pauză (focusul inițial al dialogului de pauză).
+  const gameAreaRef = useRef<HTMLDivElement>(null);
+  const pauseContRef = useRef<HTMLButtonElement>(null);
 
   const scoreRef = useRef(0);
   const comboRef = useRef(0);
@@ -497,15 +502,28 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
           <p className="font-body text-sm text-[var(--h-5b6a91)]">{tr(game.d)}</p>
         </div>
       ) : (
-        <div className={paused || rulesOpen ? 'pointer-events-none blur-[3px] select-none transition' : ''}>
+        <div
+          ref={gameAreaRef}
+          tabIndex={-1}
+          className={paused || rulesOpen ? 'pointer-events-none blur-[3px] select-none transition' : ''}
+        >
           {renderGame()}
         </div>
       )}
 
-      {/* Pause modal */}
+      {/* Pause modal (P17: comportament comun prin ModalDialog; aspect păstrat) */}
       {paused && !rulesOpen && (
-        <div className="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50">
-          <div className="bg-card rounded-3xl p-6 w-full max-w-[340px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up">
+        <ModalDialog
+          label={tr('Pauză')}
+          onEscape={() => {
+            sfx.tap();
+            setPaused(false);
+          }}
+          initialFocus={() => pauseContRef.current}
+          fallbackFocus={() => gameAreaRef.current}
+          overlayClassName="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-50"
+          panelClassName="bg-card rounded-3xl p-6 w-full max-w-[340px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up"
+        >
             <div className="text-4xl mb-1 flex justify-center"><GameIcon id={game.id} size={48} /></div>
             <h3 className="text-2xl font-extrabold text-[var(--h-253358)] mb-0.5">{tr('Pauză')}</h3>
             <p className="font-body text-sm text-[var(--h-5b6a91)] mb-4">
@@ -513,6 +531,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
             </p>
             <div className="space-y-2.5">
               <button
+                ref={pauseContRef}
                 type="button"
                 className="toy-btn toy-pri w-full flex items-center justify-center gap-2"
                 onClick={() => {
@@ -554,14 +573,14 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
                 {tr('Renunță la rundă')}
               </button>
             </div>
-          </div>
-        </div>
+        </ModalDialog>
       )}
 
       {/* P0-3: cardul de reguli (o dată la prima pornire + butonul „?”) */}
       {rulesOpen && (
         <RulesModal
           gameId={game.id}
+          fallbackFocus={() => gameAreaRef.current}
           onClose={() => {
             markRuleSeen(game.id);
             setRulesOpen(false);
