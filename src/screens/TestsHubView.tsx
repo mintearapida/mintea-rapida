@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 import { Art } from "../components/Art";
+import { ToyButton } from "../components/ToyButton";
 import { READING_LOCKMSG, WA_ACCESS_URL } from "../lib/constants";
 import { tr, useBi } from "../lib/i18n";
 import { sfx } from "../lib/sound";
@@ -40,8 +41,10 @@ export function TestsHubView({ api }: { api: AppApi }) {
               "Выбери текст и читай в своём темпе. Когда закончишь, останови таймер и ответь на 10 вопросов. Результат учитывает и скорость чтения, и количество правильных ответов.",
             )}
           </p>
-          <button
-            className="flex items-center justify-center gap-2 cursor-pointer rounded-2xl px-6 py-4 mt-6 bg-[#6942e7] hover:bg-[#5431ce] font-extrabold text-white"
+          <ToyButton
+            variant="primary"
+            className="w-full mt-6 flex items-center justify-center gap-2"
+            oneShot={!!me}
             onClick={() => {
               sfx.tap();
               if (!me) return openLogin(tr(READING_LOCKMSG));
@@ -52,7 +55,7 @@ export function TestsHubView({ api }: { api: AppApi }) {
               ? text("Alege nivelul", "Выбрать уровень")
               : text("Intră în cont pentru a începe", "Войти, чтобы начать")}
             <ArrowRight size={18} />
-          </button>
+          </ToyButton>
           {!me && (
             <a
               href={WA_ACCESS_URL}

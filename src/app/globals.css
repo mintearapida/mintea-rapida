@@ -308,8 +308,82 @@ main :is(h1, h2) {
   transform: translateY(3px) !important;
 }
 
-.toy-btn:disabled {
+.toy-btn:disabled,
+.toy-btn[data-state='disabled'] {
   cursor: not-allowed;
+  /* Indisponibilă = clară vizual, în același limbaj cu .landing button:disabled. */
+  opacity: 0.55;
+  transform: none;
+  filter: none;
+}
+.toy-btn[data-state='disabled'] {
+  pointer-events: none;
+}
+
+/* P14 — stări derivate pentru familia de butoane (unice pentru toate variantele).
+   Hover: aceeași ridicare ușoară ca .landing .launch, doar pe dispozitive cu hover. */
+@media (hover: hover) {
+  .toy-btn:not(.opt-btn):not(.tile-btn):not(.level-btn):not(.game-card):not(:disabled):hover,
+  .toy-btn[data-state='hover']:not(:disabled) {
+    transform: translateY(-3px);
+    filter: brightness(1.015);
+  }
+}
+/* Stări forțate pentru pagina de test (marchează rândul ca „forțat"). */
+.toy-btn[data-state='active'] {
+  transform: translateY(3px);
+}
+.toy-btn[data-state='focus'] {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* În așteptare: păstrează lățimea, arată spinner, blochează reactivarea. */
+.toy-btn[data-loading='true'] {
+  cursor: progress;
+}
+.toy-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  animation: toy-spin 800ms linear infinite;
+}
+@keyframes toy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toy-spinner {
+    animation-duration: 2200ms;
+  }
+}
+
+/* Discrete: fără container până la hover — nivelul de accent cel mai scăzut. */
+.toy-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 15px;
+}
+@media (hover: hover) {
+  .toy-ghost:not(:disabled):hover,
+  .toy-ghost[data-state='hover']:not(:disabled) {
+    background: var(--card);
+    box-shadow: 0 2px 0 var(--bd-lip);
+  }
+}
+.toy-ghost:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
 }
 
 .toy-icon-btn {

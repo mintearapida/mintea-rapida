@@ -21,6 +21,7 @@ import {
   Zap,
 } from "lucide-react";
 import { FooterLinks } from "../components/LegalPages";
+import { ToyButton } from "../components/ToyButton";
 import { applyTheme, isDarkTheme } from "../components/ThemeToggle";
 import { FREE_IDS, GAME_MAP, GAMES, LV, isFreeGame } from "../lib/constants";
 import { Art as SharedArt } from "../components/Art";
@@ -234,22 +235,23 @@ export function HomeView({ api }: { api: AppApi }) {
               </span>
             </div>
             <div className="hero-actions">
-              <button
-                className="launch"
+              <ToyButton
+                classes="launch"
+                oneShot
+                icon={<Play size={20} fill="currentColor" />}
                 onClick={() => {
                   api.clearIncoming();
                   api.setLaunchDaily(!result);
                   go("challenge");
                 }}
               >
-                <Play size={20} fill="currentColor" />
                 {result
                   ? txt(
                       `Rezultatul tău: ${result.correct}/${result.total}`,
                       `Результат: ${result.correct}/${result.total}`,
                     )
                   : txt("Începe provocarea", "Начать испытание")}
-              </button>
+              </ToyButton>
               <a
                 className="secondary"
                 href="#free-games"

@@ -8,7 +8,7 @@ import { createRoot, type Root } from 'react-dom/client';
 vi.mock('next/image', () => ({
   default: (props: Record<string, unknown>) => {
     const { fill: _fill, priority: _priority, quality: _quality, ...rest } = props;
-    return <img {...(rest as React.ImgHTMLAttributes<HTMLImageElement>)} />;
+    return <img alt="" {...(rest as React.ImgHTMLAttributes<HTMLImageElement>)} />;
   },
 }));
 
