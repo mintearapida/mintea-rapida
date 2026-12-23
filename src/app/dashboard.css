@@ -85,12 +85,12 @@ html.dark body::after {
   padding-block: 14px;
 }
 .game-shell {
-  width: min(780px, 100% - 28px);
+  width: min(780px, 100% - 20px);
   margin-inline: auto;
-  padding-block: 14px 20px;
+  padding-block: 10px 20px;
   display: flex;
   flex-direction: column;
-  justify-content: safe center;
+  justify-content: safe flex-start;
   min-height: 85vh;
 }
 @media (min-width: 640px) {

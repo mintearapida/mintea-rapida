@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- P12: ilustrații misiuni/insigne cu lazy loading */
 import React from 'react';
 import { tr, plural } from '../lib/i18n';
 import {
@@ -13,7 +14,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
-import { BADGE_ART, GAMES, GAME_MAP, LV } from '../lib/constants';
+import { GAMES, GAME_MAP, LV } from '../lib/constants';
 import { Art } from './Art';
 import {
   BADGES,
@@ -381,7 +382,18 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="leading-none shrink-0"><Emoji code={m.e} size={20} /></span>
+                    <span className="leading-none shrink-0">
+                      <img
+                        src={`/missions/${m.id}.webp`}
+                        alt=""
+                        aria-hidden="true"
+                        width={36}
+                        height={36}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-9 h-9 object-contain"
+                      />
+                    </span>
                     <span className="text-sm font-extrabold text-[var(--h-253358)] truncate">
                       {tr(m.title)}
                     </span>
@@ -573,12 +585,17 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 }
               >
                 <span className="leading-none mt-0.5">
-                  {/* PR2: realizările importante au ilustrații; restul rămân Glyph */}
-                  {BADGE_ART[b.id] !== undefined ? (
-                    <Art index={BADGE_ART[b.id]} size={44} radius={12} />
-                  ) : (
-                    <Emoji code={b.e} size={30} />
-                  )}
+                  {/* P12: fiecare insignă are propria ilustrație colorată (stilul toy) */}
+                  <img
+                    src={`/badges/${b.id}.webp`}
+                    alt=""
+                    aria-hidden="true"
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-12 h-12 object-contain"
+                  />
                 </span>
                 <b className="text-xs font-extrabold text-[var(--h-253358)] leading-tight mt-1">{tr(b.n)}</b>
                 <small className="font-body text-[10px] leading-tight text-[var(--h-3d3161)]/85 mt-0.5">

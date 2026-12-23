@@ -22,11 +22,11 @@ import {
 } from "lucide-react";
 import { FooterLinks } from "../components/LegalPages";
 import { applyTheme, isDarkTheme } from "../components/ThemeToggle";
-import { FREE_IDS, GAME_MAP, GAMES, LV, artIndexForGame } from "../lib/constants";
+import { FREE_IDS, GAME_MAP, GAMES, LV, isFreeGame } from "../lib/constants";
 import { Art as SharedArt } from "../components/Art";
 import { setLang, tr, useBi } from "../lib/i18n";
 import { BrandName } from "../components/BrandName";
-import { Glyph } from "../components/Glyph";
+import { GameIcon, Glyph } from "../components/Glyph";
 import {
   CHALLENGE_SIZE,
   QUESTION_TIME_MS,
@@ -220,7 +220,7 @@ export function HomeView({ api }: { api: AppApi }) {
               <Zap size={17} fill="currentColor" />
               {txt("Quiz fulger", "Блиц-викторина")}
             </span>
-            <h1>{tr("Provocarea zilei")}</h1>
+            <h1 className="mt-3">{tr("Provocarea zilei")}</h1>
             <div className="quiz-info">
               <span>
                 <CircleQuestionMark />
@@ -276,7 +276,7 @@ export function HomeView({ api }: { api: AppApi }) {
             return (
               <button key={id} onClick={() => openPick(id)}>
                 <span className="game-art">
-                  <Art index={artIndexForGame(id)} />
+                  <GameIcon id={id} fillPercent={82} />
                 </span>
                 <span>
                   <strong>{tr(GAME_MAP[id].n)}</strong>
@@ -304,16 +304,16 @@ export function HomeView({ api }: { api: AppApi }) {
         </div>
         {/* P1-5: „Încearcă și asta” — sugestii din progresul real (jocuri noi sau de exersat).
             Ilustrația vine din artIndexForGame (stabilă pe joc, nu pe poziție). */}
-        {suggestGames(progressData.gamesPlayed, best, Boolean(me)).length > 0 && (
+        {suggestGames(progressData.gamesPlayed, best, Boolean(me)).filter((s) => !isFreeGame(s.id)).length > 0 && (
           <>
             <div className="section-title">
               <h2>{txt("Încearcă și asta", "Попробуй и это")}</h2>
             </div>
             <div className="free-games">
-              {suggestGames(progressData.gamesPlayed, best, Boolean(me)).map((sug) => (
+              {suggestGames(progressData.gamesPlayed, best, Boolean(me)).filter((s) => !isFreeGame(s.id)).map((sug) => (
                 <button key={sug.id} onClick={() => openPick(sug.id)}>
                   <span className="game-art">
-                    <Art index={artIndexForGame(sug.id)} />
+                    <GameIcon id={sug.id} fillPercent={82} />
                   </span>
                   <span>
                     <strong>{tr(GAME_MAP[sug.id].n)}</strong>
