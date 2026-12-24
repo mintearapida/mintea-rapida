@@ -27,12 +27,12 @@ const LATIN_ALLOWED = new Set([
 const P20_CODE_TERMS = [
   '--rol-',
   'ActivityCard', 'GameCard', 'ScreenHeader', 'StatusMessage', 'Toast', 'ModalDialog', 'ToyButton',
-  'Glyph', 'Art', 'Emoji', 'ParentGate.tsx', 'translations.ts', 'toy-pri', 'toy-start', 'toy-sec',
-  'toy-primary', 'game-card', 'activity-card-art', '--rol-navigare', 'rol-pericol', '--h-',
-  'aria-describedby', 'font-family', 'Baloo 2', 'Nunito', 'test-buttons', 'lip',
+  'Glyph', 'Art', 'Emoji', 'ParentGate.tsx', 'ParentGate', 'ParentCodeView', 'ParentReportView', 'translations.ts', 'toy-pri', 'toy-start', 'toy-sec',
+  'game-card', 'activity-card-art', '--rol-navigare', 'rol-pericol', '--h-',
+  'aria-describedby', 'font-family', 'Nunito', 'test-buttons', 'lip', 'anim-fade-up', 'ok-bd',
 ];
-const P20_DOC_TERMS = ['RAPORT-P13-spatii.md', 'Fredoka', 'stack', 'gutter', 'inset', 'section'];
-const P20_UNIT_TERMS = ['P20', 'px', 'CSS', 'SVG', 'RU', 'RO', 'hex', 'rgb', 'Escape', 'TypeScript', 'ESLint', 'Tactile', 'Toybox', 'tr()'];
+const P20_DOC_TERMS = ['RAPORT-P13-spatii.md', 'RAPORT-P20.md', 'Baloo 2', 'Fredoka', 'stack', 'gutter', 'inset', 'section'];
+const P20_UNIT_TERMS = ['toy-primary', 'P20.1', 'P20', 'body', 'px', 'CSS', 'SVG', 'RU', 'RO', 'hex', 'rgb', 'Escape', 'TypeScript', 'ESLint', 'Tactile', 'Toybox', 'tr()'];
 const P20_ALL_TERMS = [...P20_CODE_TERMS, ...P20_DOC_TERMS, ...P20_UNIT_TERMS];
 
 function escapeRe(t: string): string {
@@ -107,7 +107,7 @@ describe('acoperirea traducerilor (dict RU)', () => {
     walk(SRC_ROOT);
     const code = corpusFiles.join('\n');
     const repoRoot = path.resolve(SRC_ROOT, '..');
-    const doc = ['RAPORT-P13-spatii.md', 'RAPORT-GHID-DESIGN.md']
+    const doc = ['RAPORT-P13-spatii.md', 'RAPORT-GHID-DESIGN.md', 'RAPORT-P20.md']
       .map((f) => fs.readFileSync(path.join(repoRoot, f), 'utf8'))
       .join('\n');
     const missing: string[] = [];

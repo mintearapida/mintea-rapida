@@ -43,9 +43,9 @@ export default function SistemVizualPage() {
   // Abonare la limbă: la schimbarea comutatorului galeriei, toate secțiunile se re-randează.
   useLang();
   return (
-    // Fără „anim-fade-up” pe <main>: animația lasă un transform persistent, iar un
-    // element position:fixed (Toast, ModalDialog) s-ar raporta la acest container, nu la fereastră.
-    <main className="max-w-[880px] mx-auto p-3 pb-16">
+    // P20.1: <main> păstrează anim-fade-up ca ecranele reale — Toast și ModalDialog sunt
+    // randate prin portal în body, deci nu depind de containerul animat.
+    <main className="anim-fade-up max-w-[880px] mx-auto p-3 pb-16">
       <header className="flex items-center gap-2 mb-3 mt-2">
         <Link href="/" className="toy-btn toy-icon-btn" aria-label={tr('Înapoi la aplicație')} title={tr('Înapoi la aplicație')}>
           <span aria-hidden="true">←</span>

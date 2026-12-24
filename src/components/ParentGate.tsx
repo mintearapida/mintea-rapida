@@ -87,7 +87,7 @@ export const ParentGate: React.FC<{
             setWrong(false);
           }}
           aria-label={tr('Răspunsul')}
-          className="w-24 rounded-2xl border-2 border-[var(--control-border)] bg-[var(--control-bg)] px-3 py-2 text-center text-xl font-extrabold text-[var(--h-253358)] outline-none focus:border-[#9fe49f]"
+          className="w-24 rounded-2xl border-2 border-[var(--control-border)] bg-[var(--control-bg)] px-3 py-2 text-center text-xl font-extrabold text-[var(--h-253358)] outline-none focus:border-[var(--ok-bd)]"
         />
         {wrong && (
           <StatusMessage
@@ -109,7 +109,7 @@ export const ParentGate: React.FC<{
           >
             {tr('Anulează')}
           </button>
-          <button type="submit" className="toy-btn toy-primary flex-1">
+          <button type="submit" className="toy-btn toy-pri flex-1">
             {tr('Deschide')}
           </button>
         </div>

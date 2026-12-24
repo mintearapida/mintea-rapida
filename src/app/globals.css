@@ -27,6 +27,10 @@
   --accent-warm: #f0a12c;
   --pri-1: #7c5cf5;
   --pri-2: #9a63ef;
+  /* P20.1: gradient pentru .toy-pri, cu text alb — ≥4.5:1 în ambele teme (--pri-1/2 nu se schimbă) */
+  --toy-pri-a: #5b3cd2;
+  --toy-pri-b: #6b44e0;
+  --on-pri: #ffffff;
   --pri-lip: #5636c9;
   /* Galbenul: rezervat exclusiv pornirii rundei (vezi .toy-start / .landing .launch). */
   --start-1: #ffe566;
@@ -271,7 +275,7 @@ body {
   margin: 0;
   min-height: 100%;
   color: var(--ink);
-  font-family: "Baloo 2", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-weight: 600;
   line-height: 1.35;
   background: linear-gradient(175deg, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%) fixed;
@@ -415,8 +419,8 @@ main :is(h1, h2) {
 }
 
 .toy-pri {
-  background: linear-gradient(95deg, var(--pri-1) 0%, var(--pri-2) 100%);
-  color: var(--card);
+  background: linear-gradient(95deg, var(--toy-pri-a) 0%, var(--toy-pri-b) 100%);
+  color: var(--on-pri);
   border: 0;
   border-radius: 18px;
   box-shadow: 0 5px 0 var(--pri-lip);

@@ -72,12 +72,12 @@ export function ParentCodeView({ api }: { api: AppApi }) {
                 setError(null);
               }}
               placeholder="XXXX-XXXX-XXXX"
-              className="w-full rounded-2xl border-2 border-[var(--control-border)] bg-[var(--control-bg)] px-3 py-2.5 text-center text-xl font-extrabold tracking-[0.15em] text-[var(--h-253358)] outline-none focus:border-[#9fe49f]"
+              className="w-full rounded-2xl border-2 border-[var(--control-border)] bg-[var(--control-bg)] px-3 py-2.5 text-center text-xl font-extrabold tracking-[0.15em] text-[var(--h-253358)] outline-none focus:border-[var(--ok-bd)]"
             />
             {error && (
               <StatusMessage tone="error" compact announce className="mt-2" message={error} />
             )}
-            <button type="submit" className="toy-btn toy-primary mt-3 w-full" disabled={busy || normalizeCode(code).length < 12}>
+            <button type="submit" className="toy-btn toy-pri mt-3 w-full" disabled={busy || normalizeCode(code).length < 12}>
               {tr('Deschide raportul')}
             </button>
           </form>

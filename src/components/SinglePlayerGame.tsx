@@ -437,7 +437,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
           <div className="flex gap-2">
             <button
               type="button"
-              className="toy-btn toy-primary !py-1.5 !px-3 !text-sm"
+              className="toy-btn toy-pri !py-1.5 !px-3 !text-sm"
               onClick={() => {
                 easierHandledRef.current = true;
                 setEasierOffer(false);
