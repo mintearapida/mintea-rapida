@@ -18,6 +18,36 @@ const LATIN_ALLOWED = new Set([
   'JKMN', 'MDL', 'Meta', 'PDF', 'Safari', 'Supabase', 'WhatsApp', 'andrei', 'cookie', 'email', 'hash',
 ]);
 
+// P20 — excepții EXPLICITE pentru textele galeriei /sistem-vizual. Fiecare termen este o
+// expresie întreagă (potrivire pe cuvânt întreg, nu pe subșir) și e clasificat:
+//  · CODE: trebuie să existe în sursa aplicației (fără galerie/teste) sau să fie numele unui fișier;
+//  · DOC: trebuie să apară într-un raport comis în rădăcina repo-ului;
+//  · UNIT: notație tehnică fără verificare de existență (unități, nume de standarde, „tr()”).
+// Nu există excepții generale (cuvinte scurte, culori, „light/dark”, „test” etc.).
+const P20_CODE_TERMS = [
+  '--rol-',
+  'ActivityCard', 'GameCard', 'ScreenHeader', 'StatusMessage', 'Toast', 'ModalDialog', 'ToyButton',
+  'Glyph', 'Art', 'Emoji', 'ParentGate.tsx', 'translations.ts', 'toy-pri', 'toy-start', 'toy-sec',
+  'toy-primary', 'game-card', 'activity-card-art', '--rol-navigare', 'rol-pericol', '--h-',
+  'aria-describedby', 'font-family', 'Baloo 2', 'Nunito', 'test-buttons', 'lip',
+];
+const P20_DOC_TERMS = ['RAPORT-P13-spatii.md', 'Fredoka', 'stack', 'gutter', 'inset', 'section'];
+const P20_UNIT_TERMS = ['P20', 'px', 'CSS', 'SVG', 'RU', 'RO', 'hex', 'rgb', 'Escape', 'TypeScript', 'ESLint', 'Tactile', 'Toybox', 'tr()'];
+const P20_ALL_TERMS = [...P20_CODE_TERMS, ...P20_DOC_TERMS, ...P20_UNIT_TERMS];
+
+function escapeRe(t: string): string {
+  return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Elimină din valoare doar termenii P20 întregi (fără litere/cifre/-/_ lipite). */
+function stripP20Terms(value: string): string {
+  let v = value;
+  for (const t of [...P20_ALL_TERMS].sort((a, b) => b.length - a.length)) {
+    v = v.replace(new RegExp(`(?<![A-Za-z_])${escapeRe(t)}(?![A-Za-z0-9_]|-[A-Za-z0-9])`, 'g'), ' ');
+  }
+  return v;
+}
+
 function collectTsFiles(dir: string, out: string[] = []): string[] {
   for (const entry of fs.readdirSync(dir)) {
     const p = path.join(dir, entry);
@@ -58,10 +88,50 @@ describe('acoperirea traducerilor (dict RU)', () => {
     expect(missing, `Chei lipsă din dict RU (${missing.length}):\n${missing.join('\n')}`).toEqual([]);
   });
 
+  it('excepțiile P20 sunt reale: fiecare termen CODE există în sursă, fiecare DOC în rapoarte', () => {
+    const corpusFiles: string[] = [];
+    const names = new Set<string>();
+    const walk = (dir: string) => {
+      for (const entry of fs.readdirSync(dir)) {
+        const p = path.join(dir, entry);
+        if (fs.statSync(p).isDirectory()) {
+          names.add(entry);
+          if (entry === '__tests__' || entry === 'node_modules' || entry === 'design-gallery' || entry === 'sistem-vizual') continue;
+          walk(p);
+        } else if (entry !== 'translations.ts' && !entry.endsWith('.test.tsx') && !entry.endsWith('.test.ts')) {
+          names.add(entry);
+          corpusFiles.push(fs.readFileSync(p, 'utf8'));
+        }
+      }
+    };
+    walk(SRC_ROOT);
+    const code = corpusFiles.join('\n');
+    const repoRoot = path.resolve(SRC_ROOT, '..');
+    const doc = ['RAPORT-P13-spatii.md', 'RAPORT-GHID-DESIGN.md']
+      .map((f) => fs.readFileSync(path.join(repoRoot, f), 'utf8'))
+      .join('\n');
+    const missing: string[] = [];
+    for (const t of P20_CODE_TERMS) {
+      if (!code.includes(t) && !names.has(t)) missing.push(`CODE ${t}`);
+    }
+    for (const t of P20_DOC_TERMS) {
+      if (!doc.includes(t) && !names.has(t) && !fs.existsSync(path.join(repoRoot, t))) missing.push(`DOC ${t}`);
+    }
+    expect(missing, `Excepții P20 fără corespondent în cod/documentație:\n${missing.join('\n')}`).toEqual([]);
+  });
+
+  it('excepțiile nu ascund texte netraduse (gardă împotriva excepțiilor prea largi)', () => {
+    expect(stripP20Terms('Salvat light test dark')).toMatch(/light/);
+    expect(stripP20Terms('Salvat light test dark')).toMatch(/test/);
+    // toy-primary (termen permis) se elimină întreg; toy-pri NU se potrivește în interiorul lui
+    expect(stripP20Terms('Clasa toy-primary')).not.toMatch(/mary/);
+    expect(stripP20Terms('Butonul ToyButton și 8px')).not.toMatch(/ToyButton|px/);
+  });
+
   it('dicționarul RU nu conține cuvinte latine în afara numelor proprii/termenilor tehnici', () => {
     const bad: string[] = [];
     for (const [key, value] of Object.entries(RU)) {
-      const latinWords = value.match(/[A-Za-z]{2,}/g) || [];
+      const latinWords = stripP20Terms(value).match(/[A-Za-z]{2,}/g) || [];
       const offending = latinWords.filter((w) => !LATIN_ALLOWED.has(w));
       if (offending.length > 0) bad.push(`${key.slice(0, 50)} → [${offending.join(', ')}]`);
     }

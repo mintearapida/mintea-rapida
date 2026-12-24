@@ -40,12 +40,14 @@ export function getLang(): Lang {
   return lang;
 }
 
-export function setLang(l: Lang): void {
+export function setLang(l: Lang, persist = true): void {
   if (l === lang) return;
   lang = l;
   try {
     document.documentElement.lang = l;
-    storage.setRaw(KEY, l);
+    // P20: persist=false = comutare temporară (galeria /sistem-vizual) —
+    // preferința persistentă (mr_lang) rămâne neatinsă; comportamentul implicit e neschimbat.
+    if (persist) storage.setRaw(KEY, l);
   } catch {
     /* ignore */
   }
