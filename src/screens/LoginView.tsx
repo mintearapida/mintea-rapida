@@ -7,7 +7,8 @@ import { WA_ACCESS_URL } from '../lib/constants';
 import { WaCta } from '../components/WaCta';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
-import { AlertCircle, Eye, EyeOff, Info, MessageCircle } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff, MessageCircle } from 'lucide-react';
+import { StatusMessage } from '../components/StatusMessage';
 import { ScreenHeader } from '../components/ScreenHeader';
 
 import type { AppApi } from '../useApp';
@@ -102,33 +103,18 @@ export function LoginView({ api }: { api: AppApi }) {
               </div>
 
               {loginMsg && (
-                <div
+                <StatusMessage
                   id="mr-login-err"
-                  role={loginKind === 'info' ? 'status' : 'alert'}
-                  className={`border-2 font-bold text-sm rounded-2xl px-3.5 py-2.5 mb-4 text-center ${
-                    loginKind === 'info'
-                      ? 'bg-[var(--h-eaf4ff)] border-[var(--h-bfe2f5)] text-[var(--h-3c4c73)]'
-                      : 'bg-[var(--h-ffe4e7)] border-[var(--h-ff9aa4)] text-[var(--h-a61e2b)]'
-                  }`}
-                >
-                  <span className="inline-flex items-start justify-center gap-2 text-left">
-                    {loginKind === 'info' ? (
-                      <Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
-                    ) : (
-                      <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
-                    )}
-                    <span>{tr(loginMsg)}</span>
-                  </span>
-                  {(loginKind === 'network' || loginKind === 'platform') && (
-                    <button
-                      type="button"
-                      onClick={retryLogin}
-                      className="mt-2 cursor-pointer border-0 bg-transparent font-bold text-[var(--h-a61e2b)] underline"
-                    >
-                      {tr('Reîncearcă')}
-                    </button>
-                  )}
-                </div>
+                  tone={loginKind === 'info' ? 'info' : 'error'}
+                  announce
+                  className="mb-4"
+                  message={tr(loginMsg)}
+                  action={
+                    loginKind === 'network' || loginKind === 'platform'
+                      ? { label: tr('Reîncearcă'), onClick: retryLogin }
+                      : undefined
+                  }
+                />
               )}
 
               <form onSubmit={onSubmit} noValidate className="space-y-3">

@@ -7,6 +7,7 @@
  * anularea închide poarta FĂRĂ a debloca accesul (Zona rămâne încuiată).
  */
 import React, { useRef, useState } from 'react';
+import { StatusMessage } from './StatusMessage';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import { storage } from '../lib/storage';
@@ -89,9 +90,13 @@ export const ParentGate: React.FC<{
           className="w-24 rounded-2xl border-2 border-[var(--control-border)] bg-[var(--control-bg)] px-3 py-2 text-center text-xl font-extrabold text-[var(--h-253358)] outline-none focus:border-[#9fe49f]"
         />
         {wrong && (
-          <p className="mt-2 mb-0 font-body text-sm font-bold text-[var(--err-text)]">
-            {tr('Răspuns greșit. Încearcă din nou.')}
-          </p>
+          <StatusMessage
+            tone="error"
+            compact
+            announce
+            className="mt-2"
+            message={tr('Răspuns greșit. Încearcă din nou.')}
+          />
         )}
         <div className="mt-4 flex gap-2">
           <button

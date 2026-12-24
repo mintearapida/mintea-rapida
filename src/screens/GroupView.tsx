@@ -1,4 +1,5 @@
 import { GAMES, LOCKMSG, WA_ACCESS_URL } from '../lib/constants';
+import { StatusMessage } from '../components/StatusMessage';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import { MessageCircle } from 'lucide-react';
@@ -34,11 +35,13 @@ export function GroupView({ api }: { api: AppApi }) {
             />
 
             {!me && (
-              <div className="bg-card/95 rounded-2xl p-3.5 border-2 border-[var(--h-bfe2f5)] shadow-[0_4px_0_var(--h-8ec5e8)] mb-4 flex flex-col gap-2.5">
-                <p className="font-body text-xs sm:text-sm text-[var(--h-3c4c73)] m-0 text-center">
-                  {tr(LOCKMSG)}
-                </p>
-                <div className="grid grid-cols-2 gap-2">
+              <StatusMessage
+                tone="warning"
+                title={tr('Ai nevoie de un cont')}
+                message={tr(LOCKMSG)}
+                className="mb-4 shadow-[0_4px_0_var(--h-8ec5e8)]"
+              >
+                <div className="grid grid-cols-2 gap-2 mt-2.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -59,7 +62,7 @@ export function GroupView({ api }: { api: AppApi }) {
                     {tr('WhatsApp')}
                   </a>
                 </div>
-              </div>
+              </StatusMessage>
             )}
 
             <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 pb-4">

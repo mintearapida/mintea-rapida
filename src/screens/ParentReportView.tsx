@@ -6,6 +6,7 @@
  * vizualizare permite părintelui să vadă raportul fără parola copilului.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { StatusMessage } from '../components/StatusMessage';
 import type { AppApi } from '../useApp';
 import { isGateUnlocked, ParentGate } from '../components/ParentGate';
 import { ChildReportBody, reportDataFromServer, type RecentRow, type ReportData } from '../components/ChildReportBody';
@@ -53,7 +54,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
   // P1-8: setări parentale — parolă, GDPR, ștergere cont
   const [pw1, setPw1] = useState('');
   const [pw2, setPw2] = useState('');
-  const [pwMsg, setPwMsg] = useState<string | null>(null);
+  const [pwMsg, setPwMsg] = useState<{ text: string; ok: boolean } | null>(null);
   const [pwBusy, setPwBusy] = useState(false);
   const [delOpen, setDelOpen] = useState(false);
   const [delText, setDelText] = useState('');
@@ -63,7 +64,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
   // P2-1: familia — copiii asociați contului de părinte (1-N)
   const [children, setChildren] = useState<ChildBrief[]>([]);
   const [linkCode, setLinkCode] = useState('');
-  const [linkMsg, setLinkMsg] = useState('');
+  const [linkMsg, setLinkMsg] = useState<{ text: string; ok: boolean } | null>(null);
   const [activeChild, setActiveChild] = useState<{ id: string; name: string; report: ReportData } | null>(null);
 
   useEffect(() => {
@@ -172,7 +173,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
   const openChild = async (child: ChildBrief) => {
     const j = await childReport(child.id).catch(() => null);
     if (!j) {
-      setLinkMsg(tr('Raport indisponibil — verifică legătura.'));
+      setLinkMsg({ text: tr('Raport indisponibil — verifică legătura.'), ok: false });
       sfx.bad();
       return;
     }
@@ -188,13 +189,13 @@ export function ParentReportView({ api }: { api: AppApi }) {
   const handleLink = async () => {
     const linked = await linkChild(linkCode).catch(() => null);
     if (!linked) {
-      setLinkMsg(tr('Cod invalid sau expirat.'));
+      setLinkMsg({ text: tr('Cod invalid sau expirat.'), ok: false });
       sfx.bad();
       return;
     }
     setChildren((prev) => (prev.some((c) => c.id === linked.id) ? prev : [...prev, linked]));
     setLinkCode('');
-    setLinkMsg(tr('Legătura a fost creată.'));
+    setLinkMsg({ text: tr('Legătura a fost creată.'), ok: true });
     sfx.ok();
   };
 
@@ -266,11 +267,11 @@ export function ParentReportView({ api }: { api: AppApi }) {
   const changePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (pw1.length < 6) {
-      setPwMsg(tr('Parola trebuie să aibă minim 6 caractere.'));
+      setPwMsg({ text: tr('Parola trebuie să aibă minim 6 caractere.'), ok: false });
       return;
     }
     if (pw1 !== pw2) {
-      setPwMsg(tr('Parolele nu coincid.'));
+      setPwMsg({ text: tr('Parolele nu coincid.'), ok: false });
       return;
     }
     setPwBusy(true);
@@ -281,10 +282,10 @@ export function ParentReportView({ api }: { api: AppApi }) {
       if (error) throw new Error(error.message);
       setPw1('');
       setPw2('');
-      setPwMsg(tr('Parola a fost schimbată.'));
+      setPwMsg({ text: tr('Parola a fost schimbată.'), ok: true });
       sfx.ok();
     } catch {
-      setPwMsg(tr('Nu am putut schimba parola. Încearcă din nou.'));
+      setPwMsg({ text: tr('Nu am putut schimba parola. Încearcă din nou.'), ok: false });
       sfx.bad();
     } finally {
       setPwBusy(false);
@@ -393,9 +394,12 @@ export function ParentReportView({ api }: { api: AppApi }) {
               {tr('Asociază un copil cu codul lui de vizualizare (legătura rămâne până o elimini).')}
             </p>
             {children.length === 0 && (
-              <p className="m-0 mb-2 font-body text-xs text-[var(--h-5b6a91)]">
-                {tr('Niciun copil asociat momentan.')}
-              </p>
+              <StatusMessage
+                tone="empty"
+                compact
+                className="mb-2"
+                message={tr('Niciun copil asociat momentan.')}
+              />
             )}
             <div className="flex flex-wrap gap-2 mb-2">
               {children.map((c) => (
@@ -433,7 +437,15 @@ export function ParentReportView({ api }: { api: AppApi }) {
             >
               {tr('Asociază')}
             </button>
-            {linkMsg && <p className="m-0 mt-1.5 font-body text-xs text-[var(--h-5b6a91)]">{linkMsg}</p>}
+            {linkMsg && (
+              <StatusMessage
+                tone={linkMsg.ok ? 'success' : 'error'}
+                compact
+                announce
+                className="mt-1.5"
+                message={linkMsg.text}
+              />
+            )}
           </section>
         )}
 
@@ -512,7 +524,9 @@ export function ParentReportView({ api }: { api: AppApi }) {
                   <span className="block text-[11px] text-[var(--h-5b6a91)]">{tr('Emailul săptămânal este dezactivat implicit.')}</span>
                 </span>
               </label>
-              {optMsg && <p className="m-0 mt-1.5 font-body text-xs text-[var(--err-text)]">{optMsg}</p>}
+              {optMsg && (
+                <StatusMessage tone="error" compact announce className="mt-1.5" message={optMsg} />
+              )}
             </div>
 
             <form onSubmit={changePassword} className="rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--surface-tile)] p-3">
@@ -545,9 +559,13 @@ export function ParentReportView({ api }: { api: AppApi }) {
                 </button>
               </div>
               {pwMsg && (
-                <p role="status" className="mt-2 mb-0 font-body text-xs font-bold text-[var(--h-253358)]">
-                  {pwMsg}
-                </p>
+                <StatusMessage
+                  tone={pwMsg.ok ? 'success' : 'error'}
+                  compact
+                  announce
+                  className="mt-2"
+                  message={pwMsg.text}
+                />
               )}
             </form>
 

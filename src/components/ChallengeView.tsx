@@ -29,6 +29,7 @@ import type { AppApi } from '../useApp';
 import { Emoji, Glyph } from "./Glyph";
 import { ToyButton } from './ToyButton';
 import { ModalDialog } from './ModalDialog';
+import { Toast } from './Toast';
 
 type Mode = 'daily' | 'duel' | 'result';
 
@@ -107,7 +108,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
   const [official, setOfficial] = useState(true);
   const [dailyResult, setDailyResult] = useState<LightningResult | null>(null);
   const [duelResult, setDuelResult] = useState<{ r: LightningResult; v: 'win' | 'lose' | 'draw'; ch: DuelChallenge } | null>(null);
-  const [toast, setToast] = useState<string>('');
+  const [toast, setToast] = useState<{ msg: string; n: number } | null>(null);
   const [fallbackText, setFallbackText] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
 
@@ -135,12 +136,6 @@ export function ChallengeView({ api }: { api: AppApi }) {
     setDailyResult(null);
     setDuelResult(null);
   }
-
-  useEffect(() => {
-    if (!toast) return;
-    const id = window.setTimeout(() => setToast(''), 2600);
-    return () => window.clearTimeout(id);
-  }, [toast]);
 
   // ── Provocarea zilei ───────────────────────────────────────────
   const dailyItems = useMemo(() => getChallengeItems(todayKey), [todayKey]);
@@ -190,7 +185,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
   /** O singură cale de partajare: nativ → copiat → dialog cu text selectabil. */
   const runShare = useCallback(async (text: string) => {
     const out = await shareOrCopy(text);
-    if (out === 'copied') setToast(tr('Copiat! ✓'));
+    if (out === 'copied') setToast((t) => ({ msg: tr('Copiat! ✓'), n: (t?.n ?? 0) + 1 }));
     else if (out === 'manual') setFallbackText(text);
     // 'shared' → fereastra nativă și-a făcut treaba
   }, []);
@@ -255,7 +250,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
   // Overlay comun: toast + dialog de copiere (în toate fluxurile).
   const overlays = (
     <>
-      {toast && <Toast msg={toast} />}
+      {toast && <Toast key={toast.n} msg={toast.msg} durationMs={2600} onClose={() => setToast(null)} />}
       {fallbackText !== null && <CopyDialog text={fallbackText} onClose={() => setFallbackText(null)} />}
     </>
   );
@@ -594,18 +589,6 @@ function ScoreRow({
           <div className="text-xs font-bold text-[var(--h-4a5a82)]">{formatTime(s!.timeMs, lang)}</div>
         </div>
       ))}
-    </div>
-  );
-}
-
-function Toast({ msg }: { msg: string }) {
-  // Culori FIXE (nu variabile de temă): mereu contrast bun, în ambele teme.
-  return (
-    <div
-      className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[92%] rounded-2xl text-sm font-extrabold px-4 py-3 shadow-xl anim-fade-up"
-      style={{ backgroundColor: 'var(--h-253358)', color: 'var(--h-ffffff)', border: '2px solid rgba(255,255,255,0.3)' }}
-    >
-      {msg}
     </div>
   );
 }

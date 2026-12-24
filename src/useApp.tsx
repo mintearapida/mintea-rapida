@@ -150,13 +150,6 @@ export function useApp() {
     };
   }, [view, result]);
 
-  // Auto-hide floating badge toast
-  useEffect(() => {
-    if (!toastBadge) return;
-    const t = window.setTimeout(() => setToastBadge(null), 4000);
-    return () => window.clearTimeout(t);
-  }, [toastBadge]);
-
   const invitePending = useRef(false);
   // Linkuri de duel/rezultat: #/provocare/<cod> sau #/rezultat/<cod>
   useEffect(() => {

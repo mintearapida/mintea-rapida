@@ -1,5 +1,5 @@
 import { tr } from './lib/i18n';
-import { X } from 'lucide-react';
+import { Toast } from './components/Toast';
 import { useApp } from './useApp';
 import { isViewAllowed } from './lib/viewPolicy';
 import { ChallengeView, DuelGame } from './components/lazyScreens';
@@ -61,35 +61,17 @@ export function App() {
       <a href="#continut" className="skip-link">
         {tr('Sari la conținut')}
       </a>
-      {/* Floating badge unlock toast (for Chess / Dame / Duel wins) */}
+      {/* P19: insigna nou deblocată — confirmare temporară prin componenta Toast
+          (durată limitată + închidere manuală, role=status polite, timer cu cleanup).
+          Cheia pe id remontează componenta la fiecare insignă nouă → anunț o singură dată. */}
       {toastBadge && (
-        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[380px] anim-fade-up">
-          <div
-            className="rounded-2xl p-3 border-2 shadow-xl flex items-center gap-3"
-            style={{
-              backgroundColor: toastBadge.color,
-              borderColor: toastBadge.lip,
-            }}
-          >
-            <span className="leading-none"><Emoji code={toastBadge.e} size={28} /></span>
-            <div className="flex-1 min-w-0">
-              <div className="text-[11px] font-extrabold uppercase tracking-wide text-[var(--h-7a5200)]">
-                {tr('✨ Insignă nouă deblocată!')}
-              </div>
-              <div className="text-base font-extrabold text-[var(--h-253358)] truncate">
-                {tr(toastBadge.n)}
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setToastBadge(null)}
-              className="text-[var(--h-253358)]/60 hover:text-[var(--h-253358)] p-1 cursor-pointer"
-              aria-label={tr('Închide')}
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+        <Toast
+          key={toastBadge.id}
+          icon={<Emoji code={toastBadge.e} size={22} />}
+          msg={`${tr('✨ Insignă nouă deblocată!')} ${tr(toastBadge.n)}`}
+          durationMs={4000}
+          onClose={() => setToastBadge(null)}
+        />
       )}
 
       {/* Slow server wake-up banner */}

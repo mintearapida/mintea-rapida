@@ -6,6 +6,7 @@ import { GAMES, GROUPS, LV } from '../lib/constants';
 import { net, sb } from '../lib/supabase';
 import { sfx } from '../lib/sound';
 import { Emoji, Glyph } from "./Glyph";
+import { StatusMessage } from "./StatusMessage";
 
 export interface UserProfile {
   id: string;
@@ -40,12 +41,16 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
   const [rows, setRows] = useState<LeaderboardRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  // P19: loading-ul inițial (automat, la intrarea pe ecran) NU se anunță live;
+  // doar reîncercarea cerută explicit de utilizator merită un anunț politos, o singură dată.
+  const [retried, setRetried] = useState(false);
   const reqId = useRef(0);
 
   const load = useCallback(async () => {
     if (!sb) {
       setError(true);
       setLoading(false);
+      setRetried(false);
       return;
     }
     const id = ++reqId.current;
@@ -70,7 +75,10 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
         setRows([]);
       }
     } finally {
-      if (id === reqId.current) setLoading(false);
+      if (id === reqId.current) {
+        setLoading(false);
+        setRetried(false);
+      }
     }
   }, [gameId, level]);
 
@@ -171,23 +179,32 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
       </div>
 
       {loading ? (
-        <div className="bg-card/80 rounded-3xl p-8 text-center border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
-          <div className="text-3xl mb-2 anim-fade-up"><Glyph name="trophy" size={32} /></div>
-          <p className="font-bold">{tr('Se încarcă clasamentul…')}</p>
-        </div>
+        <StatusMessage
+          tone="info"
+          announce={retried}
+          icon={<Glyph name="trophy" size={22} />}
+          message={tr('Se încarcă clasamentul…')}
+        />
       ) : error ? (
-        <div className="bg-card/90 rounded-3xl p-6 text-center border-2 border-[var(--h-ffc9cf)] text-[var(--h-5b6a91)]">
-          <p className="font-bold text-[var(--h-d93c4b)] mb-3">{tr('Nu s-a putut încărca clasamentul.')}</p>
-          <button type="button" className="toy-btn toy-sec px-5 py-2" onClick={load}>
-            {tr('Încearcă din nou')}
-          </button>
-        </div>
+        <StatusMessage
+          tone="error"
+          announce
+          message={tr('Nu s-a putut încărca clasamentul.')}
+          action={{
+            label: tr('Încearcă din nou'),
+            onClick: () => {
+              setRetried(true);
+              load();
+            },
+          }}
+        />
       ) : rows.length === 0 ? (
-        <div className="bg-card/90 rounded-3xl p-8 text-center border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
-          <div className="text-4xl mb-2"><Glyph name="star" size={38} /></div>
-          <p className="font-bold text-[var(--h-253358)]">{tr('Încă nimeni nu a jucat.')}</p>
-          <p className="text-sm font-body mt-1">{tr('Fii primul pe locul întâi în această săptămână!')}</p>
-        </div>
+        <StatusMessage
+          tone="empty"
+          art={<Glyph name="star" size={30} />}
+          title={tr('Încă nimeni nu a jucat.')}
+          message={tr('Fii primul pe locul întâi în această săptămână!')}
+        />
       ) : (
         <>
           {/* Mini Podium for top 3 when at least 3 players */}

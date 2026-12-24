@@ -4,6 +4,7 @@
  * se face pe server (hash), iar răspunsul e raportul DOAR-CITIRE al copilului.
  */
 import React, { useState } from 'react';
+import { StatusMessage } from '../components/StatusMessage';
 import type { AppApi } from '../useApp';
 import { ChildReportBody, reportDataFromServer, type ReportData } from '../components/ChildReportBody';
 import { ScreenHeader } from '../components/ScreenHeader';
@@ -74,9 +75,7 @@ export function ParentCodeView({ api }: { api: AppApi }) {
               className="w-full rounded-2xl border-2 border-[var(--control-border)] bg-[var(--control-bg)] px-3 py-2.5 text-center text-xl font-extrabold tracking-[0.15em] text-[var(--h-253358)] outline-none focus:border-[#9fe49f]"
             />
             {error && (
-              <p role="alert" className="mt-2 mb-0 font-body text-sm font-bold text-[var(--err-text)]">
-                {error}
-              </p>
+              <StatusMessage tone="error" compact announce className="mt-2" message={error} />
             )}
             <button type="submit" className="toy-btn toy-primary mt-3 w-full" disabled={busy || normalizeCode(code).length < 12}>
               {tr('Deschide raportul')}

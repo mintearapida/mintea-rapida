@@ -107,6 +107,12 @@ const G: Record<string, React.ReactNode> = {
   robot: S(<><rect x="5" y="8" width="14" height="11" rx="3" /><path d="M12 8V5M12 5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" /><path d="M9 13h.01M15 13h.01" strokeWidth="2.5" /><path d="M9.5 16h5M2.5 12h2.5M19 12h2.5" /></>),
   chick: S(<><circle cx="12" cy="11" r="6" /><path d="m12 5-1-2h2l-1 2ZM8 20c1-1.5 2.3-2 4-2s3 .5 4 2" /><path d="M10 10.5h.01M14 10.5h.01" strokeWidth="2.5" /><path d="m12 12-1.2 1.5h2.4L12 12Z" /></>),
   owl: S(<><path d="M12 3 7 6a7 7 0 0 0-2 5c0 5 3.5 9 7 9s7-4 7-9a7 7 0 0 0-2-5l-5-3Z" /><circle cx="9" cy="11" r="2.2" /><circle cx="15" cy="11" r="2.2" /><path d="m12 13-1 2h2l-1-2ZM8 17c1 .8 2.5 1.2 4 1.2s3-.4 4-1.2" /></>),
+  // ── P19: simboluri pentru mesajele de stare (StatusMessage) ──
+  // Forme distincte și în tonuri de gri: pătrat+bifă (succes), triunghi+! (atenționare),
+  // octogon+X (eroare), cerc+i (informare).
+  'st-warn': S(<><path d="M10.3 4.6 3.2 17a2 2 0 0 0 1.7 3h14.2a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z" /><path d="M12 9.5v4.2" /><circle cx="12" cy="16.9" r="1.05" fill="currentColor" stroke="none" /></>),
+  'st-error': S(<><path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2L8.2 3Z" /><path d="m9 9 6 6M15 9l-6 6" /></>),
+  'st-info': S(<><circle cx="12" cy="12" r="9" /><path d="M12 11.2v4.8" /><circle cx="12" cy="7.9" r="1.1" fill="currentColor" stroke="none" /></>),
   trophy: S(<><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4.5A2.5 2.5 0 0 0 7 10.5M17 6h2.5A2.5 2.5 0 0 1 17 10.5" /><path d="M12 14v3M8.5 20h7M10 17h4l1 3H9l1-3Z" /></>),
   // ── fețe, mâini, forme (piese de joc) ──
   grin: S(<><circle cx="12" cy="12" r="9" /><path d="M8.5 14c1 1.5 2.2 2.2 3.5 2.2s2.5-.7 3.5-2.2" /><circle cx="9" cy="10" r="0.6" fill="currentColor" /><circle cx="15" cy="10" r="0.6" fill="currentColor" /></>),
