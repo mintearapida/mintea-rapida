@@ -1,8 +1,9 @@
 import { ConfettiBurst } from '../components/Mascot';
+import { StatusMessage } from '../components/StatusMessage';
 import { GAME_MAP, LV, RESULT_MOMENT_ART, resultMoment } from '../lib/constants';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
-import { ArrowRight, CheckCircle2, Star } from 'lucide-react';
+import { ArrowRight, Star } from 'lucide-react';
 
 import type { AppApi } from '../useApp';
 import { Art } from '../components/Art';
@@ -67,14 +68,9 @@ export function ResultView({ api }: { api: AppApi }) {
               </h2>
 
               <div className="flex items-center justify-center flex-wrap gap-1.5 mt-1.5 mb-2">
-                {result.isRecord && (
-                  <span className="inline-flex items-center gap-1 bg-[var(--h-f2f9ff)] text-[var(--h-3c4c73)] border border-[var(--h-cfe8f8)] text-xs font-extrabold px-3 py-1 rounded-full">
-                    {tr('✨ Record nou!')}
-                    {result.oldBest > 0 ? ` (+${result.score - result.oldBest})` : ''}
-                  </span>
-                )}
                 {result.meta.correct > 0 && result.meta.mistakes === 0 && (
-                  <span className="inline-flex items-center gap-1 bg-[var(--h-dcfce7)] text-[var(--h-145e32)] text-xs font-extrabold px-3 py-1 rounded-full">
+                  <span className="inline-flex items-center gap-1 bg-[var(--ok-soft)] text-[var(--ok-ink)] border border-[var(--ok-bd)] text-xs font-extrabold px-3 py-1 rounded-full">
+                    <Glyph name="check" size={14} />
                     {tr('🎯 Fără greșeală!')}
                   </span>
                 )}
@@ -85,9 +81,18 @@ export function ResultView({ api }: { api: AppApi }) {
                 )}
               </div>
 
-              <p className="text-lg font-extrabold text-[var(--h-253358)] mt-2 mb-3 leading-snug">
-                {result.message}
-              </p>
+              <StatusMessage
+                tone={result.isRecord ? 'success' : 'info'}
+                title={
+                  result.isRecord
+                    ? result.oldBest > 0
+                      ? `${tr('Record nou!')} (+${result.score - result.oldBest})`
+                      : tr('Record nou!')
+                    : undefined
+                }
+                message={result.message}
+                className="mt-2 mb-3 text-left"
+              />
 
               <div className="bg-[var(--h-f2f9ff)] rounded-2xl py-2.5 px-4 border border-[var(--h-cfe8f8)] inline-flex flex-col items-center gap-0.5 text-sm font-bold text-[var(--h-4a5a82)]">
                 <span className="inline-flex items-center gap-1.5">
@@ -116,9 +121,12 @@ export function ResultView({ api }: { api: AppApi }) {
               )}
 
               {!me && (
-                <p className="font-body text-xs text-[var(--h-8397bb)] mt-3 mb-0">
-                  {tr('Ca oaspete: scorul rămâne doar pe acest telefon.')}
-                </p>
+                <StatusMessage
+                  tone="info"
+                  compact
+                  className="mt-3"
+                  message={tr('Ca oaspete: scorul rămâne doar pe acest telefon.')}
+                />
               )}
             </div>
 
@@ -157,13 +165,12 @@ export function ResultView({ api }: { api: AppApi }) {
 
             {/* Newly completed daily missions */}
             {result.completedMissions.length > 0 && (
-              <div className="mt-3 bg-[var(--h-e6fced)] border-2 border-[var(--h-65d191)] rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 text-sm font-extrabold text-[var(--h-145e32)]">
-                <CheckCircle2 className="w-5 h-5 text-[var(--h-19a352)] shrink-0" />
-                <span>
-                  {tr('Misiune zilnică îndeplinită:')}{' '}
-                  {result.completedMissions.map((m) => m.title).join(' · ')}
-                </span>
-              </div>
+              <StatusMessage
+                tone="success"
+                compact
+                className="mt-3"
+                message={`${tr('Misiune zilnică îndeplinită:')} ${result.completedMissions.map((m) => m.title).join(' · ')}`}
+              />
             )}
 
             {quickWorkout ? (

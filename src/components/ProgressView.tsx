@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- P12: ilustrații misiuni/insigne cu lazy loading */
 import React from 'react';
+import { StatusMessage } from './StatusMessage';
 import { tr, plural } from '../lib/i18n';
 import {
   ArrowLeft,
@@ -150,9 +151,12 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
 
       {/* BL-7: onest despre unde stă progresul de invitat (fără promisiuni false). */}
       {!hasAccount && (
-        <p className="m-0 mb-2.5 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--strip-70)] p-2.5 font-body text-xs text-[var(--h-5b6a91)]">
-          {tr('Progresul de invitat stă pe acest dispozitiv. Cu un cont, nu se pierde când schimbi dispozitivul.')}
-        </p>
+        <StatusMessage
+          tone="info"
+          compact
+          className="mb-2.5"
+          message={tr('Progresul de invitat stă pe acest dispozitiv. Cu un cont, nu se pierde când schimbi dispozitivul.')}
+        />
       )}
 
       {/* Streak + 7-day strip */}
@@ -172,11 +176,17 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
               <div className="text-xl font-extrabold text-[var(--h-253358)] leading-tight">
                 {streak.current} {plural(streak.current, ['zi', 'zile'], ['день', 'дня', 'дней'])} {tr('la rând')}
               </div>
-              <p className="font-body text-xs text-[var(--h-5b6a91)] m-0">
-                {streak.playedToday
-                  ? tr('Bravo, {n}! Te-ai antrenat azi!').replace('{n}', playerName)
-                  : tr('Joacă o rundă azi ca să continui seria!')}
-              </p>
+              <StatusMessage
+                tone={streak.playedToday ? 'success' : 'info'}
+                compact
+                icon={null}
+                className="mt-1"
+                message={
+                  streak.playedToday
+                    ? tr('Bravo, {n}! Te-ai antrenat azi!').replace('{n}', playerName)
+                    : tr('Joacă o rundă azi ca să continui seria!')
+                }
+              />
             </div>
           </div>
           {streak.best > 0 && (
@@ -270,13 +280,12 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 </div>
               </>
             ) : (
-              <div className="flex flex-col items-center gap-1.5 py-1">
-                {/* PR3: ilustrație discretă „progresul crește" + textul existent */}
-                <Art index={16} size={64} />
-                <p className="m-0 font-body text-xs text-[var(--h-5b6a91)] text-center">
-                  {tr('Stelele câștigate vor apărea aici după primele runde.')}
-                </p>
-              </div>
+              <StatusMessage
+                tone="empty"
+                compact
+                art={<Art index={16} size={56} />}
+                message={tr('Stelele câștigate vor apărea aici după primele runde.')}
+              />
             )}
           </section>
         );

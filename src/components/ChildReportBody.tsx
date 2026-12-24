@@ -5,6 +5,7 @@
  * puncte tari și „de exersat”, recorduri, istoric. Fără cadru de inteligență.
  */
 import React, { useMemo } from 'react';
+import { StatusMessage } from './StatusMessage';
 import { GAME_MAP, LV } from '../lib/constants';
 import { relDay } from '../lib/format';
 import { printReportArea } from '../lib/print';
@@ -204,9 +205,11 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
             </p>
           </>
         ) : (
-          <p className="m-0 font-body text-sm text-[var(--h-5b6a91)]">
-            {tr('Încă nu sunt date suficiente pentru comparație.')}
-          </p>
+          <StatusMessage
+            tone="empty"
+            compact
+            message={tr('Încă nu sunt date suficiente pentru comparație.')}
+          />
         )}
         {/* P1-2: ultimul scor vs. recordul personal */}
         {lastVsRecord(progress, best).length > 0 && (
@@ -290,7 +293,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
 
       <Section id="rec-title" title={<><Glyph name="trophy" size={15} /> {tr('Recorduri pe jocuri')}</>} tone="border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
         {progress.gamesPlayed.length === 0 ? (
-          <p className="m-0 font-body text-sm text-[var(--h-5b6a91)]">{tr('Nu există încă activitate înregistrată.')}</p>
+          <StatusMessage tone="empty" compact message={tr('Nu există încă activitate înregistrată.')} />
         ) : (
           <ul className="m-0 grid list-none gap-1.5 p-0 sm:grid-cols-2">
             {progress.gamesPlayed
@@ -315,7 +318,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
 
       <Section id="hist-title" title={<><Glyph name="clock" size={15} /> {tr('Ultimele activități')}</>} tone="border-[var(--h-9be3b2)] shadow-[0_5px_0_var(--h-63c991)]">
         {recentRows.length === 0 ? (
-          <p className="m-0 font-body text-sm text-[var(--h-5b6a91)]">{tr('Nu există încă activitate înregistrată.')}</p>
+          <StatusMessage tone="empty" compact message={tr('Nu există încă activitate înregistrată.')} />
         ) : (
           <ul className="m-0 list-none p-0">
             {recentRows.map((r, i) => (

@@ -28,6 +28,7 @@ import {
   type LangText,
 } from '../lib/courseMath';
 import { Emoji, Glyph } from "./Glyph";
+import { StatusMessage } from "./StatusMessage";
 import { ToyButton } from './ToyButton';
 
 interface CourseMathProps {
@@ -770,15 +771,21 @@ export function CourseMath({ onHome }: CourseMathProps) {
                 />
               ))}
             </div>
-            <h2 className="text-2xl font-extrabold text-[var(--h-253358)] m-0">
-              {doneStars >= 3
-                ? tr('Felicitări! Ești campion la capitolul acesta! 🏆')
-                : doneStars === 2
-                  ? tr('Bravo! Mai exersează puțin și vei lua 3 stele! 🌟')
-                  : doneStars === 1
-                    ? tr('Bun început! Rezolvă din nou și vei progresa! 💪')
-                    : tr('Nu-i nimic! Încearcă din nou — vei reuși! 🤗')}
-            </h2>
+            <StatusMessage
+              tone={doneStars >= 2 ? 'success' : 'info'}
+              announce
+              title={tr('Rundă încheiată')}
+              message={
+                doneStars >= 3
+                  ? tr('Felicitări! Ești campion la capitolul acesta! 🏆')
+                  : doneStars === 2
+                    ? tr('Bravo! Mai exersează puțin și vei lua 3 stele! 🌟')
+                    : doneStars === 1
+                      ? tr('Bun început! Rezolvă din nou și vei progresa! 💪')
+                      : tr('Nu-i nimic! Încearcă din nou — vei reuși! 🤗')
+              }
+              className="text-left"
+            />
             <p className="font-body text-lg text-[var(--h-4a5a82)] mt-2.5 mb-0">
               {tr('Scorul tău:')} {score} {tr('din')} {total}
             </p>

@@ -1,4 +1,5 @@
 import { FREE_IDS, GAMES, GROUPS, artIndexForGroup, isFreeGame } from '../lib/constants';
+import { StatusMessage } from '../components/StatusMessage';
 import { Art } from '../components/Art';
 import { WaCta } from '../components/WaCta';
 import { plural, tr } from '../lib/i18n';
@@ -182,10 +183,11 @@ export function GamesHubView({ api }: { api: AppApi }) {
                     ))}
                   </div>
                 ) : (
-                  <div className="bg-card/90 rounded-3xl p-6 text-center border-2 border-[var(--h-bfe2f5)] text-[var(--h-5b6a91)]">
-                    <div className="text-3xl mb-1"><Glyph name="search" size={30} /></div>
-                    <p className="font-bold">{tr('Nu am găsit niciun joc cu „')}{search}”.</p>
-                  </div>
+                  <StatusMessage
+                    tone="empty"
+                    art={<Glyph name="search" size={26} />}
+                    message={`${tr('Nu am găsit niciun joc cu „')}${search}”.`}
+                  />
                 )}
               </div>
             ) : (
