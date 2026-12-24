@@ -12,6 +12,8 @@ import path from 'node:path';
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
 
 import SistemVizualPage from '../../app/sistem-vizual/page';
+import { Toast } from '../Toast';
+import { ModalDialog } from '../ModalDialog';
 import { metadata as galleryMeta } from '../../app/sistem-vizual/layout';
 import { GalleryControls } from '../design-gallery/GalleryControls';
 import { setLang, tr, getLang } from '../../lib/i18n';
@@ -95,19 +97,35 @@ describe('galerie: componente reale', () => {
     for (const n of bad) expect(n.closest('.gal-goodbad')).not.toBeNull();
   });
 
-  it('secțiunea de decizii documentează hex-ul din ParentGate fără a-l remedia', () => {
+  it('secțiunea de decizii documentează hex-ul din focus ca nerezolvat', () => {
     const el = mount(<SistemVizualPage />);
     const decisions = el.querySelector('#decizii');
-    expect(decisions?.textContent).toContain('ParentGate.tsx');
-    expect(decisions?.textContent).toContain('focus:border-[#9fe49f]');
-    expect(decisions?.textContent).toContain(tr('Discrepanță identificată, neremediată în P20. ParentGate.tsx nu se modifică; remedierea cere o etapă separată, cu aprobare.'));
+    expect(decisions?.textContent).toContain('ParentGate');
+    expect(decisions?.textContent).toContain(tr('Culoarea scrisă direct în focus-ul câmpurilor de răspuns (ParentGate, ParentCodeView, ParentReportView) a fost înlocuită cu tokenul --ok-bd (P20.1).'));
   });
 
-  it('containerul galeriei nu creează bloc de referință pentru elemente fixed (Toast, ModalDialog)', () => {
-    mount(<SistemVizualPage />);
-    const main = document.querySelector('main');
-    expect(main).not.toBeNull();
-    expect(main!.className).not.toContain('anim-');
+  it('Toast și ModalDialog sunt randate în body, chiar și sub un strămoș cu transform (P20.1)', () => {
+    const wrap = document.createElement('div');
+    wrap.style.transform = 'translateY(0)';
+    document.body.appendChild(wrap);
+    const r = createRoot(wrap);
+    act(() => {
+      r.render(
+        <div>
+          <Toast msg="x" onClose={() => undefined} />
+          <ModalDialog label="d" onEscape={null}>
+            <p>y</p>
+          </ModalDialog>
+        </div>,
+      );
+    });
+    const status = document.querySelector('[role="status"]');
+    const dialog = document.querySelector('[role="dialog"]');
+    expect(status && wrap.contains(status)).toBe(false);
+    expect(dialog && wrap.contains(dialog)).toBe(false);
+    expect(status?.closest('body')).toBe(document.body);
+    act(() => r.unmount());
+    wrap.remove();
   });
 
   it('dialogul ModalDialog real se deschide și se închide cu Escape', () => {

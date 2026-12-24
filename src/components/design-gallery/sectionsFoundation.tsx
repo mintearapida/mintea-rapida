@@ -64,7 +64,7 @@ export function FoundationSections() {
           ))}
         </DemoBox>
         <Note>
-          {tr('Tokenii care încep cu --h- sunt strat legacy (culori generate per-hex). Nu se adaugă valori noi în acest strat.')}
+          {tr('Tokenii --h-<cod> sunt un strat de compatibilitate: codul din nume e valoarea din tema luminoasă, iar valoarea efectivă se schimbă între teme. Nu se adaugă valori noi în acest strat.')}
         </Note>
       </Section>
 
@@ -94,7 +94,7 @@ export function FoundationSections() {
           ))}
           {SPACING_ROWS.map((r) => (
             <div key={r.token} className="flex items-center gap-3 py-1">
-              <code className="w-14 text-xs font-extrabold text-[var(--type)]">{r.token}</code>
+              <span className="w-14 text-xs font-extrabold text-[var(--type)]">{r.token}</span>
               <span className="font-body text-xs text-[var(--rol-text-secundar)]">
                 {tr(r.label)} — {r.px}px · {tr('Rol de spațiere (documentat)')}
               </span>

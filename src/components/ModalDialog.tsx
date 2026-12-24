@@ -9,6 +9,7 @@
  * accidental).
  */
 import { useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { focusFirstIn, useEscapeLayer, useModalFocus } from '../lib/overlay';
 
 /** Aceleași clase ca dialogurile inline existente (aspect păstrat). */
@@ -55,7 +56,9 @@ export function ModalDialog({
     () => focusFirstIn(dialogRef.current),
   );
   useModalFocus(true, dialogRef, { initialFocus, fallbackFocus, trigger });
-  return (
+  // P20.1: portal în body — overlay-ul fixed acoperă fereastra, nu containerul părinte
+  // (un strămoș cu transform, ex. anim-fade-up, ar muta overlay-ul).
+  const node = (
     <div
       ref={dialogRef}
       role="dialog"
@@ -67,4 +70,5 @@ export function ModalDialog({
       <div className={panelClassName}>{children}</div>
     </div>
   );
+  return typeof document === 'undefined' ? null : createPortal(node, document.body);
 }

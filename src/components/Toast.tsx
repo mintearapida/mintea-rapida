@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { Glyph } from './Glyph';
 import { tr } from '../lib/i18n';
@@ -34,7 +35,8 @@ export const Toast: React.FC<ToastProps> = ({ msg, icon, onClose, durationMs = 3
     return () => window.clearTimeout(id);
   }, [msg, durationMs, onClose]);
 
-  return (
+  // P20.1: portal în body — containerul fixed nu depinde de strămoși cu transform (ex. anim-fade-up).
+  const node = (
     <div className="fixed top-[68px] left-1/2 -translate-x-1/2 z-50 w-max max-w-[92%] pointer-events-none anim-fade-up">
       <div
         role="status"
@@ -57,6 +59,7 @@ export const Toast: React.FC<ToastProps> = ({ msg, icon, onClose, durationMs = 3
       </div>
     </div>
   );
+  return typeof document === 'undefined' ? null : createPortal(node, document.body);
 };
 
 export default Toast;

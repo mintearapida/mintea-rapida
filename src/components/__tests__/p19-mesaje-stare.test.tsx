@@ -152,8 +152,8 @@ describe('P19 — StatusMessage: acțiunea de recuperare', () => {
 describe('P19 — Toast: afișare, închidere, timer, accesibilitate', () => {
   it('afișează mesajul ca regiune politicoasă atomică, cu buton de închidere etichetat', () => {
     const onClose = vi.fn();
-    const el = mount(<Toast msg="Copiat!" onClose={onClose} />);
-    const region = el.querySelector('[role="status"]') as HTMLElement;
+    const el = mount(<Toast msg="Copiat!" onClose={onClose} />); // P20.1: portal în body
+    const region = document.body.querySelector('[role="status"]') as HTMLElement;
     expect(region).toBeTruthy();
     expect(region.getAttribute('aria-live')).toBe('polite');
     expect(region.getAttribute('aria-atomic')).toBe('true');
@@ -164,8 +164,8 @@ describe('P19 — Toast: afișare, închidere, timer, accesibilitate', () => {
 
   it('închiderea manuală apelează onClose (buton interactiv, nu doar temporizare)', () => {
     const onClose = vi.fn();
-    const el = mount(<Toast msg="Copiat!" onClose={onClose} />);
-    const x = el.querySelector('button[aria-label="Închide"]') as HTMLButtonElement;
+    const el = mount(<Toast msg="Copiat!" onClose={onClose} />); // P20.1: portal în body
+    const x = document.body.querySelector('button[aria-label="Închide"]') as HTMLButtonElement;
     act(() => {
       x.click();
     });
@@ -225,10 +225,10 @@ describe('P19 — Toast: afișare, închidere, timer, accesibilitate', () => {
   });
 
   it('containerul fix nu blochează controalele din spate (pointer-events-none pe stratul fixed)', () => {
-    const el = mount(<Toast msg="Copiat!" onClose={() => {}} />);
-    const layer = el.firstElementChild as HTMLElement;
+    mount(<Toast msg="Copiat!" onClose={() => {}} />); // P20.1: portal în body
+    const card = document.body.querySelector('[role="status"]') as HTMLElement;
+    const layer = card.parentElement as HTMLElement;
     expect(layer.className).toContain('pointer-events-none');
-    const card = el.querySelector('[role="status"]') as HTMLElement;
     expect(card.className).toContain('pointer-events-auto');
   });
 });

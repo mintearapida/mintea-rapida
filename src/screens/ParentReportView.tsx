@@ -484,7 +484,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center gap-2">
-                  <button type="button" className="toy-btn toy-primary !py-1.5 !px-3 !text-sm" disabled={codeBusy} onClick={generateCode}>
+                  <button type="button" className="toy-btn toy-pri !py-1.5 !px-3 !text-sm" disabled={codeBusy} onClick={generateCode}>
                     {codeState?.active ? tr('Generează cod nou') : tr('Generează cod')}
                   </button>
                   {codeState?.active && (
@@ -543,7 +543,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
                   placeholder={tr('Parola nouă')}
                   value={pw1}
                   onChange={(e) => setPw1(e.target.value)}
-                  className="min-w-[150px] flex-1 rounded-xl border-2 border-[var(--control-border)] bg-[var(--control-bg)] px-2.5 py-1.5 text-sm outline-none focus:border-[#9fe49f]"
+                  className="min-w-[150px] flex-1 rounded-xl border-2 border-[var(--control-border)] bg-[var(--control-bg)] px-2.5 py-1.5 text-sm outline-none focus:border-[var(--ok-bd)]"
                 />
                 <input
                   type="password"
@@ -552,9 +552,9 @@ export function ParentReportView({ api }: { api: AppApi }) {
                   placeholder={tr('Confirmă parola')}
                   value={pw2}
                   onChange={(e) => setPw2(e.target.value)}
-                  className="min-w-[150px] flex-1 rounded-xl border-2 border-[var(--control-border)] bg-[var(--control-bg)] px-2.5 py-1.5 text-sm outline-none focus:border-[#9fe49f]"
+                  className="min-w-[150px] flex-1 rounded-xl border-2 border-[var(--control-border)] bg-[var(--control-bg)] px-2.5 py-1.5 text-sm outline-none focus:border-[var(--ok-bd)]"
                 />
-                <button type="submit" className="toy-btn toy-primary !py-1.5 !px-3 !text-sm" disabled={pwBusy}>
+                <button type="submit" className="toy-btn toy-pri !py-1.5 !px-3 !text-sm" disabled={pwBusy}>
                   {tr('Schimbă parola')}
                 </button>
               </div>
