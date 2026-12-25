@@ -34,8 +34,8 @@ export const PIECE_ART: Record<string, string> = {
   '📖': '/p21/pieces/carte-deschisa.webp', '✏': '/p21/pieces/creion.webp', '🧸': '/p21/pieces/ursulet.webp',
   '🥤': '/p21/pieces/pahar-bautura.webp', '⚽': '/p21/pieces/minge-fotbal.webp', '🧢': '/p21/pieces/sapca.webp',
   '🍌': '/p21/pieces/banana.webp', '🧃': '/p21/pieces/suc.webp', '🖍': '/p21/pieces/carioca.webp',
-  '🧩': '/p21/pieces/puzzle.webp', '🪁': '/p21/pieces/zmeu.webp', '🎲': '/p21/pieces/zar.webp',
-  '🪀': '/p21/pieces/yoyo.webp', '🪆': '/p21/pieces/papusa-ruseasca.webp',
+  '🧩': '/p21/pieces/puzzle.webp', '🪁': '/pieces/zmeu.webp', '🎲': '/p21/pieces/zar.webp',
+  '🪀': '/p21/pieces/yoyo.webp', '🪆': '/pieces/papusa-ruseasca.webp',
   '🪑': '/p21/pieces/scaun.webp', '🛏': '/p21/pieces/pat.webp', '🚪': '/p21/pieces/usa.webp',
   '💡': '/p21/pieces/bec.webp', '🧹': '/p21/pieces/matura.webp', '🧺': '/p21/pieces/cos.webp',
   '🎸': '/p21/pieces/chitara.webp', '🥁': '/p21/pieces/tobe.webp', '🎹': '/p21/pieces/pian.webp',
@@ -52,12 +52,12 @@ export const PIECE_ART: Record<string, string> = {
   // ——— mijloace de transport ———
   '🚌': '/p21/pieces/autobuz.webp', '🚲': '/p21/pieces/bicicleta.webp', '✈': '/p21/pieces/avion.webp',
   '🚂': '/p21/pieces/tren.webp', '🚢': '/p21/pieces/vapor.webp', '🚁': '/p21/pieces/elicopter.webp',
-  '🛴': '/p21/pieces/trotineta.webp',
+  '🛴': '/pieces/trotineta.webp',
   // ——— mare ———
   '🦀': '/p21/pieces/rac.webp', '🐬': '/p21/pieces/delfin.webp', '🐳': '/p21/pieces/balena.webp',
   '🦈': '/p21/pieces/rechin.webp',
   // ——— sport ———
-  '🏀': '/p21/pieces/minge-baschet.webp', '🎾': '/p21/pieces/minge-tenis.webp',
+  '🏀': '/pieces/minge-baschet.webp', '🎾': '/p21/pieces/minge-tenis.webp',
   '🏐': '/p21/pieces/minge-volei.webp', '🏈': '/p21/pieces/minge-fotbal-american.webp',
   '🎱': '/p21/pieces/bila-biliard.webp',
   // ——— iarnă / sărbători ———
