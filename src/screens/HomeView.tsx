@@ -24,7 +24,7 @@ import { FooterLinks } from "../components/LegalPages";
 import { ToyButton } from "../components/ToyButton";
 import { ActivityCard } from "../components/ActivityCard";
 import { applyTheme, isDarkTheme } from "../components/ThemeToggle";
-import { FREE_IDS, GAME_MAP, GAMES, LV, isFreeGame } from "../lib/constants";
+import { FREE_IDS, GAME_MAP, GAMES, LV, isFreeGame, sectionArtIndex } from "../lib/constants";
 import { Art as SharedArt } from "../components/Art";
 import { setLang, tr, useBi } from "../lib/i18n";
 import { useEscapeLayer, useMenuFocusReturn } from "../lib/overlay";
@@ -390,7 +390,7 @@ export function HomeView({ api }: { api: AppApi }) {
               className={"category c" + i}
               onClick={() => go(route)}
               artClassName="activity-card-art"
-              art={<Art index={i} />}
+              art={<Art index={sectionArtIndex(route)} />}
               title={title}
               description={desc}
               trailing={

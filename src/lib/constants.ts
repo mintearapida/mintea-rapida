@@ -201,6 +201,26 @@ export function artIndexForGroup(grp: string): number {
   return ART_BY_GROUP[grp] ?? 3;
 }
 
+/** P22 — registrul ilustrațiilor `toyN.webp`. Indicii disponibili sunt cei cu fișier
+ * în public/ (toy0–toy24, fără toy20). Verificat de testul art-stabilitate. */
+export const ART_AVAILABLE: readonly number[] = Array.from({ length: 25 }, (_, n) => n).filter((n) => n !== 20);
+/** Refugiu pentru jocuri/grupe necunoscute (are propria ilustrație, toy3). */
+export const ART_FALLBACK_INDEX = 3;
+/** true doar pentru un indice întreg care are fișier real. */
+export function isArtAvailable(index: number): boolean {
+  return Number.isInteger(index) && ART_AVAILABLE.includes(index);
+}
+/** Calea ilustrației, sau null când indexul nu are fișier (activează rezerva în UI). */
+export function artSrc(index: number): string | null {
+  return isArtAvailable(index) ? `/toy${index}.webp` : null;
+}
+/** P22 — ilustrația cardurilor din HomeView, pe ID-ul secțiunii (nu pe poziția din listă).
+ * Valorile sunt cele vizuale de până acum (games→toy0, tests→toy1, cursuri→toy2). */
+export const SECTION_ART_BY_ROUTE: Record<string, number> = { games: 0, tests: 1, cursuri: 2 };
+export function sectionArtIndex(route: string): number {
+  return SECTION_ART_BY_ROUTE[route] ?? ART_FALLBACK_INDEX;
+}
+
 /** Momentul vizual al ecranului de rezultate (o singură ilustrație principală). */
 export type ResultMoment = 'record' | 'excelent' | 'deblocare' | 'finalizat' | 'modest';
 export const RESULT_MOMENT_ART: Record<ResultMoment, number> = {
