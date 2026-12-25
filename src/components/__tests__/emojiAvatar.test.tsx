@@ -26,7 +26,7 @@ describe('Emoji — avataruri și conținut de utilizator', () => {
     const host = renderEmoji('🦊');
     const img = host.querySelector('img');
     expect(img).not.toBeNull();
-    expect(img!.getAttribute('src')).toBe('/pieces/vulpe.webp');
+    expect(img!.getAttribute('src')).toBe('/p21/pieces/vulpe.webp');
     expect(img!.getAttribute('alt')).toBe('');
   });
 
