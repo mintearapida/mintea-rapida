@@ -301,7 +301,7 @@ const GAME_ART: Record<string, string> = {
   abc: "/games/abc.webp",
   recall: "/games/recall.webp",
   size: "/games/size.webp",
-  dice: "/games/dice.webp",
+  dice: "/p21/games/dice-s2b.webp",
   logic: "/games/logic.webp",
   est: "/games/est.webp",
   rev: "/games/rev.webp",
