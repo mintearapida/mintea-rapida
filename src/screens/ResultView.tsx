@@ -1,4 +1,4 @@
-import { BrainMascot, ConfettiBurst } from '../components/Mascot';
+import { BrainMascot } from '../components/Mascot';
 import { StatusMessage } from '../components/StatusMessage';
 import { GAME_MAP, LV, RESULT_MOMENT_ART, resultMoment } from '../lib/constants';
 import { tr } from '../lib/i18n';
@@ -22,11 +22,11 @@ export function ResultView({ api }: { api: AppApi }) {
     startGame,
   } = api;
   if (!result) return null;
+  // P29 — reușită reală: record, 3 stele sau insignă nouă. Rundele grele nu primesc
+  // animație punitivă; rămân cu sfatul calm din mesaj.
+  const isRealSuccess = !!(result.isRecord || result.stars === 3 || result.newBadges.length > 0);
   return (
           <div className="anim-fade-up relative pt-3 pb-6">
-            {(result.isRecord || result.stars === 3 || result.newBadges.length > 0) && (
-              <ConfettiBurst />
-            )}
 
             <div className="bg-card/95 rounded-[28px] p-6 sm:p-7 text-center border-2 border-[var(--h-bfe2f5)] shadow-[0_7px_0_var(--h-8ec5e8)] relative overflow-hidden">
               <div className="anim-big-pop inline-block mb-1.5">
@@ -43,11 +43,15 @@ export function ResultView({ api }: { api: AppApi }) {
                   return (
                     <Star
                       key={s}
+                      aria-hidden="true"
                       className={`w-10 h-10 ${
                         lit
-                          ? `fill-amber-400 text-amber-500 drop-shadow-sm anim-star-${s}`
+                          ? 'fill-amber-400 text-amber-500 drop-shadow-sm'
                           : 'fill-[var(--h-e8f0f9)] text-[var(--h-c4d2e4)]'
-                      } ${s === 2 ? '-mt-2 w-12 h-12' : ''}`}
+                      } ${s === 2 ? '-mt-2 w-12 h-12' : ''} ${
+                        // P29 — o singură animație: steaua centrală, doar la reușită reală.
+                        s === 2 && lit && isRealSuccess ? 'anim-celebrate-star' : ''
+                      }`}
                     />
                   );
                 })}
@@ -57,7 +61,7 @@ export function ResultView({ api }: { api: AppApi }) {
               <div className="flex justify-center my-1">
                 <BrainMascot
                   size={64}
-                  mood={result.isRecord || result.stars === 3 || result.newBadges.length > 0 ? 'success' : 'encourage'}
+                  mood={isRealSuccess ? 'success' : 'encourage'}
                 />
               </div>
 

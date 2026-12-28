@@ -6,6 +6,7 @@ import { GAMES, GROUPS, LV } from '../lib/constants';
 import { net, sb } from '../lib/supabase';
 import { sfx } from '../lib/sound';
 import { Emoji, Glyph } from "./Glyph";
+import { Art } from "./Art";
 import { StatusMessage } from "./StatusMessage";
 
 export interface UserProfile {
@@ -28,6 +29,8 @@ interface LeaderboardViewProps {
   onChangeGame: (id: string) => void;
   onChangeLevel: (lv: number) => void;
   onBack: () => void;
+  /** P27 — invitația din starea goală: deschide lista de jocuri. */
+  onPlay?: () => void;
 }
 
 export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
@@ -37,6 +40,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
   onChangeGame,
   onChangeLevel,
   onBack,
+  onPlay,
 }) => {
   const [rows, setRows] = useState<LeaderboardRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -201,9 +205,10 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
       ) : rows.length === 0 ? (
         <StatusMessage
           tone="empty"
-          art={<Glyph name="star" size={30} />}
+          art={<Art index={13} size={56} />}
           title={tr('Încă nimeni nu a jucat.')}
           message={tr('Fii primul pe locul întâi în această săptămână!')}
+          action={onPlay ? { label: tr('Vezi jocurile'), onClick: onPlay } : undefined}
         />
       ) : (
         <>
