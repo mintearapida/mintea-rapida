@@ -1,4 +1,4 @@
-import { ConfettiBurst } from '../components/Mascot';
+import { BrainMascot, ConfettiBurst } from '../components/Mascot';
 import { StatusMessage } from '../components/StatusMessage';
 import { GAME_MAP, LV, RESULT_MOMENT_ART, resultMoment } from '../lib/constants';
 import { tr } from '../lib/i18n';
@@ -51,6 +51,14 @@ export function ResultView({ api }: { api: AppApi }) {
                     />
                   );
                 })}
+              </div>
+
+              {/* P26 — mascota: bucurie la reușită, încurajare la rezultate mai mici. Decorativă. */}
+              <div className="flex justify-center my-1">
+                <BrainMascot
+                  size={64}
+                  mood={result.isRecord || result.stars === 3 || result.newBadges.length > 0 ? 'success' : 'encourage'}
+                />
               </div>
 
               <div className="flex items-center justify-center gap-1.5 text-xs font-extrabold text-[var(--h-5b6a91)] uppercase tracking-wide mt-1">
