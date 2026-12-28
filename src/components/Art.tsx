@@ -14,12 +14,14 @@ import { Glyph } from './Glyph';
  * se scrie un avertisment în consolă. Layoutul rămâne identic (aspect-ratio: 1).
  */
 export const Art: React.FC<{
-  index: number;
+  index?: number;
+  /** P25 — sursă explicită (ex. ilustrația unui test); are prioritate față de index. */
+  src?: string;
   size?: number;
   className?: string;
   radius?: number;
-}> = ({ index, size, className = '', radius = 16 }) => {
-  const src = artSrc(index);
+}> = ({ index, src: srcOverride, size, className = '', radius = 16 }) => {
+  const src = srcOverride ?? (index !== undefined ? artSrc(index) : null);
   // calea care a eșuat la încărcare; o cale nouă (alt index) nu e afectată
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
@@ -29,7 +31,7 @@ export const Art: React.FC<{
     probe.onerror = () => {
       setFailedSrc(src);
       if (process.env.NODE_ENV !== 'production') {
-        console.warn(`[Art] Ilustrație lipsă pentru indexul ${index}; se folosește rezerva.`);
+        console.warn(`[Art] Ilustrație lipsă (${index ?? src}); se folosește rezerva.`);
       }
     };
     probe.src = src;

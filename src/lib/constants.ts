@@ -220,6 +220,12 @@ export const SECTION_ART_BY_ROUTE: Record<string, number> = { games: 0, tests: 1
 export function sectionArtIndex(route: string): number {
   return SECTION_ART_BY_ROUTE[route] ?? ART_FALLBACK_INDEX;
 }
+/** P25 — ilustrația fiecărui test, pe ID-ul testului (nu pe titlu sau poziție), ca să rămână
+ * aceeași după schimbarea limbii. Testul de citire folosește obiecte recognoscibile
+ * (cărți, cronometru, lupă) fără text, cifre sau indicii. */
+export const TEST_ILLUSTRATIONS: Readonly<Record<string, string>> = {
+  citire: '/tests/citire.webp',
+};
 
 /** Momentul vizual al ecranului de rezultate (o singură ilustrație principală). */
 export type ResultMoment = 'record' | 'excelent' | 'deblocare' | 'finalizat' | 'modest';

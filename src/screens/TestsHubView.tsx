@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 import { Art } from "../components/Art";
 import { ToyButton } from "../components/ToyButton";
-import { READING_LOCKMSG, WA_ACCESS_URL } from "../lib/constants";
+import { READING_LOCKMSG, TEST_ILLUSTRATIONS, WA_ACCESS_URL } from "../lib/constants";
 import { tr, useBi } from "../lib/i18n";
 import { sfx } from "../lib/sound";
 import type { AppApi } from "../useApp";
@@ -24,9 +24,8 @@ export function TestsHubView({ api }: { api: AppApi }) {
       </header>
       <section className="bg-[var(--surface)] border border-[var(--edge)] rounded-[28px] overflow-hidden shadow-sm">
         <div className="bg-[var(--surface-hubart)] flex items-center justify-center py-8">
-          {/* PR4: toy1 era deja aici, dar .art îi tăia lățimea la 72px —
-              dimensiunea pătrată reală umple zona fără a schimba înălțimea. */}
-          <Art index={1} size={128} />
+          {/* P25: ilustrația testului de citire, legată de ID-ul testului (nu de limbă). */}
+          <Art src={TEST_ILLUSTRATIONS.citire} size={128} />
         </div>
         <div className="p-6 sm:p-8">
           <p className="hub-kicker m-0">
