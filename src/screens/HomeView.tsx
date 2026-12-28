@@ -115,6 +115,12 @@ export function HomeView({ api }: { api: AppApi }) {
       ),
     ],
     [
+      "cursuri",
+      GraduationCap,
+      tr("Cursuri"),
+      txt("Învață matematica pas cu pas", "Изучай математику шаг за шагом"),
+    ],
+    [
       "tests",
       ClipboardCheck,
       tr("Teste"),
@@ -122,12 +128,6 @@ export function HomeView({ api }: { api: AppApi }) {
         "Măsoară cât de repede citești și ce înțelegi",
         "Проверь скорость и понимание чтения",
       ),
-    ],
-    [
-      "cursuri",
-      GraduationCap,
-      tr("Cursuri"),
-      txt("Învață matematica pas cu pas", "Изучай математику шаг за шагом"),
     ],
   ] as const;
   const progress = txt("Progres", "Прогресс");
@@ -151,7 +151,7 @@ export function HomeView({ api }: { api: AppApi }) {
           </button>
           <nav aria-label={txt("Navigare", "Навигация")}>
             <button
-              className="current"
+              className="current nav-current"
               aria-current="page"
               onClick={() => window.scrollTo(0, 0)}
             >

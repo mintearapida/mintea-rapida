@@ -116,3 +116,31 @@ describe('HomeView (pasul 2: structură și UX — ghid V2.0)', () => {
     });
   });
 });
+
+// P32 — ordinea consecventă jocuri → cursuri → teste → progres; destinația activă fără culoare.
+describe('P32 — navigarea între secțiuni', () => {
+  afterEach(() => {
+    act(() => {
+      document.body.innerHTML = '';
+    });
+  });
+
+  it('ordinea în bara de sus: Acasă, Jocuri, Cursuri, Teste, Progres', () => {
+    const root = mount('ro');
+    const labels = [...document.querySelectorAll('nav[aria-label] > button')].map((b) => b.textContent?.trim());
+    expect(labels[0]).toBe('Acasă');
+    expect(labels[1]).toBe('Jocuri');
+    expect(labels[2]).toBe('Cursuri');
+    expect(labels[3]).toBe('Teste');
+    expect(labels[labels.length - 1]).toContain('Progres');
+    act(() => root.unmount());
+  });
+
+  it('destinația curentă are aria-current și marcaj de formă (clasa nav-current)', () => {
+    const root = mount('ro');
+    const current = document.querySelector('nav[aria-label] [aria-current="page"]');
+    expect(current?.textContent).toContain('Acasă');
+    expect(current?.classList.contains('nav-current')).toBe(true);
+    act(() => root.unmount());
+  });
+});
