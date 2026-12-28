@@ -844,6 +844,7 @@ export const RU: Record<string, string> = {
   'Închide': 'Закрыть',
   'Încă': 'Ещё',
   'Încă nimeni nu a jucat.': 'Пока никто не играл.',
+  'Nu sunt jocuri în această grupă încă.': 'В этой группе пока нет игр.',
   'Încălcarea regulilor poate duce la avertisment, suspendare sau ștergerea Contului, în funcție de\n          gravitate.': 'Нарушение правил может привести к предупреждению, приостановке или удалению Аккаунта, в зависимости от тяжести.',
   'Încălzire · ×1 pct': 'Разминка · ×1 очко',
   'Între 14 și 18 ani:': 'От 14 до 18 лет:',

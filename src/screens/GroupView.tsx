@@ -7,6 +7,7 @@ import { ScreenHeader } from '../components/ScreenHeader';
 
 import type { AppApi } from '../useApp';
 import { GameCard } from '../components/GameCard';
+import { Art } from '../components/Art';
 
 export function GroupView({ api }: { api: AppApi }) {
   const {
@@ -64,6 +65,14 @@ export function GroupView({ api }: { api: AppApi }) {
                 </div>
               </StatusMessage>
             )}
+
+            {GAMES.filter((g) => g.grp === activeGroup.id).length === 0 ? (
+              <StatusMessage
+                tone="empty"
+                art={<Art index={0} size={56} />}
+                message={tr('Nu sunt jocuri în această grupă încă.')}
+              />
+            ) : null}
 
             <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 pb-4">
               {GAMES.filter((g) => g.grp === activeGroup.id).map((g) => (

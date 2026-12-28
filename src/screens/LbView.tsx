@@ -21,6 +21,7 @@ export function LbView({ api }: { api: AppApi }) {
             onChangeGame={setLbGame}
             onChangeLevel={setLbLevel}
             onBack={() => setView('home')}
+            onPlay={() => setView('games')}
           />
   );
 }

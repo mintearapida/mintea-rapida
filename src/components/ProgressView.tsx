@@ -285,6 +285,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 compact
                 art={<Art index={16} size={56} />}
                 message={tr('Stelele câștigate vor apărea aici după primele runde.')}
+                action={{ label: tr('Vezi jocurile'), onClick: onGames }}
               />
             )}
           </section>
