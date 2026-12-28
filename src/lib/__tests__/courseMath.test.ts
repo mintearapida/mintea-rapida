@@ -443,3 +443,40 @@ describe('indicii (pilot adunări, ghid V2.0 pasul 6)', () => {
     expect(hinted).toBeGreaterThanOrEqual(20);
   });
 });
+
+// P35 — reluarea: date valide se restaurează; date incompatibile se ignoră (repornire curată).
+describe('P35 — validarea rundei întrerupte', () => {
+  const stubStore = () => {
+    const store: Record<string, string> = {};
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store[k] ?? null,
+      setItem: (k: string, v: string) => {
+        store[k] = v;
+      },
+      removeItem: (k: string) => {
+        delete store[k];
+      },
+    });
+    return store;
+  };
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  const cases: Array<[string, unknown, boolean]> = [
+    ['poziție validă', { round: [1, 4, 9], idx: 2, score: 1 }, true],
+    ['poziție în afara rundei', { round: [1, 4, 9], idx: 3, score: 0 }, false],
+    ['scor mai mare decât poziția', { round: [1, 4, 9], idx: 1, score: 2 }, false],
+    ['rundă goală', { round: [], idx: 0, score: 0 }, false],
+    ['scor negativ', { round: [1, 4], idx: 1, score: -1 }, false],
+  ];
+
+  for (const [label, wip, keep] of cases) {
+    it(`${label}: ${keep ? 'se păstrează' : 'se ignoră'}`, () => {
+      const store = stubStore();
+      store['mr_course_math'] = JSON.stringify({ scores: {}, seen: {}, wip: { numere: wip } });
+      const got = loadCourseProgress();
+      expect(Boolean(got.wip.numere)).toBe(keep);
+    });
+  }
+});

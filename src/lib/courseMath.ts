@@ -63,12 +63,20 @@ export function loadCourseProgress(): CourseProgress {
         const wip: Record<string, WipRound> = {};
         if (parsed.wip && typeof parsed.wip === 'object') {
           for (const [k, v] of Object.entries(parsed.wip)) {
+            // P35 — date valide doar dacă poziția și scorul au sens față de rundă;
+            // altfel runda se ignoră și utilizatorul pornește de la capăt (fără cifre greșite).
             if (
               v &&
               Array.isArray(v.round) &&
+              v.round.length >= 1 &&
+              v.round.length <= 50 &&
               v.round.every((n) => Number.isInteger(n)) &&
               Number.isInteger(v.idx) &&
-              Number.isInteger(v.score)
+              v.idx >= 0 &&
+              v.idx < v.round.length &&
+              Number.isInteger(v.score) &&
+              v.score >= 0 &&
+              v.score <= v.idx
             ) {
               wip[k] = { round: [...v.round], idx: v.idx, score: v.score };
             }
