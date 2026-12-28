@@ -1,9 +1,58 @@
 import { tr } from '../lib/i18n';
 import React from 'react';
 
-export const BrainMascot: React.FC<{ size?: number; className?: string }> = ({
+/**
+ * P26 — expresiile mascotei. Corpul, pălăria și obrajii sunt aceleași în toate variantele
+ * (proporțiile modelului de bază); se schimbă doar ochii, sprâncenele și gura.
+ * - welcome: zâmbetul de bază (bun venit), identic cu varianta dinainte de P26;
+ * - encourage: zâmbet calm, sprâncene ușor ridicate (încurajare, fără ironie);
+ * - success: ochi arcuiți de bucurie și gură deschisă (reușită).
+ * Nicio expresie nu ridiculizează copilul (fără limbă scoasă, plâns sau dezaprobare).
+ */
+export type MascotMood = 'welcome' | 'encourage' | 'success';
+
+const FACE_INK = '#253358';
+
+function MascotFace({ mood }: { mood: MascotMood }) {
+  if (mood === 'success') {
+    return (
+      <>
+        {/* ochi arcuiți de bucurie */}
+        <path d="M26.5 43.5Q31 38.5 35.5 43.5" stroke={FACE_INK} strokeWidth="2.8" strokeLinecap="round" fill="none" />
+        <path d="M44.5 43.5Q49 38.5 53.5 43.5" stroke={FACE_INK} strokeWidth="2.8" strokeLinecap="round" fill="none" />
+        {/* gura deschisă, zâmbet mare */}
+        <path d="M32 48.5Q40 60 48 48.5Z" fill={FACE_INK} stroke={FACE_INK} strokeWidth="2" strokeLinejoin="round" />
+      </>
+    );
+  }
+  return (
+    <>
+      {mood === 'encourage' && (
+        <>
+          {/* sprâncene blânde, ridicate ușor */}
+          <path d="M27 36.5Q31 34.2 35 36.5" stroke={FACE_INK} strokeWidth="2.2" strokeLinecap="round" fill="none" />
+          <path d="M45 36.5Q49 34.2 53 36.5" stroke={FACE_INK} strokeWidth="2.2" strokeLinecap="round" fill="none" />
+        </>
+      )}
+      {/* ochi */}
+      <circle cx="31" cy="43" r="4" fill={FACE_INK} />
+      <circle cx="49" cy="43" r="4" fill={FACE_INK} />
+      <circle cx="32.4" cy="41.5" r="1.4" fill="#FFFFFF" />
+      <circle cx="50.4" cy="41.5" r="1.4" fill="#FFFFFF" />
+      {/* gura */}
+      {mood === 'welcome' ? (
+        <path d="M34 50.5C36.2 53.8 43.8 53.8 46 50.5" stroke={FACE_INK} strokeWidth="3" strokeLinecap="round" />
+      ) : (
+        <path d="M35 51.4C37 52.9 43 52.9 45 51.4" stroke={FACE_INK} strokeWidth="2.8" strokeLinecap="round" />
+      )}
+    </>
+  );
+}
+
+export const BrainMascot: React.FC<{ size?: number; className?: string; mood?: MascotMood }> = ({
   size = 56,
   className = '',
+  mood = 'welcome',
 }) => (
   <svg
     width={size}
@@ -78,20 +127,10 @@ export const BrainMascot: React.FC<{ size?: number; className?: string }> = ({
       <circle cx="56" cy="6.5" r="4.3" fill="#FFFFFF" stroke="#253358" strokeWidth="2.4" />
     </g>
     {/* Rosy cheeks */}
-    <ellipse cx="24" cy="48" rx="4.5" ry="2.8" fill="#e2485c" opacity="0.5" />
-    <ellipse cx="56" cy="48" rx="4.5" ry="2.8" fill="#e2485c" opacity="0.5" />
-    {/* Eyes */}
-    <circle cx="31" cy="43" r="4" fill="#253358" />
-    <circle cx="49" cy="43" r="4" fill="#253358" />
-    <circle cx="32.4" cy="41.5" r="1.4" fill="#FFFFFF" />
-    <circle cx="50.4" cy="41.5" r="1.4" fill="#FFFFFF" />
-    {/* Happy smile */}
-    <path
-      d="M34 50.5C36.2 53.8 43.8 53.8 46 50.5"
-      stroke="#253358"
-      strokeWidth="3"
-      strokeLinecap="round"
-    />
+    <ellipse cx="24" cy="48" rx="4.5" ry="2.8" fill="#e2485c" opacity={mood === 'success' ? 0.7 : 0.5} />
+    <ellipse cx="56" cy="48" rx="4.5" ry="2.8" fill="#e2485c" opacity={mood === 'success' ? 0.7 : 0.5} />
+    {/* Expresia (P26) */}
+    <MascotFace mood={mood} />
     {/* Bottom shadow pill */}
     <ellipse cx="40" cy="72" rx="18" ry="3.5" fill="#253358" opacity="0.1" />
   </svg>
