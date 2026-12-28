@@ -958,6 +958,7 @@ export const RU: Record<string, string> = {
   '🔄 Joacă din nou': '🔄 Играть снова',
   'Runda curentă nu se salvează.': 'Текущий раунд не сохраняется.',
   'Renunță la rundă': 'Бросить раунд',
+  'Runda curentă se pierde dacă pleci. Pleci?': 'Текущий раунд будет потерян, если вы уйдёте. Уйти?',
   'Vezi jocurile': 'Смотреть игры',
   'Vezi progresul': 'Смотреть прогресс',
   'Astăzi': 'Сегодня',

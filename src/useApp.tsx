@@ -341,9 +341,24 @@ export function useApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view, activeGameId, activeLevel, lbGame, activeGroupId]);
 
+  // P36: o rundă în curs nu se abandonează din „înapoi” al browserului fără confirmare.
+  const roundActiveRef = useRef(false);
+  const currentPathRef = useRef('/');
+  useEffect(() => {
+    currentPathRef.current = fullPath(pathForState(routeState) || '/');
+    if (view !== 'game') roundActiveRef.current = false;
+  });
+
   useEffect(() => {
     const onPop = () => {
       const st = parsePath(window.location.pathname);
+      if (roundActiveRef.current && (!st || st.view !== 'game')) {
+        if (!window.confirm(tr('Runda curentă se pierde dacă pleci. Pleci?'))) {
+          window.history.pushState({}, '', currentPathRef.current);
+          return;
+        }
+        roundActiveRef.current = false;
+      }
       if (!st) {
         setView('home');
         return;
@@ -602,6 +617,7 @@ export function useApp() {
     setActiveGameId(id);
     setActiveLevel(lv);
     setPlayNonce((n) => n + 1);
+    roundActiveRef.current = true;
     setView('game');
   };
 
