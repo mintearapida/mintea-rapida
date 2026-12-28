@@ -187,6 +187,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                     tone="empty"
                     art={<Glyph name="search" size={26} />}
                     message={`${tr('Nu am găsit niciun joc cu „')}${search}”.`}
+                    action={{ label: tr('Șterge căutarea'), onClick: () => setSearch('') }}
                   />
                 )}
               </div>
@@ -230,6 +231,10 @@ export function GamesHubView({ api }: { api: AppApi }) {
                     {tr('4 gratuite')}
                   </span>
                 </div>
+                {/* P33 — disponibilitatea explicată înainte de alegere */}
+                <p className="font-body text-xs font-bold text-[var(--h-5b6a91)] -mt-2 mb-3">
+                  {tr('Aceste jocuri pornesc direct, fără cont. Celelalte cer cont.')}
+                </p>
                 <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-6">
                   {GAMES.filter((g) => isFreeGame(g.id)).map((g) => (
                     <GameCard

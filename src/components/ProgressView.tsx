@@ -23,6 +23,7 @@ import {
   countAllStars,
   gameSummary,
   getDailyMissions,
+  lastExerciseOf,
   getStreakInfo,
   suggestGames,
   type AppPrefs,
@@ -506,6 +507,49 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           </div>
         )}
       </section>
+
+      {/* P38 — ultimul exercițiu: reușita, scorul (inclusiv zero real) și următorul pas. */}
+      {(() => {
+        const last = lastExerciseOf(progress);
+        const g = last.kind === 'played' ? GAME_MAP[last.gameId] : undefined;
+        return (
+          <section aria-labelledby="ultimul-exercitiu" className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">
+            <h2 id="ultimul-exercitiu" className="text-base font-extrabold text-[var(--h-253358)] m-0 mb-2">
+              {tr('Ultimul exercițiu')}
+            </h2>
+            {last.kind === 'none' || !g ? (
+              <p className="font-body text-sm text-[var(--h-5b6a91)] m-0">
+                {tr('Încă nu ai jucat. Prima rundă apare aici, cu rezultatul ei.')}
+              </p>
+            ) : (
+              <>
+                <p className="font-body text-sm font-extrabold text-[var(--h-253358)] m-0">
+                  {tr(g.n)} · {tr(LV[last.level]?.n ?? '')} · {last.score} {tr('pct')}
+                </p>
+                <p className="font-body text-xs text-[var(--h-5b6a91)] mt-1 mb-2">
+                  {last.zero
+                    ? tr('Rezultat: 0 pct. Ai jucat această rundă, dar nu ai punctat încă.')
+                    : last.isRecord
+                      ? tr('Reușită: record nou la acest nivel!')
+                      : last.stars > 0
+                        ? `${tr('Reușită:')} ${last.stars}/3 ${tr('stele')}`
+                        : tr('Rezultat salvat. Încearcă din nou pentru stele.')}
+                </p>
+                <button
+                  type="button"
+                  className="toy-btn toy-sec px-3 py-1.5 rounded-xl text-sm font-extrabold"
+                  onClick={() => {
+                    sfx.tap();
+                    onPlayGame(last.gameId, last.level);
+                  }}
+                >
+                  {tr('Joacă din nou')}
+                </button>
+              </>
+            )}
+          </section>
+        );
+      })()}
 
       {progress.recent.length > 0 && (
         <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">

@@ -64,6 +64,9 @@ import {
 import type { ViewName, ResultState, ScoreRow } from './appTypes';
 import { parsePath, pathForState, fullPath, metaFor } from './lib/routeData';
 
+// P40 — limita de boot (ms) după care aplicația continuă ca oaspete.
+const BOOT_TIMEOUT_MS = 8000;
+
 export function useApp() {
   const lang = useLang();
   const [waking, setWaking] = useState(false);
@@ -279,10 +282,17 @@ export function useApp() {
     const init = async () => {
       try {
         if (sb) {
-          const { data } = await sb.auth.getSession();
-          if (data.session && active) {
-            await net(loadUserProfile(data.session.user.id));
-          }
+          // P40 — boot limitat în timp: un serviciu blocat nu ține ecranul de încărcare; continuăm ca oaspete.
+          const restore = (async () => {
+            const { data } = await sb.auth.getSession();
+            if (data.session && active) {
+              await net(loadUserProfile(data.session.user.id));
+            }
+          })();
+          await Promise.race([
+            restore,
+            new Promise<void>((resolve) => setTimeout(resolve, BOOT_TIMEOUT_MS)),
+          ]);
         }
       } catch {
         // continue as guest

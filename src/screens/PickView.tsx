@@ -24,6 +24,9 @@ export function PickView({ api }: { api: AppApi }) {
     toggleFavorite,
   } = api;
   const [rulesOpen, setRulesOpen] = useState(false);
+  // P34 — nivelul recomandat (din ultima rundă) este separat de recordul de la fiecare nivel.
+  const recommended = levelAdvice(progress, best, activeGame.id);
+  const recommendedLevel = recommended.kind === 'none' ? -1 : recommended.level;
   const rulesBtnRef = useRef<HTMLButtonElement>(null);
   return (
           <div className="anim-fade-up">
@@ -79,6 +82,10 @@ export function PickView({ api }: { api: AppApi }) {
                 <p className="font-body text-xs text-[var(--h-253358)]/80 mt-0.5 m-0">
                   {tr('Alege nivelul potrivit pentru tine:')}
                 </p>
+                {/* P34 — diferența dintre niveluri, cu exemplu scurt (multiplicatorii reali din LV) */}
+                <p className="font-body text-xs text-[var(--h-253358)]/80 mt-1 m-0">
+                  {tr('Nivelul mai greu dă mai multe puncte pentru fiecare răspuns corect. Ex.: Ușor = 1 pct, Greu = 2 pct.')}
+                </p>
               </div>
             </div>
 
@@ -118,10 +125,12 @@ export function PickView({ api }: { api: AppApi }) {
               {LV.map((lv, i) => {
                 const rec = best[`${activeGame.id}_${i}`] || 0;
                 const st = getStars(activeGame.id, rec, i);
+                const isRecommended = i === recommendedLevel;
                 return (
                   <ActivityCard
                     key={tr(lv.n)}
                     onClick={() => startGame(activeGame.id, i)}
+                    aria-describedby={isRecommended ? `rec-${activeGame.id}-${i}` : undefined}
                     className="toy-btn level-btn"
                     style={{ '--lv-bg': lv.color, '--lv-lip': lv.lip } as React.CSSProperties}
                     art={
@@ -136,7 +145,19 @@ export function PickView({ api }: { api: AppApi }) {
                         className="w-12 h-12 object-contain shrink-0"
                       />
                     }
-                    title={tr(lv.n)}
+                    title={
+                      <>
+                        {tr(lv.n)}
+                        {isRecommended && (
+                          <span
+                            id={`rec-${activeGame.id}-${i}`}
+                            className="ml-2 align-middle inline-block text-[11px] font-extrabold bg-card/75 text-[var(--h-253358)] px-2 py-0.5 rounded-full"
+                          >
+                            {tr('Recomandat pentru tine')}
+                          </span>
+                        )}
+                      </>
+                    }
                     titleClassName="block text-xl leading-tight"
                     description={tr(lv.sub)}
                     descriptionClassName="font-body text-xs opacity-80"

@@ -547,6 +547,28 @@ export function levelAdvice(progress: ProgressData, best: Record<string, number>
   return { level: last.level, kind: 'none' };
 }
 
+/**
+ * P38 — ultimul exercițiu din progres. Separă „n-ai jucat încă” de un zero real
+ * (ai jucat și ai obținut 0 pct). Nu inventează valori: totul vine din `recent`.
+ */
+export type LastExercise =
+  | { kind: 'none' }
+  | { kind: 'played'; gameId: string; level: number; score: number; stars: number; isRecord: boolean; zero: boolean };
+
+export function lastExerciseOf(progress: ProgressData): LastExercise {
+  const r = progress.recent[0];
+  if (!r || !GAME_MAP[r.gameId]) return { kind: 'none' };
+  return {
+    kind: 'played',
+    gameId: r.gameId,
+    level: r.level,
+    score: r.score,
+    stars: r.stars,
+    isRecord: r.isRecord,
+    zero: r.score === 0,
+  };
+}
+
 /** Nivelul cu cel mai bun record al unui joc (0 dacă nu există date) — pentru „Joacă” direct. */
 export function bestLevelOf(best: Record<string, number>, gameId: string): number {
   let argmax = 0;

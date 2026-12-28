@@ -40,6 +40,8 @@ export interface ActivityCardProps {
   className?: string;
   /** Stil inline pentru buton (variabile CSS de culoare, ex. --card-bg). */
   style?: CSSProperties;
+  /** Legătură ARIA către un text descriptiv (ex. „Recomandat pentru tine"). */
+  'aria-describedby'?: string;
 }
 
 export function ActivityCard({
@@ -57,9 +59,16 @@ export function ActivityCard({
   onClick,
   className,
   style,
+  'aria-describedby': ariaDescribedBy,
 }: ActivityCardProps) {
   return (
-    <button type="button" className={className} style={style} onClick={onClick}>
+    <button
+      type="button"
+      className={className}
+      style={style}
+      onClick={onClick}
+      aria-describedby={ariaDescribedBy}
+    >
       <span
         className={['activity-card-art', artClassName].filter(Boolean).join(' ')}
       >
