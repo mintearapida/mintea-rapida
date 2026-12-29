@@ -28,7 +28,7 @@ Smoke: `audit-ui/p31-50-smoke/smoke.mjs`.
 | P50 Rezultat | `ResultView.tsx`: recapitulare, „Alt joc” distinct de „Joacă din nou” | `p50-recapitulare-rezultat.test.tsx` | — |
 
 ## Probleme găsite, nerezolvate (necesită decizie)
-1. **Duelul online nu se potrivește cu SQL-ul din repo** (`src/components/DuelGame.tsx` ↔ `supabase/functions-online.sql`): nume de funcții și câmpuri diferite (`duel_get`, `bg_move`). Nu știu ce versiune e în Supabase. Detalii în `audit-ui/p49-multiplayer/RAPORT-P49.md`.
+1. **`supabase/functions-online.sql` din repo este învechit.** Baza live (verificată doar la citire) se potrivește cu clientul `DuelGame.tsx` (`duel_get`, `duel_answer(gid, idx)`, `bg_move`). Recomandare: exportăm funcțiile live în repo. Detalii în `audit-ui/p49-multiplayer/RAPORT-P49.md`.
 2. **Retry în CourseMath** resetează `revealed` în UI, iar funcția pură îl păstrează. Nu dă puncte în plus (`attempted` rămâne adevărat), dar comportamentul diferă; de ales un singur comportament.
 3. **P50 scor vs. clasament**: pentru utilizatorii conectați scorul merge în clasamentul jocului și nivelului (`sendOrQueue('score')`). Textul de pe ecran spune asta.
 
