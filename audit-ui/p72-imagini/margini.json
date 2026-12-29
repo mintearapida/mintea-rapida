@@ -1,0 +1,26 @@
+[
+  {
+    "varianta": "public/orbit-m.webp",
+    "dimensiuneVerificata": "567x303",
+    "alpha": false,
+    "diferentaMargine": 0.8,
+    "diferentaInterior": 2.05,
+    "diferentaMaxima": 96
+  },
+  {
+    "varianta": "public/orbit-t.webp",
+    "dimensiuneVerificata": "1083x771",
+    "alpha": false,
+    "diferentaMargine": 0.85,
+    "diferentaInterior": 2.11,
+    "diferentaMaxima": 150
+  },
+  {
+    "varianta": "public/tests/citire-448.webp",
+    "dimensiuneVerificata": "384x384",
+    "alpha": false,
+    "diferentaMargine": 0.76,
+    "diferentaInterior": 3.63,
+    "diferentaMaxima": 74
+  }
+]

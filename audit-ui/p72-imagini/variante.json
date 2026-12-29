@@ -1,0 +1,38 @@
+[
+  {
+    "fisier": "public/orbit-m.webp",
+    "sursa": "public/orbit.jpg",
+    "latime": 720,
+    "inaltime": 384,
+    "sursaKB": 93.5,
+    "varianteKB": 14.5,
+    "reducere": 84.4
+  },
+  {
+    "fisier": "public/orbit-t.webp",
+    "sursa": "public/orbit.jpg",
+    "latime": 1100,
+    "inaltime": 587,
+    "sursaKB": 93.5,
+    "varianteKB": 24.4,
+    "reducere": 73.9
+  },
+  {
+    "fisier": "public/orbit-d.webp",
+    "sursa": "public/orbit.jpg",
+    "latime": 1600,
+    "inaltime": 854,
+    "sursaKB": 93.5,
+    "varianteKB": 39,
+    "reducere": 58.3
+  },
+  {
+    "fisier": "public/tests/citire-448.webp",
+    "sursa": "public/tests/citire.webp",
+    "latime": 448,
+    "inaltime": 448,
+    "sursaKB": 177.4,
+    "varianteKB": 30.7,
+    "reducere": 82.7
+  }
+]

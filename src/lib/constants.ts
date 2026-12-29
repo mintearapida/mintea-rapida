@@ -224,7 +224,7 @@ export function sectionArtIndex(route: string): number {
  * aceeași după schimbarea limbii. Testul de citire folosește obiecte recognoscibile
  * (cărți, cronometru, lupă) fără text, cifre sau indicii. */
 export const TEST_ILLUSTRATIONS: Readonly<Record<string, string>> = {
-  citire: '/tests/citire.webp',
+  citire: '/tests/citire-448.webp',
 };
 
 /** Momentul vizual al ecranului de rezultate (o singură ilustrație principală). */
