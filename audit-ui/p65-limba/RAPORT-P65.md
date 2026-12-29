@@ -32,3 +32,7 @@
 - `p65.cjs` pe build-ul curent: `lang` ro → ru → ro; `mr_lang` persistă după reîncărcare; progresul neschimbat.
 - `amestec.cjs` pe build-ul curent: 0 rute cu text românesc cu diacritice în RU (`/`, `/jocuri`, `/cursuri`, `/teste`, `/progres`, `/cont`). Constatarea „Citire rapidă” din sesiunea anterioară nu mai apare; fixul e în `d1354bf`.
 - Încă deschis: textul cuvintelor din jocul „Citire rapidă” rămâne în română și în RU (alegere de conținut, de confirmat de produs). Script de verificare: `locate.cjs`.
+
+## Actualizare — decizie finală
+- **Cuvintele din jocul „Citire rapidă” rămân în română, și în RU.** Jocul antrenează citirea rapidă în limba română. Traducerea cuvintelor ar schimba exercițiul. Interfața (instrucțiuni, butoane, scor) e în RU. Decizia e documentată aici, nu e o eroare ascunsă.
+- Build reconstruit și verificat după fiecare schimbare (vezi P70 și P73).

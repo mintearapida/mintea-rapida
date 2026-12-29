@@ -62,7 +62,7 @@ import {
 
 /** Ecrane grele — încărcate lazy (code-splitting). Bundle-ul inițial scade substanțial. */
 import type { ViewName, ResultState, ScoreRow } from './appTypes';
-import { parsePath, pathForState, fullPath, metaFor } from './lib/routeData';
+import { parsePath, pathForState, fullPath, metaFor, localizeMeta } from './lib/routeData';
 
 // P40 — limita de boot (ms) după care aplicația continuă ca oaspete.
 const BOOT_TIMEOUT_MS = 8000;
@@ -390,8 +390,14 @@ export function useApp() {
     if (view === 'loading') return;
     const appPath = pathForState(routeState);
     if (!appPath) return;
-    const m = metaFor(appPath);
+    const m = localizeMeta(metaFor(appPath), lang);
     document.title = m.title;
+    // Titlul paginii e administrat și de metadatele serverului (React 19 <title>). Dacă e rescris
+    // după montare, îl reaplicăm pe cel din limba curentă.
+    const titleGuard = new MutationObserver(() => {
+      if (document.title !== m.title) document.title = m.title;
+    });
+    titleGuard.observe(document.head, { childList: true, subtree: true, characterData: true });
     const setMeta = (sel: string, attr: string, val: string) => {
       const el = document.head.querySelector(sel);
       if (el) el.setAttribute(attr, val);
@@ -400,8 +406,9 @@ export function useApp() {
     setMeta('meta[property="og:title"]', 'content', m.title);
     setMeta('meta[property="og:description"]', 'content', m.description);
     setMeta('meta[property="og:url"]', 'content', window.location.href);
+    return () => titleGuard.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view, activeGameId, activeLevel, lbGame, activeGroupId]);
+  }, [view, activeGameId, activeLevel, lbGame, activeGroupId, lang]);
 
   const weeklyPoints = useMemo(
     () =>

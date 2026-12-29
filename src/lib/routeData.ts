@@ -1,4 +1,5 @@
 import { GAMES, GAME_MAP, LV, isFreeGame } from './constants';
+import { RU } from './translations';
 import type { GameDef } from './constants';
 
 // ===== Rutare cu URL-uri proprii pentru fiecare joc =====
@@ -286,4 +287,84 @@ export function metadataFor(pathname: string) {
       images: [OG_IMAGE],
     },
   } as const;
+}
+
+// P70 — titluri și descrieri pentru RU (document.title, og:title, meta description).
+// Pentru numele jocurilor și descrierile lor se folosește dicționarul RU; rămân în română doar
+// șirurile fără traducere în dicționar.
+const RU_FIXED_META: Record<string, { title: string; description: string }> = {
+  home: {
+    title: 'Быстрый Ум – развивающие игры для детей',
+    description: 'Развивающие игры для детей: математика, память, внимание, чтение и логика. Учись, играя, бесплатно, на телефоне или компьютере.',
+  },
+  jocuri: { title: 'Логические игры, память и внимание | Быстрый Ум', description: 'Игры на математику, чтение, память и внимание. Попробуй первые четыре игры без аккаунта.' },
+  teste: { title: 'Быстрые тесты для детей | Быстрый Ум', description: 'Узнай, сколько слов ты читаешь в минуту, и насколько хорошо понимаешь текст.' },
+  cursuri: { title: 'Курсы для детей — уроки и упражнения | Быстрый Ум', description: 'Увлекательные уроки и упражнения для детей: математика шаг за шагом.' },
+  clasament: { title: 'Таблица лидеров | Быстрый Ум', description: 'Самые быстрые игроки. Поднимайся в таблице и получай значки!' },
+  progres: { title: 'Твой прогресс | Быстрый Ум', description: 'Уровни, звёзды и значки — следи за своим развитием!' },
+  cont: { title: 'Войти в аккаунт | Быстрый Ум', description: 'Войди с данными, которые ты получил, чтобы открыть все игры.' },
+  parinte: { title: 'Раздел для родителя | Быстрый Ум', description: 'Отчёт для родителей: занятия и прогресс ребёнка, только для просмотра.' },
+  termeni: { title: 'Условия и положения | Быстрый Ум', description: 'Условия использования платформы Быстрый Ум.' },
+  confidentialitate: { title: 'Конфиденциальность | Быстрый Ум', description: 'Политика конфиденциальности Быстрый Ум.' },
+  raporteaza: { title: 'Сообщить о проблеме | Быстрый Ум', description: 'Сообщи о проблеме или ошибке. Спасибо!' },
+  'provocarea-zilei': { title: 'Испытание дня | Быстрый Ум', description: 'Загадки и одинаковые испытания для всех. Какая у тебя серия?' },
+  'test-citire': { title: 'Тест скорости чтения | Быстрый Ум', description: 'Как быстро ты читаешь? Быстрый и весёлый тест.' },
+  sah: { title: 'Шахматы онлайн для детей | Быстрый Ум', description: 'Учись играть в шахматы: обучение, робот и онлайн-игра.' },
+  dame: { title: 'Шашки онлайн для детей | Быстрый Ум', description: 'Учись играть в шашки: обучение, робот и онлайн-игра.' },
+  'duelul-mintii': { title: 'Дуэль ума — игра вдвоём | Быстрый Ум', description: 'Быстрый счёт, лицом к лицу. Вызови своего друга!' },
+};
+const RU_DEFAULT = { title: 'Быстрый Ум – развивающие игры для детей', description: 'Развивающие игры для детей: математика, память, внимание, чтение и логика.' };
+const RU_DESC_SUFFIX = ' Играй на телефоне или компьютере. Выбери уровень и побей свой рекорд!';
+
+/** Titlul și descrierea într-o limbă. RO = neschimbat; RU = traducerea din tabelul de mai sus. */
+export function localizeMeta(meta: PageMeta, lang: 'ro' | 'ru'): PageMeta {
+  if (lang !== 'ru') return meta;
+  const ru = (name: string) => RU[name] ?? name;
+  const homeTitle = `${SITE_NAME} – jocuri educative pentru copii`;
+  // pagina de start și rutele necunoscute
+  if (meta.title === homeTitle) return { title: RU_FIXED_META.home.title, description: RU_FIXED_META.home.description };
+  // pagini fixe: caută după titlu (ex. „Jocuri de logică, memorie și atenție | Mintea Rapidă”)
+  const fixedRo: Array<[string, string]> = [
+    ['Jocuri de logică, memorie și atenție', 'jocuri'],
+    ['Teste rapide pentru copii', 'teste'],
+    ['Cursuri pentru copii — lecții și exerciții', 'cursuri'],
+    ['Clasament | ', 'clasament'],
+    ['Progresul tău', 'progres'],
+    ['Intră în cont', 'cont'],
+    ['Zona părintelui', 'parinte'],
+    ['Termeni și condiții', 'termeni'],
+    ['Confidențialitate', 'confidentialitate'],
+    ['Raportează o problemă', 'raporteaza'],
+    ['Provocarea zilei', 'provocarea-zilei'],
+    ['Test de viteză de citire', 'test-citire'],
+    ['Șah online pentru copii', 'sah'],
+    ['Dame online pentru copii', 'dame'],
+    ['Duelul minții — joc în doi', 'duelul-mintii'],
+  ];
+  for (const [ro, key] of fixedRo) {
+    if (meta.title.startsWith(ro)) {
+      const f = RU_FIXED_META[key];
+      return { title: f.title, description: f.description };
+    }
+  }
+  // clasament pe joc: „Clasament — Calcul rapid | Mintea Rapidă”
+  const lb = /^Clasament — (.+) \| /.exec(meta.title);
+  if (lb) {
+    const game = GAMES.find((g) => g.n === lb[1]);
+    const name = game ? ru(game.n) : lb[1];
+    return { title: `Таблица лидеров — ${name} | ${'Быстрый Ум'}`, description: `Лучшие игроки в «${name}». Поднимайся в таблице лидеров!` };
+  }
+  // joc sau nivel: „Calcul rapid — nivelul 2 | Mintea Rapidă” / „... — joc online pentru copii | ...”
+  const gm = /^(.+?) — (nivelul (\d+)|joc online pentru copii) \| /.exec(meta.title);
+  const game = gm ? GAMES.find((g) => g.n === gm[1]) : undefined;
+  if (gm && game) {
+    const name = ru(game.n);
+    const title = gm[3]
+      ? `${name} — уровень ${gm[3]} | Быстрый Ум`
+      : `${name} — онлайн-игра для детей | Быстрый Ум`;
+    const desc = `${ru(game.d).replace(/[.!?]$/, '')}.${RU_DESC_SUFFIX}`;
+    return { title, description: desc };
+  }
+  if (meta.title.startsWith(SITE_NAME + ' –')) return RU_DEFAULT;
+  return meta;
 }

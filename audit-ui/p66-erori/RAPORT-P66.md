@@ -29,3 +29,8 @@ Textul „Nume sau parolă greșite.” și „Conexiunea a eșuat. Verifică in
 - Sesiunea expirată reală (token care expiră pe server) nu s-a testat; am verificat logica prin cod. Ordinea evenimentului `SIGNED_OUT` față de `finally` trebuie confirmată într-un test cu sesiune reală.
 - Mesajele de conexiune pierdută în browser (offline) nu s-au reprodus pe ecran.
 - Duel: mesajele de pe ecran sunt în tabelul de traduceri; nu s-a verificat fiecare stare de eroare a duelului.
+
+## Actualizare — implementare finală
+- **Șah și dame, mutare nereușită**: butonul de reîncercare nu e necesar. Mutarea e anulată pe tablă, iar bucla de sondare (`bg_get`, la 2 secunde) resincronizează starea. Mesajul „Se resincronizează…” e deci corect. Am verificat codul (`BoardGames.tsx`, bucla `loop`).
+- **Mesaj cu date interne**: niciun mesaj tehnic nu e afișat utilizatorului în calea de mutare.
+- **Neverificat**: sesiune expirată reală pe server și conexiune pierdută în browser (offline).

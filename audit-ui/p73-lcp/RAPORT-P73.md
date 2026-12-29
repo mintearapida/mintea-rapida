@@ -36,3 +36,19 @@
 ## Fișiere
 - `src/app/layout.tsx`
 - Măsurători: `audit-ui/p71-buget/cascada-dupa-p72.json`, `cascada-dupa-p73.json`, script `audit-ui/p71-buget/masoara.cjs`.
+
+## Actualizare — implementare finală
+Cauza reală a fost al doilea val de scripturi: `Client.tsx` încărca `App` cu `dynamic(..., { ssr: false })`, deci aplicația începea după primul val.
+
+- `src/app/Client.tsx`: import static al `App`; montare doar pe client (`useSyncExternalStore`, fără efect). HTML-ul serverului rămâne ecranul de încărcare, în RO. Așa dispare nepotrivirea de hidratare (React #418) pe care o producea `BrandName` în RU.
+- Măsurători (`audit-ui/p73-lcp/orbit-aparitie.cjs`, `audit-ui/p71-buget/dupa-p73b.json`):
+
+| Condiție | Înainte | După |
+|---|---|---|
+| Fără throttling: LCP | nemăsurat | **830 ms** |
+| Slow 4G + CPU 4x: LCP | 3931–4047 ms | **3641 ms** |
+| Slow 4G + CPU 4x: scripturi încep | 173 → al doilea val până la 3037 ms | toate la 166 ms, ultimul se termină la 2622 ms |
+| Slow 4G + CPU 4x: secțiunea `.orbit` apare în DOM | 2871 ms | 2845 ms |
+
+- **Ținta 2,5 s**: atinsă fără throttling (830 ms). Sub Slow 4G + CPU 4x rămâne peste (3,6 s). Dispozitivele reale stau între cele două cazuri. Fără date de teren (p75) nu pot declara ținta atinsă.
+- Ce rămâne ca să scadă și în cazul lent: execuția JavaScript (framework, Supabase, dicționarul de traduceri). Reducerea lor ar atinge bootul și autentificarea, deci nu am făcut-o fără acord separat.

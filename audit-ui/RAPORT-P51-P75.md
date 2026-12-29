@@ -123,3 +123,11 @@ Skill-uri: instalate în `.claude/skills/` (mapare la cele mai apropiate, a se v
 | P75 Module de joc | 9 ecrane la cerere; JS inițial −16 KB transfer; revenirea în joc 0 KB | `p75-jocuri-lazy/RAPORT-P75.md` |
 
 Nimic din P51–P75 nu e publicat. Ținta LCP 2,5 s nu e atinsă în laborator. Datele reale p75 lipsesc.
+
+## Actualizare — implementare finală (după acordul „implementează totul”)
+- **P65**: decizia despre cuvintele din jocul de citire e documentată (rămân în română, intenționat).
+- **P66**: șahul nu are buton dedicat, fiindcă resincronizarea automată există. Mesajul e corect.
+- **P70**: titluri și descrieri RU implementate (49 de jocuri, 0 lipsuri). Placeholderele legale rămân blocate: au nevoie de datele operatorului. Textul juridic RU necesită un jurist.
+- **P73**: `Client.tsx` nu mai încarcă aplicația într-un al doilea val. LCP 830 ms fără throttling; 3,6 s sub Slow 4G + CPU 4x. Ținta 2,5 s e atinsă doar fără throttling. Fără date de teren nu o declar atinsă.
+- **P74 și P71/P75 (cont autentificat)**: restaurarea sesiunii și intrarea în ProgView, LbView, ChessView, ParentReportView din cont real nu pot fi verificate: sandbox-ul nu are cont. Nu le declar verificate.
+- **Publicare**: nimic nu e combinat în `main` și nu e publicat. Așteaptă aprobarea explicită.
