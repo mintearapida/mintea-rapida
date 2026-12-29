@@ -24,7 +24,7 @@ Toate valorile sunt sub 0,1.
 
 ## Ce s-a schimbat
 - Nimic în cod. P74 e verificare: CLS și butoane sunt sub prag.
-- Rezervarea de spațiu pentru artă și fonturi nu era necesară pe măsurători: `main` nu se deplasează, iar fonturile (`font-display` din fontsource) nu au produs deplasări.
+- Rezervarea de spațiu pentru artă și fonturi nu era necesară pe măsurători: nu s-a văzut nicio deplasare atribuită unui font sau unei imagini. Nu am verificat explicit `font-display` (fontsource) și nu am analizat codul de rezervare a spațiului.
 
 ## Ce nu s-a putut verifica
 - Restaurarea sesiunii unui cont real (blocurile de profil).
