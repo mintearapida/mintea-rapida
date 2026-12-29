@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     title: "Mintea Rapidă — jocuri logice pentru minte iute",
     description:
       "Șah, dame, duel în doi, exerciții de matematică și lectură, provocări logice — jocuri educative pentru copii, părinți și profesori.",
-    images: [{ url: "/orbit.jpg", width: 1200, height: 630, alt: "Mintea Rapidă — universul jocurilor logice" }],
+    images: [{ url: "/og-mintea-1200x630.jpg", width: 1200, height: 630, alt: "Mintea Rapidă — universul jocurilor logice" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Mintea Rapidă — jocuri logice pentru minte iute",
     description: "Jocuri educative pentru copii: șah, dame, matematică, lectură, logică.",
-    images: ["/orbit.jpg"],
+    images: ["/og-mintea-1200x630.jpg"],
   },
   robots: { index: true, follow: true },
   icons: { icon: "/icon.png" },

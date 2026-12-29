@@ -90,7 +90,7 @@ export const GROUP_IDS = ['online', 'num', 'let', 'mem', 'att', 'spec'] as const
 
 export const SITE_NAME = 'Mintea Rapidă';
 export const SITE_URL = 'https://mintea-rapida.vercel.app';
-export const OG_IMAGE = { url: '/orbit.jpg', width: 1200, height: 630, alt: `${SITE_NAME} — universul jocurilor logice` };
+export const OG_IMAGE = { url: '/og-mintea-1200x630.jpg', width: 1200, height: 630, alt: `${SITE_NAME} — universul jocurilor logice` };
 
 /** Rădăcina site-ului ('' pe domeniu propriu, '/mintea-rapida' pe GitHub Pages). */
 export function siteBase(): string {
