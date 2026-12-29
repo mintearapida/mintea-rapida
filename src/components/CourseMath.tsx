@@ -19,6 +19,7 @@ import { tr, useLang } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import {
   MATH_COURSE,
+  applyPick,
   PRACTICE_ROUND,
   loadCourseProgress,
   pickPracticeRound,
@@ -170,17 +171,14 @@ export function CourseMath({ onHome }: CourseMathProps) {
     if (picked !== null) return;
     const ok = i === cur.correctIdx;
     setPicked(i);
-    setAttempts([...attempts, ok]);
-    if (ok) {
-      sfx.ok();
-      // punctul se acordă numai la prima încercare a întrebării
-      if (!attempted) setScore(score + 1);
-    } else {
-      sfx.bad();
-      if (!attempted) setAttempted(true);
-      // Prima greșeală arată indiciul (dacă există); a doua arată răspunsul.
-      if (cur.hint && attempts.length >= 1) setRevealed(true);
-    }
+    // P45: regula de punctaj și calea indiciu → reîncercare/răspuns e în applyPick
+    const next = applyPick({ attempts, attempted, revealed }, ok, !!cur.hint);
+    setAttempts(next.attempts);
+    setAttempted(next.attempted);
+    setRevealed(next.revealed);
+    if (next.awardPoint) setScore(score + 1);
+    if (ok) sfx.ok();
+    else sfx.bad();
   };
 
   const finishPractice = (all: boolean[][] = [...outcomes, attempts]) => {

@@ -1,7 +1,7 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 
 import { GAME_MAP } from '../lib/constants';
-import { rulesFor } from '../lib/gameRules';
+import { GAME_EXAMPLES, rulesFor } from '../lib/gameRules';
 import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import { GameIcon, UiIcon } from './Glyph';
@@ -28,6 +28,8 @@ export function RulesModal({
   trigger?: () => HTMLElement | null;
 }) {
   const btnRef = useRef<HTMLButtonElement>(null);
+  const [showExample, setShowExample] = useState(false);
+  const example = GAME_EXAMPLES[gameId];
 
   const game = GAME_MAP[gameId];
   const rules = rulesFor(gameId);
@@ -51,7 +53,27 @@ export function RulesModal({
         {tr('Cum se joacă')}
       </h3>
       <p className="font-body text-sm text-[var(--h-5b6a91)] mb-3">{tr(game.n)}</p>
-      <p className="font-body text-[15px] leading-relaxed text-[var(--h-253358)] mb-5">{tr(rules)}</p>
+      <p className="font-body text-[15px] leading-relaxed text-[var(--h-253358)] mb-4">{tr(rules)}</p>
+      {example && (
+        <div className="mb-4">
+          <button
+            type="button"
+            aria-expanded={showExample}
+            className="toy-btn toy-sec w-full !py-1.5 !text-sm"
+            onClick={() => {
+              sfx.tap();
+              setShowExample((v) => !v);
+            }}
+          >
+            {showExample ? tr('Ascunde exemplul') : tr('Vezi un exemplu')}
+          </button>
+          {showExample && (
+            <p className="font-body text-sm text-[var(--h-5b6a91)] mt-2 mb-0 text-left">
+              <b>{tr('Demonstrație — nu intră în scor.')}</b> {tr(example)}
+            </p>
+          )}
+        </div>
+      )}
       <button
         ref={btnRef}
         type="button"

@@ -25,6 +25,13 @@ export function ResultView({ api }: { api: AppApi }) {
   // P29 — reușită reală: record, 3 stele sau insignă nouă. Rundele grele nu primesc
   // animație punitivă; rămân cu sfatul calm din mesaj.
   const isRealSuccess = !!(result.isRecord || result.stars === 3 || result.newBadges.length > 0);
+  // P50 — un singur pas recomandat, în ordinea: nivel următor > revizuire > alt joc.
+  const nextLevelUp = result.stars >= 2 && result.level < 3;
+  const nextStepText = nextLevelUp
+    ? `${tr('Încearcă nivelul')} ${tr(LV[result.level + 1].n)}.`
+    : result.meta.missed && result.meta.missed.length > 0
+    ? tr('Joacă din nou acest joc și nivel, ca să scazi greșelile.')
+    : tr('Alege alt joc sau alt nivel și continuă seria.');
   return (
           <div className="anim-fade-up relative pt-3 pb-6">
 
@@ -121,25 +128,53 @@ export function ResultView({ api }: { api: AppApi }) {
                 )}
               </div>
 
-              {result.meta.missed && result.meta.missed.length > 0 && (
-                <div className="mt-3 bg-[var(--h-f2f9ff)] rounded-2xl px-4 py-2.5 border-2 border-[var(--h-cfe8f8)] text-[var(--h-4a5a82)] text-left inline-flex flex-col gap-1">
-                  <span className="text-xs font-extrabold uppercase tracking-wide text-[var(--h-8397bb)]">
-                    {tr('De repetat:')}
-                  </span>
-                  <span className="text-sm font-bold">
-                    {result.meta.missed.slice(0, 5).join(' · ')}
-                  </span>
+              {/* P50 — recapitulare: cum s-a calculat scorul, un lucru de exersat, pasul următor */}
+              <section
+                aria-label={tr('Recapitulare')}
+                className="mt-3 text-left rounded-2xl border-2 border-[var(--h-cfe8f8)] bg-[var(--h-f2f9ff)] p-3.5 text-[var(--h-4a5a82)] flex flex-col gap-2.5"
+              >
+                <div>
+                  <div className="text-xs font-extrabold uppercase tracking-wide text-[var(--h-8397bb)]">
+                    {tr('Cum s-a calculat scorul')}
+                  </div>
+                  <p className="font-body text-sm m-0 mt-0.5">
+                    {tr('{c} răspunsuri corecte · {m} greșeli · serie maximă {x}')
+                      .replace('{c}', String(result.meta.correct))
+                      .replace('{m}', String(result.meta.mistakes))
+                      .replace('{x}', String(result.meta.maxCombo))}
+                  </p>
+                  <p className="font-body text-xs m-0 mt-0.5">
+                    {tr('Nivel {l} ({d}): fiecare punct de bază contează de {x} ori.')
+                      .replace('{l}', tr(LV[result.level].n))
+                      .replace('{d}', tr(LV[result.level].sub))
+                      .replace('{x}', String(LV[result.level].m))}
+                  </p>
                 </div>
-              )}
 
-              {!me && (
-                <StatusMessage
-                  tone="info"
-                  compact
-                  className="mt-3"
-                  message={tr('Ca oaspete: scorul rămâne doar pe acest telefon.')}
-                />
-              )}
+                <div>
+                  <div className="text-xs font-extrabold uppercase tracking-wide text-[var(--h-8397bb)]">
+                    {tr('De exersat')}
+                  </div>
+                  <p className="font-body text-sm font-bold m-0 mt-0.5">
+                    {result.meta.missed && result.meta.missed.length > 0
+                      ? `${tr('Revezi:')} ${result.meta.missed[0]}`
+                      : tr('Fără greșeli în runda asta. Exersează ritmul.')}
+                  </p>
+                </div>
+
+                <div>
+                  <div className="text-xs font-extrabold uppercase tracking-wide text-[var(--h-8397bb)]">
+                    {tr('Pasul următor')}
+                  </div>
+                  <p className="font-body text-sm m-0 mt-0.5">{nextStepText}</p>
+                </div>
+
+                <p className="font-body text-xs m-0">
+                  {me
+                    ? tr('Scorul tău e salvat în clasamentul acestui joc și nivel.')
+                    : tr('Ca oaspete: scorul rămâne doar pe acest telefon și nu intră în clasament.')}
+                </p>
+              </section>
             </div>
 
             {/* Newly unlocked badges celebration */}
@@ -280,6 +315,19 @@ export function ResultView({ api }: { api: AppApi }) {
                   className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
                 >
                   {tr('Vezi progresul')}
+                </button>
+
+                {/* P50 — „Repetă” (același joc și nivel) ≠ „Alt joc” (catalogul de jocuri) */}
+                <button
+                  type="button"
+                  disabled={resLocked}
+                  onClick={() => {
+                    sfx.tap();
+                    setView('games');
+                  }}
+                  className={`toy-btn toy-sec w-full ${resLocked ? 'opacity-50' : ''}`}
+                >
+                  {tr('🎮 Alt joc')}
                 </button>
 
                 <div className="grid grid-cols-2 gap-2.5">

@@ -2,6 +2,62 @@
 // Căutarea e exactă (inclusiv diacritice). Textul negăsit rămâne în română.
 // Sursa de adevăr a interfeței rămâne codul în română (RO = original).
 export const RU: Record<string, string> = {
+  'Recapitulare': 'Рекапитуляция',
+  'Cum s-a calculat scorul': 'Как посчитан счёт',
+  '{c} răspunsuri corecte · {m} greșeli · serie maximă {x}': '{c} правильных ответов · {m} ошибок · макс. серия {x}',
+  'Nivel {l} ({d}): fiecare punct de bază contează de {x} ori.': 'Уровень {l} ({d}): каждый базовый балл считается ×{x}.',
+  'Revezi:': 'Повтори:',
+  'Fără greșeli în runda asta. Exersează ritmul.': 'В этом раунде без ошибок. Тренируй темп.',
+  'Pasul următor': 'Следующий шаг',
+  'Încearcă nivelul': 'Попробуй уровень',
+  'Joacă din nou acest joc și nivel, ca să scazi greșelile.': 'Сыграй ещё раз в эту игру и уровень, чтобы стало меньше ошибок.',
+  'Alege alt joc sau alt nivel și continuă seria.': 'Выбери другую игру или уровень и продолжай серию.',
+  'Scorul tău e salvat în clasamentul acestui joc și nivel.': 'Твой счёт сохранён в таблице лидеров этой игры и уровня.',
+  'Ca oaspete: scorul rămâne doar pe acest telefon și nu intră în clasament.': 'Как гость: счёт остаётся только на этом телефоне и в таблицу лидеров не попадает.',
+  '🎮 Alt joc': '🎮 Другая игра',
+
+  'piesă selectată': 'фигура выбрана',
+  'destinație legală': 'допустимое поле',
+  'ultima mutare': 'последний ход',
+
+  'Cronometru': 'Секундомер',
+  'Apasă „Am terminat!” când ai terminat — atunci se oprește.': 'Нажми «Я закончил!», когда закончишь чтение — тогда секундомер остановится.',
+  'Calcul: T se rotunjește la 2 zecimale (minute); K = răspunsuri corecte ÷ 10.': 'Расчёт: T округляется до 2 знаков (минуты); K = правильные ответы ÷ 10.',
+
+  'Scor': 'Счёт',
+
+  'Exemplu: 7 + 5 = ? Răspunsul corect e 12. Un răspuns greșit nu aduce puncte, dar nu se scade nimic.': 'Пример: 7 + 5 = ? Правильный ответ — 12. Неверный ответ не даёт очков, но и ничего не отнимает.',
+  'Exemplu: apar pe rând 3, apoi 5, apoi 2. Suma lor e 3 + 5 + 2 = 10.': 'Пример: по очереди появляются 3, потом 5, потом 2. Их сумма: 3 + 5 + 2 = 10.',
+  'Exemplu: apare pentru o clipă „MERE”. Dintre variantele „MARE”, „MERE”, „MIERE” alegi „MERE”.': 'Пример: на мгновение появляется «MERE». Из вариантов «MARE», «MERE», «MIERE» выбираешь «MERE».',
+  'Exemplu: întorci „🍎”, apoi „🍌”. Nu sunt la fel, deci se întorc înapoi. Ține minte unde e fiecare.': 'Пример: переворачиваешь «🍎», потом «🍌». Они не одинаковые, поэтому переворачиваются обратно. Запомни, где что.',
+  'Ascunde exemplul': 'Скрыть пример',
+  'Vezi un exemplu': 'Посмотреть пример',
+  'Demonstrație — nu intră în scor.': 'Демонстрация — не входит в счёт.',
+
+  'Cod invalid, expirat sau revocat. Verifică literele și cifrele. Dacă a expirat, cere copilului un cod nou (Generează cod nou în Cod de vizualizare) și introdu-l din nou.': 'Неверный, истёкший или отозванный код. Проверь буквы и цифры. Если код истёк, попроси ребёнка создать новый («Создать новый код» в разделе «Код просмотра») и введи его снова.',
+  'Cod invalid sau expirat. Cere copilului un cod nou (Generează cod nou) și încearcă din nou.': 'Неверный или истёкший код. Попроси ребёнка создать новый код («Создать новый код») и попробуй снова.',
+  'Copilul generează codul în contul lui, la secțiunea „Cod de vizualizare pentru părinte”.': 'Ребёнок создаёт код в своём аккаунте, в разделе «Код просмотра для родителя».',
+  'Îl introduci mai jos și apeși „Asociază”.': 'Введи его ниже и нажми «Связать».',
+  'Codul e valabil 30 de zile. Dacă a expirat, cere un cod nou și reia pasul 2.': 'Код действует 30 дней. Если он истёк, попроси новый и повтори шаг 2.',
+  'Elimini legătura?': 'Удалить связь?',
+  'Nu mai vezi raportul copilului': 'Вы больше не будете видеть отчёт ребёнка',
+  'Poți reface legătura cu codul copilului, oricând.': 'Связь можно восстановить в любой момент с помощью кода ребёнка.',
+  'Da, elimină legătura': 'Да, удалить связь',
+  '12 caractere, de ex. ABCD-EFGH-JKMN': '12 символов, например ABCD-EFGH-JKMN',
+
+  'Total în 14 zile': 'Всего за 14 дней',
+  'în': 'в',
+  'zile cu activitate': 'дней с активностью',
+  'Cea mai bună zi': 'Лучший день',
+
+  'Sunet, temă și limbă': 'Звук, тема и язык',
+  'Setări de joc': 'Настройки игры',
+  'Setările de joc se păstrează pe acest dispozitiv.': 'Настройки игры сохраняются на этом устройстве.',
+  'Rămâne pe acest dispozitiv:': 'Остаётся на этом устройстве:',
+  'sunetul, tema, limba, vibrațiile, numărătoarea și accesibilitatea.': 'звук, тема, язык, вибрация, отсчёт и доступность.',
+  'Se sincronizează după autentificare:': 'Синхронизируется после входа:',
+  'numele, avatarul, recordurile și progresul din cont. Progresul de oaspete rămâne separat pe dispozitiv.': 'имя, аватар, рекорды и прогресс аккаунта. Прогресс гостя остаётся отдельно на этом устройстве.',
+
   ' · Ține minte obiectele! 👀': ' · Запомни предметы! 👀',
   '(Meta), dacă alegi să comunici cu noi prin această aplicație — se\n            aplică și politica lor de confidențialitate.': '«(Meta)», если вы общаетесь с нами через это приложение — применяется и их политика конфиденциальности',
   '(bază de date, autentificare și găzduire —\n            serviciul Supabase), sub contract de confidențialitate și protecție a datelor.': '(база данных, авторизация и хостинг — сервис Supabase), по договору о конфиденциальности и защите данных',

@@ -16,6 +16,8 @@ const SRC_ROOT = path.resolve(__dirname, '../..');
 const LATIN_ALLOWED = new Set([
   'ABCD', 'CNPDCP', 'Chrome', 'EFGH', 'Email', 'Esc', 'GDPR', 'HTTPS', 'IDNO', 'IP',
   'JKMN', 'MDL', 'Meta', 'PDF', 'Safari', 'Supabase', 'WhatsApp', 'andrei', 'cookie', 'email', 'hash',
+  // P41 — cuvinte-conținut ale jocului de citire rapidă (sunt românești și în versiunea RU)
+  'MERE', 'MARE', 'MIERE',
 ]);
 
 // P20 — excepții EXPLICITE pentru textele galeriei /sistem-vizual. Fiecare termen este o

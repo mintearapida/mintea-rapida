@@ -184,8 +184,12 @@ export function useApp() {
     return () => {window.removeEventListener('hashchange', applyHash)};
   }, []);
 
+  // P37: fiecare deconectare avansează „epoca” de sesiune. Un răspuns de profil
+  // sosit după deconectare nu mai are voie să reapară (ar expune profilul vechi).
+  const authEpochRef = useRef(0);
   const loadUserProfile = useCallback(async (userId: string) => {
     if (!sb) return;
+    const epoch = authEpochRef.current;
     let p: { name?: string; avatar?: string } | null = null;
     try {
       const res = await sb.from('profiles').select('name,avatar').eq('id', userId).single();
@@ -193,6 +197,7 @@ export function useApp() {
     } catch {
       p = null;
     }
+    if (epoch !== authEpochRef.current) return;
     const nextBest: Record<string, number> = {};
     const nextWk: Record<string, number> = {};
     try {
@@ -205,6 +210,7 @@ export function useApp() {
     } catch {
       // ignore fetch error
     }
+    if (epoch !== authEpochRef.current) return;
     setMe({ id: userId, name: p?.name || 'Elev', e: p?.avatar || '🦊' });
     // P0-1: progresul bogat de pe server (mr_get_progress) se fuzionează cu
     // cel local — fără pierderi, idempotent (vezi mergeProgress).
@@ -215,6 +221,7 @@ export function useApp() {
     } catch {
       // server indisponibil — rămân datele locale
     }
+    if (epoch !== authEpochRef.current) return;
     // P0-2: transferul progresului de invitat în cont. Istoricul își păstrează
     // datele reale (doar local), iar recordurile se trimit ca valori
     // (submit_score nu fabrică momente din trecut). Re-rulabil fără efecte.
@@ -491,6 +498,7 @@ export function useApp() {
   // Revenirea la modul oaspete: identitate + toate datele derivate din sesiune
   // (o singură sursă de adevăr — evită desincronizarea useApp ↔ Supabase ↔ localStorage).
   const clearSessionState = useCallback(() => {
+    authEpochRef.current += 1;
     setMe(null);
     setBest(loadGuest().best);
     setWk({});

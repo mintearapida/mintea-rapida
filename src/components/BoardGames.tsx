@@ -14,6 +14,7 @@ import {
   chMaterial,
   chMoveLabel,
   chParse,
+  chessTapDecision,
   chPseudo,
   chSQ,
   chStatus,
@@ -153,7 +154,14 @@ const BoardGrid: React.FC<BoardRenderProps> = ({
           className={`board-sq ${isDark ? 'sq-dark' : 'sq-light'}${isSel ? ' sq-sel' : ''}${
             isLast ? ' sq-last' : ''
           }${isHint ? ' sq-hint' : ''}${isChk ? ' sq-check' : ''}`}
-          aria-label={chSQ(i)}
+          aria-label={[
+            chSQ(i),
+            isSel ? tr('piesă selectată') : '',
+            isHl ? tr('destinație legală') : '',
+            isLast ? tr('ultima mutare') : '',
+          ]
+            .filter(Boolean)
+            .join(', ')}
         >
           {v % 8 === 0 && (
             <span
@@ -301,6 +309,20 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
     const iv = setInterval(() => setNowTick(Date.now()), 1000);
     return () => clearInterval(iv);
   }, [screen, mode, phase]);
+
+  // P48: Escape anulează selecția piesei (tastatură), fără efect când nu e nimic selectat
+  // sau când e deschis un dialog (dialogurile au propriul Escape).
+  useEffect(() => {
+    if (!isChess || sel < 0 || dlg) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSel(-1);
+        setHl(new Set());
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isChess, sel, dlg]);
 
   // Derived legal moves, status, game over
   const chessLegal = useMemo(
@@ -736,20 +758,15 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
     if (isChess) {
       const p = chessState.b[i];
       const own = Boolean(p && (p === p.toUpperCase()) === (myColor === 'w'));
-      if (sel >= 0) {
-        const ms = chessLegal.filter((m) => m.f === sel && m.t === i);
-        if (ms.length) {
-          if (ms[0].pr) {
-            sfx.tap();
-            setPromoSq({ f: sel, t: i });
-            setDlg('promo');
-            return;
-          }
-          playChessMove(ms[0]);
-          return;
-        }
-      }
-      if (own) {
+      // P48: decizia e în chessTapDecision (lib/chess.ts) — tap și tastatură identice
+      const d = chessTapDecision(chessLegal, sel, i, own);
+      if (d.kind === 'move') {
+        playChessMove(d.move);
+      } else if (d.kind === 'promo') {
+        sfx.tap();
+        setPromoSq({ f: sel, t: i });
+        setDlg('promo');
+      } else if (d.kind === 'select') {
         sfx.tap();
         setSel(i);
         setHl(new Set(chessLegal.filter((m) => m.f === i).map((m) => m.t)));

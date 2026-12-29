@@ -77,3 +77,15 @@ export function markRuleSeen(gameId: string): void {
   const next = Array.isArray(seen) ? seen : [];
   if (!next.includes(gameId)) storage.set(SEEN_KEY, [...next, gameId]);
 }
+
+/**
+ * P41 — demonstrație scurtă, în afara rundei punctate (doar text, fără cronometru,
+ * fără scor). Apare în cardul „Cum se joacă” la cerere; „Am înțeles” o sare, iar
+ * butonul „?” o redeschide. Nu scrie nimic în record.
+ */
+export const GAME_EXAMPLES: Record<string, string> = {
+  calc: 'Exemplu: 7 + 5 = ? Răspunsul corect e 12. Un răspuns greșit nu aduce puncte, dar nu se scade nimic.',
+  flash: 'Exemplu: apar pe rând 3, apoi 5, apoi 2. Suma lor e 3 + 5 + 2 = 10.',
+  read: 'Exemplu: apare pentru o clipă „MERE”. Dintre variantele „MARE”, „MERE”, „MIERE” alegi „MERE”.',
+  pairs: 'Exemplu: întorci „🍎”, apoi „🍌”. Nu sunt la fel, deci se întorc înapoi. Ține minte unde e fiecare.',
+};

@@ -65,6 +65,8 @@ export function ParentReportView({ api }: { api: AppApi }) {
   const [children, setChildren] = useState<ChildBrief[]>([]);
   const [linkCode, setLinkCode] = useState('');
   const [linkMsg, setLinkMsg] = useState<{ text: string; ok: boolean } | null>(null);
+  // P39: eliminarea legăturii cere confirmare (nu se șterge din prima apăsare).
+  const [pendingUnlink, setPendingUnlink] = useState<ChildBrief | null>(null);
   const [activeChild, setActiveChild] = useState<{ id: string; name: string; report: ReportData } | null>(null);
 
   useEffect(() => {
@@ -189,7 +191,10 @@ export function ParentReportView({ api }: { api: AppApi }) {
   const handleLink = async () => {
     const linked = await linkChild(linkCode).catch(() => null);
     if (!linked) {
-      setLinkMsg({ text: tr('Cod invalid sau expirat.'), ok: false });
+      setLinkMsg({
+        text: tr('Cod invalid sau expirat. Cere copilului un cod nou (Generează cod nou) și încearcă din nou.'),
+        ok: false,
+      });
       sfx.bad();
       return;
     }
@@ -393,6 +398,11 @@ export function ParentReportView({ api }: { api: AppApi }) {
             <p className="m-0 mb-2 font-body text-xs text-[var(--h-5b6a91)]">
               {tr('Asociază un copil cu codul lui de vizualizare (legătura rămâne până o elimini).')}
             </p>
+            <ol className="m-0 mb-2 pl-4 font-body text-xs text-[var(--h-5b6a91)] space-y-0.5">
+              <li>{tr('Copilul generează codul în contul lui, la secțiunea „Cod de vizualizare pentru părinte”.')}</li>
+              <li>{tr('Îl introduci mai jos și apeși „Asociază”.')}</li>
+              <li>{tr('Codul e valabil 30 de zile. Dacă a expirat, cere un cod nou și reia pasul 2.')}</li>
+            </ol>
             {children.length === 0 && (
               <StatusMessage
                 tone="empty"
@@ -410,7 +420,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
                   </button>
                   <button
                     className="btn ghost sm"
-                    onClick={() => void handleUnlink(c)}
+                    onClick={() => setPendingUnlink(c)}
                     aria-label={tr('Elimină legătura')}
                     title={tr('Elimină legătura')}
                   >
@@ -419,8 +429,35 @@ export function ParentReportView({ api }: { api: AppApi }) {
                 </div>
               ))}
             </div>
+            {pendingUnlink && (
+              <StatusMessage
+                tone="warning"
+                compact
+                announce
+                className="mb-2"
+                title={tr('Elimini legătura?')}
+                message={`${tr('Nu mai vezi raportul copilului')}${pendingUnlink.name ? ` ${pendingUnlink.name}` : ''}. ${tr('Poți reface legătura cu codul copilului, oricând.')}`}
+              >
+                <div className="flex flex-wrap gap-2 mt-2">
+                  <button
+                    type="button"
+                    className="btn primary sm"
+                    onClick={() => {
+                      const target = pendingUnlink;
+                      setPendingUnlink(null);
+                      void handleUnlink(target);
+                    }}
+                  >
+                    {tr('Da, elimină legătura')}
+                  </button>
+                  <button type="button" className="btn ghost sm" onClick={() => setPendingUnlink(null)}>
+                    {tr('Anulează')}
+                  </button>
+                </div>
+              </StatusMessage>
+            )}
             <label className="block font-body text-xs text-[var(--h-5b6a91)] mb-1">
-              {tr('Codul copilului')}
+              {tr('Codul copilului')} <span className="font-normal">({tr('12 caractere, de ex. ABCD-EFGH-JKMN')})</span>
               <input
                 className="input w-full mt-1"
                 value={linkCode}

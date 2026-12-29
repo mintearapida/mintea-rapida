@@ -541,3 +541,33 @@ export const CHT: ChessTutorialItem[] = [
     t: 'Controlează centrul tablei. Scoate cai și nebuni în joc. Fă rocada devreme. Nu lăsa piesele nepăzite. Înainte de fiecare mutare, uită-te ce vrea să facă adversarul.',
   },
 ];
+
+/**
+ * P48 — decizia unui tap pe tablă (fără efecte secundare), folosită și de tap și de
+ * tastatură (butoanele pătratelor). Reguli:
+ *  - tap pe o destinație legală a piesei selectate → mutare (sau promovare);
+ *  - tap pe o piesă proprie → selectează (sau re-selectează) acea piesă;
+ *  - orice alt tap (destinație ilegală, pătrat gol, piesă adversă) → anulează
+ *    selecția; tabla NU se schimbă.
+ */
+export type ChessTapDecision<M> =
+  | { kind: 'move'; move: M }
+  | { kind: 'promo'; move: M }
+  | { kind: 'select' }
+  | { kind: 'cancel' };
+
+export function chessTapDecision<M extends { f: number; t: number; pr?: unknown }>(
+  legal: M[],
+  sel: number,
+  tapped: number,
+  ownPieceAtTapped: boolean,
+): ChessTapDecision<M> {
+  if (sel >= 0) {
+    const ms = legal.filter((m) => m.f === sel && m.t === tapped);
+    if (ms.length) {
+      return ms[0].pr ? { kind: 'promo', move: ms[0] } : { kind: 'move', move: ms[0] };
+    }
+  }
+  if (ownPieceAtTapped) return { kind: 'select' };
+  return { kind: 'cancel' };
+}

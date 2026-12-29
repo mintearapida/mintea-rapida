@@ -397,7 +397,6 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
           <div className="flex items-center gap-1.5 font-extrabold text-base sm:text-lg text-[var(--h-253358)] truncate max-w-[230px]">
             <span className="inline-flex items-center"><GameIcon id={game.id} size={32} /></span>
             <span className="truncate">{tr(game.n)}</span>
-            <span className="text-sm"><span className="inline-block w-3 h-3 rounded-full border-2 border-[rgba(43,34,80,0.25)] align-middle" style={{ background: LV[level].color }} /></span>
           </div>
           {isTimed && combo >= 3 ? (
             <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold bg-[var(--h-ffe470)] text-[var(--h-7a4b00)] px-2 py-0.5 rounded-full -mt-0.5">
@@ -411,21 +410,6 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
           ) : null}
         </div>
 
-        <div className="relative">
-          {burst && (
-            <span
-              key={burst.id}
-              className={`pointer-events-none absolute -top-2 right-0 text-sm font-extrabold whitespace-nowrap anim-score-rise ${
-                burst.good ? 'text-[var(--h-19a352)]' : 'text-[var(--h-d93c4b)]'
-              }`}
-            >
-              {burst.text}
-            </span>
-          )}
-          <div className="nums min-w-[54px] h-11 px-3 rounded-2xl bg-card border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] flex items-center justify-center font-extrabold text-xl text-[var(--h-253358)]">
-            {score}
-          </div>
-        </div>
       </header>
 
       {/* BL-8: sugestie blândă după mai multe greșeli consecutive — fără presiune. */}
@@ -505,11 +489,32 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
         <div
           ref={gameAreaRef}
           tabIndex={-1}
-          className={paused || rulesOpen ? 'pointer-events-none blur-[3px] select-none transition' : ''}
+          className={`min-w-0 break-words ${paused || rulesOpen ? 'pointer-events-none blur-[3px] select-none transition' : ''}`}
         >
           {renderGame()}
         </div>
       )}
+
+      {/* P42: scorul vine DUPĂ cerință, stimul și răspunsuri; lățime fixă (fără salt de layout la schimbarea scorului). */}
+      <div className="relative mt-3 flex items-center justify-end gap-2">
+        {burst && (
+          <span
+            key={burst.id}
+            className={`pointer-events-none absolute -top-2 right-16 text-sm font-extrabold whitespace-nowrap anim-score-rise ${
+              burst.good ? 'text-[var(--h-19a352)]' : 'text-[var(--h-d93c4b)]'
+            }`}
+          >
+            {burst.text}
+          </span>
+        )}
+        <span className="text-xs font-extrabold text-[var(--h-5b6a91)]">{tr('Scor')}</span>
+        <div
+          className="nums w-[84px] h-11 px-3 rounded-2xl bg-card border-2 border-[var(--h-bfe2f5)] shadow-[0_3px_0_var(--h-8ec5e8)] flex items-center justify-center font-extrabold text-xl text-[var(--h-253358)] tabular-nums"
+          aria-live="off"
+        >
+          {score}
+        </div>
+      </div>
 
       {/* Pause modal (P17: comportament comun prin ModalDialog; aspect păstrat) */}
       {paused && !rulesOpen && (

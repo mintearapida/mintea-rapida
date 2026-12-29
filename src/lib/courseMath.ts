@@ -131,3 +131,32 @@ export function starsFor(score: number, total: number): number {
   if (ratio >= 0.5) return 1;
   return 0;
 }
+
+/**
+ * P45 — pasul de răspuns al unei întrebări de exercițiu (fără efecte secundare).
+ *
+ * Calea: greșeală → indiciu (dacă există) → „Încearcă din nou” sau „Vezi răspunsul”
+ * → răspuns corect ajutat. Regula de punctaj: un punct numai dacă răspunsul
+ * corect vine la PRIMA încercare a întrebării; un răspuns corect după o greșeală
+ * (cu sau fără indiciu) e „asistat” și nu aduce punct.
+ */
+export interface PickState {
+  attempts: boolean[];
+  attempted: boolean;
+  revealed: boolean;
+}
+
+export interface PickResult extends PickState {
+  awardPoint: boolean;
+}
+
+export function applyPick(prev: PickState, ok: boolean, hasHint: boolean): PickResult {
+  const attempts = [...prev.attempts, ok];
+  if (ok) {
+    // punctul se acordă numai la prima încercare; după o greșeală, răspunsul e „asistat”
+    return { attempts, attempted: true, revealed: prev.revealed, awardPoint: !prev.attempted };
+  }
+  // greșeală: întâi indiciu; a doua greșeală (cu indiciu) deschide răspunsul
+  const revealed = prev.revealed || (hasHint && prev.attempts.length >= 1);
+  return { attempts, attempted: true, revealed, awardPoint: false };
+}

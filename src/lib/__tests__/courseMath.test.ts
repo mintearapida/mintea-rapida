@@ -431,9 +431,10 @@ describe('indicii (pilot adunări, ghid V2.0 pasul 6)', () => {
       c.practice.filter((p) => p.hint).map((p) => p.q.ro),
     );
     for (const q of withHint) {
+      // P44: indiciile acoperă și scăderea ("−"), nu doar adunarea
       expect(
-        /\+|sum|adun|plătit|total|mai (mare|mult)/i.test(q),
-        `fără semn de adunare: "${q}"`,
+        /\+|−|sum|adun|scad|plătit|total|mai (mare|mult)|vândut|cheltu|rămas|rămân|rest|diferen|cu cât/i.test(q),
+        `fără semn de adunare sau scădere: "${q}"`,
       ).toBe(true);
     }
     // cel puțin 20 de întrebări din capitolul pilot au deja indiciu
