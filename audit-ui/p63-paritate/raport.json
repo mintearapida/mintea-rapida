@@ -1,0 +1,13 @@
+{
+  "chei_ru": 1398,
+  "apeluri_tr_statice_distincte": 946,
+  "lipsa_traducere_ru": [],
+  "variabile_nepotrivite": [],
+  "chei_ru_neapelate_static": 452,
+  "jsx_direct_posibil": [
+    {
+      "text": "Provocarea zilei",
+      "fisier": "src/lib/i18n.tsx"
+    }
+  ]
+}
