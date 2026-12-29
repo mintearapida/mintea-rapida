@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- P12: ilustrații misiuni/insigne cu lazy loading */
 import React from 'react';
 import { StatusMessage } from './StatusMessage';
-import { tr, plural } from '../lib/i18n';
+import { tr, plural, useLang, setLang } from '../lib/i18n';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -14,7 +14,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import ThemeToggle from './ThemeToggle';
+import ThemeToggle, { applyTheme, isDarkTheme } from './ThemeToggle';
 import { GAMES, GAME_MAP, LV } from '../lib/constants';
 import { Art } from './Art';
 import {
@@ -23,6 +23,7 @@ import {
   countAllStars,
   gameSummary,
   getDailyMissions,
+  lastExerciseOf,
   getStreakInfo,
   suggestGames,
   type AppPrefs,
@@ -30,7 +31,7 @@ import {
 } from '../lib/progress';
 import { sfx } from '../lib/sound';
 import { relDay } from '../lib/format';
-import { starsPerDay } from '../lib/charts';
+import { starsPerDay, starsSummary } from '../lib/charts';
 import { Emoji, GameIcon, Glyph } from "./Glyph";
 
 interface ProgressViewProps {
@@ -85,6 +86,76 @@ const AccessibilitySwitch: React.FC<{
     </span>
   </button>
 );
+
+/** P37: grupul sunet / temă / limbă (preferințe de aspect și de limbă) + ce rămâne local. */
+function AccountPrefsSection({ soundOn, onToggleSound }: { soundOn: boolean; onToggleSound: () => void }) {
+  const lang = useLang();
+  const [dark, setDark] = React.useState(isDarkTheme);
+  const rowClass =
+    'w-full flex items-center justify-between bg-[var(--h-f6fbff)] rounded-2xl px-3.5 py-2.5 border border-[var(--h-d3eaf8)] text-left font-body text-sm';
+  return (
+    <section aria-labelledby="account-prefs-title" className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
+      <h2 id="account-prefs-title" className="text-base font-extrabold text-[var(--h-253358)] mb-3 flex items-center gap-1.5">
+        <SlidersHorizontal className="w-4 h-4 text-[var(--h-e23b48)]" />
+        {tr('Sunet, temă și limbă')}
+      </h2>
+      <div className="space-y-2.5">
+        <button type="button" aria-pressed={soundOn} onClick={onToggleSound} className={`${rowClass} cursor-pointer`}>
+          <span className="font-bold text-[var(--h-253358)]">{tr('Efecte sonore')}</span>
+          <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]">
+            {soundOn ? tr('Pornit') : tr('Oprit')}
+          </span>
+        </button>
+        <button
+          type="button"
+          aria-pressed={dark}
+          onClick={() => {
+            sfx.tap();
+            applyTheme(!dark);
+            setDark(!dark);
+          }}
+          className={`${rowClass} cursor-pointer`}
+        >
+          <span className="font-bold text-[var(--h-253358)]">{tr('Temă întunecată')}</span>
+          <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]">
+            {dark ? tr('Pornit') : tr('Oprit')}
+          </span>
+        </button>
+        <div role="group" aria-label={tr('Limba')} className={rowClass}>
+          <span className="font-bold text-[var(--h-253358)]">{tr('Limba')}</span>
+          <span className="flex gap-1.5">
+            {(['ro', 'ru'] as const).map((l) => (
+              <button
+                key={l}
+                type="button"
+                aria-pressed={lang === l}
+                onClick={() => {
+                  sfx.tap();
+                  setLang(l);
+                }}
+                className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+                  lang === l ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
+                }`}
+              >
+                {l.toUpperCase()}
+              </button>
+            ))}
+          </span>
+        </div>
+      </div>
+      <div className="font-body text-[11.5px] text-[var(--h-5b6a91)] mt-3 space-y-1">
+        <p className="m-0">
+          <b>{tr('Rămâne pe acest dispozitiv:')}</b>{' '}
+          {tr('sunetul, tema, limba, vibrațiile, numărătoarea și accesibilitatea.')}
+        </p>
+        <p className="m-0">
+          <b>{tr('Se sincronizează după autentificare:')}</b>{' '}
+          {tr('numele, avatarul, recordurile și progresul din cont. Progresul de oaspete rămâne separat pe dispozitiv.')}
+        </p>
+      </div>
+    </section>
+  );
+}
 
 export const ProgressView: React.FC<ProgressViewProps> = ({
   playerName,
@@ -264,7 +335,12 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             </h2>
             {anyStars ? (
               <>
-                <div className="flex items-end gap-[3px] h-16" role="img" aria-label={tr('Stele pe zile')}>
+                <div
+                  className="flex items-end gap-[3px] h-16"
+                  role="img"
+                  aria-label={tr('Stele pe zile')}
+                  aria-describedby="stars-chart-summary"
+                >
                   {days.map((d) => (
                     <div
                       key={d.day}
@@ -278,6 +354,17 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   <span>{tr('acum 14 zile')}</span>
                   <span>{tr('Astăzi')}</span>
                 </div>
+                {(() => {
+                  const sum = starsSummary(days);
+                  return (
+                    <p id="stars-chart-summary" className="font-body text-xs text-[var(--h-5b6a91)] mt-2 mb-0">
+                      {`${tr('Total în 14 zile')}: ${sum.total} ${tr('stele')}, ${tr('în')} ${sum.activeDays} ${tr('zile cu activitate')}.`}
+                      {sum.bestDay
+                        ? ` ${tr('Cea mai bună zi')}: ${sum.bestDay.day} (${sum.bestDay.value} ${tr('stele')}).`
+                        : ''}
+                    </p>
+                  );
+                })()}
               </>
             ) : (
               <StatusMessage
@@ -507,6 +594,49 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         )}
       </section>
 
+      {/* P38 — ultimul exercițiu: reușita, scorul (inclusiv zero real) și următorul pas. */}
+      {(() => {
+        const last = lastExerciseOf(progress);
+        const g = last.kind === 'played' ? GAME_MAP[last.gameId] : undefined;
+        return (
+          <section aria-labelledby="ultimul-exercitiu" className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">
+            <h2 id="ultimul-exercitiu" className="text-base font-extrabold text-[var(--h-253358)] m-0 mb-2">
+              {tr('Ultimul exercițiu')}
+            </h2>
+            {last.kind === 'none' || !g ? (
+              <p className="font-body text-sm text-[var(--h-5b6a91)] m-0">
+                {tr('Încă nu ai jucat. Prima rundă apare aici, cu rezultatul ei.')}
+              </p>
+            ) : (
+              <>
+                <p className="font-body text-sm font-extrabold text-[var(--h-253358)] m-0">
+                  {tr(g.n)} · {tr(LV[last.level]?.n ?? '')} · {last.score} {tr('pct')}
+                </p>
+                <p className="font-body text-xs text-[var(--h-5b6a91)] mt-1 mb-2">
+                  {last.zero
+                    ? tr('Rezultat: 0 pct. Ai jucat această rundă, dar nu ai punctat încă.')
+                    : last.isRecord
+                      ? tr('Reușită: record nou la acest nivel!')
+                      : last.stars > 0
+                        ? `${tr('Reușită:')} ${last.stars}/3 ${tr('stele')}`
+                        : tr('Rezultat salvat. Încearcă din nou pentru stele.')}
+                </p>
+                <button
+                  type="button"
+                  className="toy-btn toy-sec px-3 py-1.5 rounded-xl text-sm font-extrabold"
+                  onClick={() => {
+                    sfx.tap();
+                    onPlayGame(last.gameId, last.level);
+                  }}
+                >
+                  {tr('Joacă din nou')}
+                </button>
+              </>
+            )}
+          </section>
+        );
+      })()}
+
       {progress.recent.length > 0 && (
         <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-4">
           <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-2.5">{tr('🕒 Ultimele rezultate')}</h2>
@@ -625,36 +755,16 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
       </section>
 
 
-      {/* Quick preferences */}
+      {/* Quick preferences — P37: sunet, temă și limbă în același grup */}
+      <AccountPrefsSection soundOn={soundOn} onToggleSound={onToggleSound} />
+
       <section className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
         <h2 className="text-base font-extrabold text-[var(--h-253358)] mb-3 flex items-center gap-1.5">
           <SlidersHorizontal className="w-4 h-4 text-[var(--h-e23b48)]" />
-          {tr('Setări rapide')}
+          {tr('Setări de joc')}
         </h2>
 
         <div className="space-y-2.5 font-body text-sm">
-          <button
-            type="button"
-            onClick={onToggleSound}
-            className="w-full flex items-center justify-between bg-[var(--h-f6fbff)] rounded-2xl px-3.5 py-2.5 border border-[var(--h-d3eaf8)] cursor-pointer text-left"
-          >
-            <span className="flex items-center gap-2.5 font-bold text-[var(--h-253358)]">
-              {soundOn ? (
-                <Volume2 className="w-4 h-4 text-[var(--h-19a352)]" />
-              ) : (
-                <VolumeX className="w-4 h-4 text-[var(--h-93a3c4)]" />
-              )}
-              {tr('Efecte sonore')}
-            </span>
-            <span
-              className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
-                soundOn ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
-              }`}
-            >
-              {soundOn ? tr('Pornit') : tr('Oprit')}
-            </span>
-          </button>
-
           <button
             type="button"
             onClick={onToggleVibrate}
@@ -698,7 +808,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         </div>
 
         <p className="font-body text-[11.5px] text-[var(--h-8397bb)] mt-3 mb-0 text-center">
-          {tr('Insignele, seria zilnică și setările se păstrează pe acest dispozitiv.')}
+          {tr('Setările de joc se păstrează pe acest dispozitiv.')}
         </p>
       </section>
 

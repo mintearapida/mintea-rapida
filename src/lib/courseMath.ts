@@ -63,12 +63,20 @@ export function loadCourseProgress(): CourseProgress {
         const wip: Record<string, WipRound> = {};
         if (parsed.wip && typeof parsed.wip === 'object') {
           for (const [k, v] of Object.entries(parsed.wip)) {
+            // P35 — date valide doar dacă poziția și scorul au sens față de rundă;
+            // altfel runda se ignoră și utilizatorul pornește de la capăt (fără cifre greșite).
             if (
               v &&
               Array.isArray(v.round) &&
+              v.round.length >= 1 &&
+              v.round.length <= 50 &&
               v.round.every((n) => Number.isInteger(n)) &&
               Number.isInteger(v.idx) &&
-              Number.isInteger(v.score)
+              v.idx >= 0 &&
+              v.idx < v.round.length &&
+              Number.isInteger(v.score) &&
+              v.score >= 0 &&
+              v.score <= v.idx
             ) {
               wip[k] = { round: [...v.round], idx: v.idx, score: v.score };
             }
@@ -122,4 +130,33 @@ export function starsFor(score: number, total: number): number {
   if (ratio >= 0.66) return 2;
   if (ratio >= 0.5) return 1;
   return 0;
+}
+
+/**
+ * P45 — pasul de răspuns al unei întrebări de exercițiu (fără efecte secundare).
+ *
+ * Calea: greșeală → indiciu (dacă există) → „Încearcă din nou” sau „Vezi răspunsul”
+ * → răspuns corect ajutat. Regula de punctaj: un punct numai dacă răspunsul
+ * corect vine la PRIMA încercare a întrebării; un răspuns corect după o greșeală
+ * (cu sau fără indiciu) e „asistat” și nu aduce punct.
+ */
+export interface PickState {
+  attempts: boolean[];
+  attempted: boolean;
+  revealed: boolean;
+}
+
+export interface PickResult extends PickState {
+  awardPoint: boolean;
+}
+
+export function applyPick(prev: PickState, ok: boolean, hasHint: boolean): PickResult {
+  const attempts = [...prev.attempts, ok];
+  if (ok) {
+    // punctul se acordă numai la prima încercare; după o greșeală, răspunsul e „asistat”
+    return { attempts, attempted: true, revealed: prev.revealed, awardPoint: !prev.attempted };
+  }
+  // greșeală: întâi indiciu; a doua greșeală (cu indiciu) deschide răspunsul
+  const revealed = prev.revealed || (hasHint && prev.attempts.length >= 1);
+  return { attempts, attempted: true, revealed, awardPoint: false };
 }

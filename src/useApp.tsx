@@ -64,6 +64,9 @@ import {
 import type { ViewName, ResultState, ScoreRow } from './appTypes';
 import { parsePath, pathForState, fullPath, metaFor } from './lib/routeData';
 
+// P40 — limita de boot (ms) după care aplicația continuă ca oaspete.
+const BOOT_TIMEOUT_MS = 8000;
+
 export function useApp() {
   const lang = useLang();
   const [waking, setWaking] = useState(false);
@@ -181,8 +184,12 @@ export function useApp() {
     return () => {window.removeEventListener('hashchange', applyHash)};
   }, []);
 
+  // P37: fiecare deconectare avansează „epoca” de sesiune. Un răspuns de profil
+  // sosit după deconectare nu mai are voie să reapară (ar expune profilul vechi).
+  const authEpochRef = useRef(0);
   const loadUserProfile = useCallback(async (userId: string) => {
     if (!sb) return;
+    const epoch = authEpochRef.current;
     let p: { name?: string; avatar?: string } | null = null;
     try {
       const res = await sb.from('profiles').select('name,avatar').eq('id', userId).single();
@@ -190,6 +197,7 @@ export function useApp() {
     } catch {
       p = null;
     }
+    if (epoch !== authEpochRef.current) return;
     const nextBest: Record<string, number> = {};
     const nextWk: Record<string, number> = {};
     try {
@@ -202,6 +210,7 @@ export function useApp() {
     } catch {
       // ignore fetch error
     }
+    if (epoch !== authEpochRef.current) return;
     setMe({ id: userId, name: p?.name || 'Elev', e: p?.avatar || '🦊' });
     // P0-1: progresul bogat de pe server (mr_get_progress) se fuzionează cu
     // cel local — fără pierderi, idempotent (vezi mergeProgress).
@@ -212,6 +221,7 @@ export function useApp() {
     } catch {
       // server indisponibil — rămân datele locale
     }
+    if (epoch !== authEpochRef.current) return;
     // P0-2: transferul progresului de invitat în cont. Istoricul își păstrează
     // datele reale (doar local), iar recordurile se trimit ca valori
     // (submit_score nu fabrică momente din trecut). Re-rulabil fără efecte.
@@ -279,10 +289,17 @@ export function useApp() {
     const init = async () => {
       try {
         if (sb) {
-          const { data } = await sb.auth.getSession();
-          if (data.session && active) {
-            await net(loadUserProfile(data.session.user.id));
-          }
+          // P40 — boot limitat în timp: un serviciu blocat nu ține ecranul de încărcare; continuăm ca oaspete.
+          const restore = (async () => {
+            const { data } = await sb.auth.getSession();
+            if (data.session && active) {
+              await net(loadUserProfile(data.session.user.id));
+            }
+          })();
+          await Promise.race([
+            restore,
+            new Promise<void>((resolve) => setTimeout(resolve, BOOT_TIMEOUT_MS)),
+          ]);
         }
       } catch {
         // continue as guest
@@ -331,9 +348,24 @@ export function useApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view, activeGameId, activeLevel, lbGame, activeGroupId]);
 
+  // P36: o rundă în curs nu se abandonează din „înapoi” al browserului fără confirmare.
+  const roundActiveRef = useRef(false);
+  const currentPathRef = useRef('/');
+  useEffect(() => {
+    currentPathRef.current = fullPath(pathForState(routeState) || '/');
+    if (view !== 'game') roundActiveRef.current = false;
+  });
+
   useEffect(() => {
     const onPop = () => {
       const st = parsePath(window.location.pathname);
+      if (roundActiveRef.current && (!st || st.view !== 'game')) {
+        if (!window.confirm(tr('Runda curentă se pierde dacă pleci. Pleci?'))) {
+          window.history.pushState({}, '', currentPathRef.current);
+          return;
+        }
+        roundActiveRef.current = false;
+      }
       if (!st) {
         setView('home');
         return;
@@ -466,6 +498,7 @@ export function useApp() {
   // Revenirea la modul oaspete: identitate + toate datele derivate din sesiune
   // (o singură sursă de adevăr — evită desincronizarea useApp ↔ Supabase ↔ localStorage).
   const clearSessionState = useCallback(() => {
+    authEpochRef.current += 1;
     setMe(null);
     setBest(loadGuest().best);
     setWk({});
@@ -592,6 +625,7 @@ export function useApp() {
     setActiveGameId(id);
     setActiveLevel(lv);
     setPlayNonce((n) => n + 1);
+    roundActiveRef.current = true;
     setView('game');
   };
 

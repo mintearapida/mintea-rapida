@@ -297,20 +297,27 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
       {/* ————— CITIRE ————— */}
       {stage === 'citire' && level && text && (
         <section>
-          <div className="flex items-center justify-between gap-2 bg-deep text-white rounded-2xl px-4 py-2.5 mb-3 shadow-[0_4px_0_var(--deep-lip)]">
-            <span className="text-[13px] font-extrabold">
+          {/* P47: titlul textului e separat de cronometru; textul e în <article>, cu dimensiuni în rem (se mărește odată cu „text mare”). */}
+          <div className="flex items-center gap-2 bg-deep text-white rounded-2xl px-4 py-2.5 mb-3 shadow-[0_4px_0_var(--deep-lip)]">
+            <span className="text-[0.8125rem] font-extrabold">
               {level.emoji} {tr('Nivelul')} {level.n} · {tr(text.title)}
             </span>
-            <span className="flex items-center gap-1.5 text-[20px] font-extrabold tabular-nums">
-              <Clock className="w-5 h-5" />
-              {formatClock(liveMs)}
-            </span>
           </div>
-          <div className="bg-card/95 rounded-[22px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-3">
-            <p className="prose-65 font-body text-[16px] sm:text-[17px] leading-[1.8] text-[var(--h-253358)] m-0 whitespace-pre-wrap">
+          <article
+            aria-label={tr(text.title)}
+            className="bg-card/95 rounded-[22px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)] mb-3"
+          >
+            <p className="prose-65 font-body text-[1rem] sm:text-[1.0625rem] leading-[1.8] text-[var(--h-253358)] m-0 whitespace-pre-wrap">
               {text.text}
             </p>
-          </div>
+          </article>
+          <p className="flex items-center justify-between gap-2 font-body text-[0.8125rem] text-[var(--h-4a5a82)] mb-3 m-0">
+            <span className="inline-flex items-center gap-1.5 font-extrabold text-[var(--h-253358)] tabular-nums">
+              <Clock className="w-4 h-4" aria-hidden="true" />
+              {tr('Cronometru')}: {formatClock(liveMs)}
+            </span>
+            <span>{tr('Apasă „Am terminat!” când ai terminat — atunci se oprește.')}</span>
+          </p>
           <button
             type="button"
             onClick={finishReading}
@@ -477,6 +484,9 @@ export function ReadingTest({ userId, onBack, onResult }: Props) {
                 <div className="text-[10.5px] font-bold text-[var(--h-7a5200)]">{tr('cuv/min')}</div>
               </div>
             </div>
+            <p className="m-0 mb-2 font-body text-[12px] text-[var(--h-4a5a82)] text-left">
+              {tr('Calcul: T se rotunjește la 2 zecimale (minute); K = răspunsuri corecte ÷ 10.')}
+            </p>
             <div className="bg-[var(--h-f3f8ff)] rounded-2xl px-3.5 py-2.5 text-center font-body text-[13px] text-[var(--h-253358)]">
               <b>{tr('v')}</b> = (Q / T) × K = ({result.words} / {formatMinutes(result.minutes)}) ×{' '}
               {formatK(result.k)} = <b>{result.speed} {tr('cuvinte/min')}</b>

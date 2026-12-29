@@ -19,6 +19,7 @@ import { tr, useLang } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import {
   MATH_COURSE,
+  applyPick,
   PRACTICE_ROUND,
   loadCourseProgress,
   pickPracticeRound,
@@ -67,6 +68,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
   const pick = useCallback((v: LangText): string => (lang === 'ru' ? v.ru : v.ro), [lang]);
 
   const [screen, setScreen] = useState<Screen>('home');
+  const [confirmReplace, setConfirmReplace] = useState(false);
   const [chIdx, setChIdx] = useState(0);
   const [thIdx, setThIdx] = useState(0);
   const [svIdx, setSvIdx] = useState(0);
@@ -169,17 +171,14 @@ export function CourseMath({ onHome }: CourseMathProps) {
     if (picked !== null) return;
     const ok = i === cur.correctIdx;
     setPicked(i);
-    setAttempts([...attempts, ok]);
-    if (ok) {
-      sfx.ok();
-      // punctul se acordă numai la prima încercare a întrebării
-      if (!attempted) setScore(score + 1);
-    } else {
-      sfx.bad();
-      if (!attempted) setAttempted(true);
-      // Prima greșeală arată indiciul (dacă există); a doua arată răspunsul.
-      if (cur.hint && attempts.length >= 1) setRevealed(true);
-    }
+    // P45: regula de punctaj și calea indiciu → reîncercare/răspuns e în applyPick
+    const next = applyPick({ attempts, attempted, revealed }, ok, !!cur.hint);
+    setAttempts(next.attempts);
+    setAttempted(next.attempted);
+    setRevealed(next.revealed);
+    if (next.awardPoint) setScore(score + 1);
+    if (ok) sfx.ok();
+    else sfx.bad();
   };
 
   const finishPractice = (all: boolean[][] = [...outcomes, attempts]) => {
@@ -448,13 +447,30 @@ export function CourseMath({ onHome }: CourseMathProps) {
                     </span>
                     <ChevronRight className="w-5 h-5 text-[var(--h-4a5a82)]" />
                   </ToyButton>
-                  <ToyButton
-                    oneShot
-                    onClick={goPractice}
-                    classes="mt-2 w-full text-left text-base font-extrabold text-[var(--h-5b6a91)] underline underline-offset-2 py-1"
-                  >
-                    {tr('Începe o rundă nouă')}
-                  </ToyButton>
+                  {/* P35 — înlocuirea rundei întrerupte cere confirmare explicită */}
+                  {confirmReplace ? (
+                    <div role="alertdialog" aria-labelledby="replace-round-title" className="mt-2 rounded-2xl border-2 border-[var(--h-ffe28a)] bg-[var(--h-fff4c2)] p-3">
+                      <p id="replace-round-title" className="m-0 font-body text-sm font-bold text-[var(--h-6e5200)]">
+                        {tr('Runda întreruptă se pierde dacă începi una nouă. Continui?')}
+                      </p>
+                      <div className="mt-2 flex gap-2 flex-wrap">
+                        <ToyButton oneShot onClick={goPractice} classes="px-3 py-1.5 rounded-xl text-sm font-extrabold">
+                          {tr('Da, rundă nouă')}
+                        </ToyButton>
+                        <ToyButton oneShot onClick={() => setConfirmReplace(false)} classes="px-3 py-1.5 rounded-xl text-sm font-extrabold">
+                          {tr('Nu, reiau runda')}
+                        </ToyButton>
+                      </div>
+                    </div>
+                  ) : (
+                    <ToyButton
+                      oneShot
+                      onClick={() => setConfirmReplace(true)}
+                      classes="mt-2 w-full text-left text-base font-extrabold text-[var(--h-5b6a91)] underline underline-offset-2 py-1"
+                    >
+                      {tr('Începe o rundă nouă')}
+                    </ToyButton>
+                  )}
                 </>
               ) : (
                 <ToyButton

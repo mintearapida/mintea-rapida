@@ -67,3 +67,16 @@ export function sparkPoints(series: DayPoint[], width: number, height: number): 
     .map((p, i) => `${(i * step).toFixed(1)},${(height - (p.value / max) * (height - 2) - 1).toFixed(1)}`)
     .join(' ');
 }
+
+/**
+ * P38 — rezumat textual pentru grafic (echivalent pentru cititorii de ecran):
+ * total, zilele cu activitate și cea mai bună zi. Zero înseamnă zi fără stele,
+ * nu „lipsă de date”: `anyStars` separă cele două cazuri.
+ */
+export function starsSummary(points: DayPoint[]): { total: number; activeDays: number; bestDay: DayPoint | null; anyStars: boolean } {
+  const total = points.reduce((s, p) => s + p.value, 0);
+  const activeDays = points.filter((p) => p.value > 0).length;
+  let bestDay: DayPoint | null = null;
+  for (const p of points) if (p.value > 0 && (!bestDay || p.value > bestDay.value)) bestDay = p;
+  return { total, activeDays, bestDay, anyStars: total > 0 };
+}

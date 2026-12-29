@@ -12,7 +12,9 @@ import { tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import { normalizeCode, resolveViewCode } from '../lib/viewCode';
 
-const INVALID_MSG = 'Cod invalid, expirat sau revocat. Verifică literele și cifrele.';
+/** P39: remediul e spus explicit — codul nu se poate deosebi pe server între „greșit”, „expirat” și „revocat”. */
+const INVALID_MSG =
+  'Cod invalid, expirat sau revocat. Verifică literele și cifrele. Dacă a expirat, cere copilului un cod nou (Generează cod nou în Cod de vizualizare) și introdu-l din nou.';
 
 export function ParentCodeView({ api }: { api: AppApi }) {
   const { setView } = api;

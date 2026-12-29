@@ -206,6 +206,11 @@ html.dark body::after {
   width: 20px;
   height: 20px;
 }
+/* P32 — destinația activă se vede și fără culoare: linie sub text (formă) + aria-current. */
+.bar-inner nav .nav-current {
+  box-shadow: inset 0 -3px 0 currentColor;
+  font-weight: 800;
+}
 .bar-inner nav .current,
 .utilities > button:hover,
 .options button:hover,

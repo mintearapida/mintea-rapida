@@ -13,6 +13,7 @@ import {
   type ChallengeItem,
 } from "../lib/dailyChallenge";
 import { Glyph } from "./Glyph";
+import { advanceClock, claimOutcome, isExpired, startClock, type QuizClock } from "../lib/quizClock";
 
 export interface LightningResult {
   correct: number;
@@ -53,26 +54,21 @@ export function LightningQuiz({
   const [display, setDisplay] = useState({ qi: 0, remainMs: QUESTION_TIME_MS });
 
   const totalRef = useRef(0);
-  const qElapsedRef = useRef(0);
-  const lastTickRef = useRef<number>(0);
-  const locked = useRef(false);
+  // P43: ceasul întrebării și poarta rezultatului (vezi lib/quizClock.ts).
+  const clockRef = useRef<QuizClock>(startClock(0));
+  const gateRef = useRef({ settled: false });
   const visible = useRef(true);
+  // Evaluează ceasul; întoarce false dacă întrebarea a expirat (o singură dată).
   const measure = useCallback(() => {
-    const now = performance.now();
-    const delta = visible.current
-      ? Math.min(
-          QUESTION_TIME_MS - qElapsedRef.current,
-          now - lastTickRef.current,
-        )
-      : 0;
-    lastTickRef.current = now;
-    qElapsedRef.current += delta;
-    totalRef.current += delta;
-    const left = QUESTION_TIME_MS - qElapsedRef.current;
+    const prev = clockRef.current.elapsedMs;
+    clockRef.current = advanceClock(clockRef.current, performance.now(), visible.current, QUESTION_TIME_MS);
+    totalRef.current += clockRef.current.elapsedMs - prev;
+    const left = QUESTION_TIME_MS - clockRef.current.elapsedMs;
     setDisplay((d) => ({ qi: d.qi, remainMs: left }));
-    if (left > 0) return true;
-    if (!locked.current) {
-      locked.current = true;
+    if (!isExpired(clockRef.current, QUESTION_TIME_MS)) return true;
+    const claim = claimOutcome(gateRef.current);
+    gateRef.current = claim.gate;
+    if (claim.accepted) {
       setPicked(null);
       setRevealTimeout(true);
       setPhase("feedback");
@@ -93,18 +89,17 @@ export function LightningQuiz({
   // ── Cronometru activ pe întrebare (se oprește când tab-ul e ascuns) ──
   useEffect(() => {
     if (phase !== "question") return;
-    qElapsedRef.current = 0;
-    lastTickRef.current = performance.now();
+    clockRef.current = startClock(performance.now());
+    gateRef.current = { settled: false };
 
-    locked.current = false;
     visible.current = !document.hidden;
     const change = () => {
-      if (!locked.current) measure();
+      if (!gateRef.current.settled) measure();
       visible.current = !document.hidden;
     };
     document.addEventListener("visibilitychange", change);
     const id = window.setInterval(() => {
-      if (visible.current && !locked.current) measure();
+      if (visible.current && !gateRef.current.settled) measure();
     }, 100);
     return () => {
       window.clearInterval(id);
@@ -137,8 +132,10 @@ export function LightningQuiz({
   const choose = useCallback(
     (i: number) => {
       if (phase !== "question" || picked !== null) return;
-      if (locked.current || document.hidden || !measure()) return;
-      locked.current = true;
+      if (document.hidden || !measure()) return;
+      const claim = claimOutcome(gateRef.current);
+      gateRef.current = claim.gate;
+      if (!claim.accepted) return;
       setPicked(i);
       const ok = i === question.correctIdx;
       if (ok) {
