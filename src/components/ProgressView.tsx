@@ -92,7 +92,7 @@ function AccountPrefsSection({ soundOn, onToggleSound }: { soundOn: boolean; onT
   const lang = useLang();
   const [dark, setDark] = React.useState(isDarkTheme);
   const rowClass =
-    'w-full flex items-center justify-between bg-[var(--h-f6fbff)] rounded-2xl px-3.5 py-2.5 border border-[var(--h-d3eaf8)] text-left font-body text-sm';
+    'w-full flex items-center justify-between bg-[var(--h-f6fbff)] rounded-2xl px-3.5 py-2.5 min-h-[44px] border border-[var(--h-d3eaf8)] text-left font-body text-sm';
   return (
     <section aria-labelledby="account-prefs-title" className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
       <h2 id="account-prefs-title" className="text-base font-extrabold text-[var(--h-253358)] mb-3 flex items-center gap-1.5">
@@ -133,7 +133,7 @@ function AccountPrefsSection({ soundOn, onToggleSound }: { soundOn: boolean; onT
                   sfx.tap();
                   setLang(l);
                 }}
-                className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+                className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-xs font-extrabold px-3 rounded-full ${
                   lang === l ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
                 }`}
               >

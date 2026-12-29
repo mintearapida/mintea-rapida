@@ -24,3 +24,13 @@ Skill-uri: instalate în `.claude/skills/` (mapare la cele mai apropiate, a se v
 - **Schimbare**: `src/screens/LoginView.tsx`, containerul principal primește `pb-[max(1.5rem,env(safe-area-inset-bottom))]`. Măsurat: 24 px spațiu sub acțiuni (`bottomPadding: 24px`), butonul de jos la y=612 din 640.
 - **Teste**: `src/screens` 55/55.
 - **Neverificat**: bara dinamică Safari/Chrome reală, tastatura virtuală nativă (simulată prin înălțime redusă), decupaje reale. Browserul Chromium de test nu le emulează.
+
+## P54 — Ținte tactile (Touch UX)
+- **Măsurat** (`/tmp/p54.mjs`, 375×740, `/`, `/cont`, `/progres`) înainte: RO/RU 38×20, „Arată parola” 28×28, rânduri sunet/temă/vibrații 42 px.
+- **Schimbări**:
+  - `src/components/ProgressView.tsx`: pastilele RO/RU și rândurile „Efecte sonore”, „Temă întunecată”, „Vibrații” au `min-h/min-w 44px`.
+  - `src/screens/LoginView.tsx`: „Arată parola” are 44×44 (`right-1`); câmpul are `pr-12` ca să nu se suprapună textul cu butonul.
+- **Deja la 44 px**: butoanele „Înapoi” și de limbă din antet (`toy-icon-btn`, `min 44px`), `LangToggle`.
+- **Rămas sub 44 px (nu e în lista cerută)**: linkurile text din subsol (16–20 px, linkuri inline), „Toate jocurile”/„Clasament” (31 px), „Joacă” pe progres (24 px). Le-am lăsat ca să nu schimb nav-ul fără verificare pe dispozitiv.
+- **Hover-only**: nu am găsit acțiuni care să existe doar la hover; ochiul de la parolă are și focus vizibil.
+- **Neverificat**: atingerea pe telefon real, dimensiunea simbolului vs. zona (simbolul rămâne la 20 px).
