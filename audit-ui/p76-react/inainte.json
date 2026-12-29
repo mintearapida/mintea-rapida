@@ -1,0 +1,52 @@
+{
+  "eticheta": "inainte",
+  "data": "2026-12-29T11:18:32.558Z",
+  "profil": "Calcul rapid, Mediu, 390×844, CPU 1× (fără throttle), 3 rulări",
+  "rulari": [
+    {
+      "run": 1,
+      "respuseClick": 10,
+      "commitsReactInFereastra": 282,
+      "scriptMs": 136,
+      "stilMs": 69,
+      "layoutMs": 7,
+      "stilNumar": 309,
+      "layoutNumar": 30,
+      "evenimenteClick": 11,
+      "clickP75Ms": 16,
+      "clickMaxMs": 200,
+      "fereastraMs": 3500,
+      "note": []
+    },
+    {
+      "run": 2,
+      "respuseClick": 10,
+      "commitsReactInFereastra": 287,
+      "scriptMs": 138,
+      "stilMs": 73,
+      "layoutMs": 7,
+      "stilNumar": 316,
+      "layoutNumar": 33,
+      "evenimenteClick": 10,
+      "clickP75Ms": 16,
+      "clickMaxMs": 592,
+      "fereastraMs": 3500,
+      "note": []
+    },
+    {
+      "run": 3,
+      "respuseClick": 10,
+      "commitsReactInFereastra": 281,
+      "scriptMs": 142,
+      "stilMs": 68,
+      "layoutMs": 7,
+      "stilNumar": 309,
+      "layoutNumar": 31,
+      "evenimenteClick": 10,
+      "clickP75Ms": 16,
+      "clickMaxMs": 296,
+      "fereastraMs": 3500,
+      "note": []
+    }
+  ]
+}

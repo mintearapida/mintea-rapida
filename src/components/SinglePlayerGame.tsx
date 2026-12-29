@@ -83,7 +83,10 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
     const t = window.setTimeout(() => setBurst(null), 900);
     return () => window.clearTimeout(t);
   }, [burst]);
-  const [barPct, setBarPct] = useState<number>(100);
+  // P76: bara de timp se actualizează direct în DOM (fără setState la fiecare cadru);
+  // React randează din nou doar când se schimbă secunda afișată (de ~o dată pe secundă).
+  const timerFillRef = useRef<HTMLDivElement | null>(null);
+  const timerSecRef = useRef<number>(30);
   const [secLeft, setSecLeft] = useState<number>(30);
   const [progressLabel, setProgressLabel] = useState<string>('');
   // P17: zona de joc (fallback de focus la închiderea dialogurilor) + butonul
@@ -195,8 +198,14 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
       lastTs = now;
       if (!pausedRef.current) {
         remMs = Math.max(0, remMs - dt);
-        setBarPct((remMs / totalMs) * 100);
-        setSecLeft(Math.ceil(remMs / 1000));
+        if (timerFillRef.current) {
+          timerFillRef.current.style.clipPath = `inset(0 ${100 - (remMs / totalMs) * 100}% 0 0)`;
+        }
+        const sec = Math.ceil(remMs / 1000);
+        if (sec !== timerSecRef.current) {
+          timerSecRef.current = sec;
+          setSecLeft(sec);
+        }
         if (remMs <= 0) {
           overRef.current = true;
           finish(scoreRef.current);
@@ -234,8 +243,10 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
         return Date.now() - c.start - c.pausedAcc - pausedNow;
       },
       setProgress: (pct, label) => {
-        if (pct !== null) setBarPct(Math.max(4, Math.min(100, pct)));
-        else setBarPct(100);
+        const shown = pct !== null ? Math.max(4, Math.min(100, pct)) : 100;
+        if (timerFillRef.current) {
+          timerFillRef.current.style.clipPath = `inset(0 ${100 - shown}% 0 0)`;
+        }
         if (label !== undefined) setProgressLabel(label);
       },
       setScoreDirect: (n, burstText) => {
@@ -456,6 +467,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
       <div className="flex items-center gap-2 mb-4">
         <div className="timebar-track">
           <div
+            ref={timerFillRef}
             className={`timebar-fill ${
               isTimed
                 ? secLeft <= 6
@@ -465,7 +477,7 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
                     : ''
                 : 'is-progress'
             }`}
-            style={{ clipPath: `inset(0 ${100 - barPct}% 0 0)` }}
+            style={{ clipPath: 'inset(0 0% 0 0)' }}
           />
         </div>
         {isTimed && (
