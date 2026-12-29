@@ -1,4 +1,4 @@
-import { metadataFor, parsePath } from "@/lib/routeData";
+import { isCanonicalPath, metadataFor, parsePath } from "@/lib/routeData";
 import { notFound } from "next/navigation";
 import Client from "../Client";
 import { PublicContentNoScript } from "@/components/PublicContentNoScript";
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function Page({ params }: Props) {
   const path = "/" + ((await params).path ?? []).join("/");
-  if (!parsePath(path)) notFound();
+  if (!parsePath(path) || !isCanonicalPath(path)) notFound();
   // P73/P77: racheta preîncărcată doar pe pagina de start (LCP), nu pe celelalte rute
   if (path === "/") preloadRachetaOrbit();
   return (

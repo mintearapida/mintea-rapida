@@ -203,6 +203,35 @@ export function parsePath(pathname: string): RouteState | null {
   return { view: 'pick', gameId: id };
 }
 
+/**
+ * P79 — adrese canonice: doar rutele care există. Segmente în plus, niveluri inexistente
+ * sau secțiuni necunoscute dau 404 (nu „soft 404” cu 200).
+ */
+export function isCanonicalPath(pathname: string): boolean {
+  let p = pathname;
+  const base = siteBase();
+  if (base && p.startsWith(base)) p = p.slice(base.length);
+  p = p.replace(/\/+$/, '') || '/';
+  const seg = p.split('/').filter(Boolean);
+  if (seg.length === 0) return true;
+  if (seg.length > 2) return false;
+  const s0 = seg[0];
+  const one = seg.length === 1;
+  if (s0 === 'jocuri') return one || (seg.length === 2 && (GROUP_IDS as readonly string[]).includes(seg[1]));
+  if (s0 === 'parinte') return one || (seg.length === 2 && seg[1] === 'cod');
+  if (s0 === 'clasament') return one || (seg.length === 2 && !!SLUG_TO_GAME[seg[1]]);
+  if (['teste', 'cursuri', 'progres', 'cont', 'termeni', 'confidentialitate', 'raporteaza'].includes(s0)) return one;
+  if (s0 === SPECIAL_ROUTES.challenge || s0 === SPECIAL_ROUTES.readtest) return one;
+  const id = SLUG_TO_GAME[s0];
+  if (!id) return false;
+  if (one) return true;
+  if (id === 'chess' || id === 'dame' || id === 'duel') return false;
+  return /^\d+$/.test(seg[1]) && Number(seg[1]) >= 1 && Number(seg[1]) <= LV.length;
+}
+
+// P79 — pagini private sau cu date ale copilului: nu se indexează.
+const NOINDEX_VIEWS = new Set(['prog', 'login', 'parent', 'parentcode', 'lb', 'report']);
+
 export interface PageMeta {
   title: string;
   description: string;
@@ -275,8 +304,10 @@ export function metaFor(pathname: string): PageMeta {
 export function metadataFor(pathname: string) {
   const meta = metaFor(pathname);
   const url = SITE_URL + (pathname === '/' ? '' : pathname);
+  const view = parsePath(pathname)?.view;
   return {
     ...meta,
+    ...(view && NOINDEX_VIEWS.has(view) ? { robots: { index: false, follow: false } } : {}),
     alternates: { canonical: url },
     openGraph: {
       ...meta,

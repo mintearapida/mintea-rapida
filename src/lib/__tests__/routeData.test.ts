@@ -144,7 +144,7 @@ describe('routeData: meta per pagină', () => {
     expect(md.openGraph.siteName).toBe('Mintea Rapidă');
     expect(md.openGraph.title).toContain('Mintea Rapidă');
     expect(md.openGraph.description.length).toBeGreaterThan(30);
-    expect(md.openGraph.images[0].url).toBe('/orbit.jpg');
+    expect(md.openGraph.images[0].url).toBe('/og-mintea-1200x630.jpg'); // P78: imagine socială 1200×630
     expect(md.openGraph.url).toBe('https://mintea-rapida.vercel.app');
     expect(md.alternates.canonical).toBe('https://mintea-rapida.vercel.app');
     const sub = metadataFor('/provocarea-zilei');
