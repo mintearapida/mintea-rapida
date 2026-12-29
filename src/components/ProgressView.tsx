@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- P12: ilustrații misiuni/insigne cu lazy loading */
 import React from 'react';
 import { StatusMessage } from './StatusMessage';
-import { tr, plural, useLang, setLang } from '../lib/i18n';
+import { tr, countWord, useLang, setLang } from '../lib/i18n';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -245,7 +245,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             </span>
             <div>
               <div className="text-xl font-extrabold text-[var(--h-253358)] leading-tight">
-                {streak.current} {plural(streak.current, ['zi', 'zile'], ['день', 'дня', 'дней'])} {tr('la rând')}
+                {streak.current} {countWord(streak.current, ['zi', 'zile'], ['день', 'дня', 'дней'])} {tr('la rând')}
               </div>
               <StatusMessage
                 tone={streak.playedToday ? 'success' : 'info'}
@@ -426,7 +426,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
               </div>
               <p className="font-body text-xs text-[var(--h-5b6a91)] m-0">
                 {progress.readTests > 0
-                  ? tr('calculată din') + ` ${progress.readTests} ` + plural(progress.readTests, ['test finalizat', 'teste finalizate'], ['тест завершён', 'теста завершено', 'тестов завершено'])
+                  ? tr('calculată din') + ` ${progress.readTests} ` + countWord(progress.readTests, ['test finalizat', 'teste finalizate'], ['тест завершён', 'теста завершено', 'тестов завершено'])
                   : tr('termină un test de citire ca să-ți afli viteza')}
               </p>
             </div>

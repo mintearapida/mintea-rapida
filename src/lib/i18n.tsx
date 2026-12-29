@@ -96,6 +96,16 @@ export function tr(s: string): string {
 /** Componentă pentru text JSX: <Tx>Provocarea zilei</Tx> */
 export const Tx: React.FC<{ children: string }> = ({ children }) => <>{tr(children)}</>;
 
+/** P62: în română, după numere de la 20 în sus substantivul vine cu „de” (20 de zile, 101 de zile). */
+export function roCountPrefix(n: number): string {
+  return lang === 'ro' && n >= 20 ? 'de ' : '';
+}
+
+/** Numărul se afișează separat; aici se adaugă doar prefixul „de” și forma corectă. */
+export function countWord(n: number, ro: [string, string], ru: [string, string, string]): string {
+  return roCountPrefix(n) + plural(n, ro, ru);
+}
+
 /** Plural minimal RO/RU: plural(n, ['joc','jocuri'], ['игра','игры','игр']). */
 export function plural(n: number, ro: [string, string], ru: [string, string, string]): string {
   if (lang === 'ro') return n === 1 ? ro[0] : ro[1];

@@ -2,7 +2,7 @@ import { FREE_IDS, GAMES, GROUPS, artIndexForGroup, isFreeGame } from '../lib/co
 import { StatusMessage } from '../components/StatusMessage';
 import { Art } from '../components/Art';
 import { WaCta } from '../components/WaCta';
-import { plural, tr } from '../lib/i18n';
+import { countWord, tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import { CheckCircle2, Heart, Lock, Play, Search, Unlock, X } from 'lucide-react';
 import { ScreenHeader } from '../components/ScreenHeader';
@@ -300,7 +300,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                         bodyClassName="flex flex-col gap-[4px]"
                         footer={
                           <span className="mt-auto inline-block self-start text-[11.5px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2 py-0.5 rounded-full relative">
-                            {count} {plural(count, ['joc', 'jocuri'], ['игра', 'игры', 'игр'])} {!me ? tr('· vezi lista') : ''}
+                            {count} {countWord(count, ['joc', 'jocuri'], ['игра', 'игры', 'игр'])} {!me ? tr('· vezi lista') : ''}
                           </span>
                         }
                       />
