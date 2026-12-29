@@ -25,8 +25,9 @@ const kind = (u, t) => (/\.js(\?|$)/.test(u) || t === 'script' ? 'script' : /\.c
     const cdp = await ctx.newCDPSession(p);
     const reqs = {};
     const finished = [];
-    cdp.on('Network.responseReceived', (e) => { reqs[e.requestId] = { url: e.response.url, tip: e.type || '', status: e.response.status, enc: e.response.headers['content-encoding'] || '' }; });
-    cdp.on('Network.loadingFinished', (e) => { if (reqs[e.requestId]) { reqs[e.requestId].transfer = e.encodedDataLength; finished.push(e.requestId); } });
+    cdp.on('Network.requestWillBeSent', (e) => { reqs[e.requestId] = Object.assign(reqs[e.requestId] || {}, { start: e.timestamp, url0: e.request.url }); });
+    cdp.on('Network.responseReceived', (e) => { reqs[e.requestId] = Object.assign(reqs[e.requestId] || {}, { url: e.response.url, tip: e.type || '', status: e.response.status, enc: e.response.headers['content-encoding'] || '', ttfb: e.timestamp }); });
+    cdp.on('Network.loadingFinished', (e) => { if (reqs[e.requestId]) { reqs[e.requestId].transfer = e.encodedDataLength; reqs[e.requestId].end = e.timestamp; finished.push(e.requestId); } });
     await cdp.send('Network.enable');
     await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 });
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -44,8 +45,11 @@ const kind = (u, t) => (/\.js(\?|$)/.test(u) || t === 'script' ? 'script' : /\.c
       let sursa = null;
       try { const body = await cdp.send('Network.getResponseBody', { requestId: id }); sursa = body.base64Encoded ? Buffer.from(body.body, 'base64').length : Buffer.byteLength(body.body); } catch (e) { sursa = null; }
       const u = r.url.replace(BASE, '');
-      res.push({ url: u, tip: kind(u, (r.tip || '').toLowerCase()), transfer: r.transfer, sursa, enc: r.enc });
+      res.push({ url: u, tip: kind(u, (r.tip || '').toLowerCase()), transfer: r.transfer, sursa, enc: r.enc, start: r.start, end: r.end, ttfb: r.ttfb });
     }
+    // cascadă: timpii în ms față de prima cerere de document
+    const t0 = Math.min(...res.map((r) => r.start || Infinity));
+    const cascada = res.map((r) => ({ url: r.url.slice(0, 70), tip: r.tip, startMs: Math.round(((r.start || t0) - t0) * 1000), sfarsitMs: Math.round(((r.end || t0) - t0) * 1000), transferKB: +((r.transfer || 0) / 1024).toFixed(1) })).sort((a, b) => a.startMs - b.startMs);
     const grupe = {};
     for (const r of res) {
       grupe[r.tip] = grupe[r.tip] || { n: 0, transferKB: 0, sursaKB: 0 };
@@ -55,7 +59,7 @@ const kind = (u, t) => (/\.js(\?|$)/.test(u) || t === 'script' ? 'script' : /\.c
     const totalT = res.reduce((a, r) => a + (r.transfer || 0), 0) / 1024;
     const totalS = res.reduce((a, r) => a + (r.sursa || 0), 0) / 1024;
     const top = [...res].sort((a, b) => (b.transfer || 0) - (a.transfer || 0)).slice(0, 10).map((r) => ({ url: r.url.slice(0, 80), tip: r.tip, transferKB: +((r.transfer || 0) / 1024).toFixed(1), sursaKB: r.sursa == null ? null : +(r.sursa / 1024).toFixed(1) }));
-    out.rute[route] = { nrCereri: res.length, transferTotalKB: +totalT.toFixed(1), sursaTotalKB: +totalS.toFixed(1), grupe, top10: top, ...pageData };
+    out.rute[route] = { nrCereri: res.length, transferTotalKB: +totalT.toFixed(1), sursaTotalKB: +totalS.toFixed(1), grupe, top10: top, cascada, ...pageData };
     await b.close();
   }
   fs.writeFileSync(path.join(__dirname, label + '.json'), JSON.stringify(out, null, 2));

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import type { ReactNode } from "react";
 import "@fontsource-variable/nunito";
 import "./globals.css";
@@ -36,7 +37,16 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.png" },
 };
 
+// P73 — racheta (.sky) e LCP-ul paginii de start. Preîncărcăm o singură variantă, cea potrivită ecranului,
+// ca descărcarea să pornească la începutul paginii, nu după ce JavaScript-ul a randat secțiunea.
+function preloadRachetaOrbit() {
+  preload('/orbit-m.webp', { as: 'image', media: '(max-width: 580px)', fetchPriority: 'high' });
+  preload('/orbit-t.webp', { as: 'image', media: '(min-width: 581px) and (max-width: 760px)', fetchPriority: 'high' });
+  preload('/orbit-d.webp', { as: 'image', media: '(min-width: 761px)', fetchPriority: 'high' });
+}
+
 export default function Layout({ children }: { children: ReactNode }) {
+  preloadRachetaOrbit();
   return (
     <html lang="ro" suppressHydrationWarning>
       <body>
