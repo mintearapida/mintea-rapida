@@ -41,11 +41,13 @@ describe('P45 — ramurile căii de răspuns', () => {
     expect(r.awardPoint).toBe(false);
   });
 
-  it('6) după „Vezi răspunsul” și reîncercare, răspunsul corect nu mai punctează', () => {
-    const revealedState = applyPick(applyPick(fresh, false, true), false, true); // revealed = true
-    const retry = applyPick(revealedState, true, true);
+  it('6) după „Vezi răspunsul” și „Încearcă din nou”, răspunsul corect nu mai punctează', () => {
+    // UI (retryQuestion) resetează „revealed” la reîncercare, dar `attempted` rămâne adevărat
+    const revealedState = applyPick(applyPick(fresh, false, true), false, true);
+    expect(revealedState.revealed).toBe(true);
+    const afterRetry = { ...revealedState, revealed: false };
+    const retry = applyPick(afterRetry, true, true);
     expect(retry.awardPoint).toBe(false);
-    expect(retry.revealed).toBe(true); // rămâne deschis: răspunsul ajutat
   });
 
   it('7) un singur punct per întrebare: a doua reușită nu mai aduce punct', () => {

@@ -1,3 +1,8 @@
+-- ⚠️ ÎNVECHIT (verificat la 2026-12-28 în proiectul Supabase live `hqqdijquzafodbvxxlbl`):
+--   Baza live are semnături diferite: duel_get(gid), duel_answer(gid, idx), duel_view(d, me),
+--   bg_move(gid, uci, new_fen, outcome), bg_get/bg_view/bg_join/bg_draw/bg_resign/bg_cancel.
+--   Clientul (src/components/DuelGame.tsx, BoardGames.tsx) folosește versiunea LIVE.
+--   Nu rula acest fișier peste baza live. Sursa de adevăr e baza live; de exportat înainte de modificări.
 -- ============================================================
 -- Mintea Rapidă — jocuri online (șah/dame + dueluri de calcul)
 -- Toate mutările se fac DOAR prin aceste funcții (RLS blochează scrierea directă).
