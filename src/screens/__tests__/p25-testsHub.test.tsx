@@ -51,7 +51,7 @@ describe('P25 — ilustrația testului de citire', () => {
 
   it('fișierul ilustrației există în public/ și este WebP', () => {
     const rel = TEST_ILLUSTRATIONS.citire;
-    expect(rel).toBe('/tests/citire.webp');
+    expect(rel).toBe('/tests/citire-448.webp');
     const abs = join(process.cwd(), 'public', rel);
     expect(existsSync(abs)).toBe(true);
   });
@@ -71,7 +71,7 @@ describe('P25 — ilustrația testului de citire', () => {
     const srcRu = illustrationSpan().style.backgroundImage;
     expect(illustrationSpan().getAttribute('data-art-state')).toBe('image');
 
-    expect(srcRo).toContain('/tests/citire.webp');
+    expect(srcRo).toContain('/tests/citire-448.webp');
     expect(srcRu).toBe(srcRo);
   });
 

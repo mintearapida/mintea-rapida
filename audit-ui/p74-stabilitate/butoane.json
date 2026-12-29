@@ -1,0 +1,9 @@
+{
+  "conditii": "Slow 4G + CPU 4x, / cu context nou; butoane vizibile la 1,5 s, 3,0 s, final",
+  "numarButoane": {
+    "1500": 0,
+    "3000": 26,
+    "final": 26
+  },
+  "butoaneCareSeMutaDupaVizibilitate": []
+}

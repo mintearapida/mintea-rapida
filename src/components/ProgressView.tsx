@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- P12: ilustrații misiuni/insigne cu lazy loading */
 import React from 'react';
 import { StatusMessage } from './StatusMessage';
-import { tr, plural, useLang, setLang } from '../lib/i18n';
+import { tr, countWord, useLang, setLang } from '../lib/i18n';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -79,7 +79,7 @@ const AccessibilitySwitch: React.FC<{
     </span>
     <span
       className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0 ${
-        enabled ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
+        enabled ? 'bg-[var(--h-26cc6b)] text-[#052e16]' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
       }`}
     >
       {enabled ? tr('Pornit') : tr('Oprit')}
@@ -92,7 +92,7 @@ function AccountPrefsSection({ soundOn, onToggleSound }: { soundOn: boolean; onT
   const lang = useLang();
   const [dark, setDark] = React.useState(isDarkTheme);
   const rowClass =
-    'w-full flex items-center justify-between bg-[var(--h-f6fbff)] rounded-2xl px-3.5 py-2.5 border border-[var(--h-d3eaf8)] text-left font-body text-sm';
+    'w-full flex items-center justify-between bg-[var(--h-f6fbff)] rounded-2xl px-3.5 py-2.5 min-h-[44px] border border-[var(--h-d3eaf8)] text-left font-body text-sm';
   return (
     <section aria-labelledby="account-prefs-title" className="bg-card/95 rounded-[26px] p-4 border-2 border-[var(--h-bfe2f5)] shadow-[0_5px_0_var(--h-8ec5e8)]">
       <h2 id="account-prefs-title" className="text-base font-extrabold text-[var(--h-253358)] mb-3 flex items-center gap-1.5">
@@ -133,8 +133,8 @@ function AccountPrefsSection({ soundOn, onToggleSound }: { soundOn: boolean; onT
                   sfx.tap();
                   setLang(l);
                 }}
-                className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
-                  lang === l ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
+                className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-xs font-extrabold px-3 rounded-full ${
+                  lang === l ? 'bg-[var(--h-26cc6b)] text-[#052e16]' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
                 }`}
               >
                 {l.toUpperCase()}
@@ -245,7 +245,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             </span>
             <div>
               <div className="text-xl font-extrabold text-[var(--h-253358)] leading-tight">
-                {streak.current} {plural(streak.current, ['zi', 'zile'], ['день', 'дня', 'дней'])} {tr('la rând')}
+                {streak.current} {countWord(streak.current, ['zi', 'zile'], ['день', 'дня', 'дней'])} {tr('la rând')}
               </div>
               <StatusMessage
                 tone={streak.playedToday ? 'success' : 'info'}
@@ -400,7 +400,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   }}
                 >
                   <GameIcon id={sug.id} size={16} />
-                  {GAME_MAP[sug.id]?.n ?? sug.id}
+                  {tr(GAME_MAP[sug.id]?.n ?? sug.id)}
                   {sug.isNew && (
                     <span className="ml-0.5 rounded-full border-2 border-[var(--h-f5c951)] bg-[var(--badge-gold-bg)] px-1.5 py-0.5 text-[9px] font-extrabold text-[var(--h-253358)]">
                       {tr('Nou')}
@@ -426,7 +426,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
               </div>
               <p className="font-body text-xs text-[var(--h-5b6a91)] m-0">
                 {progress.readTests > 0
-                  ? tr('calculată din') + ` ${progress.readTests} ` + plural(progress.readTests, ['test finalizat', 'teste finalizate'], ['тест завершён', 'теста завершено', 'тестов завершено'])
+                  ? tr('calculată din') + ` ${progress.readTests} ` + countWord(progress.readTests, ['test finalizat', 'teste finalizate'], ['тест завершён', 'теста завершено', 'тестов завершено'])
                   : tr('termină un test de citire ca să-ți afli viteza')}
               </p>
             </div>
@@ -491,7 +491,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                         className="w-9 h-9 object-contain"
                       />
                     </span>
-                    <span className="text-sm font-extrabold text-[var(--h-253358)] truncate">
+                    <span className="text-sm font-extrabold text-[var(--h-253358)] min-w-0 break-words">
                       {tr(m.title)}
                     </span>
                   </div>
@@ -570,7 +570,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     <GameIcon id={g.id} size={18} />
-                    <span className="text-sm font-extrabold text-[var(--h-253358)] truncate">{tr(g.n)}</span>
+                    <span className="text-sm font-extrabold text-[var(--h-253358)] min-w-0 break-words">{tr(g.n)}</span>
                     {s.stars > 0 && (
                       <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold text-[var(--h-7a5200)]">
                         <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
@@ -619,7 +619,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                       ? tr('Reușită: record nou la acest nivel!')
                       : last.stars > 0
                         ? `${tr('Reușită:')} ${last.stars}/3 ${tr('stele')}`
-                        : tr('Rezultat salvat. Încearcă din nou pentru stele.')}
+                        : tr('Rezultatul e salvat. Poți încerca din nou pentru stele.')}
                 </p>
                 <button
                   type="button"
@@ -657,7 +657,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   <span className="flex items-center gap-2 min-w-0">
                     <span className="inline-flex items-center"><GameIcon id={g.id} size={18} /></span>
                     <span className="min-w-0">
-                      <span className="block text-sm font-extrabold text-[var(--h-253358)] truncate leading-tight">
+                      <span className="block text-sm font-extrabold text-[var(--h-253358)] break-words leading-tight">
                         {tr(g.n)}{' '}
                         <span className="inline-block w-2.5 h-2.5 rounded-full border-2 border-[rgba(43,34,80,0.25)] align-middle" style={{ background: LV[item.level]?.color }} />
                         <span className="ml-1.5 text-[10px] font-bold text-[var(--h-5b6a91)]">{relDay(item.at)}</span>
@@ -776,7 +776,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             </span>
             <span
               className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
-                vibrateOn ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
+                vibrateOn ? 'bg-[var(--h-26cc6b)] text-[#052e16]' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
               }`}
             >
               {vibrateOn ? tr('Pornit') : tr('Oprit')}
@@ -799,7 +799,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             </span>
             <span
               className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0 ${
-                prefs.countdown ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
+                prefs.countdown ? 'bg-[var(--h-26cc6b)] text-[#052e16]' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
               }`}
             >
               {prefs.countdown ? tr('Pornit') : tr('Oprit')}

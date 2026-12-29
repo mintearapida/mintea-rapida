@@ -193,7 +193,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
         <StatusMessage
           tone="error"
           announce
-          message={tr('Nu s-a putut încărca clasamentul.')}
+          message={tr('Clasamentul nu s-a încărcat. Verifică internetul și încearcă din nou.')}
           action={{
             label: tr('Încearcă din nou'),
             onClick: () => {

@@ -1,0 +1,175 @@
+{
+  "data": "run",
+  "rute": {
+    "ro/": {
+      "title": "Mintea Rapidă – jocuri educative pentru copii",
+      "marcaje": [],
+      "diacriticeInRU": [],
+      "linkuri": 2,
+      "linkuriLegale": []
+    },
+    "ro/jocuri": {
+      "title": "Jocuri de logică, memorie și atenție | Mintea Rapidă",
+      "marcaje": [],
+      "diacriticeInRU": [],
+      "linkuri": 2
+    },
+    "ro/cursuri": {
+      "title": "Cursuri pentru copii — lecții și exerciții | Mintea Rapidă",
+      "marcaje": [],
+      "diacriticeInRU": [],
+      "linkuri": 2
+    },
+    "ro/teste": {
+      "title": "Teste rapide pentru copii | Mintea Rapidă",
+      "marcaje": [],
+      "diacriticeInRU": [],
+      "linkuri": 2
+    },
+    "ro/progres": {
+      "title": "Progresul tău | Mintea Rapidă",
+      "marcaje": [],
+      "diacriticeInRU": [],
+      "linkuri": 1
+    },
+    "ro/cont": {
+      "title": "Intră în cont | Mintea Rapidă",
+      "marcaje": [],
+      "diacriticeInRU": [],
+      "linkuri": 3
+    },
+    "ro/termeni": {
+      "title": "Termeni și condiții | Mintea Rapidă",
+      "marcaje": [
+        {
+          "regex": "\\[EMAIL",
+          "exemple": [
+            "[EMAIL"
+          ]
+        }
+      ],
+      "diacriticeInRU": [],
+      "linkuri": 2
+    },
+    "ro/confidentialitate": {
+      "title": "Confidențialitate | Mintea Rapidă",
+      "marcaje": [
+        {
+          "regex": "\\[EMAIL",
+          "exemple": [
+            "[EMAIL"
+          ]
+        }
+      ],
+      "diacriticeInRU": [],
+      "linkuri": 1
+    },
+    "ru/": {
+      "title": "Mintea Rapidă – jocuri educative pentru copii",
+      "marcaje": [],
+      "diacriticeInRU": [],
+      "linkuri": 2,
+      "linkuriLegale": []
+    },
+    "ru/jocuri": {
+      "title": "Jocuri de logică, memorie și atenție | Mintea Rapidă",
+      "marcaje": [],
+      "diacriticeInRU": [],
+      "linkuri": 2
+    },
+    "ru/cursuri": {
+      "title": "Cursuri pentru copii — lecții și exerciții | Mintea Rapidă",
+      "marcaje": [],
+      "diacriticeInRU": [],
+      "linkuri": 2
+    },
+    "ru/teste": {
+      "title": "Teste rapide pentru copii | Mintea Rapidă",
+      "marcaje": [],
+      "diacriticeInRU": [],
+      "linkuri": 2
+    },
+    "ru/progres": {
+      "title": "Progresul tău | Mintea Rapidă",
+      "marcaje": [],
+      "diacriticeInRU": [],
+      "linkuri": 1
+    },
+    "ru/cont": {
+      "title": "Intră în cont | Mintea Rapidă",
+      "marcaje": [],
+      "diacriticeInRU": [],
+      "linkuri": 3
+    },
+    "ru/termeni": {
+      "title": "Termeni și condiții | Mintea Rapidă",
+      "marcaje": [
+        {
+          "regex": "\\[EMAIL",
+          "exemple": [
+            "[EMAIL"
+          ]
+        }
+      ],
+      "diacriticeInRU": [
+        "ĂU COMPLET] — Индивидуальный предпринимат",
+        "Ă]",
+        "ă (mintearapida.ro), с обучающими играми,",
+        "ĂU COMPLET], индивидуальный предпринимате",
+        "ă это образовательная платформа для детей",
+        "ă без риска.",
+        "ĂU COMPLET], mintearapida.ro, [EMAIL DE C"
+      ],
+      "linkuri": 2
+    },
+    "ru/confidentialitate": {
+      "title": "Confidențialitate | Mintea Rapidă",
+      "marcaje": [
+        {
+          "regex": "\\[EMAIL",
+          "exemple": [
+            "[EMAIL"
+          ]
+        }
+      ],
+      "diacriticeInRU": [
+        "ĂU COMPLET] — Индивидуальный предпринимат",
+        "Ă]",
+        "ĂU COMPLET], IDNO [IDNO], [ADRESA COMPLET",
+        "Ă]."
+      ],
+      "linkuri": 1
+    }
+  },
+  "linkuriDefecte": [],
+  "raspunsuriHTTP": [
+    {
+      "route": "/termeni",
+      "status": 200
+    },
+    {
+      "route": "/confidentialitate",
+      "status": 200
+    },
+    {
+      "route": "/jocuri",
+      "status": 200
+    },
+    {
+      "route": "/cursuri",
+      "status": 200
+    },
+    {
+      "route": "/teste",
+      "status": 200
+    },
+    {
+      "route": "/progres",
+      "status": 200
+    },
+    {
+      "route": "/cont",
+      "status": 200
+    }
+  ]
+}

@@ -79,7 +79,7 @@ export function LoginView({ api }: { api: AppApi }) {
     pwRef.current?.focus();
   };
   return (
-          <div className="anim-fade-up max-w-[460px] mx-auto">
+          <div className="anim-fade-up max-w-[460px] mx-auto pb-[max(1.5rem,env(safe-area-inset-bottom))]">
             <ScreenHeader
               onBack={() => setView('home')}
               title={tr('Conectare')}
@@ -193,7 +193,7 @@ export function LoginView({ api }: { api: AppApi }) {
                       onBlur={() => onBlurField('pw')}
                       placeholder="••••••••"
                       autoComplete="current-password"
-                      className={`w-full rounded-2xl border-2 pl-4 pr-11 py-3 text-base font-bold text-[var(--h-253358)] focus:outline-none focus:border-[var(--h-e23b48)] focus:shadow-[0_0_0_3px_rgba(226,59,72,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--h-e23b48)] ${
+                      className={`w-full rounded-2xl border-2 pl-4 pr-12 py-3 text-base font-bold text-[var(--h-253358)] focus:outline-none focus:border-[var(--h-e23b48)] focus:shadow-[0_0_0_3px_rgba(226,59,72,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--h-e23b48)] ${
                         fieldErrors.pw
                           ? 'border-[var(--h-e23b48)] bg-[var(--h-fff3f4)]'
                           : 'border-[var(--input-border)] bg-[var(--h-f6fbff)]'
@@ -202,7 +202,7 @@ export function LoginView({ api }: { api: AppApi }) {
                     <button
                       type="button"
                       onClick={() => setShowPw((s) => !s)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--h-8397bb)] hover:text-[var(--h-253358)] cursor-pointer p-1 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--h-e23b48)]"
+                      className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[var(--h-8397bb)] hover:text-[var(--h-253358)] cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--h-e23b48)]"
                       aria-label={tr(showPw ? 'Ascunde parola' : 'Arată parola')}
                     >
                       {showPw ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -261,7 +261,7 @@ export function LoginView({ api }: { api: AppApi }) {
                 <button
                   type="button"
                   onClick={() => setView('terms')}
-                  className="text-[var(--h-e23b48)] underline font-bold cursor-pointer"
+                  className="text-[var(--h-link)] underline font-bold cursor-pointer"
                 >
                   {tr('Termenii și condițiile')}
                 </button>{' '}
@@ -269,7 +269,7 @@ export function LoginView({ api }: { api: AppApi }) {
                 <button
                   type="button"
                   onClick={() => setView('privacy')}
-                  className="text-[var(--h-e23b48)] underline font-bold cursor-pointer"
+                  className="text-[var(--h-link)] underline font-bold cursor-pointer"
                 >
                   {tr('Politica de confidențialitate')}
                 </button>
@@ -287,7 +287,7 @@ export function LoginView({ api }: { api: AppApi }) {
                 type="button"
                 onClick={() => setParentInfo((v) => !v)}
                 aria-expanded={parentInfo}
-                className="w-full cursor-pointer border-0 bg-transparent text-[14px] font-bold text-[var(--h-e23b48)] underline"
+                className="w-full cursor-pointer border-0 bg-transparent text-[14px] font-bold text-[var(--h-link)] underline"
               >
                 {tr('Sunt părinte — ce oferă platforma?')}
               </button>

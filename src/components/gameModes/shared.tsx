@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { sl } from '../../lib/constants';
+import { tr } from '../../lib/i18n';
 import { Glyph } from '../Glyph';
 import type { EngineCtx } from './types';
 
@@ -30,6 +31,8 @@ export const ChoiceView: React.FC<{
   onPick: (ok: boolean) => void;
 }> = ({ prompt, options, correctIdx, cols = 2, compactCard = false, missMessage, onPick }) => {
   const [picked, setPicked] = useState<number | null>(null);
+  // P56: un singur anunț, după alegere (cititorul nu primește răspunsul înainte).
+  const [announce, setAnnounce] = useState('');
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -43,11 +46,12 @@ export const ChoiceView: React.FC<{
       if (picked !== null) return;
       setPicked(i);
       const ok = i === correctIdx;
+      setAnnounce(ok ? tr('Corect') : `${tr('Greșit')}. ${tr('Răspunsul corect era')}: ${options[correctIdx]}`);
       // P1: după o greșeală, corecția rămâne suficient de mult pe ecran
       // (efectul informației tranzitorii — Cognitive Load Theory).
       timerRef.current = window.setTimeout(() => onPick(ok), ok ? 240 : missMessage ? 1500 : 580);
     },
-    [correctIdx, onPick, picked, missMessage]
+    [correctIdx, onPick, picked, missMessage, options]
   );
 
   useEffect(() => {
@@ -74,6 +78,9 @@ export const ChoiceView: React.FC<{
         <div className="w-full text-[var(--h-253358)]">{prompt}</div>
       </div>
 
+      <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {announce}
+      </p>
       <div className={`grid gap-3 ${cols === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
         {options.map((opt, i) => {
           const isOk = picked !== null && i === correctIdx;

@@ -1,0 +1,54 @@
+{
+  "etiheta": "inainte",
+  "conditii": "390x844 @3x mobil, fara throttling, context nou per ruta; varianta cu progres seed-at in localStorage",
+  "rute": {
+    "fara-progres/": {
+      "cls": 0,
+      "shifts": []
+    },
+    "fara-progres/progres": {
+      "cls": 0,
+      "shifts": []
+    },
+    "fara-progres/jocuri": {
+      "cls": 0,
+      "shifts": []
+    },
+    "fara-progres/cont": {
+      "cls": 0,
+      "shifts": []
+    },
+    "fara-progres/cursuri": {
+      "cls": 0,
+      "shifts": []
+    },
+    "fara-progres/teste": {
+      "cls": 0,
+      "shifts": []
+    },
+    "cu-progres/": {
+      "cls": 0,
+      "shifts": []
+    },
+    "cu-progres/progres": {
+      "cls": 0,
+      "shifts": []
+    },
+    "cu-progres/jocuri": {
+      "cls": 0,
+      "shifts": []
+    },
+    "cu-progres/cont": {
+      "cls": 0,
+      "shifts": []
+    },
+    "cu-progres/cursuri": {
+      "cls": 0,
+      "shifts": []
+    },
+    "cu-progres/teste": {
+      "cls": 0,
+      "shifts": []
+    }
+  }
+}

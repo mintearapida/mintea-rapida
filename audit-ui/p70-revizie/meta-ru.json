@@ -1,0 +1,82 @@
+[
+  {
+    "lang": "ro",
+    "route": "/",
+    "title": "Mintea Rapidă – jocuri educative pentru copii",
+    "desc": "Jocuri educative pentru copii: matematică, memorie, atenție, citire și logică. Învață jucându-te, gratuit, pe telefon sau calculator.",
+    "h1": "Provocarea zilei",
+    "erori": []
+  },
+  {
+    "lang": "ro",
+    "route": "/progres",
+    "title": "Progresul tău | Mintea Rapidă",
+    "desc": "Niveluri, stele și insigne — urmărește-ți evoluția!",
+    "h1": " Progres & Insigne",
+    "erori": []
+  },
+  {
+    "lang": "ro",
+    "route": "/calcul-rapid",
+    "title": "Calcul rapid — joc online pentru copii | Mintea Rapidă",
+    "desc": "Rezolvă cât mai multe în 30 s — greșelile costă puncte. Joacă pe telefon sau calculator. Alege nivelul și depășește-ți recordul!",
+    "h1": " Calcul rapid",
+    "erori": []
+  },
+  {
+    "lang": "ro",
+    "route": "/termeni",
+    "title": "Termeni și condiții | Mintea Rapidă",
+    "desc": "Termenii și condițiile de utilizare ale platformei Mintea Rapidă.",
+    "h1": "Termeni și condiții",
+    "erori": []
+  },
+  {
+    "lang": "ro",
+    "route": "/teste",
+    "title": "Teste rapide pentru copii | Mintea Rapidă",
+    "desc": "Află câte cuvinte citești pe minut și cât de bine înțelegi textul.",
+    "h1": "Teste",
+    "erori": []
+  },
+  {
+    "lang": "ru",
+    "route": "/",
+    "title": "Быстрый Ум – развивающие игры для детей",
+    "desc": "Развивающие игры для детей: математика, память, внимание, чтение и логика. Учись, играя, бесплатно, на телефоне или компьютере.",
+    "h1": "Испытание дня",
+    "erori": []
+  },
+  {
+    "lang": "ru",
+    "route": "/progres",
+    "title": "Твой прогресс | Быстрый Ум",
+    "desc": "Уровни, звёзды и значки — следи за своим развитием!",
+    "h1": " Прогресс и значки",
+    "erori": []
+  },
+  {
+    "lang": "ru",
+    "route": "/calcul-rapid",
+    "title": "Быстрый счёт — онлайн-игра для детей | Быстрый Ум",
+    "desc": "Решай как можно больше за 30 с — ошибки стоят очков. Играй на телефоне или компьютере. Выбери уровень и побей свой рекорд!",
+    "h1": " Быстрый счёт",
+    "erori": []
+  },
+  {
+    "lang": "ru",
+    "route": "/termeni",
+    "title": "Условия и положения | Быстрый Ум",
+    "desc": "Условия использования платформы Быстрый Ум.",
+    "h1": "Условия и положения",
+    "erori": []
+  },
+  {
+    "lang": "ru",
+    "route": "/teste",
+    "title": "Быстрые тесты для детей | Быстрый Ум",
+    "desc": "Узнай, сколько слов ты читаешь в минуту, и насколько хорошо понимаешь текст.",
+    "h1": "Тесты",
+    "erori": []
+  }
+]

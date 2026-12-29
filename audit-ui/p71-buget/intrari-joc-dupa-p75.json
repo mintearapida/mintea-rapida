@@ -1,0 +1,42 @@
+{
+  "conditii": "Slow 4G + CPU 4x, mobil 390×844; octeți JS noi pe pas (encodedDataLength)",
+  "pasi": [
+    {
+      "pas": "acasa (vizita rece)",
+      "jsKBNou": 345.2,
+      "scriptNoi": 14,
+      "timpMs": 5019
+    },
+    {
+      "pas": "deschide /jocuri",
+      "jsKBNou": 0,
+      "scriptNoi": 0,
+      "timpMs": 1678
+    },
+    {
+      "pas": "intrare joc 1: Calcul rapid",
+      "jsKBNou": 9,
+      "scriptNoi": 2,
+      "timpMs": 763
+    },
+    {
+      "pas": "înapoi din joc",
+      "jsKBNou": 0,
+      "scriptNoi": 0,
+      "timpMs": 710
+    },
+    {
+      "pas": "revenire joc 2: Calcul rapid",
+      "jsKBNou": 0,
+      "scriptNoi": 0,
+      "timpMs": 755
+    },
+    {
+      "pas": "înapoi + deschide /progres (prima intrare)",
+      "jsKBNou": 0,
+      "scriptNoi": 16,
+      "timpMs": 2449
+    }
+  ],
+  "urlFinal": "http://localhost:3400/progres"
+}

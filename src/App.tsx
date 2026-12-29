@@ -1,25 +1,17 @@
+import { useEffect, useRef } from 'react';
 import { tr } from './lib/i18n';
 import { Toast } from './components/Toast';
 import { useApp } from './useApp';
 import { isViewAllowed } from './lib/viewPolicy';
-import { ChallengeView, DuelGame } from './components/lazyScreens';
+import { ChallengeView, DuelGame, GroupView, PickView, ResultView, ProgView, ParentReportView, ParentCodeView, ReadTestView, LbView, ChessView } from './components/lazyScreens';
 import { PrivacyPage, ReportPage, TermsPage } from './components/LegalPages';
 import { HomeView } from './screens/HomeView';
 import { GamesHubView } from './screens/GamesHubView';
 import { TestsHubView } from './screens/TestsHubView';
 import { CoursesHubView } from './screens/CoursesHubView';
-import { GroupView } from './screens/GroupView';
-import { PickView } from './screens/PickView';
-import { ResultView } from './screens/ResultView';
 import { LoginView } from './screens/LoginView';
 import { GameView } from './screens/GameView';
 import { LoadingView } from './screens/LoadingView';
-import { ProgView } from './screens/ProgView';
-import { ParentReportView } from './screens/ParentReportView';
-import { ParentCodeView } from './screens/ParentCodeView';
-import { ReadTestView } from './screens/ReadTestView';
-import { LbView } from './screens/LbView';
-import { ChessView } from './screens/ChessView';
 import { Emoji, Glyph } from "./components/Glyph";
 
 /** Ecranele fluxului de joc (pick → joc → rezultat + ecranele de joc propriu-zise):
@@ -54,6 +46,21 @@ export function App() {
   // Poarta de acces: aceeași regulă pentru butoane și pentru URL (vezi lib/viewPolicy).
   // Fără cont peste o vedere restricționată se afișează LoginView (ca la readtest/lb).
   const canSeeView = isViewAllowed(view, Boolean(me), activeGameId);
+  // P55: la schimbarea ecranului focusul nu rămâne pe un element eliminat (BODY).
+  // Mutăm focusul pe <main id="continut"> ca Tab să pornească din noul ecran.
+  // Nu mutăm focusul dacă e deja pe un element din pagină (ex. dialog deschis).
+  const mainRef = useRef<HTMLElement>(null);
+  const viewMounted = useRef(false);
+  useEffect(() => {
+    if (!viewMounted.current) {
+      viewMounted.current = true;
+      return;
+    }
+    const a = document.activeElement;
+    if (!a || a === document.body || !document.contains(a)) {
+      mainRef.current?.focus({ preventScroll: true });
+    }
+  }, [view]);
 
   return (
     <div data-lang={lang} className="min-h-screen relative">
@@ -82,6 +89,7 @@ export function App() {
       )}
 
       <main
+        ref={mainRef}
         id="continut"
         tabIndex={-1}
         className={

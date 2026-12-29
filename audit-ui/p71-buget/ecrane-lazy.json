@@ -1,0 +1,130 @@
+[
+  {
+    "lang": "ro",
+    "route": "/progres",
+    "caractere": 2838,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Sari la conținut |  Progres & Insigne | Progresul tău |  | Progresul de invita"
+  },
+  {
+    "lang": "ro",
+    "route": "/clasament",
+    "caractere": 462,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Sari la conținut | Conectare | RO | Mintea Rapidă |  | Conectează-te cu numele ș"
+  },
+  {
+    "lang": "ro",
+    "route": "/cont",
+    "caractere": 462,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Sari la conținut | Conectare | RO | Mintea Rapidă |  | Conectează-te cu numele ș"
+  },
+  {
+    "lang": "ro",
+    "route": "/parinte",
+    "caractere": 218,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Sari la conținut | Înapoi la progres | Am un cod de vizualizare | 👤 | Verific"
+  },
+  {
+    "lang": "ro",
+    "route": "/teste",
+    "caractere": 341,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Sari la conținut | Teste |  | 6 niveluri · 90 de texte |  | Cât de repede citeșt"
+  },
+  {
+    "lang": "ro",
+    "route": "/calcul-rapid",
+    "caractere": 379,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Sari la conținut | Calcul rapid |  | Rezolvă cât mai multe în 30 s — greșeli"
+  },
+  {
+    "lang": "ro",
+    "route": "/sah",
+    "caractere": 462,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Sari la conținut | Conectare | RO | Mintea Rapidă |  | Conectează-te cu numele ș"
+  },
+  {
+    "lang": "ro",
+    "route": "/duelul-mintii",
+    "caractere": 462,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Sari la conținut | Conectare | RO | Mintea Rapidă |  | Conectează-te cu numele ș"
+  },
+  {
+    "lang": "ru",
+    "route": "/progres",
+    "caractere": 2796,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Перейти к содержимому |  Прогресс и значки | Твой прогресс |  | Прогресс гостя"
+  },
+  {
+    "lang": "ru",
+    "route": "/clasament",
+    "caractere": 465,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Перейти к содержимому | Вход | RU | Быстрый Ум |  | Войди с именем и паролем, ко"
+  },
+  {
+    "lang": "ru",
+    "route": "/cont",
+    "caractere": 465,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Перейти к содержимому | Вход | RU | Быстрый Ум |  | Войди с именем и паролем, ко"
+  },
+  {
+    "lang": "ru",
+    "route": "/parinte",
+    "caractere": 219,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Перейти к содержимому | Назад к прогрессу | У меня есть код для просмотра | "
+  },
+  {
+    "lang": "ru",
+    "route": "/teste",
+    "caractere": 309,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Перейти к содержимому | Тесты |  | 6 уровней · 90 текстов |  | Как быстро ты чит"
+  },
+  {
+    "lang": "ru",
+    "route": "/calcul-rapid",
+    "caractere": 403,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Перейти к содержимому | Быстрый счёт |  | Решай как можно больше за 30 с — о"
+  },
+  {
+    "lang": "ru",
+    "route": "/sah",
+    "caractere": 465,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Перейти к содержимому | Вход | RU | Быстрый Ум |  | Войди с именем и паролем, ко"
+  },
+  {
+    "lang": "ru",
+    "route": "/duelul-mintii",
+    "caractere": 465,
+    "incarcare": false,
+    "eroriConsola": [],
+    "inceput": "Перейти к содержимому | Вход | RU | Быстрый Ум |  | Войди с именем и паролем, ко"
+  }
+]

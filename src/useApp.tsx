@@ -62,7 +62,7 @@ import {
 
 /** Ecrane grele — încărcate lazy (code-splitting). Bundle-ul inițial scade substanțial. */
 import type { ViewName, ResultState, ScoreRow } from './appTypes';
-import { parsePath, pathForState, fullPath, metaFor } from './lib/routeData';
+import { parsePath, pathForState, fullPath, metaFor, localizeMeta } from './lib/routeData';
 
 // P40 — limita de boot (ms) după care aplicația continuă ca oaspete.
 const BOOT_TIMEOUT_MS = 8000;
@@ -390,8 +390,14 @@ export function useApp() {
     if (view === 'loading') return;
     const appPath = pathForState(routeState);
     if (!appPath) return;
-    const m = metaFor(appPath);
+    const m = localizeMeta(metaFor(appPath), lang);
     document.title = m.title;
+    // Titlul paginii e administrat și de metadatele serverului (React 19 <title>). Dacă e rescris
+    // după montare, îl reaplicăm pe cel din limba curentă.
+    const titleGuard = new MutationObserver(() => {
+      if (document.title !== m.title) document.title = m.title;
+    });
+    titleGuard.observe(document.head, { childList: true, subtree: true, characterData: true });
     const setMeta = (sel: string, attr: string, val: string) => {
       const el = document.head.querySelector(sel);
       if (el) el.setAttribute(attr, val);
@@ -400,8 +406,9 @@ export function useApp() {
     setMeta('meta[property="og:title"]', 'content', m.title);
     setMeta('meta[property="og:description"]', 'content', m.description);
     setMeta('meta[property="og:url"]', 'content', window.location.href);
+    return () => titleGuard.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view, activeGameId, activeLevel, lbGame, activeGroupId]);
+  }, [view, activeGameId, activeLevel, lbGame, activeGroupId, lang]);
 
   const weeklyPoints = useMemo(
     () =>
@@ -509,10 +516,13 @@ export function useApp() {
 
   const handleSignOut = async () => {
     sfx.tap();
+    userSignOutRef.current = true;
     try {
       if (sb) await sb.auth.signOut();
     } catch {
       // ignore
+    } finally {
+      userSignOutRef.current = false;
     }
     clearSessionState();
     setView('home');
@@ -522,6 +532,8 @@ export function useApp() {
   // deconectare. Reacționăm doar dacă aplicația chiar avea o sesiune (evită
   // evenimentele de boot fără sesiune).
   const hadSessionRef = useRef(false);
+  // P66: deconectarea făcută de utilizator nu afișează mesajul „sesiunea a expirat”.
+  const userSignOutRef = useRef(false);
   useEffect(() => {
     hadSessionRef.current = Boolean(me);
   }, [me]);
@@ -529,12 +541,18 @@ export function useApp() {
     if (!sb) return;
     const { data } = sb.auth.onAuthStateChange((event) => {
       if (event === 'SIGNED_OUT' && hadSessionRef.current) {
+        const expired = !userSignOutRef.current;
         clearSessionState();
-        setView('home');
+        if (expired) {
+          // P66: sesiunea s-a închis singură — spunem ce s-a întâmplat și cum continuăm.
+          openLogin(tr('Sesiunea a expirat. Intră din nou în cont ca să continui.'));
+        } else {
+          setView('home');
+        }
       }
     });
     return () => data.subscription.unsubscribe();
-  }, [clearSessionState]);
+  }, [clearSessionState, openLogin]);
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -542,7 +560,7 @@ export function useApp() {
     const p = password;
     if (!u || !p || loginBusy) return;
     if (!sb) {
-      setLoginMsg(tr('Platforma nu e conectată la baza de date.'));
+      setLoginMsg(tr('Serviciul nu răspunde acum. Încearcă din nou puțin mai târziu.'));
       setLoginKind('platform');
       // P16 — platformă indisponibilă = eroare recuperabilă: parola se golește
       // și se ascunde, numele de utilizator rămâne (nu se pierd date nesensibile).
@@ -586,7 +604,7 @@ export function useApp() {
   const openLeaderboard = () => {
     sfx.tap();
     if (!me) return openLogin(tr('Clasamentul e pentru conturi. Conectează-te.'));
-    if (!sb) return openLogin(tr('Platforma nu e conectată la baza de date.'));
+    if (!sb) return openLogin(tr('Serviciul nu răspunde acum. Încearcă din nou puțin mai târziu.'));
     setView('lb');
   };
 
@@ -630,7 +648,8 @@ export function useApp() {
   };
 
   const startQuickWorkout = () => {
-    const gameIds = me ? ['calc', 'odd', 'green'] : ['calc', 'flash', 'read'];
+    // P60: antrenamentul folosește doar jocuri fără cronometru (se termină prin runde).
+    const gameIds = ['flash', 'read', 'pairs'];
     setQuickWorkout({ gameIds, index: 0 });
     startGame(gameIds[0], 0);
   };
@@ -731,6 +750,25 @@ export function useApp() {
     (score: number, meta: RoundMeta) => {
       const game = GAME_MAP[activeGameId];
       if (!game) return;
+      if (quickWorkout) {
+        // P60: practica nu modifică recordul, progresul, insignele sau baza de date.
+        const practiceOld = best[`${game.id}_${activeLevel}`] || 0;
+        setResult({
+          game,
+          level: activeLevel,
+          score,
+          oldBest: practiceOld,
+          newBest: practiceOld,
+          stars: 0,
+          isRecord: false,
+          message: tr('Antrenament terminat. Scorul nu intră în clasament și nu schimbă recordul.'),
+          meta,
+          newBadges: [],
+          completedMissions: [],
+        });
+        setView('res');
+        return;
+      }
       const key = `${game.id}_${activeLevel}`;
       const oldBest = best[key] || 0;
       const isRec = score > oldBest && score > 0;
@@ -783,16 +821,16 @@ export function useApp() {
         isRec && !oldBest
           ? [tr('Un început grozav! Primul tău rezultat la acest nivel e salvat. 🌟')]
           : isRec
-          ? [tr('Bravo, campionule! Ai doborât recordul! 🎉'), tr('Uimitor! Devii tot mai rapid! 🚀')]
+          ? [tr('Bravo, campionule! Ai doborât recordul! 🎉'), tr('Super! Ai făcut progrese constante. 🚀')]
           : score === 0
           ? [
               oldBest === 0
-                ? tr('Nicio problemă, prima încercare e de încălzire. Mai încearcă! 🌈')
-                : tr('Rundă grea — mai încearcă! 🌈'),
+                ? tr('Nicio problemă, prima încercare e de încălzire. Poți încerca din nou. 🌈')
+                : tr('Runda a fost mai grea. Poți încerca din nou oricând. 🌈'),
             ]
           : score >= oldBest * 0.8
-          ? [tr('Aproape! Încă puțin și bați recordul! 💪')]
-          : [tr('Bine jucat! Cu exercițiu devii tot mai rapid! ⭐'), tr('Ești pe drumul cel bun, continuă! 😊')];
+          ? [tr('Aproape! O rundă în plus și poate iese mai bine. 💪')]
+          : [tr('Bine jucat! Cu exercițiu îți iese tot mai ușor. ⭐'), tr('Ești pe drumul cel bun, continuă! 😊')];
 
       if (progRes.newBadges.length > 0) sfx.badge();
       else if (isRec) sfx.record();
@@ -813,7 +851,7 @@ export function useApp() {
       });
       setView('res');
     },
-    [activeGameId, activeLevel, best, me, progress, wk]
+    [activeGameId, activeLevel, best, me, progress, wk, quickWorkout]
   );
 
   const searchResults = useMemo(() => {

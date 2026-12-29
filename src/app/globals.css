@@ -269,6 +269,8 @@ html.dark {
 html {
   height: 100%;
   scroll-padding-top: env(safe-area-inset-top, 0px);
+  /* Elementele primite cu Tab nu stau lipite de marginea de jos */
+  scroll-padding-bottom: 24px;
 }
 
 body {
@@ -936,6 +938,16 @@ html.mr-high-contrast main :is(button, a) {
   opacity: 1 !important;
 }
 
+/* P59: punctajul (+5, −2) nu depinde de animație: rămâne vizibil static. */
+html.mr-reduced-motion .anim-score-rise {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-score-rise {
+    animation: none !important;
+  }
+}
+
 html.mr-reduced-motion *,
 html.mr-reduced-motion *::before,
 html.mr-reduced-motion *::after {
@@ -1066,7 +1078,7 @@ html.dark ::selection {
   --h-155930: #155930;
   --h-16223d: #16223d;
   --h-166534: #166534;
-  --h-19a352: #19a352;
+  --h-19a352: #137a3d;
   --h-1a1033: #1a1033;
   --h-1d9c53: #1d9c53;
   --h-1f3a66: #1f3a66;
@@ -1075,7 +1087,7 @@ html.dark ::selection {
   --h-253358: #253358;
   --h-26cc6b: #26cc6b;
   --h-2b547e: #2b547e;
-  --h-3478c9: #3478c9;
+  --h-3478c9: #2f6fbf;
   --h-392e5c: #392e5c;
   --h-3c4c73: #3c4c73;
   --h-3d3161: #3d3161;
@@ -1087,7 +1099,7 @@ html.dark ::selection {
   --h-4f96da: #4f96da;
   --h-52cc7d: #52cc7d;
   --h-5796de: #5796de;
-  --h-5b6a91: #5b6a91;
+  --h-5b6a91: #3f4d70;
   --h-5c4700: #5c4700;
   --h-5c4a00: #5c4a00;
   --h-5c9bd6: #5c9bd6;
@@ -1097,14 +1109,14 @@ html.dark ::selection {
   --h-6aaee3: #6aaee3;
   --h-6e5200: #6e5200;
   --h-704700: #704700;
-  --h-71819f: #71819f;
+  --h-71819f: #4a5878;
   --h-78b5f0: #78b5f0;
   --h-7a4b00: #7a4b00;
   --h-7a5200: #7a5200;
   --h-7c274c: #7c274c;
   --h-7ce0a2: #7ce0a2;
   --h-7fa1eb: #7fa1eb;
-  --h-8397bb: #8397bb;
+  --h-8397bb: #4a5878;
   --h-83eba6: #83eba6;
   --h-854d0e: #854d0e;
   --h-8577d0: #8577d0;
@@ -1175,7 +1187,8 @@ html.dark ::selection {
   --h-e0a86a: #e0a86a;
   --h-e173a1: #e173a1;
   --h-e1fce9: #e1fce9;
-  --h-e23b48: #e23b48;
+  --h-e23b48: #d02f3d;
+  --h-link: #5a3fd6;
   --h-e2485c: #e2485c;
   --h-e2e8f0: #e2e8f0;
   --h-e2ecff: #e2ecff;
@@ -1307,7 +1320,7 @@ html.dark {
   --h-253358: #eceaf4;
   --h-26cc6b: #2fd476;
   --h-2b547e: #9fd0f5;
-  --h-3478c9: #4a7fd4;
+  --h-3478c9: #3a6fc4;
   --h-392e5c: #b3aecb;
   --h-3c4c73: #b3aecb;
   --h-3d3161: #b3aecb;
@@ -1408,6 +1421,7 @@ html.dark {
   --h-e173a1: #871d49;
   --h-e1fce9: #106d2b;
   --h-e23b48: #f2496b;
+  --h-link: #a58bff;
   --h-e2485c: #f2496b;
   --h-e2e8f0: #2e3247;
   --h-e2ecff: #16293f;

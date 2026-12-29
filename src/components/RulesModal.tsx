@@ -42,8 +42,8 @@ export function RulesModal({
       initialFocus={() => btnRef.current}
       fallbackFocus={fallbackFocus}
       trigger={trigger}
-      overlayClassName="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-[60]"
-      panelClassName="bg-card rounded-3xl p-6 w-full max-w-[380px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up"
+      overlayClassName="fixed inset-0 bg-[var(--h-1a1033)]/55 backdrop-blur-[2px] flex items-center justify-center p-5 z-[60] overflow-y-auto"
+      panelClassName="my-auto bg-card rounded-3xl p-6 w-full max-w-[380px] text-center border-2 border-[var(--h-bfe2f5)] shadow-2xl anim-fade-up"
     >
       <div className="text-4xl mb-1 flex justify-center items-center gap-2">
         <GameIcon id={gameId} size={48} />

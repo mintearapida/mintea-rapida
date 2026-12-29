@@ -571,7 +571,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
   const startOnline = () => {
     sfx.tap();
     if (!sb) {
-      onRequireLogin(tr('Platforma nu e conectată la baza de date.'));
+      onRequireLogin(tr('Serviciul nu răspunde acum. Încearcă din nou puțin mai târziu.'));
       return;
     }
     const sid = ++sessionIdRef.current;
@@ -849,7 +849,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
       if (res.error) throw res.error;
       syncOnline(sid, res.data as OnlinePayload);
     } catch {
-      setNote(tr('Eroare de conexiune.'));
+      setNote(tr('Mutarea nu a ajuns. Verifică internetul și încearcă din nou.'));
     }
   };
 
@@ -1263,7 +1263,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
         ? tr('🤝 Remiză')
         : didWin
         ? tr('🎉 Ai câștigat!')
-        : tr('😔 Ai pierdut');
+        : tr('😔 Partida s-a încheiat');
     statusTone =
       gameOver.result === 'draw'
         ? 'bg-[var(--h-fff4c2)] text-[var(--h-5c4700)] border-[var(--h-f5c542)]'

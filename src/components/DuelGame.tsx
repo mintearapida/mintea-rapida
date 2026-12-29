@@ -348,7 +348,7 @@ export const DuelGame: React.FC<DuelGameProps> = ({
     sfx.tap();
     clearBotTimers();
     if (!sb) {
-      onRequireLogin(tr('Platforma nu e conectată la baza de date.'));
+      onRequireLogin(tr('Serviciul nu răspunde acum. Încearcă din nou puțin mai târziu.'));
       return;
     }
     const sid = ++sessionRef.current;

@@ -1,7 +1,7 @@
 html {
   --paper: #f7f8fe;
   --type: #202146;
-  --sub: #555978;
+  --sub: #343e5c;
   --violet: #6641df;
   --soft: #f0ebff;
   --surface: white;
@@ -285,7 +285,7 @@ html.dark body::after {
   position: absolute;
   inset: 0 0 0 auto;
   width: 48%;
-  background: url(/orbit.jpg) no-repeat right 41% / auto 107%;
+  background: url(/orbit-d.webp) no-repeat right 41% / auto 107%;
   mask-image: linear-gradient(
     90deg,
     transparent 0%,
@@ -836,7 +836,8 @@ html.dark body::after {
     background-position: 70% 32%;
   }
   .hero-copy {
-    padding: 0 8px 24px;
+    /* P58: spațiu sus, ca titlul să nu stea lipit de marginea rotunjită a bannerului */
+    padding: 22px 8px 24px;
     text-align: center;
     width: 100%;
   }
@@ -977,4 +978,13 @@ main:not(.landing) .anim-fade-up:has(.level-btn) {
   border-radius: 12px;
   background-size: contain;
   background-position: center;
+}
+
+/* P72 — racheta (.sky) primește varianta WebP potrivită spațiului real, nu originalul 1717×916.
+   Originalul /orbit.jpg rămâne pentru imaginea de partajare (OG). */
+@media (max-width: 760px) {
+  .sky { background-image: url(/orbit-t.webp); }
+}
+@media (max-width: 580px) {
+  .sky { background-image: url(/orbit-m.webp); }
 }

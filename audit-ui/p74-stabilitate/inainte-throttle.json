@@ -1,0 +1,70 @@
+{
+  "etiheta": "inainte-throttle",
+  "conditii": "Slow 4G + CPU 4x, 390x844 @3x mobil, context nou per ruta; varianta cu progres seed-at in mr_prog_guest",
+  "rute": {
+    "fara-progres/": {
+      "cls": 0.0194,
+      "shifts": [
+        {
+          "v": 0.0185,
+          "t": 3334,
+          "src": [
+            "main#continut.landing"
+          ]
+        }
+      ]
+    },
+    "fara-progres/progres": {
+      "cls": 0.0009,
+      "shifts": []
+    },
+    "fara-progres/jocuri": {
+      "cls": 0.0009,
+      "shifts": []
+    },
+    "fara-progres/cont": {
+      "cls": 0.0009,
+      "shifts": []
+    },
+    "fara-progres/cursuri": {
+      "cls": 0.0009,
+      "shifts": []
+    },
+    "fara-progres/teste": {
+      "cls": 0.0009,
+      "shifts": []
+    },
+    "cu-progres/": {
+      "cls": 0.0194,
+      "shifts": [
+        {
+          "v": 0.0185,
+          "t": 3312,
+          "src": [
+            "main#continut.landing"
+          ]
+        }
+      ]
+    },
+    "cu-progres/progres": {
+      "cls": 0.0009,
+      "shifts": []
+    },
+    "cu-progres/jocuri": {
+      "cls": 0.0009,
+      "shifts": []
+    },
+    "cu-progres/cont": {
+      "cls": 0.0009,
+      "shifts": []
+    },
+    "cu-progres/cursuri": {
+      "cls": 0.0009,
+      "shifts": []
+    },
+    "cu-progres/teste": {
+      "cls": 0.0009,
+      "shifts": []
+    }
+  }
+}

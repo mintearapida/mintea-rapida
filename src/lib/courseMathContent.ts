@@ -2252,7 +2252,7 @@ export const MATH_COURSE: CourseDef = {
           expl: t('12 : 4 = 3.', '12 : 4 = 3.'),
         },
         {
-          q: t('Care fracție este mai mare?', 'Какая дробь больше?'),
+          q: t('Care fracție este mai mare: 1/3 sau 1/2?', 'Какая дробь больше: 1/3 или 1/2?'),
           options: [t('1/3', '1/3'), t('1/2', '1/2'), t('Sunt egale', 'Они равны'), t('Nu se compară', 'Не сравниваются')],
           correctIdx: 1,
           expl: t('Cu cât împărțim în mai puține părți, cu atât fiecare parte e mai mare: 1/2 > 1/3.', 'Чем меньше частей мы делим, тем больше каждая часть: 1/2 > 1/3.'),
@@ -2499,7 +2499,7 @@ export const MATH_COURSE: CourseDef = {
         },
         {
           q: t('O pizza a fost împărțită în 6 părți egale. Ana a mâncat 2 părți. Ce fracție a mâncat?', 'Пиццу разделили на 6 равных частей. Ана съела 2 части. Какую долю она съела?'),
-          options: [t('2/6', '2/6'), t('1/6', '1/6'), t('2/3', '2/3'), t('4/6', '4/6')],
+          options: [t('2/6', '2/6'), t('1/6', '1/6'), t('2/3', '2/3'), t('3/6', '3/6')],
           correctIdx: 0,
           expl: t('A mâncat 2 părți din 6: 2/6.', 'Она съела 2 части из 6: 2/6.'),
         },

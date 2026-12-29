@@ -4,7 +4,7 @@
 //  · „result” — rezultatul întors de prieten (verdict + revanșă)
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { plural, tr, useLang } from '../lib/i18n';
+import { countWord, plural, roCountPrefix, tr, useLang } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import {
   CHALLENGE_SIZE,
@@ -39,11 +39,13 @@ function formatTime(ms: number, lang: 'ro' | 'ru'): string {
 
 /** „1 zi la rând” / „3 zile la rând” · „1 день подряд” / „3 дня подряд” / „5 дней подряд” */
 function daysLabel(n: number): string {
-  return `${n} ` + plural(n, ['zi la rând', 'zile la rând'], ['день подряд', 'дня подряд', 'дней подряд']);
+  return `${n} ` + countWord(n, ['zi la rând', 'zile la rând'], ['день подряд', 'дня подряд', 'дней подряд']);
 }
 
 function recordLabel(n: number): string {
-  return plural(n, ['Record: {n} zi', 'Record: {n} zile'], ['Рекорд: {n} день', 'Рекорд: {n} дня', 'Рекорд: {n} дней']).replace(
+  return plural(n, ['Record: {n} zi', 'Record: {n} zile'], ['Рекорд: {n} день', 'Рекорд: {n} дня', 'Рекорд: {n} дней'])
+    .replace('{n} ', '{n} ' + roCountPrefix(n))
+    .replace(
     '{n}',
     String(n)
   );
@@ -348,7 +350,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
               {duelResult.v === 'win'
                 ? tr('Ai câștigat duelul!')
                 : duelResult.v === 'lose'
-                ? tr('Ai pierdut de data asta. Revanșă?')
+                ? tr('Partida s-a încheiat. Vrei revanșă?')
                 : tr('Egalitate perfectă!')}
             </h2>
             <p className="text-sm font-bold text-[var(--h-4a5a82)] mt-1.5">

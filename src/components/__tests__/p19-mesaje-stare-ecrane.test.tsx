@@ -140,7 +140,7 @@ describe('P19 — LeaderboardView: stări de încărcare/eroare/empty', () => {
     const box = el.querySelector('[data-tone="error"]') as HTMLElement;
     expect(box).toBeTruthy();
     expect(box.getAttribute('role')).toBe('alert');
-    expect(box.textContent).toContain('Nu s-a putut încărca clasamentul.');
+    expect(box.textContent).toContain('Clasamentul nu s-a încărcat. Verifică internetul și încearcă din nou.');
     const btn = [...box.querySelectorAll('button')].find(
       (b) => b.textContent === 'Încearcă din nou',
     ) as HTMLButtonElement;
@@ -169,7 +169,7 @@ describe('P19 — LeaderboardView: stări de încărcare/eroare/empty', () => {
     const el = mount(<LeaderboardView {...lbProps} />);
     await flush();
     const box = el.querySelector('[data-tone="error"]') as HTMLElement;
-    expect(box.textContent).toContain('Не удалось загрузить таблицу лидеров.');
+    expect(box.textContent).toContain('Таблица лидеров не загрузилась. Проверь интернет и попробуй ещё раз.');
     expect(box.textContent).toContain('Попробуй ещё раз');
   });
 });

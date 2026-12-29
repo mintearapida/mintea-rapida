@@ -2,7 +2,7 @@ import { FREE_IDS, GAMES, GROUPS, artIndexForGroup, isFreeGame } from '../lib/co
 import { StatusMessage } from '../components/StatusMessage';
 import { Art } from '../components/Art';
 import { WaCta } from '../components/WaCta';
-import { plural, tr } from '../lib/i18n';
+import { countWord, tr } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 import { CheckCircle2, Heart, Lock, Play, Search, Unlock, X } from 'lucide-react';
 import { ScreenHeader } from '../components/ScreenHeader';
@@ -75,7 +75,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                         {dailyMissionsDone}/{dailyMissions.length} {tr('misiuni')}
                       </span>
                     </div>
-                    <p className="hub-sub truncate m-0 mt-0.5">
+                    <p className="hub-sub break-words m-0 mt-0.5">
                       {dailyMissionsDone === dailyMissions.length
                         ? (api.lang === 'ro' ? 'Ai îndeplinit toate misiunile de azi!' : 'Все задания на сегодня выполнены!')
                         : featuredMission.done
@@ -119,7 +119,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
               <div className="min-w-0 flex-1">
                 <h2 className="hub-sub m-0">{tr('Antrenament rapid')}</h2>
                 <p className="font-body hub-instr m-0">
-                  {tr('3 jocuri, câte un nivel. Obiectivul: termină toate rundele — nu ai nevoie de record!')}
+                  {tr('3 jocuri fără cronometru. Obiectivul: termină toate rundele. Antrenamentul nu schimbă recordurile.')}
                 </p>
               </div>
               <ToyButton
@@ -300,7 +300,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                         bodyClassName="flex flex-col gap-[4px]"
                         footer={
                           <span className="mt-auto inline-block self-start text-[11.5px] font-extrabold bg-card/70 text-[var(--h-253358)] px-2 py-0.5 rounded-full relative">
-                            {count} {plural(count, ['joc', 'jocuri'], ['игра', 'игры', 'игр'])} {!me ? tr('· vezi lista') : ''}
+                            {count} {countWord(count, ['joc', 'jocuri'], ['игра', 'игры', 'игр'])} {!me ? tr('· vezi lista') : ''}
                           </span>
                         }
                       />

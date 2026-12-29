@@ -220,7 +220,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
             <ul className="m-0 list-none p-0">
               {lastVsRecord(progress, best).map((r) => (
                 <li key={r.gameId} className="mb-1 font-body text-sm text-[var(--h-253358)]">
-                  <strong>{GAME_MAP[r.gameId]?.n ?? r.gameId}</strong> — {tr('ultimul scor')} {r.lastScore} · {tr('record')} {r.record}
+                  <strong>{tr(GAME_MAP[r.gameId]?.n ?? r.gameId)}</strong> — {tr('ultimul scor')} {r.lastScore} · {tr('record')} {r.record}
                   {r.record > 0 && (
                     <span className="ml-1.5 text-xs text-[var(--h-5b6a91)]">
                       ({r.lastScore >= r.record ? tr('la nivelul recordului!') : tr('mai sunt') + ' ' + (r.record - r.lastScore) + ' ' + tr('puncte până la record')})
@@ -248,7 +248,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
                 </p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {gameIds.map((id) => (
-                    <Sparkline key={id} series={gameBestSeries(progress.daily, id, 30)} label={GAME_MAP[id]?.n ?? id} />
+                    <Sparkline key={id} series={gameBestSeries(progress.daily, id, 30)} label={tr(GAME_MAP[id]?.n ?? id)} />
                   ))}
                 </div>
               </>
@@ -302,7 +302,7 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
                 const s = gameSummary(best, id);
                 return (
                   <li key={id} className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[var(--h-bfe2f5)] bg-[var(--surface-tile)] px-2.5 py-1.5">
-                    <span className="truncate font-body text-xs font-bold text-[var(--h-253358)]">{GAME_MAP[id]?.n ?? id}</span>
+                    <span className="truncate font-body text-xs font-bold text-[var(--h-253358)]">{tr(GAME_MAP[id]?.n ?? id)}</span>
                     <span className="shrink-0 text-xs font-extrabold text-[var(--h-253358)]">
                       {tr('max')} {s.maxRecord} ·{' '}
                       {Array.from({ length: Math.min(s.stars, 12) }, (_, i) => (
@@ -324,9 +324,9 @@ export const ChildReportBody: React.FC<{ data: ReportData }> = ({ data }) => {
             {recentRows.map((r, i) => (
               <li key={`${r.gameId}-${r.level}-${r.at}-${i}`} className="flex items-center justify-between gap-2 border-b-2 border-dotted border-[var(--h-bfe2f5)] py-1.5 last:border-b-0">
                 <span className="truncate font-body text-xs text-[var(--h-253358)]">
-                  <strong>{GAME_MAP[r.gameId]?.n ?? r.gameId}</strong>
+                  <strong>{tr(GAME_MAP[r.gameId]?.n ?? r.gameId)}</strong>
                   {' · '}
-                  {LV[r.level]?.n ?? `${r.level + 1}`}
+                  {tr(LV[r.level]?.n ?? `${r.level + 1}`)}
                 </span>
                 <span className="shrink-0 text-xs font-bold text-[var(--h-5b6a91)]">
                   {r.isRecord && <span className="mr-1.5 rounded-full border-2 border-[var(--h-f5c951)] bg-[var(--badge-gold-bg)] px-1.5 py-0.5 text-[9px] font-extrabold text-[var(--h-253358)]">{tr('Record')}</span>}
