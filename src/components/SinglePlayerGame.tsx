@@ -77,6 +77,12 @@ export const SinglePlayerGame: React.FC<SinglePlayerGameProps> = ({
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
   const [burst, setBurst] = useState<ScoreBurst | null>(null);
+  // P59: feedbackul de punctaj rămâne vizibil și fără animație (mișcare redusă); se șterge după 900 ms.
+  useEffect(() => {
+    if (!burst) return;
+    const t = window.setTimeout(() => setBurst(null), 900);
+    return () => window.clearTimeout(t);
+  }, [burst]);
   const [barPct, setBarPct] = useState<number>(100);
   const [secLeft, setSecLeft] = useState<number>(30);
   const [progressLabel, setProgressLabel] = useState<string>('');

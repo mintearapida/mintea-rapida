@@ -82,3 +82,14 @@ Skill-uri: instalate în `.claude/skills/` (mapare la cele mai apropiate, a se v
 - **Rămas**: cardul „Cursuri” de pe `/` (RO) are înălțime 110 px și conținut 115 px. Doar marginea de jos (≈7 px) e tăiată; textul e întreg. Nu am schimbat grila.
 - **Teste**: `src/components`, `src/screens`, `src/__tests__` 216/216.
 - **Neverificat**: zoom real 200% al browserului, text mărit din setările sistemului (Android/iOS), modul RU al regulilor jocului la 200% pe toate jocurile.
+
+## P59 — Sunet și mișcare reduse (Sensory Accessibility)
+- **Starea**: sunetul e salvat în `mr_sound` (`src/lib/sound.ts`) și se schimbă doar din comutatorul din progres. `prefers-reduced-motion` e tratat în `globals.css` (3 blocuri) și `html.mr-reduced-motion` din prefs.
+- **Verificat în browser** (`/tmp/p59.mjs`, `reducedMotion: 'reduce'`): cu `mr_sound=false`, după pornirea și terminarea unei runde „Calcul rapid”, valoarea rămâne `false`. Modul de mișcare redus e activ.
+- **Constatat**: `.anim-score-rise` (punctajul „+5”, „−2”) se termina cu `opacity: 0`, iar regula globală pentru mișcare redusă (`animation-duration: 0.01ms`) îl făcea invizibil. Efect esențial care depindea de animație.
+- **Reparat**:
+  - `src/app/globals.css`: `.anim-score-rise { animation: none }` doar sub `prefers-reduced-motion` și `html.mr-reduced-motion`. Animația normală rămâne.
+  - `src/components/SinglePlayerGame.tsx`: burst-ul se șterge după 900 ms (înainte rămânea în DOM). Cleanup la fiecare eveniment nou.
+- **Echivalent vizual pentru sunete**: la jocurile cu alegere, răspunsul corect/greșit e marcat prin culoare **și** prin pictogramă (✓ / ✕) și text (anunțul din P56). Numărătoarea e text vizibil.
+- **Ce nu am putut verifica**: burst-ul „+5” în browser (jocul „Calcul rapid” nu creează punctaj animat; modurile care apelează `hit()` nu au fost parcurse). Verificarea e prin CSS și testele existente (551/551).
+- **Neverificat**: sunetele reale (nu se pot asculta în sandbox), efectul de sărbătoare la final (`confetti`, eliminat în P27), vibrațiile pe telefon.

@@ -938,6 +938,16 @@ html.mr-high-contrast main :is(button, a) {
   opacity: 1 !important;
 }
 
+/* P59: punctajul (+5, −2) nu depinde de animație: rămâne vizibil static. */
+html.mr-reduced-motion .anim-score-rise {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-score-rise {
+    animation: none !important;
+  }
+}
+
 html.mr-reduced-motion *,
 html.mr-reduced-motion *::before,
 html.mr-reduced-motion *::after {
