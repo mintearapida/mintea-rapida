@@ -101,3 +101,25 @@ Skill-uri: instalate în `.claude/skills/` (mapare la cele mai apropiate, a se v
 - **Anunț înainte de start**: textul din hub spune „3 jocuri fără cronometru … Antrenamentul nu schimbă recordurile.” (RO și RU în `src/lib/translations.ts`).
 - **Verificat**: în browser (390 px, RO), „Începe” pornește jocul; textul de pe hub e cel nou; nu apare cronometrul cu secunde (bara din `timebar-track` e indicator de progres pentru jocurile fără timp). Vitest 78/551; `tsc` OK.
 - **Neverificat**: încheierea completă a unei runde de antrenament în browser (nu am jucat până la final), deci că nu s-a scris nimic în `mr_best` și în baza de date. Verificarea e prin codul din `handleGameEnd`. Jocurile `calc`/`odd`/`green` fără cronometru (nu sunt implementate, ar necesita limită de runde în motoarele de joc).
+
+## P61–P75 — rezumat (detalii în rapoartele din subfoldere)
+
+| Prompt | Rezultat | Raport |
+|---|---|---|
+| P61 Vocea Mintea Rapidă | Ghid de voce, 10 mesaje rescrise (RO și RU) | `p61-voce/GHID-VOCE.md` |
+| P62 Română | Plural corect după 20 („de zile”), test 1/2/19/20/101 | `p62-romana/RAPORT-P62.md` |
+| P63 Paritate RO/RU | Script de paritate; 0 chei RU lipsă, 0 variabile nepotrivite | `p63-paritate/RAPORT-P63.md` |
+| P64 Rusă | Corectată „звёзды”; lista pentru revizor nativ; nu e aprobată | `p64-rusa/RAPORT-P64.md` |
+| P65 Schimbarea limbii | Verificată pe build curent; text românesc în RU eliminat din rutele verificate; textul cuvintelor din jocul de citire rămâne în română (de decis de produs) | `p65-limba/RAPORT-P65.md` |
+| P66 Mesaje de eroare | Mesaje fără detalii interne; sesiune expirată anunțată; un caz (șah) fără buton dedicat | `p66-erori/RAPORT-P66.md` |
+| P67 Părinți | Afirmații verificate în cod; e-mailul exclus; contact WhatsApp | `p67-parinti/SECTIUNE-PARINTI.md` |
+| P68 Calitatea întrebărilor | 300 exerciții, 9648 de eșantioane; 2 corecturi; 0 probleme după corecturi | `p68-curriculum/RAPORT-P68.md` |
+| P69 Terminologie | Glosar bilingv; 3 etichete RU aliniate; chei RO neschimbate | `p69-glosar/GLOSAR.md` |
+| P70 Revizie finală | Blocaj: date reale ale operatorului lipsă în paginile legale; texte legale RU neterminate | `p70-revizie/RAPORT-P70.md` |
+| P71 Buget | Măsurători reci pe mobil; bugete propuse; 654 → 575 KB pe `/` după P72 | `p71-buget/` (`inainte.json`, `dupa-p72.json`) |
+| P72 Imagini | Variante WebP ale rachetei (720/1100/1600) și ilustrației testului (448); −58 % până la −84 %; margini verificate | `p72-imagini/RAPORT-P72.md` |
+| P73 LCP | Racheta se descarcă devreme (3,2 s → 0,2 s); LCP 3,99 s în laborator: încă peste 2,5 s, cauza e bootul JS | `p73-lcp/RAPORT-P73.md` |
+| P74 Stabilitate | CLS ≤ 0,02 pe toate rutele; niciun buton nu se mută după apariție; restaurarea sesiunii neverificată | `p74-stabilitate/RAPORT-P74.md` |
+| P75 Module de joc | 9 ecrane la cerere; JS inițial −16 KB transfer; revenirea în joc 0 KB | `p75-jocuri-lazy/RAPORT-P75.md` |
+
+Nimic din P51–P75 nu e publicat. Ținta LCP 2,5 s nu e atinsă în laborator. Datele reale p75 lipsesc.
