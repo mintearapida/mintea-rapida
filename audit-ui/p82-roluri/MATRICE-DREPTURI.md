@@ -11,7 +11,7 @@
 | `profiles` (nume, avatar) | **citește tot** ⚠️ (`profiles_select`, `using true`) | citește propriul profil | — | doar propriul (avatar, `profiles_update`) |
 | `scores` (user_id, joc, nivel, scor, dată) | **citește tot** ⚠️ (`scores_select`, `using true`) | prin `my_scores` (definer) | — | prin `submit_score` (definer) |
 | `user_progress`, `user_daily_stats`, `user_recent_plays`, `user_best_stars`, `user_badges` | fără privilegiu | doar rânduri proprii (SELECT, RLS) | — | prin RPC (`mr_record_round`) |
-| `parent_settings` | fără privilegiu | — | doar propriul rând (prin RPC `mr_get_parent_settings`/`mr_set_parent_settings`, `auth.uid()`) | **doar RPC**; `authenticated` nu are UPDATE direct |
+| `parent_settings` | fără privilegiu | — | doar propriul rând (prin RPC `mr_parent_settings` / `mr_set_parent_settings`, `auth.uid()`) | **doar RPC**; `authenticated` nu are UPDATE direct |
 | `parent_links` | fără privilegiu | rânduri unde e părinte sau copil | idem | prin RPC (`mr_link_child`, `mr_unlink_child`) |
 | `parent_view_codes` | fără privilegiu | propriul cod (hash) | — | propriul rând |
 | `board_games`, `duel_games` | fără privilegiu | prin `bg_*` / `duel_*` (definer) | — | doar prin funcții |
