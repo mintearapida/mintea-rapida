@@ -119,7 +119,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
               <div className="min-w-0 flex-1">
                 <h2 className="hub-sub m-0">{tr('Antrenament rapid')}</h2>
                 <p className="font-body hub-instr m-0">
-                  {tr('3 jocuri, câte un nivel. Obiectivul: termină toate rundele — nu ai nevoie de record!')}
+                  {tr('3 jocuri fără cronometru. Obiectivul: termină toate rundele. Antrenamentul nu schimbă recordurile.')}
                 </p>
               </div>
               <ToyButton

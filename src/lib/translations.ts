@@ -897,6 +897,8 @@ export const RU: Record<string, string> = {
   'Sari la conținut': 'Перейти к содержимому',
   'Încearcă tu!': 'Попробуй сам!',
   'Începe': 'Начать',
+  'Antrenament terminat. Scorul nu intră în clasament și nu schimbă recordul.': 'Тренировка окончена. Счёт не попадает в таблицу и не меняет рекорд.',
+  '3 jocuri fără cronometru. Obiectivul: termină toate rundele. Antrenamentul nu schimbă recordurile.': '3 игры без таймера. Цель: пройти все раунды. Тренировка не меняет рекорды.',
   'Începutul și durata:': 'Начало и срок:',
   'Începător': 'Новичок',
   'Încetarea contractului': 'Прекращение договора',

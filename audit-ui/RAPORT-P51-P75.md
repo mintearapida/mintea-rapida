@@ -93,3 +93,11 @@ Skill-uri: instalate în `.claude/skills/` (mapare la cele mai apropiate, a se v
 - **Echivalent vizual pentru sunete**: la jocurile cu alegere, răspunsul corect/greșit e marcat prin culoare **și** prin pictogramă (✓ / ✕) și text (anunțul din P56). Numărătoarea e text vizibil.
 - **Ce nu am putut verifica**: burst-ul „+5” în browser (jocul „Calcul rapid” nu creează punctaj animat; modurile care apelează `hit()` nu au fost parcurse). Verificarea e prin CSS și testele existente (551/551).
 - **Neverificat**: sunetele reale (nu se pot asculta în sandbox), efectul de sărbătoare la final (`confetti`, eliminat în P27), vibrațiile pe telefon.
+
+## P60 — Alternative la presiunea timpului (Accessible Learning)
+- **Starea**: „Antrenament rapid” (`src/screens/GamesHubView.tsx`) exista, dar folosea jocuri cu cronometru de 30 s (`calc`, `odd`, `green`) și nu excludea scorul din clasament. Textul spunea „nu ai nevoie de record”, dar scorul intra în record și în progres.
+- **Decizie**: antrenamentul folosește doar jocuri care se termină prin runde, fără cronometru: `flash`, `read`, `pairs` (`src/useApp.tsx`, `startQuickWorkout`). Jocurile cu cronometru nu au o încheiere fără timp (`SinglePlayerGame` se termină doar când expiră cronometrul), deci nu le-am scos din competiție.
+- **Scorul competitiv e protejat**: în `handleGameEnd` (`src/useApp.tsx`), dacă `quickWorkout` e activ, funcția iese devreme. Nu scrie în `best`, `wk`, progres, insigne, baza de date (`score`, `round`). Afișează rezultatul cu `stars: 0`, `isRecord: false`.
+- **Anunț înainte de start**: textul din hub spune „3 jocuri fără cronometru … Antrenamentul nu schimbă recordurile.” (RO și RU în `src/lib/translations.ts`).
+- **Verificat**: în browser (390 px, RO), „Începe” pornește jocul; textul de pe hub e cel nou; nu apare cronometrul cu secunde (bara din `timebar-track` e indicator de progres pentru jocurile fără timp). Vitest 78/551; `tsc` OK.
+- **Neverificat**: încheierea completă a unei runde de antrenament în browser (nu am jucat până la final), deci că nu s-a scris nimic în `mr_best` și în baza de date. Verificarea e prin codul din `handleGameEnd`. Jocurile `calc`/`odd`/`green` fără cronometru (nu sunt implementate, ar necesita limită de runde în motoarele de joc).

@@ -630,7 +630,8 @@ export function useApp() {
   };
 
   const startQuickWorkout = () => {
-    const gameIds = me ? ['calc', 'odd', 'green'] : ['calc', 'flash', 'read'];
+    // P60: antrenamentul folosește doar jocuri fără cronometru (se termină prin runde).
+    const gameIds = ['flash', 'read', 'pairs'];
     setQuickWorkout({ gameIds, index: 0 });
     startGame(gameIds[0], 0);
   };
@@ -731,6 +732,25 @@ export function useApp() {
     (score: number, meta: RoundMeta) => {
       const game = GAME_MAP[activeGameId];
       if (!game) return;
+      if (quickWorkout) {
+        // P60: practica nu modifică recordul, progresul, insignele sau baza de date.
+        const practiceOld = best[`${game.id}_${activeLevel}`] || 0;
+        setResult({
+          game,
+          level: activeLevel,
+          score,
+          oldBest: practiceOld,
+          newBest: practiceOld,
+          stars: 0,
+          isRecord: false,
+          message: tr('Antrenament terminat. Scorul nu intră în clasament și nu schimbă recordul.'),
+          meta,
+          newBadges: [],
+          completedMissions: [],
+        });
+        setView('res');
+        return;
+      }
       const key = `${game.id}_${activeLevel}`;
       const oldBest = best[key] || 0;
       const isRec = score > oldBest && score > 0;
@@ -813,7 +833,7 @@ export function useApp() {
       });
       setView('res');
     },
-    [activeGameId, activeLevel, best, me, progress, wk]
+    [activeGameId, activeLevel, best, me, progress, wk, quickWorkout]
   );
 
   const searchResults = useMemo(() => {
