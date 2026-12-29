@@ -1,4 +1,4 @@
--- P82 — PROPUNERE, NU APLICATĂ. Necesită acord explicit înainte de rulare pe producție.
+-- P82 — APLICATĂ pe producție (acord explicit al utilizatorului, 2026-12-29). Versiune Supabase: 20261229150107.
 --
 -- Motiv: politicile actuale permit citirea publică a datelor copiilor:
 --   scores_select   (SELECT, rol public, using true) → anonimul vede user_id, joc, nivel, scor, dată

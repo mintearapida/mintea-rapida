@@ -18,7 +18,7 @@
 | `mr_child_report` (raport copil) | — | — | doar copiii legați (de verificat: corpul funcției nu este în `supabase/*.sql`) | RPC |
 | Clasament (`leaderboard`, `leaderboard_total`) | **fără acces** (cere autentificare) | ✅ | ✅ | — |
 
-Legendă: ⚠️ = acces mai larg decât trebuie (vezi P82-propunere). Tabele fără privilegii pentru `anon` au răspuns `permission denied` la testare.
+Legendă: ⚠️ = acces mai larg decât trebuie (eliminat prin migrare la 2026-12-29). Tabele fără privilegii pentru `anon` au răspuns `permission denied` la testare.
 
 ## Teste cu roluri sintetice (tranzacții anulate)
 
@@ -30,19 +30,22 @@ Legendă: ⚠️ = acces mai larg decât trebuie (vezi P82-propunere). Tabele f�
 | T4 autentificat, UPDATE direct `parent_settings` | respins | `permission denied` (tabel) | ✅ |
 | T5 `mr_set_parent_settings(true)` cu utilizator sintetic | scrie doar pentru `auth.uid()` | `23503` (nu există rândul părintelui) | ✅ (nu poate alege alt părinte: funcția nu primește id) |
 | T6 `leaderboard_total()` autentificat | fără eroare | 1 | ✅ |
-| Propunere: eliminare `scores_select`, `profiles_select` (în tranzacție) | anonim 0 / clasament neschimbat | anonim 0 / 0; `leaderboard_total` 1 → 1; `leaderboard('anag',1)` 0 → 0 | ✅ (doar în test) |
+| După aplicare pe producție: anonim `scores` / `profiles` | 0 / 0 | ✅
+| Propunere (test în tranzacție): eliminare `scores_select`, `profiles_select` (în tranzacție) | anonim 0 / clasament neschimbat | anonim 0 / 0; `leaderboard_total` 1 → 1; `leaderboard('anag',1)` 0 → 0 | ✅ (doar în test) |
 
-Testele sunt în `supabase/propuneri/P82-teste-roluri.sql`.
+Testele sunt în `supabase/tests-p82-roluri.sql`.
 
 ## Criteriul „Doar proprietarul poate modifica preferințele proprii”
 - ✅ Setările de părinte: scriere doar prin RPC cu `auth.uid()`; fără parametru de identitate (T4, T5).
 - ✅ Preferințele de joc (`mr_set_prefs`, `mr_set_favorites`): funcții care iau `v_uid := auth.uid()` și resping `Neautentificat`.
 - ⚠️ Profilul: `profiles_update` și „profil propriu – avatar” sunt limitate la `auth.uid() = id` ✅, dar `profiles_select` (public) expune numele tuturor (vezi mai jos).
 
-## Problemă găsită și care NU a fost aplicată
-**Citire publică a scorurilor și numelor** (`scores_select`, `profiles_select`). Un vizitator anonim poate citi scoruri și nume și le poate lega. Pentru un proiect cu copii, acesta este un risc de confidențialitate. Propunerea `supabase/propuneri/P82-restrange-citire-publica.sql` le elimină; testul în tranzacție arată că aplicația (clasamentul și `my_scores`, funcții definer) nu se strică.
+## Problemă găsită și APLICATĂ pe producție (cu acordul utilizatorului)
+**Citire publică a scorurilor și numelor** (`scores_select`, `profiles_select`). Un vizitator anonim poate citi scoruri și nume și le poate lega. Pentru un proiect cu copii, acesta este un risc de confidențialitate. Migrarea `supabase/migrations/2026-12-29_p82_restrict_public_reads.sql` le elimină; testul în tranzacție arată că aplicația (clasamentul și `my_scores`, funcții definer) nu se strică.
 
-**Nu am aplicat-o** pentru că modifică politicile producției și cere acord explicit (regula de publicare). Decizia rămâne la utilizator.
+**Aplicată** prin `create_migration` (versiunea `20261229150107`, `p82_restrict_public_reads`), după acordul explicit al utilizatorului. Verificare după aplicare: `scores_select` și `profiles_select` nu mai există; anonimul vede 0 rânduri în `scores`; `leaderboard_total` și `my_scores` funcționează pentru utilizator autentificat. Nu am verificat clasamentul în browser.
+
+Rollback: vezi comentariul din `supabase/migrations/2026-12-29_p82_restrict_public_reads.sql`.
 
 ## Ce nu s-a verificat
 - Nu există un proiect Supabase de test separat (nu am creat branch: necesită plan Pro și acord).

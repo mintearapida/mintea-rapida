@@ -1,12 +1,12 @@
 -- P82 — teste cu roluri sintetice. Rulează în tranzacție, cu rollback: nu modifică datele.
 -- Rezultate așteptate sunt scrise lângă fiecare test. „ESEC” = starea actuală, înainte de P82-propunere.
 
--- T1 anonim nu citește scoruri individuale. Așteptat: 0. Actual (înainte): 16 → ESEC (vezi propunerea).
+-- T1 anonim nu citește scoruri individuale. Așteptat: 0. Actual (înainte): 16 → ESEC (rezolvat prin migrarea 2026-12-29).
 begin; set local role anon;
 select count(*) as t1_anon_scores from public.scores;
 rollback;
 
--- T2 anonim nu citește profile (nume). Așteptat: 0. Actual (înainte): 4 → ESEC (vezi propunerea).
+-- T2 anonim nu citește profile (nume). Așteptat: 0. Actual (înainte): 4 → ESEC (rezolvat prin migrarea 2026-12-29).
 begin; set local role anon;
 select count(*) as t2_anon_profiles from public.profiles;
 rollback;
