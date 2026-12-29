@@ -34,3 +34,12 @@ Skill-uri: instalate în `.claude/skills/` (mapare la cele mai apropiate, a se v
 - **Rămas sub 44 px (nu e în lista cerută)**: linkurile text din subsol (16–20 px, linkuri inline), „Toate jocurile”/„Clasament” (31 px), „Joacă” pe progres (24 px). Le-am lăsat ca să nu schimb nav-ul fără verificare pe dispozitiv.
 - **Hover-only**: nu am găsit acțiuni care să existe doar la hover; ochiul de la parolă are și focus vizibil.
 - **Neverificat**: atingerea pe telefon real, dimensiunea simbolului vs. zona (simbolul rămâne la 20 px).
+
+## P55 — Parcurs cu tastatura (Keyboard Accessibility)
+- **Test** (`/tmp/p55.mjs`, 1366×768, 45 de Tab-uri de la `/`): ordinea: linkul „Sari la conținut”, logo, Acasă, Jocuri, Cursuri, Teste, Progres, setările (sunet, temă, limbă), „Intră în cont”, „Începe provocarea”… 26 de opriri distincte, apoi ciclul se reia. Nu există capcană de tastatură. Fiecare element focalizat are contur vizibil.
+- **Constatat 1**: după Enter pe „Jocuri” din navigare, focusul cădea pe `BODY` (elementul apăsat dispărea). Tab-ul următor pornea de la începutul paginii.
+  - **Reparat**: `src/App.tsx` — la schimbarea `view` focusul se mută pe `<main id="continut">` (are deja `tabIndex=-1`), doar dacă focusul s-a pierdut (`BODY` sau element eliminat). Verificat: după Enter focusul e pe `MAIN`, iar Tab-ul următor intră în „Înapoi”.
+- **Constatat 2**: elementul focalizat putea sta cu marginea de jos chiar la marginea ecranului.
+  - **Reparat**: `src/app/globals.css` — `scroll-padding-bottom: 24px` pe `html`. Măsurat: elementul focalizat are acum `bottom=745` la înălțime 768.
+- **Teste**: suita completă 78 fișiere / 551 teste verde; eslint fără erori pe fișierele modificate.
+- **Neverificat**: traseul complet până la rezultat cu tastatura (necesită joc complet) și VoiceOver/NVDA (P56).

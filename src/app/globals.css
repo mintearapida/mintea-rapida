@@ -269,6 +269,8 @@ html.dark {
 html {
   height: 100%;
   scroll-padding-top: env(safe-area-inset-top, 0px);
+  /* Elementele primite cu Tab nu stau lipite de marginea de jos */
+  scroll-padding-bottom: 24px;
 }
 
 body {

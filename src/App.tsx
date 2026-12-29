@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { tr } from './lib/i18n';
 import { Toast } from './components/Toast';
 import { useApp } from './useApp';
@@ -54,6 +55,21 @@ export function App() {
   // Poarta de acces: aceeași regulă pentru butoane și pentru URL (vezi lib/viewPolicy).
   // Fără cont peste o vedere restricționată se afișează LoginView (ca la readtest/lb).
   const canSeeView = isViewAllowed(view, Boolean(me), activeGameId);
+  // P55: la schimbarea ecranului focusul nu rămâne pe un element eliminat (BODY).
+  // Mutăm focusul pe <main id="continut"> ca Tab să pornească din noul ecran.
+  // Nu mutăm focusul dacă e deja pe un element din pagină (ex. dialog deschis).
+  const mainRef = useRef<HTMLElement>(null);
+  const viewMounted = useRef(false);
+  useEffect(() => {
+    if (!viewMounted.current) {
+      viewMounted.current = true;
+      return;
+    }
+    const a = document.activeElement;
+    if (!a || a === document.body || !document.contains(a)) {
+      mainRef.current?.focus({ preventScroll: true });
+    }
+  }, [view]);
 
   return (
     <div data-lang={lang} className="min-h-screen relative">
@@ -82,6 +98,7 @@ export function App() {
       )}
 
       <main
+        ref={mainRef}
         id="continut"
         tabIndex={-1}
         className={
