@@ -48,6 +48,8 @@ export function LightningQuiz({
   const [qIndex, setQIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>("question");
   const [picked, setPicked] = useState<number | null>(null);
+  // P56: anunț o singură dată, după alegere (nu înainte și nu la fiecare secundă).
+  const [announce, setAnnounce] = useState("");
   const [revealTimeout, setRevealTimeout] = useState(false);
   // Afișajul cronometrului: se resetează la randare când se schimbă întrebarea
   // (pattern React de ajustare a stării — fără setState sincron în efect).
@@ -141,8 +143,10 @@ export function LightningQuiz({
       if (ok) {
         correctRef.current += 1;
         sfx.ok();
+        setAnnounce(tr("Corect"));
       } else {
         sfx.bad();
+        setAnnounce(`${tr("Greșit")}. ${tr("Răspunsul corect era")}: ${question.options[question.correctIdx]}`);
       }
       setPhase("feedback");
     },
@@ -237,8 +241,11 @@ export function LightningQuiz({
         })}
       </div>
 
+      <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {announce}
+      </p>
       {phase === "feedback" && revealTimeout && picked === null && (
-        <p className="mt-3 text-center text-sm font-bold text-[var(--h-d96a6a)]">
+        <p role="status" className="mt-3 text-center text-sm font-bold text-[var(--h-d96a6a)]">
           {tr("Timpul a expirat! Răspunsul corect era evidențiat.")}
         </p>
       )}

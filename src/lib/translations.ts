@@ -1088,6 +1088,7 @@ export const RU: Record<string, string> = {
   'Timpul a expirat!': 'Время вышло!',
   'Timpul a expirat! Răspunsul corect era evidențiat.':
     'Время вышло! Правильный ответ подсвечен.',
+  'Răspunsul corect era': 'Правильный ответ был',
   'Copiat! ✓': 'Скопировано! ✓',
   'Copiază textul de mai jos': 'Скопируй текст ниже',
   'Apasă lung pe text și alege Copiază, apoi trimite-l unde vrei.':

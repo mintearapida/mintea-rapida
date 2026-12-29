@@ -43,3 +43,14 @@ Skill-uri: instalate în `.claude/skills/` (mapare la cele mai apropiate, a se v
   - **Reparat**: `src/app/globals.css` — `scroll-padding-bottom: 24px` pe `html`. Măsurat: elementul focalizat are acum `bottom=745` la înălțime 768.
 - **Teste**: suita completă 78 fișiere / 551 teste verde; eslint fără erori pe fișierele modificate.
 - **Neverificat**: traseul complet până la rezultat cu tastatura (necesită joc complet) și VoiceOver/NVDA (P56).
+
+## P56 — Cititoare de ecran (ARIA Review)
+- **Scanare** (`/tmp/p56.mjs`, `/`, `/jocuri`, `/progres`, `/cont`): zero butoane/linkuri fără nume accesibil, zero imagini fără `alt`, zero SVG-uri decorative neascunse. Nu s-a modificat nimic pentru aceste pagini.
+- **Constatat**: jocurile nu anunțau rezultatul alegerii; regiunile live lipseau complet. Feedbackul era doar vizual (`+5`, contur verde/roșu).
+- **Reparat**:
+  - `src/components/gameModes/shared.tsx` (opțiunile pentru „Calcul rapid” și modurile cu alegere): regiune `role="status" aria-live="polite"` (sr-only). După alegere anunță „Corect” sau „Greșit. Răspunsul corect era: X”. Răspunsul nu apare înainte de alegere.
+  - `src/components/LightningQuiz.tsx` (cronometrat, `ChallengeView`): același anunț după alegere; mesajul „Timpul a expirat!” primește `role="status"` și se anunță o singură dată.
+  - `src/lib/translations.ts`: cheia RU „Răspunsul corect era” → „Правильный ответ был”. („Corect”, „Greșit” existau deja.)
+- **Decizie**: cronometrul nu are regiune live (nu se citește la fiecare secundă). Am încercat și un anunț în `SinglePlayerGame`, dar a dublat anunțul din opțiuni; l-am scos (`git checkout` pe acel fișier, după ce am verificat că nu avea alte modificări).
+- **Verificare**: `/tmp/p56b.mjs`, trei răspunsuri la „Calcul rapid”: fiecare dă exact un anunț (`Greșit. Răspunsul corect era: 9`, `…: 7`, `…: 0`). Suita completă: 551/551.
+- **Neverificat**: VoiceOver și NVDA (nu sunt disponibile în sandbox); modul de anunț (volum, întreruperi) pe dispozitiv real. Descrierea desenelor decorative din joc nu a fost auditată pe toate modurile.
