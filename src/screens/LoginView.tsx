@@ -261,7 +261,7 @@ export function LoginView({ api }: { api: AppApi }) {
                 <button
                   type="button"
                   onClick={() => setView('terms')}
-                  className="text-[var(--h-e23b48)] underline font-bold cursor-pointer"
+                  className="text-[var(--h-link)] underline font-bold cursor-pointer"
                 >
                   {tr('Termenii și condițiile')}
                 </button>{' '}
@@ -269,7 +269,7 @@ export function LoginView({ api }: { api: AppApi }) {
                 <button
                   type="button"
                   onClick={() => setView('privacy')}
-                  className="text-[var(--h-e23b48)] underline font-bold cursor-pointer"
+                  className="text-[var(--h-link)] underline font-bold cursor-pointer"
                 >
                   {tr('Politica de confidențialitate')}
                 </button>
@@ -287,7 +287,7 @@ export function LoginView({ api }: { api: AppApi }) {
                 type="button"
                 onClick={() => setParentInfo((v) => !v)}
                 aria-expanded={parentInfo}
-                className="w-full cursor-pointer border-0 bg-transparent text-[14px] font-bold text-[var(--h-e23b48)] underline"
+                className="w-full cursor-pointer border-0 bg-transparent text-[14px] font-bold text-[var(--h-link)] underline"
               >
                 {tr('Sunt părinte — ce oferă platforma?')}
               </button>

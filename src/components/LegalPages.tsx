@@ -72,7 +72,7 @@ const LegalFooterNav: React.FC<{
             sfx.tap();
             onTerms();
           }}
-          className="text-[var(--h-e23b48)] underline underline-offset-2 hover:text-[var(--h-e03e78)] cursor-pointer font-semibold"
+          className="text-[var(--h-link)] underline underline-offset-2 hover:text-[var(--h-e03e78)] cursor-pointer font-semibold"
         >
           {tr('Termeni și condiții')}
         </button>
@@ -87,7 +87,7 @@ const LegalFooterNav: React.FC<{
             sfx.tap();
             onPrivacy();
           }}
-          className="text-[var(--h-e23b48)] underline underline-offset-2 hover:text-[var(--h-e03e78)] cursor-pointer font-semibold"
+          className="text-[var(--h-link)] underline underline-offset-2 hover:text-[var(--h-e03e78)] cursor-pointer font-semibold"
         >
           {tr('Confidențialitate')}
         </button>
@@ -101,7 +101,7 @@ const LegalFooterNav: React.FC<{
           sfx.tap();
           onReport();
         }}
-        className="text-[var(--h-e23b48)] underline underline-offset-2 hover:text-[var(--h-e03e78)] cursor-pointer font-semibold"
+        className="text-[var(--h-link)] underline underline-offset-2 hover:text-[var(--h-e03e78)] cursor-pointer font-semibold"
       >
         {tr('Raportează o problemă')}
       </button>
@@ -121,7 +121,7 @@ export const FooterLinks: React.FC<{
         sfx.tap();
         onTerms();
       }}
-      className="text-[var(--h-e23b48)] underline underline-offset-2 hover:text-[var(--h-e03e78)] cursor-pointer font-semibold"
+      className="text-[var(--h-link)] underline underline-offset-2 hover:text-[var(--h-e03e78)] cursor-pointer font-semibold"
     >
       {tr('Termeni și condiții')}
     </button>
@@ -132,7 +132,7 @@ export const FooterLinks: React.FC<{
         sfx.tap();
         onPrivacy();
       }}
-      className="text-[var(--h-e23b48)] underline underline-offset-2 hover:text-[var(--h-e03e78)] cursor-pointer font-semibold"
+      className="text-[var(--h-link)] underline underline-offset-2 hover:text-[var(--h-e03e78)] cursor-pointer font-semibold"
     >
       {tr('Confidențialitate')}
     </button>
@@ -143,7 +143,7 @@ export const FooterLinks: React.FC<{
         sfx.tap();
         onReport();
       }}
-      className="text-[var(--h-e23b48)] underline underline-offset-2 hover:text-[var(--h-e03e78)] cursor-pointer font-semibold"
+      className="text-[var(--h-link)] underline underline-offset-2 hover:text-[var(--h-e03e78)] cursor-pointer font-semibold"
     >
       {tr('Raportează o problemă')}
     </button>

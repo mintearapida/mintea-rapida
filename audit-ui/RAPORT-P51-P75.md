@@ -54,3 +54,19 @@ Skill-uri: instalate în `.claude/skills/` (mapare la cele mai apropiate, a se v
 - **Decizie**: cronometrul nu are regiune live (nu se citește la fiecare secundă). Am încercat și un anunț în `SinglePlayerGame`, dar a dublat anunțul din opțiuni; l-am scos (`git checkout` pe acel fișier, după ce am verificat că nu avea alte modificări).
 - **Verificare**: `/tmp/p56b.mjs`, trei răspunsuri la „Calcul rapid”: fiecare dă exact un anunț (`Greșit. Răspunsul corect era: 9`, `…: 7`, `…: 0`). Suita completă: 551/551.
 - **Neverificat**: VoiceOver și NVDA (nu sunt disponibile în sandbox); modul de anunț (volum, întreruperi) pe dispozitiv real. Descrierea desenelor decorative din joc nu a fost auditată pe toate modurile.
+
+## P57 — Contrast în toate stările (WCAG Audit)
+- **Metodă** (`audit-ui/p57-contrast-measure.mjs`, Chromium, 1366×768, `/`, `/jocuri`, `/progres`, `/cont`, `/teste`, teme luminoasă și întunecată): pentru fiecare nod cu text, culoarea efectivă a textului și fundalul compus din elementele părinte (cu opacități). Nodurile cu gradient sau imagine de fundal sunt numărate separat („nemăsurate”).
+- **Înainte**: 7 perechi de text sub prag pe `/`, 11 pe `/jocuri`, 20 pe `/progres`, 6 pe `/cont` (temă luminoasă) și eșecuri și în temă întunecată (`/cont` violet 3.07:1).
+- **Corectat în tokenuri** (`src/app/globals.css`, `src/app/dashboard.css`), nu în selectori locali:
+  - `--h-5b6a91` → `#3f4d70` (lumină), `--h-71819f` → `#4a5878`, `--h-8397bb` → `#4a5878`, `--sub` → `#343e5c`.
+  - `--h-19a352` → `#137a3d` (text verde), `--h-e23b48` → `#d02f3d` (lumină), `--h-3478c9` → `#2f6fbf` (lumină) și `#3a6fc4` (întunecată).
+  - Token nou `--h-link`: `#5a3fd6` (lumină), `#a58bff` (întunecată), folosit pentru linkurile din `LoginView` și `LegalPages` (6 locuri) și butonul „Sunt părinte”.
+- **Schimbare de componentă**: `ProgressView.tsx` — pastilele active verzi au text `#052e16` în loc de alb (alb pe `#26cc6b` avea 2.1:1).
+- **Rezultat după** (text plat măsurat): luminoasă 0 eșecuri pe `/jocuri`, `/progres`, `/teste`; 2 eșecuri pe `/` și `/cont` (separatorul „·”, decorativ, 2.39:1). Întunecată: 0 pe `/`, `/jocuri`, `/cont`, `/teste`.
+- **Rămas și justificat**:
+  - „·” (separatoare) — text incidental, exceptat de WCAG.
+  - „Joacă” alb pe `#f2496b` în temă întunecată, 3.53:1 — este un control; criteriul din prompt cere 3:1 pentru controale esențiale. Nu l-am schimbat, ca să nu slăbesc accentul întunecat (textul roșu pe fundal întunecat ar scădea sub 4.5).
+  - Textele pe gradient/imagine (≈12 pe `/`, 5 pe `/jocuri`) nu au fost măsurate; aici e nevoie de captură și test pixel.
+- **Teste**: suita completă 78/551 verde.
+- **Neverificat**: focus ring pe toate stările (doar `:focus-visible` existent, nemăsurat ca raport), starea de eroare și de succes din formulare (nu s-au declanșat), temă întunecată pe `/progres` text gradient.

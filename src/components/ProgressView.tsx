@@ -79,7 +79,7 @@ const AccessibilitySwitch: React.FC<{
     </span>
     <span
       className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0 ${
-        enabled ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
+        enabled ? 'bg-[var(--h-26cc6b)] text-[#052e16]' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
       }`}
     >
       {enabled ? tr('Pornit') : tr('Oprit')}
@@ -134,7 +134,7 @@ function AccountPrefsSection({ soundOn, onToggleSound }: { soundOn: boolean; onT
                   setLang(l);
                 }}
                 className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-xs font-extrabold px-3 rounded-full ${
-                  lang === l ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
+                  lang === l ? 'bg-[var(--h-26cc6b)] text-[#052e16]' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
                 }`}
               >
                 {l.toUpperCase()}
@@ -776,7 +776,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             </span>
             <span
               className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
-                vibrateOn ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
+                vibrateOn ? 'bg-[var(--h-26cc6b)] text-[#052e16]' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
               }`}
             >
               {vibrateOn ? tr('Pornit') : tr('Oprit')}
@@ -799,7 +799,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             </span>
             <span
               className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0 ${
-                prefs.countdown ? 'bg-[var(--h-26cc6b)] text-white' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
+                prefs.countdown ? 'bg-[var(--h-26cc6b)] text-[#052e16]' : 'bg-[var(--h-d8e3f0)] text-[var(--h-5b6a91)]'
               }`}
             >
               {prefs.countdown ? tr('Pornit') : tr('Oprit')}
