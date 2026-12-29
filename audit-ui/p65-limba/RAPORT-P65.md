@@ -26,3 +26,9 @@
 - `<html lang="ro">` din layout face ca serverul să trimită „ro” înainte de hidratare; un utilizator care a ales RU vede RO pentru o fracțiune de secundă la încărcare. Nu am schimbat asta.
 - Titlul „Provocarea zilei” în RU devine „Задание дня”; terminologia se decide în P69.
 - Nu s-a testat pe telefon real și nici cu cititor de ecran.
+
+## Verificare finală (după rebuild, 2026-12-19)
+- Serverul de pe :3400 servea un build vechi (înainte de P69): titlul RU apărea „Задание дня”. După `npm run build` și repornire: „Испытание дня”.
+- `p65.cjs` pe build-ul curent: `lang` ro → ru → ro; `mr_lang` persistă după reîncărcare; progresul neschimbat.
+- `amestec.cjs` pe build-ul curent: 0 rute cu text românesc cu diacritice în RU (`/`, `/jocuri`, `/cursuri`, `/teste`, `/progres`, `/cont`). Constatarea „Citire rapidă” din sesiunea anterioară nu mai apare; fixul e în `d1354bf`.
+- Încă deschis: textul cuvintelor din jocul „Citire rapidă” rămâne în română și în RU (alegere de conținut, de confirmat de produs). Script de verificare: `locate.cjs`.
