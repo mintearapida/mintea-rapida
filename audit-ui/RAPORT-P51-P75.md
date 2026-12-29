@@ -17,3 +17,10 @@ Skill-uri: instalate în `.claude/skills/` (mapare la cele mai apropiate, a se v
 - **Reparat**: `src/components/RulesModal.tsx` — overlay cu `overflow-y-auto`, panou cu `my-auto`. Captura după: `audit-ui/p51-telefon/rotatie-split-568x320.png` (titlul vizibil, butonul derulabil).
 - **Teste**: `p41-demonstratie`, `p17-overlays` 18/18.
 - **Neverificat**: timpul rundei nu a fost măsurat în timpul rotirii (doar textul „30s” și DOM-ul); tableta reală și modul de ecran împărțit nativ (Android/iPadOS).
+
+## P53 — Zone sigure pe mobil (Mobile Web)
+- **Starea**: pagina nu are `viewport-fit=cover`, deci browserele țin conținutul în zona sigură; `env(safe-area-inset-*)` era folosit doar în `globals.css` pentru antet/subsol.
+- **Test** (`/tmp/p53.mjs`, `/cont`, 360×640 și 360×360 ca tastatură deschisă): câmpul de parolă rămâne vizibil după focus (y=364 și y=154); butonul de jos are spațiu sub el.
+- **Schimbare**: `src/screens/LoginView.tsx`, containerul principal primește `pb-[max(1.5rem,env(safe-area-inset-bottom))]`. Măsurat: 24 px spațiu sub acțiuni (`bottomPadding: 24px`), butonul de jos la y=612 din 640.
+- **Teste**: `src/screens` 55/55.
+- **Neverificat**: bara dinamică Safari/Chrome reală, tastatura virtuală nativă (simulată prin înălțime redusă), decupaje reale. Browserul Chromium de test nu le emulează.

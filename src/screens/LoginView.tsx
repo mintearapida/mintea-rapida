@@ -79,7 +79,7 @@ export function LoginView({ api }: { api: AppApi }) {
     pwRef.current?.focus();
   };
   return (
-          <div className="anim-fade-up max-w-[460px] mx-auto">
+          <div className="anim-fade-up max-w-[460px] mx-auto pb-[max(1.5rem,env(safe-area-inset-bottom))]">
             <ScreenHeader
               onBack={() => setView('home')}
               title={tr('Conectare')}
