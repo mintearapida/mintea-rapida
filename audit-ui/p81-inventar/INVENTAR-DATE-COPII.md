@@ -1,6 +1,6 @@
 # P81 — Inventarul datelor copiilor (Privacy Engineering)
 
-**Skill:** `review-privacy-policy-gaps` nu există în sursa skill-urilor; s-a folosit `privacy-review` / `write-privacy-policy` (instalat în P76–P100, echivalent). Acesta este un inventar tehnic, nu o politică. Toate exemplele sunt **sintetice** (copil „Exemplu Ana”, părinte `parinte@exemplu.test`).
+**Skill:** `review-privacy-policy-gaps` nu există în sursa skill-urilor; s-a folosit `write-privacy-policy` și `design-mobile-privacy-controls` (instalate; `privacy-review` nu există în sursă). Acesta este un inventar tehnic, nu o politică. Toate exemplele sunt **sintetice** (copil „Exemplu Ana”, părinte `parinte@exemplu.test`).
 
 Legenda: **Ce pleacă** = ce părăsește browserul; **Scop** = de ce; **Durată / loc** = unde se păstrează și cât.
 
