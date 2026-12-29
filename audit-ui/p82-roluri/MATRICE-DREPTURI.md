@@ -15,7 +15,7 @@
 | `parent_links` | fără privilegiu | rânduri unde e părinte sau copil | idem | prin RPC (`mr_link_child`, `mr_unlink_child`) |
 | `parent_view_codes` | fără privilegiu | propriul cod (hash) | — | propriul rând |
 | `board_games`, `duel_games` | fără privilegiu | prin `bg_*` / `duel_*` (definer) | — | doar prin funcții |
-| `mr_child_report` (raport copil) | — | — | doar copiii legați (verificat în SQL: legătura) | RPC |
+| `mr_child_report` (raport copil) | — | — | doar copiii legați (de verificat: corpul funcției nu este în `supabase/*.sql`) | RPC |
 | Clasament (`leaderboard`, `leaderboard_total`) | **fără acces** (cere autentificare) | ✅ | ✅ | — |
 
 Legendă: ⚠️ = acces mai larg decât trebuie (vezi P82-propunere). Tabele fără privilegii pentru `anon` au răspuns `permission denied` la testare.
@@ -47,4 +47,4 @@ Testele sunt în `supabase/propuneri/P82-teste-roluri.sql`.
 ## Ce nu s-a verificat
 - Nu există un proiect Supabase de test separat (nu am creat branch: necesită plan Pro și acord).
 - Testele cu roluri folosesc utilizatori **sintetici**. Nu s-a testat un părinte real legat de un copil real.
-- Corpurile RPC-urilor `mr_child_report`, `mr_get_parent_settings` nu sunt în `supabase/*.sql` versionat (există doar în proiect); verificarea lor completă rămâne deschisă.
+- Corpurile RPC-urilor `mr_child_report`, `mr_parent_settings` nu sunt în `supabase/*.sql` versionat (există doar în proiect); verificarea lor completă rămâne deschisă.
