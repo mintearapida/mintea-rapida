@@ -3,24 +3,15 @@ import { tr } from './lib/i18n';
 import { Toast } from './components/Toast';
 import { useApp } from './useApp';
 import { isViewAllowed } from './lib/viewPolicy';
-import { ChallengeView, DuelGame } from './components/lazyScreens';
+import { ChallengeView, DuelGame, GroupView, PickView, ResultView, ProgView, ParentReportView, ParentCodeView, ReadTestView, LbView, ChessView } from './components/lazyScreens';
 import { PrivacyPage, ReportPage, TermsPage } from './components/LegalPages';
 import { HomeView } from './screens/HomeView';
 import { GamesHubView } from './screens/GamesHubView';
 import { TestsHubView } from './screens/TestsHubView';
 import { CoursesHubView } from './screens/CoursesHubView';
-import { GroupView } from './screens/GroupView';
-import { PickView } from './screens/PickView';
-import { ResultView } from './screens/ResultView';
 import { LoginView } from './screens/LoginView';
 import { GameView } from './screens/GameView';
 import { LoadingView } from './screens/LoadingView';
-import { ProgView } from './screens/ProgView';
-import { ParentReportView } from './screens/ParentReportView';
-import { ParentCodeView } from './screens/ParentCodeView';
-import { ReadTestView } from './screens/ReadTestView';
-import { LbView } from './screens/LbView';
-import { ChessView } from './screens/ChessView';
 import { Emoji, Glyph } from "./components/Glyph";
 
 /** Ecranele fluxului de joc (pick → joc → rezultat + ecranele de joc propriu-zise):

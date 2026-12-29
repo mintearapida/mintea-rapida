@@ -1,0 +1,1256 @@
+{
+  "etiheta": "inainte-p75",
+  "conditii": "Slow 4G 1.6Mbps/150ms, CPU 4x, 390x844 @3x, cold, context nou",
+  "rute": {
+    "/": {
+      "nrCereri": 28,
+      "transferTotalKB": 575.1,
+      "sursaTotalKB": 1504.3,
+      "grupe": {
+        "alt": {
+          "n": 1,
+          "transferKB": 4,
+          "sursaKB": 11
+        },
+        "script": {
+          "n": 14,
+          "transferKB": 361.5,
+          "sursaKB": 1193.3
+        },
+        "css": {
+          "n": 2,
+          "transferKB": 25.9,
+          "sursaKB": 119.4
+        },
+        "imagine": {
+          "n": 9,
+          "transferKB": 110.2,
+          "sursaKB": 107.7
+        },
+        "font": {
+          "n": 2,
+          "transferKB": 73.6,
+          "sursaKB": 73
+        }
+      },
+      "top10": [
+        {
+          "url": "/_next/static/chunks/092r-mewpaf3q.js",
+          "tip": "script",
+          "transferKB": 70.4,
+          "sursaKB": 223.7
+        },
+        {
+          "url": "/_next/static/chunks/1p89a0t4-eu1u.js",
+          "tip": "script",
+          "transferKB": 68.6,
+          "sursaKB": 216.1
+        },
+        {
+          "url": "/_next/static/chunks/0r2vmmktc4cyc.js",
+          "tip": "script",
+          "transferKB": 63.7,
+          "sursaKB": 243.1
+        },
+        {
+          "url": "/_next/static/chunks/0iumlkwknlbd6.js",
+          "tip": "script",
+          "transferKB": 44.5,
+          "sursaKB": 160.5
+        },
+        {
+          "url": "/_next/static/chunks/1pnehlr7v04er.js",
+          "tip": "script",
+          "transferKB": 42.5,
+          "sursaKB": 147.3
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-wght-normal.1wzrasd95pxo_.woff2",
+          "tip": "font",
+          "transferKB": 38.5,
+          "sursaKB": 38.2
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-ext-wght-normal.0hsc8w3pfbl3r.woff2",
+          "tip": "font",
+          "transferKB": 35,
+          "sursaKB": 34.8
+        },
+        {
+          "url": "/toy2.webp",
+          "tip": "imagine",
+          "transferKB": 21.9,
+          "sursaKB": 21.6
+        },
+        {
+          "url": "/_next/static/chunks/0xq4-tq8v-gwl.css",
+          "tip": "css",
+          "transferKB": 21.1,
+          "sursaKB": 104.8
+        },
+        {
+          "url": "/_next/static/chunks/3kgjdkpk_8x-8.js",
+          "tip": "script",
+          "transferKB": 19.2,
+          "sursaKB": 50.2
+        }
+      ],
+      "cascada": [
+        {
+          "url": "/",
+          "tip": "alt",
+          "startMs": 0,
+          "sfarsitMs": 168,
+          "transferKB": 4
+        },
+        {
+          "url": "/orbit-m.webp",
+          "tip": "imagine",
+          "startMs": 180,
+          "sfarsitMs": 661,
+          "transferKB": 14.8
+        },
+        {
+          "url": "/_next/static/chunks/0xq4-tq8v-gwl.css",
+          "tip": "css",
+          "startMs": 180,
+          "sfarsitMs": 783,
+          "transferKB": 21.1
+        },
+        {
+          "url": "/_next/static/chunks/1pcw6gskne7pf.js",
+          "tip": "script",
+          "startMs": 182,
+          "sfarsitMs": 411,
+          "transferKB": 2.4
+        },
+        {
+          "url": "/_next/static/chunks/19ok4nglwxpaq.css",
+          "tip": "css",
+          "startMs": 182,
+          "sfarsitMs": 468,
+          "transferKB": 4.7
+        },
+        {
+          "url": "/_next/static/chunks/0li7vzj18bfpo.js",
+          "tip": "script",
+          "startMs": 182,
+          "sfarsitMs": 576,
+          "transferKB": 9.2
+        },
+        {
+          "url": "/_next/static/chunks/092r-mewpaf3q.js",
+          "tip": "script",
+          "startMs": 182,
+          "sfarsitMs": 1814,
+          "transferKB": 70.4
+        },
+        {
+          "url": "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+          "tip": "script",
+          "startMs": 183,
+          "sfarsitMs": 741,
+          "transferKB": 4.6
+        },
+        {
+          "url": "/_next/static/chunks/3qfy96eoyh-ek.js",
+          "tip": "script",
+          "startMs": 183,
+          "sfarsitMs": 812,
+          "transferKB": 3.8
+        },
+        {
+          "url": "/_next/static/chunks/2ss14zuejx-_w.js",
+          "tip": "script",
+          "startMs": 183,
+          "sfarsitMs": 876,
+          "transferKB": 3
+        },
+        {
+          "url": "/_next/static/chunks/0iumlkwknlbd6.js",
+          "tip": "script",
+          "startMs": 183,
+          "sfarsitMs": 1484,
+          "transferKB": 44.5
+        },
+        {
+          "url": "/_next/static/chunks/1p89a0t4-eu1u.js",
+          "tip": "script",
+          "startMs": 183,
+          "sfarsitMs": 1950,
+          "transferKB": 68.6
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-wght-normal.1wzrasd95pxo_.woff2",
+          "tip": "font",
+          "startMs": 818,
+          "sfarsitMs": 1835,
+          "transferKB": 38.5
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-ext-wght-normal.0hsc8w3pfbl3r.woff2",
+          "tip": "font",
+          "startMs": 829,
+          "sfarsitMs": 1778,
+          "transferKB": 35
+        },
+        {
+          "url": "/_next/static/chunks/0hbn9aa1xqioc.js",
+          "tip": "script",
+          "startMs": 2131,
+          "sfarsitMs": 2292,
+          "transferKB": 1.3
+        },
+        {
+          "url": "/_next/static/chunks/2-xkgqm4c4s85.js",
+          "tip": "script",
+          "startMs": 2134,
+          "sfarsitMs": 2550,
+          "transferKB": 10.7
+        },
+        {
+          "url": "/_next/static/chunks/1ej4660lj33-i.js",
+          "tip": "script",
+          "startMs": 2134,
+          "sfarsitMs": 2686,
+          "transferKB": 17.5
+        },
+        {
+          "url": "/_next/static/chunks/3kgjdkpk_8x-8.js",
+          "tip": "script",
+          "startMs": 2134,
+          "sfarsitMs": 2722,
+          "transferKB": 19.2
+        },
+        {
+          "url": "/_next/static/chunks/0r2vmmktc4cyc.js",
+          "tip": "script",
+          "startMs": 2134,
+          "sfarsitMs": 3065,
+          "transferKB": 63.7
+        },
+        {
+          "url": "/_next/static/chunks/1pnehlr7v04er.js",
+          "tip": "script",
+          "startMs": 2137,
+          "sfarsitMs": 2964,
+          "transferKB": 42.5
+        },
+        {
+          "url": "/toy3.webp",
+          "tip": "imagine",
+          "startMs": 3248,
+          "sfarsitMs": 3616,
+          "transferKB": 12.8
+        },
+        {
+          "url": "/toy0.webp",
+          "tip": "imagine",
+          "startMs": 3266,
+          "sfarsitMs": 3781,
+          "transferKB": 15.1
+        },
+        {
+          "url": "/toy2.webp",
+          "tip": "imagine",
+          "startMs": 3268,
+          "sfarsitMs": 3845,
+          "transferKB": 21.9
+        },
+        {
+          "url": "/toy1.webp",
+          "tip": "imagine",
+          "startMs": 3271,
+          "sfarsitMs": 3774,
+          "transferKB": 14.3
+        },
+        {
+          "url": "/games/calc.webp",
+          "tip": "imagine",
+          "startMs": 3358,
+          "sfarsitMs": 3766,
+          "transferKB": 8.8
+        },
+        {
+          "url": "/games/flash.webp",
+          "tip": "imagine",
+          "startMs": 3359,
+          "sfarsitMs": 3737,
+          "transferKB": 8.5
+        },
+        {
+          "url": "/games/read.webp",
+          "tip": "imagine",
+          "startMs": 3362,
+          "sfarsitMs": 3851,
+          "transferKB": 6.9
+        },
+        {
+          "url": "/games/pairs.webp",
+          "tip": "imagine",
+          "startMs": 3362,
+          "sfarsitMs": 3923,
+          "transferKB": 6.9
+        }
+      ],
+      "navDone": 168,
+      "load": 2049,
+      "fcp": 857,
+      "lcp": {
+        "t": 4047,
+        "el": "SECTION.orbit",
+        "url": "ight='342' viewBox='0 0 660 342' xmlns='http://www.w3.org/20",
+        "size": 82194
+      },
+      "cls": 0.0194
+    },
+    "/jocuri": {
+      "nrCereri": 30,
+      "transferTotalKB": 628.9,
+      "sursaTotalKB": 1557.5,
+      "grupe": {
+        "alt": {
+          "n": 1,
+          "transferKB": 4,
+          "sursaKB": 10.9
+        },
+        "script": {
+          "n": 14,
+          "transferKB": 361.5,
+          "sursaKB": 1193.3
+        },
+        "css": {
+          "n": 2,
+          "transferKB": 25.9,
+          "sursaKB": 119.4
+        },
+        "imagine": {
+          "n": 11,
+          "transferKB": 163.9,
+          "sursaKB": 160.9
+        },
+        "font": {
+          "n": 2,
+          "transferKB": 73.6,
+          "sursaKB": 73
+        }
+      },
+      "top10": [
+        {
+          "url": "/_next/static/chunks/092r-mewpaf3q.js",
+          "tip": "script",
+          "transferKB": 70.4,
+          "sursaKB": 223.7
+        },
+        {
+          "url": "/_next/static/chunks/1p89a0t4-eu1u.js",
+          "tip": "script",
+          "transferKB": 68.6,
+          "sursaKB": 216.1
+        },
+        {
+          "url": "/_next/static/chunks/0r2vmmktc4cyc.js",
+          "tip": "script",
+          "transferKB": 63.7,
+          "sursaKB": 243.1
+        },
+        {
+          "url": "/_next/static/chunks/0iumlkwknlbd6.js",
+          "tip": "script",
+          "transferKB": 44.5,
+          "sursaKB": 160.5
+        },
+        {
+          "url": "/_next/static/chunks/1pnehlr7v04er.js",
+          "tip": "script",
+          "transferKB": 42.5,
+          "sursaKB": 147.3
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-wght-normal.1wzrasd95pxo_.woff2",
+          "tip": "font",
+          "transferKB": 38.5,
+          "sursaKB": 38.2
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-ext-wght-normal.0hsc8w3pfbl3r.woff2",
+          "tip": "font",
+          "transferKB": 35,
+          "sursaKB": 34.8
+        },
+        {
+          "url": "/toy11.webp",
+          "tip": "imagine",
+          "transferKB": 26.8,
+          "sursaKB": 26.5
+        },
+        {
+          "url": "/toy8.webp",
+          "tip": "imagine",
+          "transferKB": 22.7,
+          "sursaKB": 22.4
+        },
+        {
+          "url": "/toy9.webp",
+          "tip": "imagine",
+          "transferKB": 21.2,
+          "sursaKB": 21
+        }
+      ],
+      "cascada": [
+        {
+          "url": "/jocuri",
+          "tip": "alt",
+          "startMs": 0,
+          "sfarsitMs": 170,
+          "transferKB": 4
+        },
+        {
+          "url": "/orbit-m.webp",
+          "tip": "imagine",
+          "startMs": 186,
+          "sfarsitMs": 671,
+          "transferKB": 14.8
+        },
+        {
+          "url": "/_next/static/chunks/19ok4nglwxpaq.css",
+          "tip": "css",
+          "startMs": 187,
+          "sfarsitMs": 478,
+          "transferKB": 4.7
+        },
+        {
+          "url": "/_next/static/chunks/0xq4-tq8v-gwl.css",
+          "tip": "css",
+          "startMs": 187,
+          "sfarsitMs": 822,
+          "transferKB": 21.1
+        },
+        {
+          "url": "/_next/static/chunks/1pcw6gskne7pf.js",
+          "tip": "script",
+          "startMs": 189,
+          "sfarsitMs": 406,
+          "transferKB": 2.4
+        },
+        {
+          "url": "/_next/static/chunks/0li7vzj18bfpo.js",
+          "tip": "script",
+          "startMs": 189,
+          "sfarsitMs": 578,
+          "transferKB": 9.2
+        },
+        {
+          "url": "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+          "tip": "script",
+          "startMs": 189,
+          "sfarsitMs": 749,
+          "transferKB": 4.6
+        },
+        {
+          "url": "/_next/static/chunks/3qfy96eoyh-ek.js",
+          "tip": "script",
+          "startMs": 189,
+          "sfarsitMs": 814,
+          "transferKB": 3.8
+        },
+        {
+          "url": "/_next/static/chunks/2ss14zuejx-_w.js",
+          "tip": "script",
+          "startMs": 189,
+          "sfarsitMs": 886,
+          "transferKB": 3
+        },
+        {
+          "url": "/_next/static/chunks/0iumlkwknlbd6.js",
+          "tip": "script",
+          "startMs": 189,
+          "sfarsitMs": 1487,
+          "transferKB": 44.5
+        },
+        {
+          "url": "/_next/static/chunks/092r-mewpaf3q.js",
+          "tip": "script",
+          "startMs": 189,
+          "sfarsitMs": 1816,
+          "transferKB": 70.4
+        },
+        {
+          "url": "/_next/static/chunks/1p89a0t4-eu1u.js",
+          "tip": "script",
+          "startMs": 189,
+          "sfarsitMs": 1958,
+          "transferKB": 68.6
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-wght-normal.1wzrasd95pxo_.woff2",
+          "tip": "font",
+          "startMs": 851,
+          "sfarsitMs": 1852,
+          "transferKB": 38.5
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-ext-wght-normal.0hsc8w3pfbl3r.woff2",
+          "tip": "font",
+          "startMs": 862,
+          "sfarsitMs": 1801,
+          "transferKB": 35
+        },
+        {
+          "url": "/_next/static/chunks/0hbn9aa1xqioc.js",
+          "tip": "script",
+          "startMs": 2099,
+          "sfarsitMs": 2259,
+          "transferKB": 1.3
+        },
+        {
+          "url": "/_next/static/chunks/2-xkgqm4c4s85.js",
+          "tip": "script",
+          "startMs": 2102,
+          "sfarsitMs": 2517,
+          "transferKB": 10.7
+        },
+        {
+          "url": "/_next/static/chunks/3kgjdkpk_8x-8.js",
+          "tip": "script",
+          "startMs": 2102,
+          "sfarsitMs": 2688,
+          "transferKB": 19.2
+        },
+        {
+          "url": "/_next/static/chunks/1ej4660lj33-i.js",
+          "tip": "script",
+          "startMs": 2103,
+          "sfarsitMs": 2645,
+          "transferKB": 17.5
+        },
+        {
+          "url": "/_next/static/chunks/1pnehlr7v04er.js",
+          "tip": "script",
+          "startMs": 2103,
+          "sfarsitMs": 2931,
+          "transferKB": 42.5
+        },
+        {
+          "url": "/_next/static/chunks/0r2vmmktc4cyc.js",
+          "tip": "script",
+          "startMs": 2103,
+          "sfarsitMs": 3031,
+          "transferKB": 63.7
+        },
+        {
+          "url": "/toy3.webp",
+          "tip": "imagine",
+          "startMs": 3253,
+          "sfarsitMs": 3739,
+          "transferKB": 12.8
+        },
+        {
+          "url": "/toy8.webp",
+          "tip": "imagine",
+          "startMs": 3256,
+          "sfarsitMs": 3990,
+          "transferKB": 22.7
+        },
+        {
+          "url": "/toy10.webp",
+          "tip": "imagine",
+          "startMs": 3257,
+          "sfarsitMs": 3811,
+          "transferKB": 13.4
+        },
+        {
+          "url": "/toy9.webp",
+          "tip": "imagine",
+          "startMs": 3257,
+          "sfarsitMs": 3970,
+          "transferKB": 21.2
+        },
+        {
+          "url": "/toy11.webp",
+          "tip": "imagine",
+          "startMs": 3261,
+          "sfarsitMs": 4075,
+          "transferKB": 26.8
+        },
+        {
+          "url": "/toy12.webp",
+          "tip": "imagine",
+          "startMs": 3263,
+          "sfarsitMs": 3982,
+          "transferKB": 21.1
+        },
+        {
+          "url": "/games/calc.webp",
+          "tip": "imagine",
+          "startMs": 3309,
+          "sfarsitMs": 4083,
+          "transferKB": 8.8
+        },
+        {
+          "url": "/games/flash.webp",
+          "tip": "imagine",
+          "startMs": 3309,
+          "sfarsitMs": 4097,
+          "transferKB": 8.5
+        },
+        {
+          "url": "/games/read.webp",
+          "tip": "imagine",
+          "startMs": 3309,
+          "sfarsitMs": 4176,
+          "transferKB": 6.9
+        },
+        {
+          "url": "/games/pairs.webp",
+          "tip": "imagine",
+          "startMs": 3309,
+          "sfarsitMs": 4190,
+          "transferKB": 6.9
+        }
+      ],
+      "navDone": 170,
+      "load": 2012,
+      "fcp": 888,
+      "lcp": {
+        "t": 888,
+        "el": "DIV.loading-brand",
+        "url": "",
+        "size": 9880
+      },
+      "cls": 0.0009
+    },
+    "/progres": {
+      "nrCereri": 35,
+      "transferTotalKB": 683.7,
+      "sursaTotalKB": 1631.5,
+      "grupe": {
+        "alt": {
+          "n": 1,
+          "transferKB": 4,
+          "sursaKB": 10.7
+        },
+        "script": {
+          "n": 15,
+          "transferKB": 368.8,
+          "sursaKB": 1221.1
+        },
+        "css": {
+          "n": 2,
+          "transferKB": 25.9,
+          "sursaKB": 119.4
+        },
+        "imagine": {
+          "n": 15,
+          "transferKB": 211.4,
+          "sursaKB": 207.3
+        },
+        "font": {
+          "n": 2,
+          "transferKB": 73.6,
+          "sursaKB": 73
+        }
+      },
+      "top10": [
+        {
+          "url": "/_next/static/chunks/092r-mewpaf3q.js",
+          "tip": "script",
+          "transferKB": 70.4,
+          "sursaKB": 223.7
+        },
+        {
+          "url": "/_next/static/chunks/1p89a0t4-eu1u.js",
+          "tip": "script",
+          "transferKB": 68.6,
+          "sursaKB": 216.1
+        },
+        {
+          "url": "/_next/static/chunks/0r2vmmktc4cyc.js",
+          "tip": "script",
+          "transferKB": 63.7,
+          "sursaKB": 243.1
+        },
+        {
+          "url": "/_next/static/chunks/0iumlkwknlbd6.js",
+          "tip": "script",
+          "transferKB": 44.5,
+          "sursaKB": 160.5
+        },
+        {
+          "url": "/_next/static/chunks/1pnehlr7v04er.js",
+          "tip": "script",
+          "transferKB": 42.5,
+          "sursaKB": 147.3
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-wght-normal.1wzrasd95pxo_.woff2",
+          "tip": "font",
+          "transferKB": 38.5,
+          "sursaKB": 38.2
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-ext-wght-normal.0hsc8w3pfbl3r.woff2",
+          "tip": "font",
+          "transferKB": 35,
+          "sursaKB": 34.8
+        },
+        {
+          "url": "/_next/static/chunks/0xq4-tq8v-gwl.css",
+          "tip": "css",
+          "transferKB": 21.1,
+          "sursaKB": 104.8
+        },
+        {
+          "url": "/missions/daily_game.webp",
+          "tip": "imagine",
+          "transferKB": 19.2,
+          "sursaKB": 19
+        },
+        {
+          "url": "/_next/static/chunks/3kgjdkpk_8x-8.js",
+          "tip": "script",
+          "transferKB": 19.2,
+          "sursaKB": 50.2
+        }
+      ],
+      "cascada": [
+        {
+          "url": "/progres",
+          "tip": "alt",
+          "startMs": 0,
+          "sfarsitMs": 171,
+          "transferKB": 4
+        },
+        {
+          "url": "/orbit-m.webp",
+          "tip": "imagine",
+          "startMs": 184,
+          "sfarsitMs": 671,
+          "transferKB": 14.8
+        },
+        {
+          "url": "/_next/static/chunks/0xq4-tq8v-gwl.css",
+          "tip": "css",
+          "startMs": 184,
+          "sfarsitMs": 807,
+          "transferKB": 21.1
+        },
+        {
+          "url": "/_next/static/chunks/1pcw6gskne7pf.js",
+          "tip": "script",
+          "startMs": 185,
+          "sfarsitMs": 414,
+          "transferKB": 2.4
+        },
+        {
+          "url": "/_next/static/chunks/19ok4nglwxpaq.css",
+          "tip": "css",
+          "startMs": 185,
+          "sfarsitMs": 478,
+          "transferKB": 4.7
+        },
+        {
+          "url": "/_next/static/chunks/0li7vzj18bfpo.js",
+          "tip": "script",
+          "startMs": 185,
+          "sfarsitMs": 578,
+          "transferKB": 9.2
+        },
+        {
+          "url": "/_next/static/chunks/0iumlkwknlbd6.js",
+          "tip": "script",
+          "startMs": 185,
+          "sfarsitMs": 1501,
+          "transferKB": 44.5
+        },
+        {
+          "url": "/_next/static/chunks/092r-mewpaf3q.js",
+          "tip": "script",
+          "startMs": 185,
+          "sfarsitMs": 1830,
+          "transferKB": 70.4
+        },
+        {
+          "url": "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+          "tip": "script",
+          "startMs": 187,
+          "sfarsitMs": 750,
+          "transferKB": 4.6
+        },
+        {
+          "url": "/_next/static/chunks/3qfy96eoyh-ek.js",
+          "tip": "script",
+          "startMs": 188,
+          "sfarsitMs": 822,
+          "transferKB": 3.8
+        },
+        {
+          "url": "/_next/static/chunks/2ss14zuejx-_w.js",
+          "tip": "script",
+          "startMs": 189,
+          "sfarsitMs": 887,
+          "transferKB": 3
+        },
+        {
+          "url": "/_next/static/chunks/1p89a0t4-eu1u.js",
+          "tip": "script",
+          "startMs": 189,
+          "sfarsitMs": 1959,
+          "transferKB": 68.6
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-wght-normal.1wzrasd95pxo_.woff2",
+          "tip": "font",
+          "startMs": 837,
+          "sfarsitMs": 1844,
+          "transferKB": 38.5
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-ext-wght-normal.0hsc8w3pfbl3r.woff2",
+          "tip": "font",
+          "startMs": 857,
+          "sfarsitMs": 1794,
+          "transferKB": 35
+        },
+        {
+          "url": "/_next/static/chunks/0hbn9aa1xqioc.js",
+          "tip": "script",
+          "startMs": 2147,
+          "sfarsitMs": 2309,
+          "transferKB": 1.3
+        },
+        {
+          "url": "/_next/static/chunks/2-xkgqm4c4s85.js",
+          "tip": "script",
+          "startMs": 2150,
+          "sfarsitMs": 2567,
+          "transferKB": 10.7
+        },
+        {
+          "url": "/_next/static/chunks/1ej4660lj33-i.js",
+          "tip": "script",
+          "startMs": 2151,
+          "sfarsitMs": 2702,
+          "transferKB": 17.5
+        },
+        {
+          "url": "/_next/static/chunks/3kgjdkpk_8x-8.js",
+          "tip": "script",
+          "startMs": 2151,
+          "sfarsitMs": 2738,
+          "transferKB": 19.2
+        },
+        {
+          "url": "/_next/static/chunks/1pnehlr7v04er.js",
+          "tip": "script",
+          "startMs": 2151,
+          "sfarsitMs": 2981,
+          "transferKB": 42.5
+        },
+        {
+          "url": "/_next/static/chunks/0r2vmmktc4cyc.js",
+          "tip": "script",
+          "startMs": 2151,
+          "sfarsitMs": 3083,
+          "transferKB": 63.7
+        },
+        {
+          "url": "/_next/static/chunks/3q0kvnhd11t6-.js",
+          "tip": "script",
+          "startMs": 3242,
+          "sfarsitMs": 3433,
+          "transferKB": 7.3
+        },
+        {
+          "url": "/toy16.webp",
+          "tip": "imagine",
+          "startMs": 3565,
+          "sfarsitMs": 3797,
+          "transferKB": 15.6
+        },
+        {
+          "url": "/games/calc.webp",
+          "tip": "imagine",
+          "startMs": 3687,
+          "sfarsitMs": 4082,
+          "transferKB": 8.8
+        },
+        {
+          "url": "/p21/pieces/stea-lucitoare.webp",
+          "tip": "imagine",
+          "startMs": 3687,
+          "sfarsitMs": 4191,
+          "transferKB": 16.4
+        },
+        {
+          "url": "/games/read.webp",
+          "tip": "imagine",
+          "startMs": 3688,
+          "sfarsitMs": 4019,
+          "transferKB": 6.9
+        },
+        {
+          "url": "/games/flash.webp",
+          "tip": "imagine",
+          "startMs": 3688,
+          "sfarsitMs": 4055,
+          "transferKB": 8.5
+        },
+        {
+          "url": "/missions/daily_plays.webp",
+          "tip": "imagine",
+          "startMs": 3688,
+          "sfarsitMs": 4247,
+          "transferKB": 13.4
+        },
+        {
+          "url": "/missions/daily_game.webp",
+          "tip": "imagine",
+          "startMs": 3688,
+          "sfarsitMs": 4255,
+          "transferKB": 19.2
+        },
+        {
+          "url": "/missions/daily_stars.webp",
+          "tip": "imagine",
+          "startMs": 3688,
+          "sfarsitMs": 4418,
+          "transferKB": 14.1
+        },
+        {
+          "url": "/badges/first_step.webp",
+          "tip": "imagine",
+          "startMs": 3689,
+          "sfarsitMs": 4527,
+          "transferKB": 15.2
+        },
+        {
+          "url": "/badges/warmup_10.webp",
+          "tip": "imagine",
+          "startMs": 3689,
+          "sfarsitMs": 4548,
+          "transferKB": 16.1
+        },
+        {
+          "url": "/badges/effort_3.webp",
+          "tip": "imagine",
+          "startMs": 3689,
+          "sfarsitMs": 4719,
+          "transferKB": 18.3
+        },
+        {
+          "url": "/badges/marathon_30.webp",
+          "tip": "imagine",
+          "startMs": 3697,
+          "sfarsitMs": 4641,
+          "transferKB": 10.6
+        },
+        {
+          "url": "/badges/record_hunter.webp",
+          "tip": "imagine",
+          "startMs": 3699,
+          "sfarsitMs": 4741,
+          "transferKB": 16.6
+        },
+        {
+          "url": "/badges/streak_3.webp",
+          "tip": "imagine",
+          "startMs": 3699,
+          "sfarsitMs": 4777,
+          "transferKB": 16.9
+        }
+      ],
+      "navDone": 171,
+      "load": 2056,
+      "fcp": 878,
+      "lcp": {
+        "t": 878,
+        "el": "DIV.loading-brand",
+        "url": "",
+        "size": 9880
+      },
+      "cls": 0.0009
+    },
+    "/calcul-rapid": {
+      "nrCereri": 25,
+      "transferTotalKB": 518.7,
+      "sursaTotalKB": 1448.7,
+      "grupe": {
+        "alt": {
+          "n": 1,
+          "transferKB": 4.1,
+          "sursaKB": 11.1
+        },
+        "script": {
+          "n": 14,
+          "transferKB": 361.5,
+          "sursaKB": 1193.3
+        },
+        "css": {
+          "n": 2,
+          "transferKB": 25.9,
+          "sursaKB": 119.4
+        },
+        "imagine": {
+          "n": 6,
+          "transferKB": 53.6,
+          "sursaKB": 51.9
+        },
+        "font": {
+          "n": 2,
+          "transferKB": 73.6,
+          "sursaKB": 73
+        }
+      },
+      "top10": [
+        {
+          "url": "/_next/static/chunks/092r-mewpaf3q.js",
+          "tip": "script",
+          "transferKB": 70.4,
+          "sursaKB": 223.7
+        },
+        {
+          "url": "/_next/static/chunks/1p89a0t4-eu1u.js",
+          "tip": "script",
+          "transferKB": 68.6,
+          "sursaKB": 216.1
+        },
+        {
+          "url": "/_next/static/chunks/0r2vmmktc4cyc.js",
+          "tip": "script",
+          "transferKB": 63.7,
+          "sursaKB": 243.1
+        },
+        {
+          "url": "/_next/static/chunks/0iumlkwknlbd6.js",
+          "tip": "script",
+          "transferKB": 44.5,
+          "sursaKB": 160.5
+        },
+        {
+          "url": "/_next/static/chunks/1pnehlr7v04er.js",
+          "tip": "script",
+          "transferKB": 42.5,
+          "sursaKB": 147.3
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-wght-normal.1wzrasd95pxo_.woff2",
+          "tip": "font",
+          "transferKB": 38.5,
+          "sursaKB": 38.2
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-ext-wght-normal.0hsc8w3pfbl3r.woff2",
+          "tip": "font",
+          "transferKB": 35,
+          "sursaKB": 34.8
+        },
+        {
+          "url": "/_next/static/chunks/0xq4-tq8v-gwl.css",
+          "tip": "css",
+          "transferKB": 21.1,
+          "sursaKB": 104.8
+        },
+        {
+          "url": "/_next/static/chunks/3kgjdkpk_8x-8.js",
+          "tip": "script",
+          "transferKB": 19.2,
+          "sursaKB": 50.2
+        },
+        {
+          "url": "/_next/static/chunks/1ej4660lj33-i.js",
+          "tip": "script",
+          "transferKB": 17.5,
+          "sursaKB": 48.5
+        }
+      ],
+      "cascada": [
+        {
+          "url": "/calcul-rapid",
+          "tip": "alt",
+          "startMs": 0,
+          "sfarsitMs": 170,
+          "transferKB": 4.1
+        },
+        {
+          "url": "/_next/static/chunks/19ok4nglwxpaq.css",
+          "tip": "css",
+          "startMs": 177,
+          "sfarsitMs": 470,
+          "transferKB": 4.7
+        },
+        {
+          "url": "/orbit-m.webp",
+          "tip": "imagine",
+          "startMs": 177,
+          "sfarsitMs": 664,
+          "transferKB": 14.8
+        },
+        {
+          "url": "/_next/static/chunks/0xq4-tq8v-gwl.css",
+          "tip": "css",
+          "startMs": 177,
+          "sfarsitMs": 799,
+          "transferKB": 21.1
+        },
+        {
+          "url": "/_next/static/chunks/1pcw6gskne7pf.js",
+          "tip": "script",
+          "startMs": 178,
+          "sfarsitMs": 406,
+          "transferKB": 2.4
+        },
+        {
+          "url": "/_next/static/chunks/0li7vzj18bfpo.js",
+          "tip": "script",
+          "startMs": 178,
+          "sfarsitMs": 571,
+          "transferKB": 9.2
+        },
+        {
+          "url": "/_next/static/chunks/0iumlkwknlbd6.js",
+          "tip": "script",
+          "startMs": 178,
+          "sfarsitMs": 1486,
+          "transferKB": 44.5
+        },
+        {
+          "url": "/_next/static/chunks/092r-mewpaf3q.js",
+          "tip": "script",
+          "startMs": 178,
+          "sfarsitMs": 1807,
+          "transferKB": 70.4
+        },
+        {
+          "url": "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+          "tip": "script",
+          "startMs": 182,
+          "sfarsitMs": 749,
+          "transferKB": 4.6
+        },
+        {
+          "url": "/_next/static/chunks/3qfy96eoyh-ek.js",
+          "tip": "script",
+          "startMs": 182,
+          "sfarsitMs": 813,
+          "transferKB": 3.8
+        },
+        {
+          "url": "/_next/static/chunks/2ss14zuejx-_w.js",
+          "tip": "script",
+          "startMs": 183,
+          "sfarsitMs": 878,
+          "transferKB": 3
+        },
+        {
+          "url": "/_next/static/chunks/1p89a0t4-eu1u.js",
+          "tip": "script",
+          "startMs": 183,
+          "sfarsitMs": 1950,
+          "transferKB": 68.6
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-wght-normal.1wzrasd95pxo_.woff2",
+          "tip": "font",
+          "startMs": 830,
+          "sfarsitMs": 1836,
+          "transferKB": 38.5
+        },
+        {
+          "url": "/_next/static/media/nunito-latin-ext-wght-normal.0hsc8w3pfbl3r.woff2",
+          "tip": "font",
+          "startMs": 838,
+          "sfarsitMs": 1779,
+          "transferKB": 35
+        },
+        {
+          "url": "/_next/static/chunks/0hbn9aa1xqioc.js",
+          "tip": "script",
+          "startMs": 2049,
+          "sfarsitMs": 2208,
+          "transferKB": 1.3
+        },
+        {
+          "url": "/_next/static/chunks/2-xkgqm4c4s85.js",
+          "tip": "script",
+          "startMs": 2052,
+          "sfarsitMs": 2465,
+          "transferKB": 10.7
+        },
+        {
+          "url": "/_next/static/chunks/1ej4660lj33-i.js",
+          "tip": "script",
+          "startMs": 2052,
+          "sfarsitMs": 2587,
+          "transferKB": 17.5
+        },
+        {
+          "url": "/_next/static/chunks/3kgjdkpk_8x-8.js",
+          "tip": "script",
+          "startMs": 2052,
+          "sfarsitMs": 2652,
+          "transferKB": 19.2
+        },
+        {
+          "url": "/_next/static/chunks/1pnehlr7v04er.js",
+          "tip": "script",
+          "startMs": 2052,
+          "sfarsitMs": 2880,
+          "transferKB": 42.5
+        },
+        {
+          "url": "/_next/static/chunks/0r2vmmktc4cyc.js",
+          "tip": "script",
+          "startMs": 2052,
+          "sfarsitMs": 2981,
+          "transferKB": 63.7
+        },
+        {
+          "url": "/games/calc.webp",
+          "tip": "imagine",
+          "startMs": 3205,
+          "sfarsitMs": 3560,
+          "transferKB": 8.8
+        },
+        {
+          "url": "/levels/usor.webp",
+          "tip": "imagine",
+          "startMs": 3206,
+          "sfarsitMs": 3511,
+          "transferKB": 6.3
+        },
+        {
+          "url": "/levels/mediu.webp",
+          "tip": "imagine",
+          "startMs": 3206,
+          "sfarsitMs": 3518,
+          "transferKB": 6.9
+        },
+        {
+          "url": "/levels/greu.webp",
+          "tip": "imagine",
+          "startMs": 3206,
+          "sfarsitMs": 3547,
+          "transferKB": 8.7
+        },
+        {
+          "url": "/levels/avansat.webp",
+          "tip": "imagine",
+          "startMs": 3206,
+          "sfarsitMs": 3553,
+          "transferKB": 8
+        }
+      ],
+      "navDone": 170,
+      "load": 2019,
+      "fcp": 862,
+      "lcp": {
+        "t": 862,
+        "el": "DIV.loading-brand",
+        "url": "",
+        "size": 9880
+      },
+      "cls": 0.0062
+    }
+  }
+}

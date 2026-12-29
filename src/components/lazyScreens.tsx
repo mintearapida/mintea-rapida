@@ -35,3 +35,21 @@ export const ProgressView = lazyScreen(
 export const ReadingTest = lazyScreen(
   React.lazy(() => import('./ReadingTest').then((m) => ({ default: m.ReadingTest }))),
 );
+
+// P75 — ecrane care nu sunt necesare la prima randare (pagina de start). Se încarcă la prima deschidere.
+// HomeView, hub-urile de jocuri/teste/cursuri, LoadingView, LoginView și GameView rămân statice.
+export const GroupView = lazyScreen(React.lazy(() => import('../screens/GroupView').then((m) => ({ default: m.GroupView }))));
+export const PickView = lazyScreen(React.lazy(() => import('../screens/PickView').then((m) => ({ default: m.PickView }))));
+export const ResultView = lazyScreen(React.lazy(() => import('../screens/ResultView').then((m) => ({ default: m.ResultView }))));
+export const ProgView = lazyScreen(React.lazy(() => import('../screens/ProgView').then((m) => ({ default: m.ProgView }))));
+export const ParentReportView = lazyScreen(
+  React.lazy(() => import('../screens/ParentReportView').then((m) => ({ default: m.ParentReportView }))),
+);
+export const ParentCodeView = lazyScreen(
+  React.lazy(() => import('../screens/ParentCodeView').then((m) => ({ default: m.ParentCodeView }))),
+);
+export const ReadTestView = lazyScreen(
+  React.lazy(() => import('../screens/ReadTestView').then((m) => ({ default: m.ReadTestView }))),
+);
+export const LbView = lazyScreen(React.lazy(() => import('../screens/LbView').then((m) => ({ default: m.LbView }))));
+export const ChessView = lazyScreen(React.lazy(() => import('../screens/ChessView').then((m) => ({ default: m.ChessView }))));
