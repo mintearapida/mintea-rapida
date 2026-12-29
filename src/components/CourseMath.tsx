@@ -798,7 +798,7 @@ export function CourseMath({ onHome }: CourseMathProps) {
                     ? tr('Bravo! Mai exersează puțin și vei lua 3 stele! 🌟')
                     : doneStars === 1
                       ? tr('Bun început! Rezolvă din nou și vei progresa! 💪')
-                      : tr('Nu-i nimic! Încearcă din nou — vei reuși! 🤗')
+                      : tr('Nu-i nimic. Încearcă din nou, când ești gata. 🤗')
               }
               className="text-left"
             />

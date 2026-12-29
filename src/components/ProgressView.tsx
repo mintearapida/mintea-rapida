@@ -619,7 +619,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                       ? tr('Reușită: record nou la acest nivel!')
                       : last.stars > 0
                         ? `${tr('Reușită:')} ${last.stars}/3 ${tr('stele')}`
-                        : tr('Rezultat salvat. Încearcă din nou pentru stele.')}
+                        : tr('Rezultatul e salvat. Poți încerca din nou pentru stele.')}
                 </p>
                 <button
                   type="button"

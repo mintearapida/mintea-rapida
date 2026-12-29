@@ -348,7 +348,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
               {duelResult.v === 'win'
                 ? tr('Ai câștigat duelul!')
                 : duelResult.v === 'lose'
-                ? tr('Ai pierdut de data asta. Revanșă?')
+                ? tr('Partida s-a încheiat. Vrei revanșă?')
                 : tr('Egalitate perfectă!')}
             </h2>
             <p className="text-sm font-bold text-[var(--h-4a5a82)] mt-1.5">

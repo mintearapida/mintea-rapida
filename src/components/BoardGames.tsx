@@ -1263,7 +1263,7 @@ export const BoardGames: React.FC<BoardGamesProps> = ({
         ? tr('🤝 Remiză')
         : didWin
         ? tr('🎉 Ai câștigat!')
-        : tr('😔 Ai pierdut');
+        : tr('😔 Partida s-a încheiat');
     statusTone =
       gameOver.result === 'draw'
         ? 'bg-[var(--h-fff4c2)] text-[var(--h-5c4700)] border-[var(--h-f5c542)]'

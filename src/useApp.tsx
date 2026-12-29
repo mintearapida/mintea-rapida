@@ -803,16 +803,16 @@ export function useApp() {
         isRec && !oldBest
           ? [tr('Un început grozav! Primul tău rezultat la acest nivel e salvat. 🌟')]
           : isRec
-          ? [tr('Bravo, campionule! Ai doborât recordul! 🎉'), tr('Uimitor! Devii tot mai rapid! 🚀')]
+          ? [tr('Bravo, campionule! Ai doborât recordul! 🎉'), tr('Super! Ai făcut progrese constante. 🚀')]
           : score === 0
           ? [
               oldBest === 0
-                ? tr('Nicio problemă, prima încercare e de încălzire. Mai încearcă! 🌈')
-                : tr('Rundă grea — mai încearcă! 🌈'),
+                ? tr('Nicio problemă, prima încercare e de încălzire. Poți încerca din nou. 🌈')
+                : tr('Runda a fost mai grea. Poți încerca din nou oricând. 🌈'),
             ]
           : score >= oldBest * 0.8
-          ? [tr('Aproape! Încă puțin și bați recordul! 💪')]
-          : [tr('Bine jucat! Cu exercițiu devii tot mai rapid! ⭐'), tr('Ești pe drumul cel bun, continuă! 😊')];
+          ? [tr('Aproape! O rundă în plus și poate iese mai bine. 💪')]
+          : [tr('Bine jucat! Cu exercițiu îți iese tot mai ușor. ⭐'), tr('Ești pe drumul cel bun, continuă! 😊')];
 
       if (progRes.newBadges.length > 0) sfx.badge();
       else if (isRec) sfx.record();
