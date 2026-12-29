@@ -66,7 +66,7 @@ describe('Fără backend (sb = null)', () => {
       await Promise.resolve();
       await Promise.resolve();
     });
-    expect(document.body.textContent).toContain('Platforma nu e conectată');
+    expect(document.body.textContent).toContain('Serviciul nu răspunde acum');
     act(() => root.unmount());
   });
 
@@ -93,7 +93,7 @@ describe('Fără backend (sb = null)', () => {
       await Promise.resolve();
     });
     // mesaj general (nu de parolă), cu posibilitate de reîncercare
-    expect(document.body.textContent).toContain('Platforma nu e conectată');
+    expect(document.body.textContent).toContain('Serviciul nu răspunde acum');
     expect(document.body.textContent).toContain('Reîncearcă');
     expect(document.querySelector('#mr-pw-err')).toBeNull();
     expect(document.querySelector('#mr-user-err')).toBeNull();

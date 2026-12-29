@@ -2,6 +2,7 @@
 // Căutarea e exactă (inclusiv diacritice). Textul negăsit rămâne în română.
 // Sursa de adevăr a interfeței rămâne codul în română (RO = original).
 export const RU: Record<string, string> = {
+  'Sesiunea a expirat. Intră din nou în cont ca să continui.': 'Сессия истекла. Войди в аккаунт снова, чтобы продолжить.',
   'Recapitulare': 'Рекапитуляция',
   'Cum s-a calculat scorul': 'Как посчитан счёт',
   '{c} răspunsuri corecte · {m} greșeli · serie maximă {x}': '{c} правильных ответов · {m} ошибок · макс. серия {x}',
@@ -375,7 +376,7 @@ export const RU: Record<string, string> = {
   'Egalitate!': 'Ничья!',
   'Email:': 'Email:',
   'Era asta!': 'Вот она!',
-  'Eroare de conexiune.': 'Ошибка соединения.',
+  'Mutarea nu a ajuns. Verifică internetul și încearcă din nou.': 'Ход не дошёл. Проверь интернет и попробуй ещё раз.',
   'Esc': 'Esc',
   'Este calculul corect?': 'Правильный ли это пример?',
   'Este interzis:': 'Запрещается:',
@@ -505,7 +506,7 @@ export const RU: Record<string, string> = {
   'Nu am găsit niciun joc cu „': 'Мы не нашли ни одной игры «',
   'Nu cerem copiilor date pe care nu le avem nevoie (adresă, telefon, școală, poză reală).': 'Мы не запрашиваем у детей данные, которые нам не нужны (адрес, телефон, школу, реальное фото).',
   'Nu renunț!': 'Не сдавайся!',
-  'Nu s-a putut încărca clasamentul.': 'Не удалось загрузить таблицу лидеров.',
+  'Clasamentul nu s-a încărcat. Verifică internetul și încearcă din nou.': 'Таблица лидеров не загрузилась. Проверь интернет и попробуй ещё раз.',
   'Nu vindem datele tale și nu le folosim pentru publicitate.': 'Мы не продаём ваши данные и не используем их для рекламы.',
   'Nu îți trimitem reclame fără acordul tău expres. Dacă te abonezi la noutăți, îți poți retrage\n          consimțământul oricând, din email sau printr-un mesaj la': 'Мы не отправляем вам рекламу без вашего прямого согласия. Если вы подпишетесь на новости, вы можете отозвать согласие в любой момент, по email или сообщением на',
   'Nu-i nimic. Încearcă din nou, când ești gata. 🤗': 'Ничего страшного. Попробуй снова, когда будешь готов. 🤗',
@@ -564,7 +565,7 @@ export const RU: Record<string, string> = {
   'Platforma este gândită pentru copii. Regulile pentru minori, conform legislației Republicii Moldova:': 'Платформа создана для детей. Правила для несовершеннолетних, согласно законодательству Республики Молдова:',
   'Platforma este pentru copii, iar protecția lor este prioritară. Conform Legii nr. 133/2011,\n          prelucrarea datelor unui copil pentru servicii ale societății informaționale este legală de la\n          vârsta de': 'Платформа предназначена для детей, и их защита является приоритетом. Согласно Закону № 133/2011, обработка данных ребёнка...',
   'Platforma folosește doar stocare locală și cookie-uri tehnice necesare funcționării (sesiune,\n          autentificare, preferințe precum tema deschisă/întunecată și sunetul). Nu folosim cookie-uri de\n          publicitate. Le poți șterge oricând din setările browserului tău.': 'Платформа использует только локальное хранилище и технические файлы cookie, необходимые для работы (сессия, авторизация, настройки).',
-  'Platforma nu e conectată la baza de date.': 'Платформа не подключена к базе данных.',
+  'Serviciul nu răspunde acum. Încearcă din nou puțin mai târziu.': 'Сервис сейчас не отвечает. Попробуй чуть позже.',
   'Platforma:': 'Платформа:',
   'Poimâine e {d}. Ce zi e azi?': 'Послезавтра — {d}. Какой день сегодня?',
   'Politica de confidențialitate': 'Политика конфиденциальности',

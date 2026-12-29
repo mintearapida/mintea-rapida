@@ -509,10 +509,13 @@ export function useApp() {
 
   const handleSignOut = async () => {
     sfx.tap();
+    userSignOutRef.current = true;
     try {
       if (sb) await sb.auth.signOut();
     } catch {
       // ignore
+    } finally {
+      userSignOutRef.current = false;
     }
     clearSessionState();
     setView('home');
@@ -522,6 +525,8 @@ export function useApp() {
   // deconectare. Reacționăm doar dacă aplicația chiar avea o sesiune (evită
   // evenimentele de boot fără sesiune).
   const hadSessionRef = useRef(false);
+  // P66: deconectarea făcută de utilizator nu afișează mesajul „sesiunea a expirat”.
+  const userSignOutRef = useRef(false);
   useEffect(() => {
     hadSessionRef.current = Boolean(me);
   }, [me]);
@@ -529,12 +534,18 @@ export function useApp() {
     if (!sb) return;
     const { data } = sb.auth.onAuthStateChange((event) => {
       if (event === 'SIGNED_OUT' && hadSessionRef.current) {
+        const expired = !userSignOutRef.current;
         clearSessionState();
-        setView('home');
+        if (expired) {
+          // P66: sesiunea s-a închis singură — spunem ce s-a întâmplat și cum continuăm.
+          openLogin(tr('Sesiunea a expirat. Intră din nou în cont ca să continui.'));
+        } else {
+          setView('home');
+        }
       }
     });
     return () => data.subscription.unsubscribe();
-  }, [clearSessionState]);
+  }, [clearSessionState, openLogin]);
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -542,7 +553,7 @@ export function useApp() {
     const p = password;
     if (!u || !p || loginBusy) return;
     if (!sb) {
-      setLoginMsg(tr('Platforma nu e conectată la baza de date.'));
+      setLoginMsg(tr('Serviciul nu răspunde acum. Încearcă din nou puțin mai târziu.'));
       setLoginKind('platform');
       // P16 — platformă indisponibilă = eroare recuperabilă: parola se golește
       // și se ascunde, numele de utilizator rămâne (nu se pierd date nesensibile).
@@ -586,7 +597,7 @@ export function useApp() {
   const openLeaderboard = () => {
     sfx.tap();
     if (!me) return openLogin(tr('Clasamentul e pentru conturi. Conectează-te.'));
-    if (!sb) return openLogin(tr('Platforma nu e conectată la baza de date.'));
+    if (!sb) return openLogin(tr('Serviciul nu răspunde acum. Încearcă din nou puțin mai târziu.'));
     setView('lb');
   };
 

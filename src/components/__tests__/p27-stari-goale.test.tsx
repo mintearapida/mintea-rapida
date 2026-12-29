@@ -70,7 +70,7 @@ describe('P27 — clasamentul', () => {
     rpcMock.mockResolvedValue({ data: null, error: { message: 'down' } });
     const root = await mountLb({ onPlay: () => {} });
     const text = document.body.textContent || '';
-    expect(text).toContain('Nu s-a putut încărca clasamentul.');
+    expect(text).toContain('Clasamentul nu s-a încărcat. Verifică internetul și încearcă din nou.');
     expect(text).not.toContain('Încă nimeni nu a jucat.');
     expect(buttons().some((b) => b.textContent?.includes('Încearcă din nou'))).toBe(true);
     act(() => root.unmount());

@@ -10,8 +10,8 @@
     "nivel_0": {
       "0": {
         "optiuni_medii": 4,
-        "cifre_raspuns_medii": 1.13,
-        "procent_scadere": 49.2,
+        "cifre_raspuns_medii": 1.12,
+        "procent_scadere": 50.7,
         "procent_cu_doua_operatii_sau_mai_mult": 0,
         "operand_max_observat": 6,
         "operand_mediu_maxim": 4.8
@@ -19,26 +19,26 @@
       "30": {
         "optiuni_medii": 4,
         "cifre_raspuns_medii": 1.56,
-        "procent_scadere": 49.9,
+        "procent_scadere": 49.4,
         "procent_cu_doua_operatii_sau_mai_mult": 0,
         "operand_max_observat": 18,
         "operand_mediu_maxim": 12.8
       },
       "60": {
         "optiuni_medii": 4,
-        "cifre_raspuns_medii": 1.59,
-        "procent_scadere": 50.3,
+        "cifre_raspuns_medii": 1.6,
+        "procent_scadere": 49.4,
         "procent_cu_doua_operatii_sau_mai_mult": 0,
         "operand_max_observat": 20,
-        "operand_mediu_maxim": 14.1
+        "operand_mediu_maxim": 14.3
       },
-      "exemplu": "12 − 12 = ?  → răspuns 0 (variante: 0, 1, 5, 2)"
+      "exemplu": "8 − 5 = ?  → răspuns 3 (variante: 5, 0, 3, 8)"
     },
     "nivel_1": {
       "0": {
         "optiuni_medii": 4,
         "cifre_raspuns_medii": 1.37,
-        "procent_scadere": 49.4,
+        "procent_scadere": 49.6,
         "procent_cu_doua_operatii_sau_mai_mult": 0,
         "operand_max_observat": 10,
         "operand_mediu_maxim": 7.5
@@ -46,74 +46,74 @@
       "30": {
         "optiuni_medii": 4,
         "cifre_raspuns_medii": 1.62,
-        "procent_scadere": 50,
+        "procent_scadere": 49.9,
         "procent_cu_doua_operatii_sau_mai_mult": 0,
         "operand_max_observat": 22,
-        "operand_mediu_maxim": 15.4
+        "operand_mediu_maxim": 15.5
       },
       "60": {
         "optiuni_medii": 4,
         "cifre_raspuns_medii": 1.79,
-        "procent_scadere": 33.4,
+        "procent_scadere": 34.6,
         "procent_cu_doua_operatii_sau_mai_mult": 0,
         "operand_max_observat": 34,
-        "operand_mediu_maxim": 18
+        "operand_mediu_maxim": 17.8
       },
-      "exemplu": "6 + 11 = ?  → răspuns 17 (variante: 17, 20, 21, 11)"
+      "exemplu": "20 + 14 = ?  → răspuns 34 (variante: 31, 37, 34, 40)"
     },
     "nivel_2": {
       "0": {
         "optiuni_medii": 4,
-        "cifre_raspuns_medii": 1.7,
-        "procent_scadere": 32.8,
+        "cifre_raspuns_medii": 1.69,
+        "procent_scadere": 33.3,
         "procent_cu_doua_operatii_sau_mai_mult": 0,
         "operand_max_observat": 20,
-        "operand_mediu_maxim": 11.6
+        "operand_mediu_maxim": 11.7
       },
       "30": {
         "optiuni_medii": 4,
         "cifre_raspuns_medii": 1.79,
-        "procent_scadere": 33,
+        "procent_scadere": 32.9,
         "procent_cu_doua_operatii_sau_mai_mult": 0,
         "operand_max_observat": 32,
-        "operand_mediu_maxim": 16.8
+        "operand_mediu_maxim": 17
       },
       "60": {
         "optiuni_medii": 4,
-        "cifre_raspuns_medii": 1.83,
-        "procent_scadere": 33.1,
+        "cifre_raspuns_medii": 1.84,
+        "procent_scadere": 32.2,
         "procent_cu_doua_operatii_sau_mai_mult": 0,
         "operand_max_observat": 44,
-        "operand_mediu_maxim": 22.4
+        "operand_mediu_maxim": 22.1
       },
-      "exemplu": "9 × 7 = ?  → răspuns 63 (variante: 66, 58, 68, 63)"
+      "exemplu": "12 + 30 = ?  → răspuns 42 (variante: 43, 42, 37, 45)"
     },
     "nivel_3": {
       "0": {
         "optiuni_medii": 4,
-        "cifre_raspuns_medii": 1.75,
-        "procent_scadere": 57,
-        "procent_cu_doua_operatii_sau_mai_mult": 33.4,
-        "operand_max_observat": 53,
-        "operand_mediu_maxim": 18.8
+        "cifre_raspuns_medii": 1.77,
+        "procent_scadere": 55.4,
+        "procent_cu_doua_operatii_sau_mai_mult": 34,
+        "operand_max_observat": 58,
+        "operand_mediu_maxim": 18.9
       },
       "30": {
         "optiuni_medii": 4,
-        "cifre_raspuns_medii": 1.83,
-        "procent_scadere": 56,
-        "procent_cu_doua_operatii_sau_mai_mult": 34,
+        "cifre_raspuns_medii": 1.82,
+        "procent_scadere": 56.3,
+        "procent_cu_doua_operatii_sau_mai_mult": 34.3,
         "operand_max_observat": 78,
-        "operand_mediu_maxim": 25.2
+        "operand_mediu_maxim": 25.5
       },
       "60": {
         "optiuni_medii": 4,
         "cifre_raspuns_medii": 1.87,
-        "procent_scadere": 56.3,
-        "procent_cu_doua_operatii_sau_mai_mult": 34.2,
-        "operand_max_observat": 97,
-        "operand_mediu_maxim": 32.1
+        "procent_scadere": 55,
+        "procent_cu_doua_operatii_sau_mai_mult": 33.4,
+        "operand_max_observat": 103,
+        "operand_mediu_maxim": 31.7
       },
-      "exemplu": "10 + 11 − 5 = ?  → răspuns 16 (variante: 16, 11, 22, 20)"
+      "exemplu": "16 + 26 − 38 = ?  → răspuns 4 (variante: 3, 5, 0, 4)"
     }
   }
 }
