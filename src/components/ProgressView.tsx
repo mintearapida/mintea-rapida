@@ -491,7 +491,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                         className="w-9 h-9 object-contain"
                       />
                     </span>
-                    <span className="text-sm font-extrabold text-[var(--h-253358)] truncate">
+                    <span className="text-sm font-extrabold text-[var(--h-253358)] min-w-0 break-words">
                       {tr(m.title)}
                     </span>
                   </div>
@@ -570,7 +570,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     <GameIcon id={g.id} size={18} />
-                    <span className="text-sm font-extrabold text-[var(--h-253358)] truncate">{tr(g.n)}</span>
+                    <span className="text-sm font-extrabold text-[var(--h-253358)] min-w-0 break-words">{tr(g.n)}</span>
                     {s.stars > 0 && (
                       <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold text-[var(--h-7a5200)]">
                         <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
@@ -657,7 +657,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   <span className="flex items-center gap-2 min-w-0">
                     <span className="inline-flex items-center"><GameIcon id={g.id} size={18} /></span>
                     <span className="min-w-0">
-                      <span className="block text-sm font-extrabold text-[var(--h-253358)] truncate leading-tight">
+                      <span className="block text-sm font-extrabold text-[var(--h-253358)] break-words leading-tight">
                         {tr(g.n)}{' '}
                         <span className="inline-block w-2.5 h-2.5 rounded-full border-2 border-[rgba(43,34,80,0.25)] align-middle" style={{ background: LV[item.level]?.color }} />
                         <span className="ml-1.5 text-[10px] font-bold text-[var(--h-5b6a91)]">{relDay(item.at)}</span>

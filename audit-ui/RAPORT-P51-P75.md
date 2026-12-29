@@ -70,3 +70,15 @@ Skill-uri: instalate în `.claude/skills/` (mapare la cele mai apropiate, a se v
   - Textele pe gradient/imagine (≈12 pe `/`, 5 pe `/jocuri`) nu au fost măsurate; aici e nevoie de captură și test pixel.
 - **Teste**: suita completă 78/551 verde.
 - **Neverificat**: focus ring pe toate stările (doar `:focus-visible` existent, nemăsurat ca raport), starea de eroare și de succes din formulare (nu s-au declanșat), temă întunecată pe `/progres` text gradient.
+
+## P58 — Zoom și text mărit (Inclusive Design)
+- **Zoom**: nu există `maximum-scale` sau `user-scalable=no` în `src/app` și `src/components` (zoomul utilizatorului rămâne activ).
+- **Metodă**: nu am putut apăsa zoom 200% în Chromium headless. Am folosit echivalentul de reflow WCAG: lățime de 320 CSS px (≈ 200% pe un ecran de 640 px), în română și rusă. Script: `audit-ui/p58-zoom-text-clip.mjs`.
+- **Constatat și reparat**:
+  - `/` (hero): titlul „Provocarea zilei” stătea lipit de marginea de sus a bannerului; glifele păreau tăiate. `src/app/dashboard.css` (`.hero-copy`, mobil): `padding: 22px 8px 24px` în loc de `0 8px 24px`.
+  - `/progres` (RO și RU): trei texte cu `truncate` tăiau misiuni și nume de joc („Набери 30 очков в игре «Быстрый счёт»…”). `src/components/ProgressView.tsx`: `truncate` → `break-words` (linii 494, 573, 660). După: 0 texte trunchiate pe `/progres`.
+- **Măsurat după**: `/cursuri`, `/teste`, `/progres`, `/cont` în RO și RU: 0 texte tăiate. `/` în RU: 0. Verificarea precisă (`/tmp/p58b.mjs`) pe `/` și `/jocuri`: 0 texte cu adevărat tăiate.
+- **Fals pozitiv**: pe `/jocuri`, containerele cu `overflow:hidden` au decorațiuni care ies din card; textul nu e tăiat.
+- **Rămas**: cardul „Cursuri” de pe `/` (RO) are înălțime 110 px și conținut 115 px. Doar marginea de jos (≈7 px) e tăiată; textul e întreg. Nu am schimbat grila.
+- **Teste**: `src/components`, `src/screens`, `src/__tests__` 216/216.
+- **Neverificat**: zoom real 200% al browserului, text mărit din setările sistemului (Android/iOS), modul RU al regulilor jocului la 200% pe toate jocurile.

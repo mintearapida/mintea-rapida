@@ -836,7 +836,8 @@ html.dark body::after {
     background-position: 70% 32%;
   }
   .hero-copy {
-    padding: 0 8px 24px;
+    /* P58: spațiu sus, ca titlul să nu stea lipit de marginea rotunjită a bannerului */
+    padding: 22px 8px 24px;
     text-align: center;
     width: 100%;
   }
