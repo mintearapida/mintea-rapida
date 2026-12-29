@@ -75,7 +75,7 @@ export function GamesHubView({ api }: { api: AppApi }) {
                         {dailyMissionsDone}/{dailyMissions.length} {tr('misiuni')}
                       </span>
                     </div>
-                    <p className="hub-sub truncate m-0 mt-0.5">
+                    <p className="hub-sub break-words m-0 mt-0.5">
                       {dailyMissionsDone === dailyMissions.length
                         ? (api.lang === 'ro' ? 'Ai îndeplinit toate misiunile de azi!' : 'Все задания на сегодня выполнены!')
                         : featuredMission.done
