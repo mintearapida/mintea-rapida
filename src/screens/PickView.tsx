@@ -115,7 +115,7 @@ export function PickView({ api }: { api: AppApi }) {
                     {advice.kind === 'easier'
                       ? tr('Ultima rundă a fost grea — încearcă mai ușor:')
                       : tr('Ultima rundă a fost ușoară — poți încerca mai greu:')}{' '}
-                    <strong>{LV[advice.level]?.n ?? advice.level + 1}</strong>
+                    <strong>{tr(LV[advice.level]?.n ?? String(advice.level + 1))}</strong>
                   </p>
                 </div>
               );

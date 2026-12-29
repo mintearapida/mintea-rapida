@@ -400,7 +400,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   }}
                 >
                   <GameIcon id={sug.id} size={16} />
-                  {GAME_MAP[sug.id]?.n ?? sug.id}
+                  {tr(GAME_MAP[sug.id]?.n ?? sug.id)}
                   {sug.isNew && (
                     <span className="ml-0.5 rounded-full border-2 border-[var(--h-f5c951)] bg-[var(--badge-gold-bg)] px-1.5 py-0.5 text-[9px] font-extrabold text-[var(--h-253358)]">
                       {tr('Nou')}

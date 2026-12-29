@@ -14,7 +14,7 @@ const LangToggle: React.FC = () => {
         setLang(lang === 'ro' ? 'ru' : 'ro');
       }}
       className="toy-btn toy-icon-btn"
-      aria-label={lang === 'ro' ? 'Переключить на русский' : 'Comută în română'}
+      aria-label={lang === 'ro' ? 'Comută în limba rusă' : 'Переключить на румынский'}
       title={lang === 'ro' ? 'Русский' : 'Română'}
     >
       <span className="text-[11px] font-extrabold leading-none text-[var(--h-253358)]">
