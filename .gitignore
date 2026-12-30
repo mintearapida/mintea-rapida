@@ -18,3 +18,6 @@ video/motlab-promo-v2/footage-raw/*/
 
 # capturi QA (neinteresante pentru repo)
 qa_*.png
+
+# P89: capturi de regresie vizuală (generate de audit-ui/p89-vizual.cjs; se refac, nu se versionează)
+audit-ui/p89-vizual/**/*.png

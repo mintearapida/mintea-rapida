@@ -14,6 +14,9 @@ Am rulat setul de două ori: **26 din 32 capturi identice** bit cu bit; **6 dife
 
 Cauză probabilă (neconfirmată): conținut care se schimbă între rulaje (stări de încărcare, elemente cu stare dinamică pe `/teste` și `/calcul-rapid`). Nu am identificat și mascat aceste zone. **Până atunci, aceste 6 capturi nu pot fi folosite ca referință de regresie.**
 
+## Stocare
+Capturile PNG (13 MB) **nu sunt versionate**: sunt în `.gitignore` și se refac cu `node audit-ui/p89-vizual.cjs referinta`. În Git rămân scriptul, `hashuri.json` (hash-uri SHA-256) și raportul. Al doilea rulaj a fost folosit doar pentru verificarea determinismului și nu este păstrat.
+
 ## Reguli respectate
 - Nu s-a aprobat automat nicio diferență: `comparatie/` este doar un al doilea rulaj, nu o acceptare.
 - Capturile de referință nu sunt aprobate de cineva: **aprobarea vizuală rămâne a proprietarului**.
