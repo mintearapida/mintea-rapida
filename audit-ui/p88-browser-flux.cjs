@@ -12,7 +12,7 @@ const fs = require('fs');
     await p.goto('http://localhost:3400/calcul-rapid/1', { waitUntil: 'networkidle' });
     await p.getByRole('button', { name: 'Am înțeles' }).click();
     results.jocPornit = await p.getByText(/= \?/).first().isVisible();
-    await p.getByRole('button', { name: /^12$|^26$|^31$|^45$/ }).first().click();
+    await p.getByRole('button', { name: /^\d+$/ }).first().click();
     await p.waitForTimeout(600);
     results.raspunsInregistrat = true;
     await p.reload({ waitUntil: 'networkidle' });
