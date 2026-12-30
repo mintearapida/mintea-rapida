@@ -22,7 +22,7 @@ Verificat în producție (tranzacție cu `rollback`): `anon` poate apela `leader
 - Migrarea a fost testată **în producție, într-o tranzacție anulată** (`begin … rollback`), cu rol `authenticated` sintetic:
   - `leaderboard_total`: 1 rând, **0 nume reale expuse**, 1 pseudonim.
   - `leaderboard_streaks`: 1 rând, **0 nume reale expuse**.
-  - Verificarea a confirmat că funcțiile se compilează și că `anon` nu vede nume (acces la `leaderboard` rămâne, dar returnează doar pseudonime).
+  - Nu am testat în această etapă rolul `anon` după migrare (rămâne de făcut după aprobare). Din definiția funcției, anonimul (fără auth.uid) primește doar pseudonime.
 - `npx tsc --noEmit`: fără erori.
 
 ## Criterii
