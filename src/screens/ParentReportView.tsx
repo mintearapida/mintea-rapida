@@ -5,6 +5,7 @@
  * accesul cu cod). Accesul trece prin poarta de adult (ParentGate); codul de
  * vizualizare permite părintelui să vadă raportul fără parola copilului.
  */
+import { clearAccountLocalData } from '../lib/accountCleanup';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { StatusMessage } from '../components/StatusMessage';
 import type { AppApi } from '../useApp';
@@ -310,6 +311,7 @@ export function ParentReportView({ api }: { api: AppApi }) {
       saveGuest({});
       saveProgress(null, emptyProgress());
       if (me) saveProgress(me.id, emptyProgress());
+      clearAccountLocalData(); // P85: coada offline, cursul, duelul și cache-urile contului
       await handleSignOut();
     } catch {
       sfx.bad();
