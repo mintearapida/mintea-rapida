@@ -102,7 +102,10 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
   const valOf = (r: LeaderboardRow) => r.score ?? r.points ?? 0;
   // Clasament anonim implicit (protecția minorilor): numele propriu rămâne,
   // ceilalți jucători apar ca pseudonim stabil.
+  // P83 — serverul trimite pentru ceilalți jucători „#<rang>” (nu numele real).
+  // Forma veche (nume real) rămâne acceptată ca fallback, cu pseudonim derivat din nume.
   const shownName = (r: LeaderboardRow, isMe: boolean): string => {
+    if (r.name.startsWith('#')) return `${tr('Jucător')} ${r.name.slice(1)}`;
     if (isMe) return r.name;
     let h = 0;
     for (const c of r.name) h = (h * 31 + c.charCodeAt(0)) % 89;

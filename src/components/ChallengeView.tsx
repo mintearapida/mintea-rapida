@@ -121,6 +121,8 @@ export function ChallengeView({ api }: { api: AppApi }) {
   const streak = getChallengeStreak(challengeData.history);
   const todayPlay = challengeData.history[todayKey];
   const myName = sanitizeName(me?.name || '');
+  // P83 — în linkurile partajate (care pleacă la alte persoane) nu se trimite numele real al copilului.
+  const shareAlias = tr('Jucător');
 
   // Numărătoarea inversă până la provocarea următoare (o dată pe secundă)
   useEffect(() => {
@@ -204,7 +206,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
       const code = encodeChallenge({
         v: 1,
         seed,
-        name: myName,
+        name: shareAlias,
         correct,
         timeMs,
         ts: Date.now(),
@@ -215,7 +217,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
         .replace('{u}', url);
       await runShare(text);
     },
-    [myName, runShare]
+    [shareAlias, runShare]
   );
 
   const sendDuelResult = useCallback(async () => {
@@ -223,7 +225,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
     const code = encodeResult({
       v: 1,
       ch: duelResult.ch,
-      myName,
+      myName: shareAlias,
       myCorrect: duelResult.r.correct,
       myTimeMs: duelResult.r.timeMs,
       ts: Date.now(),
@@ -233,7 +235,7 @@ export function ChallengeView({ api }: { api: AppApi }) {
       .replace('{n}', String(duelResult.r.correct))
       .replace('{u}', url);
     await runShare(text);
-  }, [duelResult, myName, runShare]);
+  }, [duelResult, shareAlias, runShare]);
 
   const dateLabel = useMemo(() => {
     try {
