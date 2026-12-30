@@ -33,7 +33,7 @@ Consecință: canonicele, sitemap-ul și linkurile de provocare trimit spre dome
 | Domeniu canonic | P97 inconsistent | ❌ | **da** |
 | CI | P90 | ✅ | nu |
 
-**Blocanți (sunt 7):** WebKit/Firefox; cititor de ecran; migrarea P83; restaurare nerepetată; sesiuni cu familii; placeholder-e legale; preview neizolat; domeniu nedecis (8 dacă se numără separat accesibilitatea).
+**Blocanți (7):** WebKit/Firefox; cititor de ecran; migrarea P83 neaplicată; restaurare nerepetată; sesiuni cu familii; placeholder-e legale; preview neizolat; domeniu nedecis. (Preview-ul și domeniul sunt contate separat în tabel: 9 rânduri marcate „da”, cu suprapuneri.)
 Criteriul „Fără blocante”: **nu este îndeplinit**. Criteriul „Cere acordul proprietarului înainte de merge sau deploy”: **îndeplinit** — nu s-a făcut niciun merge sau deploy.
 
 ## P99 — Publicarea controlată (Production Release)
